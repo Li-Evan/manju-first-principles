@@ -1,0 +1,972 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "meta": {
+    "library_name": "AI 漫剧第一性原理全栈创作库",
+    "schema_version": "1.0.0",
+    "created_date": "2026-12-19",
+    "language": "zh-CN",
+    "design_principle": "拒绝表层标签枚举与版权风格借壳，从 6 条物理、感知、戏剧与模型控制公理出发，构建 8 个正交创作维度与 38 条子轴，通过连续可调旋钮与模型无关导演中间表达（IR）实现无限原创组合与跨模型无损编译。",
+    "single_source_of_truth": "01-本质公理与生成引擎/schema-and-taxonomy.json"
+  },
+  "axioms": [
+    {
+      "id": "AX1",
+      "name_zh": "经典力学与介质变形公理",
+      "name_en": "Classical Mechanics & Material Deformation",
+      "domain": "physics",
+      "core_law": "观众对重量、速度、冲击与材质的真实感，来自大脑内置的牛顿力学直觉：质量决定加速度与惯性滞留，施力必有支点形变与等大反向反作用，不同物理介质（刚体、流体、气体、光能电离体、柔性织物）遵循截然不同的形变与耗散曲线。",
+      "creative_leverage": "漫剧的魅力来自对物理变量的定向夸张或局部改写，而不是随意违背。保留环境反作用（扬尘、震颤、衣摆滞后）的同时夸张主体加速度，就能制造超凡感却不失真。",
+      "primary_knobs": [
+        "mass_inertia_ratio",
+        "force_vector_direction",
+        "material_fracture_or_viscosity",
+        "recoil_decay_curve",
+        "secondary_lag_frames"
+      ]
+    },
+    {
+      "id": "AX2",
+      "name_zh": "光学传播与色彩物理公理",
+      "name_en": "Optical Propagation & Colorimetry",
+      "domain": "optics",
+      "core_law": "光源相对面积决定半影宽度与影调软硬，照度随距离按平方反比衰减，材质质感由漫反射与镜面高光的分离比例决定，空气中的散射颗粒形成深度对比度衰减，色温差与明度差共同主导画面情绪与空间层次。",
+      "creative_leverage": "缩成拇指大小仍一眼可读的画面，靠的是前中后景三阶明度分离，而不是堆细节；画风的本质是光学渲染规则与线条量化层级的组合。",
+      "primary_knobs": [
+        "light_source_angular_size",
+        "key_to_fill_ratio",
+        "color_temperature_split_kelvin",
+        "value_plane_separation",
+        "atmospheric_scattering_density",
+        "shading_quantization_steps"
+      ]
+    },
+    {
+      "id": "AX3",
+      "name_zh": "视知觉与完形心理学公理",
+      "name_en": "Visual Perception & Gestalt Closure",
+      "domain": "visual_cognition",
+      "core_law": "人眼按视觉权重顺序扫描画面（高对比运动 > 人眼与面部 > 强明暗轮廓 > 几何引导线）；剪影清晰度决定图形-背景分离速度；视觉暂留允许单帧涂抹模拟高速连续运动；完形闭合机制（Closure）让观众自动脑补分格与切镜之间的动作与因果。",
+      "creative_leverage": "少画比满画更有力量：把最关键的动作留给观众在切镜或留白里脑补，把角色轮廓压缩到极简强剪影，就能在低成本下获得高信息冲击。",
+      "primary_knobs": [
+        "silhouette_clarity_score",
+        "shape_archetype_ratio",
+        "eye_trace_anchor_xy",
+        "closure_gap_intensity",
+        "smear_stretch_factor"
+      ]
+    },
+    {
+      "id": "AX4",
+      "name_zh": "时间感知与跨模态通感公理",
+      "name_en": "Temporal Perception & Cross-Modal Psychophysics",
+      "domain": "temporal_audiovisual",
+      "core_law": "人的主观时间与物理时间不同步：高信息变化率与危险预期会拉长体感时间；感官对刺激的反应服从相对对比度重置（撞击前 60-120ms 抽空环境声，会让随后 0-20ms 的高频瞬态裂响与 20-60Hz 亚低频体感冲击被放大数倍）；剪辑决策服从情绪高于叙事、叙事高于节奏、节奏高于视线、视线高于平面与三维轴线的层级。",
+      "creative_leverage": "打击感有一半长在声音和时间轴上。靠抽帧阶跃（1s/2s/3s）、局部顿帧、声音预叠（J-cut/Pre-lap）与预真空静音，可以把静态张力放大成肉体震感。",
+      "primary_knobs": [
+        "frame_cadence_step",
+        "hitstop_hold_frames",
+        "pre_impact_silence_ms",
+        "transient_attack_sharpness",
+        "sub_bass_weight_hz",
+        "cut_priority_tier"
+      ]
+    },
+    {
+      "id": "AX5",
+      "name_zh": "戏剧冲突与注意力经济学公理",
+      "name_en": "Dramatic Conflict & Attention Economics",
+      "domain": "dramaturgy",
+      "core_law": "戏剧的最小原子是「具体欲望 × 实质阻力 × 不可逆代价」。移动端竖屏/短集漫剧面对零滑走成本的观众，注意力完全由势能差驱动：信息不对称制造悬念，期待违背制造情绪翻面，未完成张力（蔡格尼克效应）驱动追更，单镜认知负荷超载则直接引发流失。",
+      "creative_leverage": "任何炫技镜头的合法性都取决于它是否改写了当前的情绪势能或信息差。先算清这一镜要让观众产生什么预期、在下一秒如何推翻它，再去调光色与特效。",
+      "primary_knobs": [
+        "hook_latency_seconds",
+        "information_asymmetry_gap",
+        "stakes_irreversibility",
+        "polarity_flip_interval_sec",
+        "cognitive_load_budget"
+      ]
+    },
+    {
+      "id": "AX6",
+      "name_zh": "生成式模型时空控制规律公理",
+      "name_en": "Generative Model Spatiotemporal Control",
+      "domain": "ai_control",
+      "core_law": "基于扩散变换器（DiT）与 3D 因果 VAE 的生成模型通过时空 Patch 自注意力与条件注入去噪。空洞情绪词在潜空间方差过大导致画面平庸失控，唯有「物理动词 + 可观察几何状态 + 相对空间锚点 + 时间区间」能精准调制注意力；模型在大幅转身、遮挡和长镜下存在天然时空记忆衰减，必须靠外部显式锚点（首帧、首尾帧、多图参考、资产三视图）扛住跨镜一致性。",
+      "creative_leverage": "把创作意图写成模型无关的物理与视觉中间表达（IR），再按具体模型家族的响应特性做编译映射。底层原理十年不过时，模型换代只需更新编译层。",
+      "primary_knobs": [
+        "anchor_constraint_mode",
+        "prompt_specificity_level",
+        "motion_amplitude_budget",
+        "shot_duration_cap_sec",
+        "consistency_lock_layers"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D1",
+      "slug": "narrative",
+      "directory": "02-叙事留存与剧本引擎",
+      "name_zh": "叙事留存与冲突结构",
+      "name_en": "Narrative Retention & Conflict Architecture",
+      "core_question": "这一集和这一镜为什么值得看下去，观众此刻背着什么信息差与情绪势能？",
+      "primary_axioms": ["AX5", "AX4"],
+      "planned_files": [
+        "01-漫剧留存物理与3秒开局钩子.md",
+        "02-跨题材冲突发动机与情绪翻面.md",
+        "03-漫剧剧本结构与声画信息配比.md",
+        "cards.json"
+      ],
+      "target_card_count": {"min": 12, "max": 16},
+      "sub_axes": [
+        {"id": "D1.1", "slug": "opening_hook_retention", "name_zh": "3秒开局钩子与留存触发", "name_en": "3-Second Hook & Retention Triggers", "scope": "0-3秒视觉异常、因果倒置开局、即时利益冲突与低门槛入戏机制"},
+        {"id": "D1.2", "slug": "conflict_cost_escalation", "name_zh": "冲突引擎与代价升级", "name_en": "Conflict Engine & Irreversible Stakes", "scope": "欲望×阻力×不可逆代价公式、倒计时压迫、退路封死与两难抉择"},
+        {"id": "D1.3", "slug": "emotional_polarity_reversal", "name_zh": "情绪势能与高频翻面", "name_en": "Emotional Polarity & Reversal", "scope": "15-30秒微反转、先抑后扬斜率、期待违背、爽点/虐点/悬疑/反差喜剧力学"},
+        {"id": "D1.4", "slug": "beat_density_cliffhanger", "name_zh": "节拍密度与卡点断章", "name_en": "Beat Density & Cliffhanger Engineering", "scope": "1-3分钟单集信息节拍配比、情绪曲线、基于未完成张力的追更断章法"},
+        {"id": "D1.5", "slug": "visual_dialogue_ratio", "name_zh": "视听叙事分工与台词压缩", "name_en": "Visual-to-Dialogue Information Ratio", "scope": "画面演示 vs 台词潜台词 vs 内心独白的职责划分、去解释性说教与剧本格式"}
+      ]
+    },
+    {
+      "id": "D2",
+      "slug": "visual_craft",
+      "directory": "03-世界观造型与美术语法",
+      "name_zh": "造型轮廓与美术媒介",
+      "name_en": "Shape Language & Visual Medium Grammar",
+      "core_question": "世界和角色靠什么几何轮廓、线条节奏与着色肌理在 0.3 秒内建立辨识度？",
+      "primary_axioms": ["AX3", "AX2"],
+      "planned_files": [
+        "01-线条轮廓几何心理学与角色造型系统.md",
+        "02-着色媒介材质与去版权原创画风拼装法.md",
+        "03-世界观视觉符号与资产设定表规范.md",
+        "cards.json"
+      ],
+      "target_card_count": {"min": 12, "max": 16},
+      "sub_axes": [
+        {"id": "D2.1", "slug": "shape_language_silhouette", "name_zh": "几何原型与剪影识别", "name_en": "Shape Archetypes & Silhouette Readability", "scope": "圆/方/三角性格编码、头身比、主副剪影层级与远景3秒辨认锚点"},
+        {"id": "D2.2", "slug": "linework_grammar", "name_zh": "线条语法与笔触力学", "name_en": "Linework Grammar & Stroke Dynamics", "scope": "线宽方差、轮廓闭合度、色线/黑线选择、压感顿挫与排线疏密"},
+        {"id": "D2.3", "slug": "shading_medium_texture", "name_zh": "着色量化与物理媒介肌理", "name_en": "Shading Quantization & Medium Texture", "scope": "二阶/三阶赛璐珞平涂、厚涂笔触、水墨晕染、版画网点与纸面颗粒的光学拆解"},
+        {"id": "D2.4", "slug": "copyright_free_style_synthesis", "name_zh": "去版权原创画风拼装", "name_en": "Copyright-Free Original Style Synthesis", "scope": "不提任何工作室名和画师名，用6个连续美术旋钮组合出独创且稳定的IP画风"},
+        {"id": "D2.5", "slug": "worldbuilding_asset_bible", "name_zh": "世界观符号与资产设定规范", "name_en": "Worldbuilding Motifs & Asset Bible", "scope": "文化母题几何抽离、角色三视图/服化拓扑锚点、场景与道具的跨集复用规格"}
+      ]
+    },
+    {
+      "id": "D3",
+      "slug": "lighting_color",
+      "directory": "04-光影色彩与空间大气",
+      "name_zh": "光影色彩与空间大气",
+      "name_en": "Lighting Optics, Color Arc & Atmosphere",
+      "core_question": "光线如何雕刻立体与剪影，色彩与空气颗粒如何承载空间深度和情绪温度？",
+      "primary_axioms": ["AX2", "AX3"],
+      "planned_files": [
+        "01-布光几何软硬比与光比情绪谱.md",
+        "02-色彩对抗全集色弧与空间大气透视.md",
+        "cards.json"
+      ],
+      "target_card_count": {"min": 10, "max": 14},
+      "sub_axes": [
+        {"id": "D3.1", "slug": "lighting_geometry_hardness", "name_zh": "布光几何与影调软硬比", "name_en": "Lighting Geometry & Shadow Hardness", "scope": "光源面积与半影宽度、顶/底/侧/逆光位心理、单光源戏剧布光与负补光"},
+        {"id": "D3.2", "slug": "key_fill_ratio_value_plan", "name_zh": "光比情绪谱与明度分层", "name_en": "Key-to-Fill Ratio & Value Planning", "scope": "前中后景三阶明度分离、高调/低调/高反差情绪区、暗景下的主体边缘轮廓光"},
+        {"id": "D3.3", "slug": "color_temperature_arc", "name_zh": "色温对抗与全集色彩弧线", "name_en": "Color Temperature Conflict & Episode Color Script", "scope": "冷暖光源对撞、60-30-10配色权重、限制饱和度与情绪单色爆点、全集色彩演变图"},
+        {"id": "D3.4", "slug": "atmospheric_depth_particles", "name_zh": "空气透视与体积粒子层", "name_en": "Atmospheric Perspective & Volumetric Particles", "scope": "远景散射衰减、丁达尔体积光、雨雪烟尘火星作为景深标尺与情绪介质"}
+      ]
+    },
+    {
+      "id": "D4",
+      "slug": "cinematography",
+      "directory": "05-镜头调度与漫画分镜语法",
+      "name_zh": "镜头调度与分镜空间",
+      "name_en": "Cinematography & Comic-to-Motion Storyboarding",
+      "core_question": "观察者站在哪、用什么透视和轨迹看，如何把漫画格间的留白张力转译为动态镜头？",
+      "primary_axioms": ["AX3", "AX4", "AX1"],
+      "planned_files": [
+        "01-焦段心理透视畸变与运镜轨迹力学.md",
+        "02-构图视线牵引与轴线空间连续性.md",
+        "03-漫画格间留白转译与AI漫剧分镜标准.md",
+        "cards.json"
+      ],
+      "target_card_count": {"min": 14, "max": 18},
+      "sub_axes": [
+        {"id": "D4.1", "slug": "focal_length_perspective", "name_zh": "焦段心理与透视畸变", "name_en": "Focal Length Psychology & Perspective Distortion", "scope": "超广角压迫与纵深夸大、标准焦平视、长焦空间压缩与窥视抽离感"},
+        {"id": "D4.2", "slug": "camera_motion_dynamics", "name_zh": "运镜动机与轨迹力学", "name_en": "Camera Motivation & Trajectory Dynamics", "scope": "推拉摇移跟升降甩环绕的戏剧动机、速度曲线、手持微晃与机械锁定对比"},
+        {"id": "D4.3", "slug": "composition_eye_trace", "name_zh": "构图几何与视线牵引", "name_en": "Composition Geometry & Eye Trace", "scope": "视觉权重布局、动态负空间、前景遮挡景深、9:16竖屏纵向构图 vs 16:9横屏适配"},
+        {"id": "D4.4", "slug": "manga_closure_translation", "name_zh": "漫画格间留白转译", "name_en": "Manga Gutter Closure to Dynamic Shot Translation", "scope": "McCloud六种漫画转场到视频切镜的转译法、破框感、静止凝视与情绪留白"},
+        {"id": "D4.5", "slug": "axis_continuity_storyboard", "name_zh": "轴线连续性与分镜脚本规范", "name_en": "Spatial Axis Continuity & Storyboard Specification", "scope": "180度轴线与视线匹配、故意破轴制造混乱或背叛、面向AI管线的工程化分镜表"}
+      ]
+    },
+    {
+      "id": "D5",
+      "slug": "motion_fx",
+      "directory": "06-运动作画与能量特效力学",
+      "name_zh": "运动时间与能量特效",
+      "name_en": "Motion Timing & Energy FX Mechanics",
+      "core_question": "动作如何在帧率与时间轴上制造重量与爆发，物理介质如何衍生出独创的打击感与视觉奇观？",
+      "primary_axioms": ["AX1", "AX3", "AX4"],
+      "planned_files": [
+        "01-动作时间学与蓄力顿帧泄放能量链.md",
+        "02-四大物理媒介特效与原创视觉奇观推导.md",
+        "03-打击感六旋钮方程与极限镜头形变.md",
+        "cards.json"
+      ],
+      "target_card_count": {"min": 16, "max": 20},
+      "sub_axes": [
+        {"id": "D5.1", "slug": "timing_spacing_cadence", "name_zh": "动作时间学与抽帧阶跃", "name_en": "Timing, Spacing & Frame Cadence (1s/2s/3s)", "scope": "一拍一/一拍二/一拍三体感差异、非均匀间距、静态停帧到瞬发的节奏反差"},
+        {"id": "D5.2", "slug": "anticipation_hitstop_recoil", "name_zh": "蓄力、顿帧与反冲能量链", "name_en": "Anticipation, Hitstop & Recoil Chain", "scope": "反向蓄力压缩、接触瞬间的动量冻结顿帧、受力形变、惯性过冲与延迟回弹"},
+        {"id": "D5.3", "slug": "smear_persistence_distortion", "name_zh": "时间涂抹与视觉暂留失真", "name_en": "Smear Frames & Retinal Persistence", "scope": "轮廓单帧拉伸、多残影重叠、高速运动带与边缘解体替代廉价高斯模糊"},
+        {"id": "D5.4", "slug": "impact_flash_contrast_break", "name_zh": "冲击帧与视网膜对比度闪断", "name_en": "Impact Frames & Contrast Inversion Flash", "scope": "1-3帧黑白高反差翻转、极简锐角负空间与色彩抽离制造瞬间感官休克"},
+        {"id": "D5.5", "slug": "four_media_fx_physics", "name_zh": "四大物理媒介特效衍生法", "name_en": "Four Physical Media FX Derivation", "scope": "刚体脆裂、流体剪切、气压激波、光能电离四类底层介质的参数调校与跨媒介原创杂交"},
+        {"id": "D5.6", "slug": "camera_recoil_perspective_warp", "name_zh": "镜头力学反馈与极限透视压缩", "name_en": "Camera Recoil & Extreme Perspective Warp", "scope": "受击方向震频/衰减曲线、瞬时广角畸变、背景流线与地面/建筑物理破坏联动"}
+      ]
+    },
+    {
+      "id": "D6",
+      "slug": "performance",
+      "directory": "07-角色表演与情绪微编码",
+      "name_zh": "角色表演与情绪微编码",
+      "name_en": "Character Acting & Emotional Micro-Encoding",
+      "core_question": "角色心里藏着什么念头，如何用具体身体部位、二次元夸张尺度与衣发滞后把它演活？",
+      "primary_axioms": ["AX3", "AX5", "AX1"],
+      "planned_files": [
+        "01-潜台词情绪掩饰链与六部位微表情控制.md",
+        "02-二次元夸张光谱延迟动力学与对白气口.md",
+        "cards.json"
+      ],
+      "target_card_count": {"min": 10, "max": 14},
+      "sub_axes": [
+        {"id": "D6.1", "slug": "subtext_suppression_chain", "name_zh": "潜台词与情绪掩饰链", "name_en": "Subtext & Emotion Suppression Chain", "scope": "触发→想要→藏住→漏出→收回五阶段按秒演出法，彻底消灭贴标签式假表情"},
+        {"id": "D6.2", "slug": "six_part_micro_coding", "name_zh": "眼眉口耳肩手六部位微编码", "name_en": "Six-Part Physical Micro-Coding", "scope": "瞳孔焦距、眨眼节拍、嘴角肌群、喉结吞咽、肩线沉耸与手指小动作的可观测控制"},
+        {"id": "D6.3", "slug": "realism_to_manga_spectrum", "name_zh": "写实到二次元符号夸张光谱", "name_en": "Realism-to-Manga Exaggeration Spectrum", "scope": "写实隐忍微演 ↔ 动漫五官放大 ↔ 漫画符号化（阴影覆眼/Q版变形/瞳孔震颤）的题材切档"},
+        {"id": "D6.4", "slug": "secondary_motion_props", "name_zh": "衣发道具延迟情绪放大", "name_en": "Secondary Motion & Prop Emotional Amplification", "scope": "发丝漂浮、衣摆滞后、握物指节发白、杯中水面涟漪作为角色内心状态的外部读数"},
+        {"id": "D6.5", "slug": "dialogue_breath_timing", "name_zh": "对白气口、沉默与唇形异步", "name_en": "Dialogue Breath, Pause & Lip-Sync Asynchrony", "scope": "开口前吸气停顿、话到嘴边咽回、反打反应镜与AI对口型自然度控制"}
+      ]
+    },
+    {
+      "id": "D7",
+      "slug": "editing_audio",
+      "directory": "08-剪辑节奏与声画通感设计",
+      "name_zh": "剪辑节奏与声画通感",
+      "name_en": "Editing Rhythm & Audiovisual Synesthesia",
+      "core_question": "镜头在第几帧切走最痛快，声音和静默如何把画面里的力度与情绪放大一倍？",
+      "primary_axioms": ["AX4", "AX5"],
+      "planned_files": [
+        "01-六大剪辑切点张力呼吸与漫画式转场.md",
+        "02-打击感声学另一半与漫剧全栈声音设计.md",
+        "cards.json"
+      ],
+      "target_card_count": {"min": 10, "max": 14},
+      "sub_axes": [
+        {"id": "D7.1", "slug": "six_cut_triggers_priority", "name_zh": "六大剪辑切点与优先级法则", "name_en": "Six Cut Triggers & Murch Priority Hierarchy", "scope": "动作切、情绪切、视线切、声先画后切、反转切、节拍硬切的触发条件与取舍顺序"},
+        {"id": "D7.2", "slug": "tension_waveform_transitions", "name_zh": "张力呼吸曲线与漫画式转场", "name_en": "Tension Breathing Waveform & Graphic Transitions", "scope": "镜头时长疏密波形防疲劳、图形匹配、遮挡擦除、速度线与分格情绪转场"},
+        {"id": "D7.3", "slug": "acoustic_impact_mechanics", "name_zh": "打击感声学构造（静音×瞬态×低频）", "name_en": "Psychoacoustic Impact Architecture", "scope": "60-120ms预真空静音、0-20ms高频瞬态裂响、20-60Hz亚低频体感冲击与空间残响尾音"},
+        {"id": "D7.4", "slug": "soundscape_music_voice", "name_zh": "全栈音景分层与声优配乐协同", "name_en": "Layered Soundscape, Score Arc & Voice Direction", "scope": "对白/拟音/环境底噪/配乐四层频段避让、配乐起落时机与声优情绪距离感"}
+      ]
+    },
+    {
+      "id": "D8",
+      "slug": "ai_pipeline",
+      "directory": "09-AI工业化管线与模型适配",
+      "name_zh": "模型控制与工业化管线",
+      "name_en": "AI Control Engineering & Production Pipeline",
+      "core_question": "如何把前七个维度的导演意图稳定落地到不同 AI 模型，锁住跨镜一致性并快速定位修复翻车？",
+      "primary_axioms": ["AX6", "AX2", "AX1"],
+      "planned_files": [
+        "01-全链路一致性锁定与五大工作流选型矩阵.md",
+        "02-跨模型第一性原理编译协议.md",
+        "03-AI漫剧常见翻车故障树与外科手术式修复.md",
+        "cards.json"
+      ],
+      "target_card_count": {"min": 12, "max": 16},
+      "sub_axes": [
+        {"id": "D8.1", "slug": "cross_shot_consistency", "name_zh": "跨镜一致性四层锁定体系", "name_en": "Four-Layer Cross-Shot Consistency Locking", "scope": "角色面部与服饰锁定、画风媒介锁定、场景拓扑锁定、光色锚点传递方法"},
+        {"id": "D8.2", "slug": "workflow_selection_matrix", "name_zh": "五大工业化工作流选型矩阵", "name_en": "Five Production Workflow Selection Matrix", "scope": "T2I→I2V、首尾帧插值、多参考图绑定、V2V动作/风格迁移、ComfyUI节点流的成本与适用边界"},
+        {"id": "D8.3", "slug": "cross_model_ir_compiler", "name_zh": "跨模型第一性原理编译协议", "name_en": "Cross-Model First-Principles Compiler", "scope": "把统一导演IR翻译给帧窗笔触型、物理运镜型、多参考锁定型、风格生图型与音频模型的语法差异"},
+        {"id": "D8.4", "slug": "failure_diagnosis_surgery", "name_zh": "全链路翻车故障树与精准修复", "name_en": "Failure Fault Tree & Surgical Repair", "scope": "身份漂移、融手穿模、动作软绵、纹理沸腾、光色闪烁与口型僵硬的根因排查与单变量修复"}
+      ]
+    }
+  ],
+  "synthesis_module": {
+    "directory": "10-无限组合引擎与速查词卡",
+    "name_zh": "无限组合引擎与交互速查台",
+    "name_en": "Combinatorial Engine & Interactive Workbench",
+    "planned_files": [
+      "01-正交矩阵混搭规则与新美学生成手册.md",
+      "all-cards.json",
+      "validate_cards.py",
+      "漫剧创作库交互速查与混配台.html"
+    ]
+  },
+  "enums": {
+    "production_stages": [
+      {"id": "concept_script", "label_zh": "选题与剧本"},
+      {"id": "visual_dev", "label_zh": "美术与设定"},
+      {"id": "storyboard", "label_zh": "分镜与调度"},
+      {"id": "keyframe_t2i", "label_zh": "首帧/关键帧生图"},
+      {"id": "motion_i2v", "label_zh": "动态视频生成"},
+      {"id": "acting_lipsync", "label_zh": "表演与对口型"},
+      {"id": "editing_audio", "label_zh": "剪辑与声音设计"},
+      {"id": "post_fix", "label_zh": "质检与翻车修复"}
+    ],
+    "knob_value_types": [
+      "continuous_range",
+      "discrete_levels",
+      "directional_vector",
+      "temporal_window_ms",
+      "frame_cadence",
+      "ratio"
+    ],
+    "relation_types": [
+      "synergy",
+      "contrast_tension",
+      "prerequisite",
+      "conflict_avoid"
+    ],
+    "model_families": [
+      {
+        "id": "frame_precision_video",
+        "label_zh": "精确帧窗与二次元作画响应型视频模型",
+        "examples": ["Muse Video 2 等擅长逐秒节拍、局部形变与高密度二次元作画语义的视频模型"],
+        "compiler_focus": "优先写清按秒时间轴分段、抽帧/顿帧节奏、线条与光影瞬态变化、局部解剖动作与空间百分比落位。"
+      },
+      {
+        "id": "cinematic_physics_video",
+        "label_zh": "宏观运镜与物理力学型视频模型",
+        "examples": ["Kling（可灵）、Seedance（即梦）、Veo 3、Sora 2、Runway Gen-4、Wan 2.x 等偏电影镜头与连续物理动力学的模型"],
+        "compiler_focus": "优先写清摄影机轨迹与焦段、主体质量与动量方向、环境反作用（扬尘/布料/水花/震动）和单镜物理因果，少塞碎裂的超短瞬态修辞。"
+      },
+      {
+        "id": "keyframe_control_video",
+        "label_zh": "首尾帧插值与多参考绑定工作流",
+        "examples": ["首尾帧模式（Start-End Frame）、多主体参考图锁定（Multi-Ref）、V2V 动作迁移"],
+        "compiler_focus": "把静态造型与构图负担交给首尾帧图像，视频提示词只负责描述从 A 态到 B 态的过渡速度曲线、中间力道与次级物体滞后。"
+      },
+      {
+        "id": "stylized_image_t2i",
+        "label_zh": "高风格化首帧与角色设定生图模型",
+        "examples": ["Midjourney / Niji、Flux、Seedream、Nano Banana / Imagen"],
+        "compiler_focus": "拆解为几何剪影、线宽与闭合度、色阶量化层级、纸墨/漆面材质颗粒、布光方向与三阶明度布局，严禁借用受版权保护的工作室或画师人名。"
+      },
+      {
+        "id": "node_graph_pipeline",
+        "label_zh": "开源可控节点管线",
+        "examples": ["ComfyUI + ControlNet / IPAdapter / PuLID / LoRA / FramePack / ToonCrafter"],
+        "compiler_focus": "明确哪些旋钮靠显式条件图控制（骨骼/深度/线稿/调色板参考图），哪些旋钮留给文本条件与采样步数/CFG。"
+      },
+      {
+        "id": "audio_synthesis",
+        "label_zh": "声音、拟音、配乐与声优合成层",
+        "examples": ["ElevenLabs、Fish Audio、Flow Music、Udio、Suno、剪映/DAW 多轨混音"],
+        "compiler_focus": "按频段（Sub-bass / 中频体量 / 高频瞬态）与时间偏移（静音窗口、J-cut 提前量、残响衰减时长）精确下达指令。"
+      }
+    ],
+    "aspect_ratios": [
+      "9:16_vertical",
+      "16:9_horizontal",
+      "2.39:1_scope",
+      "universal"
+    ],
+    "genre_tags": [
+      "xuanhuan_cultivation",
+      "cyberpunk_scifi",
+      "urban_suspense",
+      "ancient_wuxia",
+      "campus_slice",
+      "dark_fantasy",
+      "comedy_parody",
+      "mecha_action",
+      "universal"
+    ],
+    "difficulty_levels": [
+      "foundation",
+      "intermediate",
+      "advanced"
+    ]
+  },
+  "model_agnostic_ir_spec": {
+    "name_zh": "模型无关导演中间表达（Director IR）",
+    "description": "连接 D1-D7 创作本体与 D8 模型编译层的标准 7 槽位结构。创作者先用纯物理与可观察画面写清这 7 槽，再按目标模型家族裁剪翻译，确保创作资产不随单一模型迭代报废。",
+    "slots": [
+      {"slot": "1_dramatic_intent", "source_dimension": "D1", "what_to_write": "这一镜要完成的情绪翻面或信息增量（一句话定死目的，指导后续取舍）"},
+      {"slot": "2_subject_medium_anchor", "source_dimension": "D2", "what_to_write": "主体几何轮廓、关键识别服饰/道具锚点、线条与着色媒介参数（零版权工作室名）"},
+      {"slot": "3_light_color_atmosphere", "source_dimension": "D3", "what_to_write": "主光源方向与软硬、前中后景明度关系、冷暖色温对抗、空气粒子介质"},
+      {"slot": "4_camera_framing_path", "source_dimension": "D4", "what_to_write": "画幅（9:16/16:9）、等效焦段感、构图视线锚点、摄影机运动轨迹与速度变化"},
+      {"slot": "5_physical_timeline", "source_dimension": "D5", "what_to_write": "按秒或按阶段拆解的力道传递：蓄力→触发→顿帧/形变→反冲→环境介质反作用"},
+      {"slot": "6_micro_performance", "source_dimension": "D6", "what_to_write": "角色潜台词在眼眉口颈肩手及衣发滞后上的可观察微变化（禁写抽象情绪形容词）"},
+      {"slot": "7_cut_audio_binding", "source_dimension": "D7", "what_to_write": "入切/出切触发帧、撞击前静音窗口、拟音瞬态/低频与配乐进退节点"}
+    ]
+  },
+  "cross_dimension_rules": [
+    {
+      "id": "RULE-SYN-01",
+      "type": "synergy",
+      "dimensions": ["D3", "D5", "D7"],
+      "name_zh": "视听冲击倍增三角",
+      "rule": "高反差剪影布光（D3） + 2s蓄力→顿帧3-5帧→1s反冲爆发（D5） + 撞击前80ms声音抽空与0-20ms瞬态+40Hz低频落点（D7）",
+      "mechanism": "视觉对比度、时间加速度与听觉动态范围在同一帧完成同步重置，跨模态通感将体感冲击力放大数倍。"
+    },
+    {
+      "id": "RULE-SYN-02",
+      "type": "synergy",
+      "dimensions": ["D1", "D4", "D6"],
+      "name_zh": "悬疑信息差静默锁喉",
+      "rule": "高信息不对称瞬间（D1） + 长焦浅景深静止机位（D4） + 克制掩饰链与单部位微泄露（如喉结吞咽或瞳孔微缩，D6）",
+      "mechanism": "镜头停止运动降低了视觉背景噪音，将观众全部视觉预算强制聚焦到微小身体信号上，拉长主观焦灼时间。"
+    },
+    {
+      "id": "RULE-SYN-03",
+      "type": "synergy",
+      "dimensions": ["D2", "D3", "D8"],
+      "name_zh": "高闭合强剪影稳帧红利",
+      "rule": "明确外轮廓闭合线+少阶赛璐珞平涂（D2） + 强轮廓逆光分离主体与背景（D3） → 显著降低扩散视频模型帧间纹理沸腾（D8）",
+      "mechanism": "降低高频碎纹理噪声同时强化前景边缘梯度，大幅提升 3D 时空自注意力跨帧跟踪主体边缘的稳定性。"
+    },
+    {
+      "id": "RULE-SYN-04",
+      "type": "synergy",
+      "dimensions": ["D4", "D5", "D1"],
+      "name_zh": "漫画格间省略加速爽感",
+      "rule": "高确定性动作前摇（D5蓄力） + 动作中段直接硬切至受击后果静态定格（D4漫画Closure转场） + 情绪瞬间翻面（D1）",
+      "mechanism": "省去AI容易画崩的复杂肢体缠斗中间帧，同时触发大脑完形脑补，速度感与干净利落感反而高于全程实拍。"
+    },
+    {
+      "id": "RULE-SYN-05",
+      "type": "synergy",
+      "dimensions": ["D2", "D5", "D3"],
+      "name_zh": "媒介越界情绪爆破",
+      "rule": "常态场景维持低饱和规则平涂（D2+D3） → 情绪过载瞬间单镜切换为粗粝干笔线条+高纯度单色背景+二值化影调（D2+D3+D5）",
+      "mechanism": "打破既定美术媒介基线本身就是强感官信号，无需增加镜头运动复杂度即可传递精神崩塌或极致杀意。"
+    },
+    {
+      "id": "RULE-SYN-06",
+      "type": "synergy",
+      "dimensions": ["D6", "D7", "D1"],
+      "name_zh": "声先画后反打延迟揭示",
+      "rule": "台词或关键异响提前0.5秒切入（D7 J-cut） + 画面先停在听者微表情失守瞬间（D6） + 1秒后再切回发声源揭晓真相（D1）",
+      "mechanism": "用听者的情绪反应替观众预热心理势能，大幅提高随后真相画面的冲击倍率，同时规避口型画面占比过高。"
+    },
+    {
+      "id": "RULE-CON-01",
+      "type": "conflict_avoid",
+      "dimensions": ["D4", "D6"],
+      "name_zh": "高频机位抖动吞噬微表情",
+      "rule": "避免在大幅手持晃动或高速甩镜（D4）中安排依赖瞳孔/嘴角2毫米级位移的隐忍微表演（D6）。",
+      "mechanism": "全局光流位移会掩蔽局部微弱像素变化，人眼视觉追踪系统与视频模型帧压缩都会直接抹平微表情。"
+    },
+    {
+      "id": "RULE-CON-02",
+      "type": "conflict_avoid",
+      "dimensions": ["D2", "D4", "D8"],
+      "name_zh": "高密碎线纹理撞上全屏高速横移",
+      "rule": "避免让密集细排线/复杂花纹服饰（D2）直接承受高速大范围环绕或横摇运镜（D4），否则极易在视频模型中触发高频闪烁沸腾与结构融化（D8）。",
+      "mechanism": "3D VAE 时空压缩下，高频空间图案叠加大跨度像素位移会突破时空 Patch 表征带宽，造成锯齿与帧间闪烁。"
+    },
+    {
+      "id": "RULE-CON-03",
+      "type": "conflict_avoid",
+      "dimensions": ["D3", "D5"],
+      "name_zh": "满屏高饱和光效吞没动作剪影",
+      "rule": "避免在复杂招式爆发（D5）时叠加全屏高亮光污染与高饱和粒子（D3），导致主体轮廓彻底淹没。",
+      "mechanism": "明度与纯度在全画幅处处拉满时，视觉对比度归零；真正炸裂的特效必须压暗非主体区域，为主体留出高反差负空间。"
+    },
+    {
+      "id": "RULE-CON-04",
+      "type": "conflict_avoid",
+      "dimensions": ["D1", "D7"],
+      "name_zh": "全程高能无呼吸导致感官麻木",
+      "rule": "避免连续超过 15 秒保持 1 秒以下碎片硬切 + 满音量重低音配乐 + 高密度台词轰炸（D1+D7）。",
+      "mechanism": "感官遵循相对增量感知，没有静默与长镜托底的高潮很快会被大脑适应为背景白噪音，反而削弱真正翻面点的爽感。"
+    },
+    {
+      "id": "RULE-CON-05",
+      "type": "conflict_avoid",
+      "dimensions": ["D5", "D8"],
+      "name_zh": "单镜塞入过多动作因果导致模型失忆",
+      "rule": "避免在一条 5 秒 I2V 提示词里塞入超过 2 个独立动作阶段和 3 个以上交互主体（D5+D8）。",
+      "mechanism": "条件文本交叉注意力会被多目标稀释，导致主体互换、肢体增生或跳过关键受力帧；应按动作节拍拆镜或用首尾帧锁死关键姿势。"
+    }
+  ],
+  "anti_plagiarism_rules": [
+    {
+      "id": "ORIG-01",
+      "title": "公理溯源铁律",
+      "requirement": "每张原理解构卡和每篇深度指南必须显式锚定至少 1 条底层公理（AX1-AX6），讲清「为什么在物理、认知或模型机制上生效」，绝不照抄市面上只有标签名和形容词的词条。"
+    },
+    {
+      "id": "ORIG-02",
+      "title": "连续旋钮替代死标签铁律",
+      "requirement": "每张卡必须拆出 2-6 个可调节的连续或离散旋钮（如帧窗、角度、比率、频段、阶数），写清调低和调高分别长什么样，让创作者能衍生出无穷变体，而不是背单一配方。"
+    },
+    {
+      "id": "ORIG-03",
+      "title": "零版权风格借壳铁律",
+      "requirement": "正交画风与提示词示例严禁以受版权保护的动画工作室名、商业漫画家名、现役导演名或知名 IP 作品名作为生成拐杖（在原理复盘中仅可在 aliases_deconstructed 说明其表层光学/力学拆解，禁止放进生成提示词模板）。"
+    },
+    {
+      "id": "ORIG-04",
+      "title": "百分百原创案例与反搬运铁律",
+      "requirement": "严禁照搬任何第三方词卡的九宫格分类树、原词条命名、原文示例或提示词句子。每张卡至少附带 2 个跨题材 100% 原创微型场景案例（例如自创古风机关、雨夜霓虹修车铺、失重轨道站、废土盐湖等原创设定）。"
+    },
+    {
+      "id": "ORIG-05",
+      "title": "强制反模式与边界铁律",
+      "requirement": "每张卡必须同时写清 when_to_use（何时有效）与 when_not_to_use（何时翻车或白忙活），以及在 9:16 竖屏与 16:9 横屏下的不同取舍。"
+    },
+    {
+      "id": "ORIG-06",
+      "title": "语言纯净度铁律",
+      "requirement": "全库中文正文与卡片描述一律使用具体物理动词与可观察画面语言，禁用中文双破折号（U+2014 连写），禁用空洞营销包装词与抽象情绪形容词堆砌（具体机审词表见 validation_rules.banned_tokens）。"
+    }
+  ],
+  "validation_rules": {
+    "description": "供 validate_cards.py 自动执行的确定性红线词表（JSON 转义形式保存，避免污染文档自身纯文本检索）。",
+    "banned_punctuation": ["\u2014\u2014"],
+    "banned_buzzwords": [
+      "\u8d4b\u80fd",
+      "\u6293\u624b",
+      "\u95ed\u73af",
+      "\u5e95\u5c42\u903b\u8f91",
+      "\u9876\u5c42\u8bbe\u8ba1",
+      "\u5168\u666f",
+      "\u7edd\u65e0\u6c34\u5206",
+      "\u4fdd\u59c6\u7ea7",
+      "\u5e72\u8d27\u6ee1\u6ee1",
+      "\u4e00\u6587\u8bfb\u61c2",
+      "\u5efa\u8bae\u6536\u85cf"
+    ],
+    "banned_copyright_style_crutches_in_prompts": [
+      "ghibli",
+      "miyazaki",
+      "makoto shinkai",
+      "ufotable",
+      "mappa",
+      "kyoto animation",
+      "trigger studio",
+      "pixar",
+      "disney",
+      "吉卜力",
+      "宫崎骏",
+      "新海诚",
+      "飞碟社",
+      "京阿尼"
+    ]
+  },
+  "principle_card_json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "PrincipleCard",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "dimension",
+      "sub_axis",
+      "axioms",
+      "name_zh",
+      "name_en",
+      "aliases_deconstructed",
+      "one_line_hook",
+      "difficulty",
+      "production_stages",
+      "essence_mechanism",
+      "control_knobs",
+      "visual_or_auditory_signature",
+      "aspect_ratio_notes",
+      "when_to_use",
+      "when_not_to_use",
+      "composable_pairs",
+      "prompt_translation_strategy",
+      "original_examples",
+      "originality_attestation"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^D[1-8]-[0-9]{2}-[a-z0-9_]+$",
+        "description": "全局唯一卡片编号，如 D5-01-momentum_arrest_recoil"
+      },
+      "dimension": {
+        "type": "string",
+        "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"]
+      },
+      "sub_axis": {
+        "type": "string",
+        "pattern": "^D[1-8]\\.[1-6]$",
+        "description": "对应 dimensions[].sub_axes[].id"
+      },
+      "axioms": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {"type": "string", "enum": ["AX1", "AX2", "AX3", "AX4", "AX5", "AX6"]}
+      },
+      "name_zh": {"type": "string", "minLength": 2, "maxLength": 36},
+      "name_en": {"type": "string", "minLength": 3, "maxLength": 72},
+      "aliases_deconstructed": {
+        "type": "array",
+        "description": "本原理所拆解并替代的市面表层俗称或黑话（仅作检索映射，绝不作为推荐提示词拐杖）",
+        "items": {"type": "string"}
+      },
+      "one_line_hook": {"type": "string", "minLength": 12, "maxLength": 140},
+      "difficulty": {"type": "string", "enum": ["foundation", "intermediate", "advanced"]},
+      "production_stages": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "concept_script",
+            "visual_dev",
+            "storyboard",
+            "keyframe_t2i",
+            "motion_i2v",
+            "acting_lipsync",
+            "editing_audio",
+            "post_fix"
+          ]
+        }
+      },
+      "essence_mechanism": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["physical_or_cognitive_law", "why_it_works", "failure_mode_if_misunderstood"],
+        "properties": {
+          "physical_or_cognitive_law": {"type": "string", "minLength": 20},
+          "why_it_works": {"type": "string", "minLength": 20},
+          "failure_mode_if_misunderstood": {"type": "string", "minLength": 15}
+        }
+      },
+      "control_knobs": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 6,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "knob_id",
+            "name_zh",
+            "name_en",
+            "value_type",
+            "range_or_options",
+            "default_baseline",
+            "low_end_effect",
+            "high_end_effect"
+          ],
+          "properties": {
+            "knob_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+            "name_zh": {"type": "string"},
+            "name_en": {"type": "string"},
+            "value_type": {
+              "type": "string",
+              "enum": [
+                "continuous_range",
+                "discrete_levels",
+                "directional_vector",
+                "temporal_window_ms",
+                "frame_cadence",
+                "ratio"
+              ]
+            },
+            "range_or_options": {"type": "string"},
+            "unit": {"type": "string"},
+            "default_baseline": {"type": "string"},
+            "low_end_effect": {"type": "string"},
+            "high_end_effect": {"type": "string"}
+          }
+        }
+      },
+      "visual_or_auditory_signature": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 6,
+        "items": {"type": "string", "minLength": 8}
+      },
+      "aspect_ratio_notes": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["vertical_9_16", "horizontal_16_9"],
+        "properties": {
+          "vertical_9_16": {"type": "string", "minLength": 10},
+          "horizontal_16_9": {"type": "string", "minLength": 10}
+        }
+      },
+      "when_to_use": {
+        "type": "array",
+        "minItems": 2,
+        "items": {"type": "string", "minLength": 8}
+      },
+      "when_not_to_use": {
+        "type": "array",
+        "minItems": 2,
+        "items": {"type": "string", "minLength": 8}
+      },
+      "composable_pairs": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["target_dimension_or_card", "relation", "combined_effect"],
+          "properties": {
+            "target_dimension_or_card": {"type": "string"},
+            "relation": {"type": "string", "enum": ["synergy", "contrast_tension", "prerequisite", "conflict_avoid"]},
+            "combined_effect": {"type": "string", "minLength": 12}
+          }
+        }
+      },
+      "prompt_translation_strategy": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ir_blueprint", "avoid_words", "model_adaptations"],
+        "properties": {
+          "ir_blueprint": {"type": "string", "minLength": 20},
+          "avoid_words": {
+            "type": "array",
+            "minItems": 2,
+            "items": {"type": "string"}
+          },
+          "model_adaptations": {
+            "type": "object",
+            "minProperties": 2,
+            "additionalProperties": false,
+            "properties": {
+              "frame_precision_video": {"type": "string"},
+              "cinematic_physics_video": {"type": "string"},
+              "keyframe_control_video": {"type": "string"},
+              "stylized_image_t2i": {"type": "string"},
+              "node_graph_pipeline": {"type": "string"},
+              "audio_synthesis": {"type": "string"}
+            }
+          }
+        }
+      },
+      "original_examples": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["title", "genre", "knob_settings", "director_ir", "compiled_prompt_sample", "why_original"],
+          "properties": {
+            "title": {"type": "string"},
+            "genre": {
+              "type": "string",
+              "enum": [
+                "xuanhuan_cultivation",
+                "cyberpunk_scifi",
+                "urban_suspense",
+                "ancient_wuxia",
+                "campus_slice",
+                "dark_fantasy",
+                "comedy_parody",
+                "mecha_action",
+                "universal"
+              ]
+            },
+            "knob_settings": {
+              "type": "object",
+              "minProperties": 2,
+              "additionalProperties": {"type": "string"}
+            },
+            "director_ir": {"type": "string", "minLength": 30},
+            "compiled_prompt_sample": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["target_family", "prompt_zh", "prompt_en"],
+              "properties": {
+                "target_family": {
+                  "type": "string",
+                  "enum": [
+                    "frame_precision_video",
+                    "cinematic_physics_video",
+                    "keyframe_control_video",
+                    "stylized_image_t2i",
+                    "node_graph_pipeline",
+                    "audio_synthesis"
+                  ]
+                },
+                "prompt_zh": {"type": "string", "minLength": 20},
+                "prompt_en": {"type": "string", "minLength": 20}
+              }
+            },
+            "why_original": {"type": "string", "minLength": 12}
+          }
+        }
+      },
+      "originality_attestation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["derived_from_axioms", "no_copyright_style_names", "original_scenarios_verified"],
+        "properties": {
+          "derived_from_axioms": {"const": true},
+          "no_copyright_style_names": {"const": true},
+          "original_scenarios_verified": {"const": true}
+        }
+      }
+    }
+  },
+  "module_card_deck_json_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "ModuleCardDeck",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["module_id", "dimension", "schema_version", "cards"],
+    "properties": {
+      "module_id": {"type": "string"},
+      "dimension": {"type": "string", "enum": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"]},
+      "schema_version": {"const": "1.0.0"},
+      "cards": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"$ref": "#/principle_card_json_schema"}
+      }
+    }
+  },
+  "reference_example_card": {
+    "id": "D5-01-momentum_arrest_recoil",
+    "dimension": "D5",
+    "sub_axis": "D5.2",
+    "axioms": ["AX1", "AX4"],
+    "name_zh": "动量滞留与反冲泄放",
+    "name_en": "Momentum Arrest & Delayed Recoil",
+    "aliases_deconstructed": ["顿帧", "卡肉感", "Hitstop", "重击停顿"],
+    "one_line_hook": "在力道接触的瞬间短暂冻结主体位移却保留微观震颤，迫使大脑把阻力直接翻译成沉重质量与痛感。",
+    "difficulty": "foundation",
+    "production_stages": ["storyboard", "motion_i2v", "editing_audio"],
+    "essence_mechanism": {
+      "physical_or_cognitive_law": "牛顿第三定律要求施力瞬间必伴随等大反向的阻力；在缺乏触觉反馈的平面屏幕里，如果击中后物体立刻匀速飞走，视觉系统会把目标判定为轻飘飘的空壳。刻意制造 3 到 8 帧的位移冻结（仅允许接触面微幅高频震颤与形变），让大脑先确认「高密度阻力已被咬住」，再突然释放积蓄的弹性势能。",
+      "why_it_works": "局部停滞拉长了观众对接触瞬间的有效观察窗，把原本 1 帧掠过的碰撞拆解成「咬合压迫→结构吃力→突然崩溃飞出」三段因果，重量感呈指数级抬升。",
+      "failure_mode_if_misunderstood": "如果把全画面完全静止死锁且没有任何微震颤、灰尘或受力形变，观众会误以为视频卡顿掉帧，而不是感受到了阻力。"
+    },
+    "control_knobs": [
+      {
+        "knob_id": "arrest_duration_frames",
+        "name_zh": "滞留冻结帧窗",
+        "name_en": "Arrest Freeze Window",
+        "value_type": "temporal_window_ms",
+        "range_or_options": "80ms - 350ms（24fps 约 2-8 帧）",
+        "unit": "ms",
+        "default_baseline": "160ms（约 4 帧）",
+        "low_end_effect": "80-120ms：清脆利落的轻刃削切或高速连击点刺",
+        "high_end_effect": "250-350ms：千钧重锤、巨型机甲硬碰或破防必杀的窒息压迫感"
+      },
+      {
+        "knob_id": "micro_tremor_amplitude",
+        "name_zh": "接触面微震振幅",
+        "name_en": "Contact Micro-Tremor Amplitude",
+        "value_type": "continuous_range",
+        "range_or_options": "0.5% - 4% 画面宽度高频往复抖动",
+        "unit": "%_frame_width",
+        "default_baseline": "1.5%",
+        "low_end_effect": "冷静克制的钢锋咬合、机械锁死",
+        "high_end_effect": "肌肉或装甲濒临撕裂的狂暴吃力感"
+      },
+      {
+        "knob_id": "recoil_acceleration_ratio",
+        "name_zh": "解冻后弹射加速度比",
+        "name_en": "Post-Arrest Ejection Velocity Ratio",
+        "value_type": "ratio",
+        "range_or_options": "1:2（沉重推开）至 1:10（瞬间轰飞）",
+        "unit": "ratio",
+        "default_baseline": "1:5",
+        "low_end_effect": "势均力敌的厚重角力，受击者仅滑退数步",
+        "high_end_effect": "压倒性力量碾压，受击者在 2 帧内拉出轨迹带击穿背景墙"
+      },
+      {
+        "knob_id": "background_decoupling",
+        "name_zh": "背景介质解耦度",
+        "name_en": "Background Media Decoupling",
+        "value_type": "discrete_levels",
+        "range_or_options": "全画面同冻 / 主体冻结+粒子缓行 / 主体冻结+背景光色闪断",
+        "unit": "mode",
+        "default_baseline": "主体冻结+粒子缓行",
+        "low_end_effect": "全画面同冻偏复古格斗游戏感，时长不可超 150ms",
+        "high_end_effect": "主体死锁而雨滴火星仍以极慢速度滑行，兼具电影质感与物理真实"
+      }
+    ],
+    "visual_or_auditory_signature": [
+      "施力肢体或兵器在接触瞬间停止前进，关节与受力表面出现明显凹陷或弯曲弧度",
+      "冻结窗口内接触点周围出现 2-3 像素级高频震颤，同时尘埃、水珠或火星以极慢速率向外撑开",
+      "冻结结束后的第 1 帧直接跨大位移弹出，不给平缓起步的过渡帧"
+    ],
+    "aspect_ratio_notes": {
+      "vertical_9_16": "竖屏宽度窄，优先采用上下纵深或斜对角 45 度冲击轨迹，冻结时让受击点居于画面中上三分之一，方便下方留出地面碎裂与冲击波纵深。",
+      "horizontal_16_9": "横屏横向空间充足，适合左右水平对撞，冻结时把施力方与受击方放在左右三分线形成拉锯，解冻后沿水平轴线贯通右侧留白。"
+    },
+    "when_to_use": [
+      "需要向观众证明某一击打破了防御、扭转了战局或承受了真实肉体/金属重量时",
+      "高速连招的收尾重击，用来给观众大脑提供一个清晰的情绪落点",
+      "非格斗题材里的物理强阻力瞬间（例如紧急刹停的列车、徒手掰断铁锁、棋子重拍棋盘）"
+    ],
+    "when_not_to_use": [
+      "轻飘的闪避、无接触空挥或需要连贯丝滑舞蹈感的连续位移段落",
+      "一秒内对每一次普通小动作都加滞留冻结，会导致节奏支离破碎且像播卡顿的幻灯片"
+    ],
+    "composable_pairs": [
+      {
+        "target_dimension_or_card": "D7.3 预真空静音与瞬态低频",
+        "relation": "synergy",
+        "combined_effect": "在接触前 80ms 抽空环境声，冻结结束释放反冲的瞬间砸入高频碎裂瞬态与 40Hz 低频，体感冲击力直接翻倍。"
+      },
+      {
+        "target_dimension_or_card": "D5.4 冲击帧与视网膜对比度闪断",
+        "relation": "synergy",
+        "combined_effect": "在冻结窗的前 1-2 帧切入极简黑白反色剪影，后 2-4 帧恢复全彩并保持接触面微震，兼得漫画爆发力与物理厚重感。"
+      },
+      {
+        "target_dimension_or_card": "D4.2 高速连续甩镜",
+        "relation": "conflict_avoid",
+        "combined_effect": "冻结窗期间摄影机若继续大跨度平移，会直接抵消动量锁死的视觉锚点；此时摄影机应同步锁止并仅做小幅高频震动。"
+      }
+    ],
+    "prompt_translation_strategy": {
+      "ir_blueprint": "在[时间点T1]高速切入接触点 → 在[T1至T1+0.2s]锁死双方位移，刻画[接触面具体形变+高频微震+周遭介质缓慢撑开] → 在[T1+0.2s]瞬间释放反冲，受击者沿[明确向量方向]高速弹射并带动[背景破坏]。",
+      "avoid_words": ["超强打击感", "顶级作画", "炸裂特效", "史诗级重击", "某知名动画工作室风格"],
+      "model_adaptations": {
+        "frame_precision_video": "按 0.0s-1.2s / 1.2s-1.4s / 1.4s-3.0s 切分三段时间脚本，在中间 0.2s 明确写出接触瞬间骤停、接触面震颤和雨滴悬停细节。",
+        "cinematic_physics_video": "不要只写 'freeze frame'（容易让模型整段死机），改为写 'momentary heavy resistance hold on impact as armor dents and sparks burst outward before violently launching backward'。",
+        "keyframe_control_video": "用首帧锁死蓄力末态，中段或后期剪辑抽取接触极值帧做 3 帧重复叠加 1.5% 画面抖动（比让视频模型硬算冻结更稳），再用第二段 I2V 接反冲飞出。",
+        "audio_synthesis": "在 T1 前 80ms 对环境底噪和配乐做硬衰减 -18dB，T1 瞬间给干脆的高频金属/骨裂瞬态，解冻弹出瞬间叠入 35-55Hz 低频冲击尾音。"
+      }
+    },
+    "original_examples": [
+      {
+        "title": "盐湖铁匠一锤震碎玄铁锁芯",
+        "genre": "ancient_wuxia",
+        "knob_settings": {
+          "arrest_duration_frames": "200ms（5帧）",
+          "micro_tremor_amplitude": "1.8%",
+          "recoil_acceleration_ratio": "1:4",
+          "background_decoupling": "主体冻结+粒子缓行"
+        },
+        "director_ir": "9:16 竖屏低机位微仰。暮色灰蓝盐湖畔，粗粝墨线配低饱和岩彩平涂。火炉暖橙侧逆光勾出老铁匠枯瘦小臂与漆黑八角重锤的清晰剪影。0.0-0.8s 重锤自右上斜劈而下，衣袖拉出短促残影；0.8-1.0s 锤面砸中铸铁锁芯瞬间位移骤停，锤柄木纹微弯高频抖动，锁面裂开三道亮橙缝隙，溅起的火星在空中近乎凝滞；1.0-2.5s 锁芯猛然炸成四块暗红铁片向四周斜飞，冲击气流把地面浅层盐水震出一圈环形白浪。",
+        "compiled_prompt_sample": {
+          "target_family": "frame_precision_video",
+          "prompt_zh": "竖屏9:16低角度仰拍，2D手绘粗墨线配三阶低饱和岩彩平涂，暮色灰蓝盐湖与炉火暖橙侧逆光。0.0-0.8秒，老铁匠双手抡起八角黑铁锤自右上高速斜劈落下，麻布袖口带出高速拖影。0.8-1.0秒，锤面击中铁锁瞬间动作骤然卡停，锤身与锁芯高频微震，铁锁表面崩出三条炽热橙色裂纹，周遭飞溅火星近乎悬停。1.0-2.5秒，阻力瞬间瓦解，碎裂的烧红铁片猛烈向镜头两侧崩飞，地面浅盐水被震起一圈白色环形水浪，摄影机随撞击轻微竖向回弹后稳住。",
+          "prompt_en": "Vertical 9:16 low-angle shot, 2D bold dry-ink linework with 3-tone muted mineral cel shading, dusk slate-blue salt flat under warm orange forge rim light. 0.0-0.8s: weathered blacksmith swings a heavy octagonal iron hammer diagonally downward from top-right with crisp motion smear on his linen sleeve. 0.8-1.0s: on contact with the dark iron lock, forward motion abruptly arrests for a heavy split-second hold while the hammer head and lock vibrate intensely, glowing orange fracture lines spider across the metal, and flying embers nearly hang suspended. 1.0-2.5s: resistance snaps, glowing iron shards violently blast past frame edges as a circular white shockwave ripples across the shallow brine, camera jolts vertically on release and settles."
+        },
+        "why_original": "把格斗里的顿帧力学迁移到古风器物锻造场景，零招式抄袭且把视觉张力落到材质裂纹与盐水环形反作用。"
+      },
+      {
+        "title": "轨交维修工磁力扳手砸断过载电缆",
+        "genre": "cyberpunk_scifi",
+        "knob_settings": {
+          "arrest_duration_frames": "120ms（3帧）",
+          "micro_tremor_amplitude": "2.4%",
+          "recoil_acceleration_ratio": "1:7",
+          "background_decoupling": "主体冻结+背景光色闪断"
+        },
+        "director_ir": "16:9 横屏近景侧拍。昏暗地下隧道，冷青应急灯对抗电缆芯的刺目品红电弧。高闭合锐利黑线与硬边赛璐珞阴暗面。0.0-0.6s 维修工双手握紧橘红色工业磁力剪斜向狠压过载电缆；0.6-0.75s 刃口咬进铜芯瞬间位移卡死，画面闪出 1 帧极简黑白剪影随后恢复全彩，双臂肌肉与刃口剧烈颤动，品红电弧在切口处被压扁积聚；0.75-2.0s 电缆骤然崩断，两截带电蛇形管线猛烈抽飞扫击混凝土隧道壁，蓝白火花沿着弧线甩满画面右侧。",
+        "compiled_prompt_sample": {
+          "target_family": "cinematic_physics_video",
+          "prompt_zh": "16:9横屏电影近景，干净闭合黑线与高反差硬边赛璐珞动画质感，潮湿地下隧道里冷青顶光与刺目品红电弧对抗。维修工双手压下厚重橘红工业磁力剪咬住粗大过载电缆，刃口切入铜芯瞬间产生沉重停滞阻力，钳口与前臂剧烈微震，品红电火花在切口被强力压缩；下一瞬电缆彻底绷断，断口两截管线带着蓝白电弧猛烈抽飞撞击右侧水泥墙，溅出弧形火花与飘散烟雾，摄影机随断落瞬间短暂震颤。",
+          "prompt_en": "16:9 horizontal close-up, crisp closed black ink outlines with hard-edged high-contrast cel shading inside a damp underground rail tunnel lit by cold cyan overhead lamps against magenta overload arcs. A mechanic slams heavy orange industrial magnetic shears onto a thick live power cable; at the moment the jaws bite the copper core, motion momentarily arrests under intense mechanical resistance as the forearms and blades tremble violently and compressed magenta sparks flare tightly around the cut; suddenly the cable snaps apart, both severed ends whipping violently across the right side of frame against the concrete wall in sweeping arcs of blue-white sparks and rising smoke, with a sharp camera jolt on release."
+        },
+        "why_original": "用工业检修生死一瞬替代传统热血拳击，验证动量滞留旋钮在悬疑科幻题材里的跨品类复用能力。"
+      }
+    ],
+    "originality_attestation": {
+      "derived_from_axioms": true,
+      "no_copyright_style_names": true,
+      "original_scenarios_verified": true
+    }
+  }
+}

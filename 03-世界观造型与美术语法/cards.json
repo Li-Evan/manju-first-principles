@@ -1,0 +1,2504 @@
+{
+  "module_id": "03-世界观造型与美术语法",
+  "dimension": "D2",
+  "schema_version": "1.0.0",
+  "cards": [
+    {
+      "id": "D2-01-shape_archetype_psychology",
+      "dimension": "D2",
+      "sub_axis": "D2.1",
+      "axioms": [
+        "AX3",
+        "AX5"
+      ],
+      "name_zh": "几何原型性格编码",
+      "name_en": "Shape Archetype Character Encoding",
+      "aliases_deconstructed": [
+        "三原形角色设计",
+        "圆方三角性格法",
+        "外轮廓人设语言"
+      ],
+      "one_line_hook": "用圆、方、三角 70/20/10 主辅反差配比替代空泛性格词，让观众在 150 毫秒内仅凭轮廓读懂角色立场与危险度。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "concept_script",
+        "visual_dev",
+        "keyframe_t2i"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人类视觉皮层在最初 150 毫秒进行无意识威胁评估（AX3）：圆弧关联无伤害与亲和，直角方框关联重力稳定与规则束缚，锐角斜线关联利齿、刀锋与重心失衡。单一原型显得低幼单薄，唯有 70% 主几何定大基调、20% 辅几何稳结构、10% 违背几何埋设反差，才能同时制造高辨识与戏剧张力。",
+        "why_it_works": "绕开台词解释和旁白铺垫，角色出场第一帧就把「谁可靠、谁危险、谁藏着后手」直接灌进观众潜意识，大幅降低竖屏漫剧前 3 秒的入戏认知门槛。",
+        "failure_mode_if_misunderstood": "全身堆砌刺猬状尖角或完全由纯圆形构成，会导致前者画面杂乱且在视频生成中边缘闪烁穿模，后者缺乏骨骼支点、动作显得像充气玩偶般软绵无力。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "primary_shape_ratio",
+          "name_zh": "主几何轮廓占比",
+          "name_en": "Primary Shape Dominance Ratio",
+          "value_type": "ratio",
+          "range_or_options": "50/50 均分至 70/20/10 主辅反差配比",
+          "unit": "ratio",
+          "default_baseline": "70/20/10",
+          "low_end_effect": "50/50 均分：角色定位模糊，观众第一眼抓不到主导气质",
+          "high_end_effect": "70/20/10：大轮廓一秒定调，10% 局部反差提供高级戏剧留白"
+        },
+        {
+          "knob_id": "edge_angularity_deg",
+          "name_zh": "轮廓折角锐利度",
+          "name_en": "Contour Edge Angularity",
+          "value_type": "continuous_range",
+          "range_or_options": "0°（纯圆弧无折角）至 100°（极锐利 30 度内尖角切割）",
+          "unit": "index_0_100",
+          "default_baseline": "55（稳健方折配局部锐角）",
+          "low_end_effect": "0-25：亲和治愈、幼态无害或喜剧弹性体感",
+          "high_end_effect": "75-100：高度侵略、神经质危险或极致速度锋芒"
+        },
+        {
+          "knob_id": "center_of_gravity_bias",
+          "name_zh": "剪影重心上下偏移",
+          "name_en": "Silhouette Gravity Bias",
+          "value_type": "directional_vector",
+          "range_or_options": "下沉正三角（宽基座） ↔ 平衡矩形 ↔ 上悬倒三角（宽肩窄足）",
+          "unit": "axis",
+          "default_baseline": "按角色攻守定位二选一",
+          "low_end_effect": "下沉正三角：不可撼动的厚重威严、守旧权威或防御型护盾",
+          "high_end_effect": "上悬倒三角：随时向前倾倒爆发的高机动侵略势能"
+        },
+        {
+          "knob_id": "contrast_subshape_placement",
+          "name_zh": "反差次形状落点",
+          "name_en": "Contrast Sub-Shape Placement",
+          "value_type": "discrete_levels",
+          "range_or_options": "无反差 / 隐藏在眼角与指节 / 外显于肩部或兵器斜切",
+          "unit": "mode",
+          "default_baseline": "隐藏在眼角与指节",
+          "low_end_effect": "无反差：脸谱化单一功能配角，适合群演和三秒过场人物",
+          "high_end_effect": "局部硬反差：外圆内尖或方躯斜刃，特写瞬间可引爆人物反转"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "角色肩线、领口、下颌折角与衣摆外框呈现统一的几何趋势，而非随机拼凑的服装碎片",
+        "外圆内尖型角色在全身中景呈柔和圆弧斗篷，切近景特写时眼尾切线与瘦长指节立刻露出锐角寒意",
+        "正反派并肩站立时，两人的基础外框几何（如倒三角对厚重矩形）一眼互斥"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏宽度紧绷，优先通过肩领宽度变化与纵向重心（倒三角宽肩收腰或正三角稳重长袍）在垂直中轴线上拉出性格差异，避免横向大跨度尖刺被裁出画外。",
+        "horizontal_16_9": "横屏可大胆利用宽大水平方框肩甲、斜向长兵器与向右延伸的锐角披风，把角色几何趋势和场景建筑线条形成同向或对抗构图。"
+      },
+      "when_to_use": [
+        "立项设计主角团与反派阵营，需要观众零台词 1 秒建立性格与阵营直觉时",
+        "塑造表面温和实则危险的「伪善/反差」核心角色，需要埋设视觉伏笔时",
+        "把剧本里抽象的性格形容词转译为生图与视频模型能稳定执行的几何提示词时"
+      ],
+      "when_not_to_use": [
+        "追求极致伪纪录片式平庸路人感、刻意抹去一切戏剧身份辨识的群演背景",
+        "在单个人物身上把圆、方、三角各塞 33% 且遍布全身，导致轮廓失去主次焦点"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D2-03-silhouette_readability_hierarchy",
+          "relation": "synergy",
+          "combined_effect": "明确的几何原型配比自动夯实一级大外框，使 0.3 秒全黑剪影识别率大幅抬升。"
+        },
+        {
+          "target_dimension_or_card": "D6.1 潜台词与情绪掩饰链",
+          "relation": "synergy",
+          "combined_effect": "外圆内尖的造型伏笔叠加「笑里藏刀」微表情特写，情绪翻面时的寒意直接翻倍。"
+        },
+        {
+          "target_dimension_or_card": "D4.1 超广角极近透视畸变",
+          "relation": "contrast_tension",
+          "combined_effect": "用超广角低仰拍放大倒三角角色的肩廓压迫感，或把方形稳重角色拍出摇摇欲坠的崩溃错位。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "角色整体轮廓由[70%主几何描述+具体服饰剪裁]定调，辅以[20%结构支撑件]，并在[具体部位：眼角/领口/佩器]嵌入[10%反差几何折角]，明确[重心上悬或下沉]。",
+        "avoid_words": [
+          "帅气冷酷",
+          "阴险狡诈",
+          "霸气侧漏",
+          "一眼反派",
+          "某知名动画工作室风格"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "用具体剪裁部件承载几何（如「极宽平直方肩羊毛大衣配高挺垂直矩形领口」「圆润蓬松斗篷下露出极窄锐利下颌与斜切眼角」），不要直接写抽象数学词「三角形的人」。",
+          "frame_precision_video": "首帧已定好几何轮廓时，视频阶段只强化反差次形状在动作中的显现（如「转身瞬间圆斗篷滑开，露出斜插在腰间的锐利八角短刃」）。",
+          "cinematic_physics_video": "通过机位仰俯角与服装受风摆动放大重心势能（倒三角配前冲动势，正三角配静止不动如磐石）。",
+          "node_graph_pipeline": "先在白模参考图或线稿阶段用 OpenPose/Depth 锁定肩宽比与重心倾斜角，再交由风格生图模型填充细节。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "盐场总管外圆内尖的微笑审讯",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "primary_shape_ratio": "70圆/20方/10尖",
+            "edge_angularity_deg": "外框20，局部眼指88",
+            "center_of_gravity_bias": "下沉稳态宽袍",
+            "contrast_subshape_placement": "隐藏在细长上挑眼尾与尖锐铁算盘针"
+          },
+          "director_ir": "9:16 竖屏中近景。湿冷盐场账房内，墨青粗线配三阶低饱和岩彩平涂。盐场总管身穿宽大圆肩厚棉袍、头梳圆润发髻、颊线饱满柔和（占轮廓 70% 建立慈和假象），端坐于厚重方形黑木案后；但切到特写角度，他极细上挑的斜锐眼尾、削瘦鹰钩鼻翼与双指间夹着的一枚锋利三角铁算签构成 10% 凌厉寒芒，在窗外斜射冷光下暴露危险本质。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16中近景，2D原创手绘断续干墨线与三阶低饱和哑光岩彩平涂。古风阴冷盐场账房内，中年总管身着宽大圆肩厚棉褐袍、圆润发髻与柔和圆润脸颊，稳坐于厚重方正黑木长案后；唯独细长上挑的锐利斜眼角、削薄鹰钩鼻尖与修长瘦削指间捏着的一枚三棱尖锐黑铁签透出极强锋芒。冷灰天光从左侧窄窗斜切桌面，硬边青灰阴影落于半张脸，柔和外框与锐利细节强烈反差。",
+            "prompt_en": "Vertical 9:16 medium close-up, original 2D broken dry-ink linework with 3-tone matte muted mineral cel shading. Inside a damp ancient salt-works counting room, a middle-aged overseer wears a broad rounded-shoulder padded brown robe with a soft rounded hair bun and gentle full cheeks, seated solidly behind a heavy square black-wood desk; in stark contrast, his narrow sharply slanted eyes, thin hooked nose tip, and gaunt fingers pinching a razor-sharp triangular iron tally spike radiate sudden menace. Cold grey side light cuts across the table with hard slate shadows."
+          },
+          "why_original": "跳出「反派必画满脸刀疤与尖刺黑甲」的俗套，用 70% 圆润外观包裹 10% 锐角细节，单靠几何反差完成悬疑心理威慑。"
+        },
+        {
+          "title": "轨道清障队长方躯斜刃压阵",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "primary_shape_ratio": "70方/20斜三角/10圆",
+            "edge_angularity_deg": "72（厚重直折配斜切刃）",
+            "center_of_gravity_bias": "下沉稳固矩形配斜向动势",
+            "contrast_subshape_placement": "外显于背负的 45 度斜切液压破拆刃"
+          },
+          "director_ir": "16:9 横屏宽幅全身远景偏低仰拍。轨道中转站冷青雾气走廊，闭合深靛彩线配二阶赛璐珞与轻度 35mm 胶片颗粒。清障队长身披宽厚垂直方形防爆大衣与厚重方块护肩，重心沉稳如铁墙；背后一道 45 度斜切而出的橙黑警示色液压破拆刃猛烈打破垂直方框，领口处一枚磨损圆铜旧徽章作为 10% 温情软化锚点，形成冷硬规则与暴烈破局的视觉对撞。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9横屏低角度宽幅远景，2D复古胶片感赛博动画质感，全闭合极细深靛蓝彩线配二阶硬边赛璐珞平涂与暗部细微35mm颗粒。幽暗冷青雾气的金属轨道廊道中央，清障队长身着厚重方正阔肩防爆大衣与厚底矩形工装靴，双肩水平稳重如铁塔；一把45度斜切伸出肩外的橙黑涂装锐角液压破拆刃猛烈劈开方形轮廓，右胸领口别着一枚褪色圆铜旧徽章，冷青廊灯与远处暗橙警示灯拉开硬边剪影。",
+            "prompt_en": "16:9 horizontal low-angle wide shot, original 2D retro-film cyber animation look with crisp closed thin dark-indigo outlines, 2-tone hard-edged cel shading, and fine 35mm shadow grain. Standing centered in a misty cold-cyan orbital corridor, a heavy salvage captain wears a boxy broad-shouldered blast coat and heavy rectangular work boots anchoring a fortress-like square silhouette; a sharp 45-degree diagonal orange-and-black hydraulic breaching blade strapped across his back violently slashes the vertical silhouette, accented by a single worn round brass badge on his collar."
+          },
+          "why_original": "用方形大衣承载沉稳体量、用斜切工业破拆刃制造视觉动势，并保留 10% 圆形旧徽章暗示人性底色，完全去除了通用机甲套路。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D2-02-head_body_proportion_scale",
+      "dimension": "D2",
+      "sub_axis": "D2.1",
+      "axioms": [
+        "AX3",
+        "AX5",
+        "AX1"
+      ],
+      "name_zh": "头身比与年龄题材光谱",
+      "name_en": "Head-to-Body Ratio & Genre Proportion Scale",
+      "aliases_deconstructed": [
+        "几头身设定",
+        "二头身Q版",
+        "九头身长腿",
+        "二次元比例法则"
+      ],
+      "one_line_hook": "通过头身比、眼线垂直落位与肢体末梢放大系数精确锚定角色年龄、题材严肃度与竖屏动作可读性。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "visual_dev",
+        "storyboard",
+        "keyframe_t2i"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "大脑判断灵长类个体成熟度与体量威胁度，直接测量头高占全身比、额头与眼线垂直位置及肩头宽比（AX3）。同时二维动画中适当放大手掌、袖口与鞋靴等运动末梢，能在低帧率高速挥动中放大受力矢量读数（AX1），并在小屏画面中保证关键肢体拥有足够像素面积而不融化。",
+        "why_it_works": "统一全剧角色的头身基准与相对比例尺，能瞬间锁死世界观是轻松喜剧、写实悬疑还是史诗玄幻，并防止同框角色出现成人像小孩、全身镜头脸太小看不清表情的构图事故。",
+        "failure_mode_if_misunderstood": "在 9:16 竖屏里盲目照搬 9 头身极修长比例，会导致全身镜里头部面积缩到不足 8% 看不清微表演，中景又被迫切掉大半躯干；或同一剧集里不同镜头头身比随意跳变，触发严重画风崩坏。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "head_to_body_ratio",
+          "name_zh": "全身头身比",
+          "name_en": "Head-to-Body Ratio",
+          "value_type": "continuous_range",
+          "range_or_options": "2.5 头身（Q版符号）至 8.8 头身（极修长奇幻）",
+          "unit": "heads",
+          "default_baseline": "7.0 头身（竖屏剧情漫剧黄金档）",
+          "low_end_effect": "2.5-5.5 头身：幼态、轻喜剧、强漫画符号弹性与高头面部占比",
+          "high_end_effect": "7.8-8.8 头身：成熟冷峻、修长优雅、强权谋/玄幻/硬科幻成人气场"
+        },
+        {
+          "knob_id": "eye_line_vertical_pos",
+          "name_zh": "眼线占头高垂直落位",
+          "name_en": "Vertical Eye-Line Position",
+          "value_type": "continuous_range",
+          "range_or_options": "44%（自头顶向下，成熟长脸）至 64%（大额头幼态）",
+          "unit": "%_head_height",
+          "default_baseline": "50%（青年标准）",
+          "low_end_effect": "44%-48%：鼻梁拉长、下颌骨立现，传递成年冷静与压迫成熟感",
+          "high_end_effect": "56%-64%：颅顶饱满、眼大颌短，迅速激活保护欲或反差萌"
+        },
+        {
+          "knob_id": "extremity_exaggeration",
+          "name_zh": "肢体末梢放大系数",
+          "name_en": "Extremity Scale Exaggeration",
+          "value_type": "continuous_range",
+          "range_or_options": "1.0x（写实比例）至 1.35x（厚重手掌/鞋靴动作夸大）",
+          "unit": "multiplier",
+          "default_baseline": "1.12x",
+          "low_end_effect": "1.0x：严谨写实日常与文戏，但高速拳脚动作剪影偏细碎",
+          "high_end_effect": "1.20x-1.35x：挥拳踏地极其扎实有力，视频生成时手部像素充足不易融指"
+        },
+        {
+          "knob_id": "shoulder_to_head_ratio",
+          "name_zh": "肩宽头宽比",
+          "name_en": "Shoulder-to-Head Width Ratio",
+          "value_type": "ratio",
+          "range_or_options": "1.4:1（纤瘦少年/文弱）至 2.8:1（重装强壮体格）",
+          "unit": "ratio",
+          "default_baseline": "2.0:1",
+          "low_end_effect": "1.4:1-1.7:1：脆弱感、轻捷敏捷或需要被保护的体格读数",
+          "high_end_effect": "2.4:1-2.8:1：强悍力量感与视觉壁垒压迫感"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "同屏站立的多名角色头高大小统一遵循设定的年龄和体格比例尺，不出现镜头切换后突然长高或变大头",
+        "动作角色的前臂护腕、手套与厚底靴比严格解剖略大 10%-20%，出拳踢腿剪影清晰有力",
+        "成熟悬疑角色眼线稳居头高上半区且下颌折线干净，与 5.5 头身少年角色一眼拉开代际感"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏连载强烈推荐锁定 6.5–7.2 头身区间，让中景能同时装进清晰表情与手部动作；若需 8.5 头身高挑感，务必用低角度仰拍透视制造修长错觉，而非把头部画得极小。",
+        "horizontal_16_9": "横屏留白充裕，7.5–8.5 头身全身定场极有电影张力，可让 5.5 头身少年搭档与 8.0 头身导师并排站立形成鲜明体量故事感。"
+      },
+      "when_to_use": [
+        "剧集筹备阶段敲定全季统一人体基准，防止多人同框比例错乱",
+        "通过调整末梢放大系数强化硬核动作番的拳脚剪影和手部生成稳定性",
+        "喜剧或吐槽剧在 1 秒瞬间切入 2.5 头身 Q 版比例制造情绪爆点"
+      ],
+      "when_not_to_use": [
+        "严肃写实刑侦剧或悲情高潮正戏中，毫无铺垫地让角色突然缩成 Q 版破坏沉重代入感",
+        "在已传角色四视图的多参考工作流中，用互相打架的文本比例词覆盖图像既有比例"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D2-14-anti_drift_character_topology",
+          "relation": "prerequisite",
+          "combined_effect": "头身比与肩宽比必须在角色四视图里用水平标尺焊死，否则后续所有跨镜锁定都会漂移。"
+        },
+        {
+          "target_dimension_or_card": "D6.3 写实到二次元符号夸张光谱",
+          "relation": "synergy",
+          "combined_effect": "日常用 7.0 头身写实表演，尴尬崩坏的 0.8 秒瞬间跳切 2.8 头身符号夸张，喜剧反差直接拉满。"
+        },
+        {
+          "target_dimension_or_card": "D4.1 焦段心理与透视畸变",
+          "relation": "synergy",
+          "combined_effect": "1.2x 放大末梢配合 24mm 广角近距仰拍，挥向镜头的手掌和战靴瞬间产生破屏冲击力。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "角色采用[X头身比例]，眼线落于头高[Y%]处，肩宽约为头宽[Z倍]，手掌/袖口与鞋靴适度加厚放大[M倍]以强化动作轮廓，与同框角色保持明确身高阶梯。",
+        "avoid_words": [
+          "黄金比例大长腿",
+          "魔鬼身材",
+          "可爱萝莉比例",
+          "标准动漫身材"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "明确写清「7-head-tall athletic anime proportion」「compact 5.5-head teenage build with chunky boots and oversized cuffs」，配合全身站姿锚定，比空写年龄数字准得多。",
+          "keyframe_control_video": "把比例完全锁死在首尾两张关键帧里，视频提示词绝不重新形容身高腿长，只管过渡动作。",
+          "node_graph_pipeline": "用 ControlNet OpenPose 骨架或白模深度图（如 1439 套标准姿势库）直接把头身比与末梢尺度钉死在像素空间，彻底杜绝 AI 比例漂移。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "废土修车学徒与老技师的比例代际对照",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "head_to_body_ratio": "学徒5.8头身 / 技师7.5头身",
+            "eye_line_vertical_pos": "学徒55% / 技师47%",
+            "extremity_exaggeration": "学徒1.25x厚重扳手手套与大靴 / 技师1.08x",
+            "shoulder_to_head_ratio": "学徒1.6:1 / 技师2.5:1"
+          },
+          "director_ir": "16:9 横屏双人全身中景。高耸机甲维修棚逆光冷灰底色，闭合硬朗黑线与三阶工业赛璐珞平涂。左侧 5.8 头身矮瘦少女学徒穿着宽袖口背带裤与略显夸大的厚底防砸重靴，双手吃力举起沉重气压扳手；右侧 7.5 头身宽肩老技师单手插兜俯视图纸，长脸高眼线与宽厚肩廓像一堵沉稳岩壁，两人无需对话已立住师徒体量与性格反差。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9横屏双人全身定场，2D硬科幻工业赛璐珞动画质感，高精度闭合细黑轮廓配三阶硬边几何平涂。巨大冷灰机甲维修棚内，左侧站立一名5.8头身纤瘦少女学徒，大额头略低眼线，戴着适度放大的厚重隔热手套、穿宽大袖口与厚底防砸大靴，正吃力扛着工业气压扳手；右侧并肩站立一名7.5头身宽肩老技师，成熟长脸高眼线、肩宽达头宽2.5倍，穿深军蓝工装单手翻看蓝图，两人体型与头身比例形成鲜明师徒对照。",
+            "prompt_en": "16:9 horizontal full-body two-shot, original 2D hard-scifi industrial cel animation look with crisp closed fine black outlines and sharp 3-tone geometric shading. Inside a towering cool-grey mecha hangar, on the left stands a compact 5.8-head-tall teenage mechanic apprentice with slightly lowered eye-line, wearing exaggerated chunky insulated work gloves, wide rolled cuffs, and oversized steel-toe boots while heaving a heavy pneumatic wrench; beside her stands a grounded 7.5-head-tall veteran engineer with mature elongated facial proportions and broad 2.5x shoulders reading blueprints, establishing immediate mentorship contrast through silhouette scale alone."
+          },
+          "why_original": "在同一画面内用 5.8 头身配大末梢对比 7.5 头身宽肩老技师，把角色关系和动势潜力压缩在纯比例设计中。"
+        },
+        {
+          "title": "都市律政实习生尴尬瞬切 Q 版崩坏",
+          "genre": "comedy_parody",
+          "knob_settings": {
+            "head_to_body_ratio": "常态7.0头身骤切2.8头身",
+            "eye_line_vertical_pos": "常态50%骤切62%",
+            "extremity_exaggeration": "1.30x慌乱挥舞小短手",
+            "shoulder_to_head_ratio": "常态1.8:1骤切1.1:1"
+          },
+          "director_ir": "9:16 竖屏喜剧硬切镜头。明亮复古暖调二阶波普平涂与利落闭合深咖黑线。0.0-1.2s 穿西装的 7.0 头身实习生正一本正经递出证据袋；1.2s 袋口划开滚出一根刚啃一半的玉米，画面零过渡瞬间硬切为 2.8 头身圆脑袋小短身 Q 版造型，大额头豆豆眼僵直、双手放大 1.3 倍僵在半空，背景转为纯芥末黄斜条波普图形，制造极速冷幽默反差。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16喜剧动画，2D复古波普二阶硬边平涂与圆润闭合深咖黑线。0.0-1.2秒，7头身年轻西装实习生神情庄重，双手举起牛皮纸证据袋递向镜头前方，明亮办公室简洁米白背景。1.2秒袋底突然破开掉出一根啃过半截的黄玉米，画面瞬间硬切切换造型比例：角色在一帧内塌缩为2.8头身圆头小短身Q版，额头宽大、五官挤向脸下半部成豆豆眼，略微放大的双手僵在半空微微发抖，背景瞬间替换为复古芥末黄扁平放射图形，保持清晰闭合线条不糊化。",
+            "prompt_en": "Vertical 9:16 comedy animation, original 2D retro pop 2-tone flat cel shading with clean closed dark-espresso outlines. 0.0-1.2s: a serious 7-head-tall young legal intern in a crisp suit solemnly holds out a kraft evidence envelope against a bright clean office wall. At 1.2s, the bottom rips open dropping a half-eaten yellow ear of corn; hard cut instantly snapping the character into a 2.8-head-tall deformed chibi proportion with oversized rounded head, lowered dot eyes, and slightly enlarged stiff hands frozen mid-air trembling, background snapping to flat mustard-yellow graphic stripes."
+          },
+          "why_original": "把比例光谱的跨档切换做成喜剧节奏机关，在竖屏轻喜漫剧里实现低成本高笑点爆发。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D2-03-silhouette_readability_hierarchy",
+      "dimension": "D2",
+      "sub_axis": "D2.1",
+      "axioms": [
+        "AX3",
+        "AX2"
+      ],
+      "name_zh": "0.3 秒剪影识别与阵营分化",
+      "name_en": "0.3-Second Silhouette Readability & Faction Separation",
+      "aliases_deconstructed": [
+        "黑剪影测试",
+        "辨识度设计",
+        "敌我配色区分",
+        "负空间透气"
+      ],
+      "one_line_hook": "通过一级外框、1-2 个外延锚点、肢体内部负空间镂空与敌我固有明度二极对立，保证缩到手机小屏仍 0.3 秒一眼分清谁在打谁。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "visual_dev",
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "视知觉的图形与背景分离律（AX3）决定大脑先读轮廓边界与明度反差，最后才读内部细节。手机竖屏高动态画面里，如果动作肢体紧贴躯干导致内部负空间消失，或者双方服饰落在同一暗明度区间，轮廓在 120 像素缩略尺度下就会粘成无法解析的黑块，观众瞬间丧失空间方向感。",
+        "why_it_works": "先用 100% 纯黑填色剪影过关，再用固有明度差锁死双人同框分离度，就算切入全逆光夜戏、浓雾场景或高速残影，观众依然能在 0.3 秒内牢牢追踪主角与对手的动作因果。",
+        "failure_mode_if_misunderstood": "在角色身上挂满七八条飘带、繁复双翼和浮空饰品企图增加辨识度，结果全黑剪影变成一团杂乱海胆；或者正反派全穿深黑劲装在暗夜对打，AI 视频直接把双方肢体粘连互换。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "protrusion_anchor_count",
+          "name_zh": "轮廓外延锚点数",
+          "name_en": "Silhouette Protrusion Anchor Count",
+          "value_type": "discrete_levels",
+          "range_or_options": "0 个（平庸无锚） / 1-2 个（清晰标志物） / 4+ 个（视觉噪点过载）",
+          "unit": "anchors",
+          "default_baseline": "2 个（如高发束+独特兵器或单肩披风）",
+          "low_end_effect": "0 个：缩成小图后所有角色像同一批素体人偶，毫无辨识度",
+          "high_end_effect": "4+ 个：外轮廓碎成毛刺，高速运动时视频模型极易断肢丢件"
+        },
+        {
+          "knob_id": "internal_negative_space_pct",
+          "name_zh": "肢体内部负空间镂空率",
+          "name_en": "Internal Negative Space Ratio",
+          "value_type": "continuous_range",
+          "range_or_options": "5%（贴身团缩）至 40%（四肢舒展与躯干留出清晰背景孔隙）",
+          "unit": "%",
+          "default_baseline": "22%（清晰可见臂间、胯间背景空隙）",
+          "low_end_effect": "5%-10%：动作缩成实心一团，观众读不出出拳、拔刀还是挨打",
+          "high_end_effect": "25%-40%：剪影镂空清脆利落，0.3 秒读懂动作姿态与发力方向"
+        },
+        {
+          "knob_id": "faction_value_separation",
+          "name_zh": "同框敌我固有明度差",
+          "name_en": "Opposing Faction Value Separation",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（同明度粘连）至 60%（高明度浅色方对抗低明度深色方）",
+          "unit": "%_value_gap",
+          "default_baseline": "40%（一方 25%-35% 深色，另一方 65%-80% 浅灰/亮色）",
+          "low_end_effect": "0%-15%：暗景打斗时双人肢体融为一体，AI 模型极易把衣服和武器画串",
+          "high_end_effect": "35%-60%：即便全去色看黑白画面，正反派交锋轨迹依然泾渭分明"
+        },
+        {
+          "knob_id": "protrusion_axis_offset",
+          "name_zh": "敌我外延方向错位度",
+          "name_en": "Opposing Protrusion Axis Offset",
+          "value_type": "discrete_levels",
+          "range_or_options": "同向重叠 / 垂直错位（头顶对肩背） / 左右对角互斥",
+          "unit": "layout",
+          "default_baseline": "左右对角互斥",
+          "low_end_effect": "同向重叠：窄画幅拼刀交错时双方标志轮廓互相遮挡",
+          "high_end_effect": "对角互斥：主体近身缠斗时各自标志锚点仍稳居不同象限"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "把整帧画面转为纯黑白高对比剪影并缩小至手机宽度三分之一，仍能在 0.3 秒内报出人物身份与动作姿态",
+        "动作关键帧里，握武器手臂、肘弯与躯干之间可见明确的背景亮色或暗色透气孔隙",
+        "同屏对峙的双方分别占据明度两端（如白麻短打对黑漆重甲），肢体交叉瞬间绝不粘连"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏双人同框宽度极窄，必须用「高低错位站姿 + 40% 以上固有明度差 + 错开的外延方向」防止上下半身重叠糊成一片，前景角色肩头可压低至下三分之一让出上方剪影空间。",
+        "horizontal_16_9": "横屏可在左右三分线完整铺开双人全剪影，借助中间大块干净背景负空间把兵器指向与双方体量对抗拉满。"
+      },
+      "when_to_use": [
+        "多角色群像出场、阵营正反派立项与竖屏双人近身格斗分镜",
+        "逆光、浓雾、暴雨夜或烟尘弥漫的低能见度动作戏",
+        "开场 0–3 秒需要观众无旁白立刻看清「谁在追杀谁」的钩子镜"
+      ],
+      "when_not_to_use": [
+        "刻意制造「潜行伪装混入人群、故意让观众找不出目标」的悬疑寻人镜",
+        "极近面部双眼特写（画面已无全身轮廓，转由 D2.2 线宽与 D6.2 微表情主导）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D3.2 前中后景三阶明度分离与轮廓逆光",
+          "relation": "synergy",
+          "combined_effect": "高可读剪影叠加一道清晰轮廓逆光，自动兑现全库 RULE-SYN-03，视频模型主体跟踪稳如钢铁。"
+        },
+        {
+          "target_dimension_or_card": "D5.4 冲击帧与视网膜对比度闪断",
+          "relation": "synergy",
+          "combined_effect": "动作剪影只要自带清晰内部负空间，闪入 2 帧黑白二值冲击帧时一眼就能读出爆裂姿态，不会糊成黑坨。"
+        },
+        {
+          "target_dimension_or_card": "D3 满屏高饱和光效（RULE-CON-03）",
+          "relation": "conflict_avoid",
+          "combined_effect": "光污染特效一旦盖满全屏，再好的剪影与明度分离也会瞬间归零，必须压暗非主体背景留出干净底色。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "主体拥有[1-2个明确外延标志物]，摆出[四肢与躯干清晰分离、留出背景负空间孔隙的明确姿态]，与对手形成[高明度浅色 vs 低明度深色]的强对比，置于[纯净低干扰背景]前。",
+        "avoid_words": [
+          "华丽繁复装饰",
+          "酷炫辨识度高",
+          "全身暗黑系对决",
+          "满屏酷炫特效"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "显式写出姿势的镂空几何（「raised arm extended clear of torso leaving clean sky gap between elbow and waist」），并直接写明双方衣着明度反差（骨白短褂对抗焦黑斗篷）。",
+          "cinematic_physics_video": "在双人动作提示词里用亮暗锚定双方身份（「the pale-clad scout vaults over the dark-armored warden」），防止视频模型在中途把两个人的肢体画串。",
+          "keyframe_control_video": "首帧和尾帧均先做黑白缩图剪影自检，确保起势和落势都不粘连，再交给 FLF2V 计算中间运动。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "浓雾竹桥白麻信使对决黑漆重甲卫",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "protrusion_anchor_count": "信使2个(缺口斗笠+短横笛) / 甲卫2个(单侧方肩旗+重铁矛)",
+            "internal_negative_space_pct": "28%（伸臂架招清晰镂空）",
+            "faction_value_separation": "52%（浅米白麻衣78%明度 vs 漆黑重甲26%明度）",
+            "protrusion_axis_offset": "右上斜角对左下沉压"
+          },
+          "director_ir": "9:16 竖屏雾夜竹桥对峙。浅灰白浓雾充当极简干净底幕，墨石平涂画风。画面上部踏在拱桥高处的信使穿 78% 明度浅骨白短打，斜戴一道醒目缺口宽沿竹笠、右臂向右上扬起横笛与躯干留出清晰雾白负空间；画面下部压住桥头的甲卫披 26% 明度漆黑方甲、左肩斜插残破短旗、右手低端长矛，明度与轮廓双极互斥，0.3 秒即可判清敌我势能。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16低机位远中景，2D手绘干墨线配三阶低饱和哑光平涂。浓重浅灰白晨雾笼罩的窄竹桥上，纯白雾幕把背景化为干净负空间。桥拱高处站立身穿浅骨白短打麻衣的瘦削信使，头戴边缘有一道醒目三角缺口的竹笠，右臂高举黑木短笛向外展开，肘部与腰侧间透出清晰白雾空隙；桥下低处逼近一名全身漆黑厚重方形铁甲的守卫，左肩斜插半截残旗、低垂重矛，一浅一深双剪影在竖屏上下错位对峙，轮廓清脆绝不粘连。",
+            "prompt_en": "Vertical 9:16 low-angle medium-wide shot, original 2D dry-ink linework with 3-tone matte flat cel shading. On a narrow bamboo bridge swallowed by bright pale-grey morning mist acting as a clean negative-space backdrop, a lean courier in high-value bone-white linen tunic stands high on the arch wearing a wide bamboo hat with a distinct notched brim, right arm extended outward holding a short dark flute with clear misty gaps separating elbow and torso; below stands a heavy guardian in low-value pitch-black boxy iron armor with a torn left-shoulder pennant and lowered heavy spear, high-contrast light-vs-dark silhouettes stacked vertically with zero overlap clutter."
+          },
+          "why_original": "利用浓雾白幕 + 竖屏上下错位 + 52% 固有明度对立，完美演示 9:16 窄屏下零混乱的双人武侠剪影设计。"
+        },
+        {
+          "title": "断电地铁车厢里橙色救援服对黑灰潜入者",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "protrusion_anchor_count": "救援员1个(斜挎氧气罐) / 潜入者2个(折角防风兜帽+细长撬棍)",
+            "internal_negative_space_pct": "24%",
+            "faction_value_separation": "45%（高亮警示橙灰反光背心 vs 深炭黑贴身风衣）",
+            "protrusion_axis_offset": "左右三分线对向展开"
+          },
+          "director_ir": "16:9 横屏断电车厢通道侧拍。深蓝冷调应急微光与版画高反差硬边阴影。左侧应急灯下，救援员身穿高亮橙灰反光条厚工装、背挎圆柱氧气瓶，双臂前伸挡护扶手；右侧深暗车厢中段，身穿深炭黑贴身锐角风衣的潜入者低伏侧身、左手斜提细长金属撬棍离身 30 厘米，两人借车窗外透入的冷灰负空间切出截然不同的轮廓体量。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏车厢通道侧拍，2D高压悬疑硬边赛璐珞动画，深普鲁士蓝暗调配单一高纯警示橙刺点。断电地铁车厢内冷灰应急灯从顶部投下硬光，左侧身着醒目高明度警示橙厚工装、背负圆柱氧气瓶的救援员侧身扶住竖杆，手臂与身体留出清晰透光空隙；右侧暗影里一名穿深炭黑锐角风衣的瘦高潜入者俯身逼近，左手向外斜持细长铁撬棍，双方剪影一宽亮一窄暗隔着空旷车厢中段对峙，镜头缓慢横移保持剪影清晰分离。",
+            "prompt_en": "16:9 horizontal side-angle shot down a blacked-out subway car, original 2D high-tension hard-edged cel animation in deep Prussian-blue shadows with vivid safety-orange accent. Under stark overhead emergency light, on the left a bulky rescuer in high-value safety-orange gear with a distinct cylindrical oxygen tank grips a pole with clear negative space around his outstretched arm; on the right across the open aisle, a narrow dark-charcoal hooded intruder crouches forward holding a slim crowbar clear of his torso, stark bright-bulky versus dark-sharp silhouettes staying cleanly separated as the camera tracks slowly."
+          },
+          "why_original": "把阵营剪影和明度分层用在现代都市断电地铁悬疑戏，证明剪影法则不局限于玄幻打斗。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D2-04-outline_closure_line_weight",
+      "dimension": "D2",
+      "sub_axis": "D2.2",
+      "axioms": [
+        "AX3",
+        "AX2",
+        "AX1",
+        "AX6"
+      ],
+      "name_zh": "外轮廓闭合度与线宽力学方差",
+      "name_en": "Outline Closure & Line Weight Mechanics",
+      "aliases_deconstructed": [
+        "线稿粗细变化",
+        "闭口线稿",
+        "卡点线",
+        "受光线变细"
+      ],
+      "one_line_hook": "用外轮廓闭合率锁住 AI 视频跨帧边缘稳定性，并按「受光细、背光粗、结构咬合最粗」的物理规律摆脱死板等宽线。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "强闭合外轮廓提供连续边缘梯度，不仅让人类视知觉瞬间切割图形与背景（AX3），更直接帮助视频扩散模型的 3D 时空自注意力牢牢锁定主体像素边界（AX6，对应全库 RULE-SYN-03）。而线宽按「迎光变细（AX2 强光漫溢冲淡边界）、背光与承重咬合处加粗（AX1 重力接触与环境光遮蔽 AO）」产生 2.5:1–5:1 方差，则赋予平面线稿真实的重量与立体空气感。",
+        "why_it_works": "高闭合线消灭动态视频里的「头发溶进墙面、衣角帧间沸腾」；有物理依据的粗细线宽让极简二阶平涂也能呈现出高完成度剧场版作画手感，摆脱廉价矢量动画味。",
+        "failure_mode_if_misunderstood": "全图使用 1:1 等宽死线像软件自动描边，画面毫无重量感；或者在高速运动镜头里使用极低闭合度的零散断线，导致扩散模型把断裂边缘误判成背景噪点，整帧轮廓疯狂抖动。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "outline_closure_pct",
+          "name_zh": "外轮廓闭合率",
+          "name_en": "Outline Closure Rate",
+          "value_type": "continuous_range",
+          "range_or_options": "40%（大写意断续留白）至 100%（完全封闭实线）",
+          "unit": "%",
+          "default_baseline": "92%（高稳帧闭合，仅极强受光极点微断）",
+          "low_end_effect": "40%-70%：水墨散逸、空灵诗意与强空气融并感，但高速视频极易边缘抖动",
+          "high_end_effect": "90%-100%：图形切割极硬、连载稳帧红利最强，动作画面干净利落"
+        },
+        {
+          "knob_id": "line_weight_variance_ratio",
+          "name_zh": "线宽方差倍率（最粗/最细）",
+          "name_en": "Line Weight Variance Ratio",
+          "value_type": "ratio",
+          "range_or_options": "1.0:1（工程等宽线）至 5.0:1（强烈笔锋重压对比）",
+          "unit": "ratio",
+          "default_baseline": "3.0:1",
+          "low_end_effect": "1.0:1-1.5:1：冷峻工业制图、极简扁平喜剧或矢量 UI 质感",
+          "high_end_effect": "3.5:1-5.0:1：浓烈手绘笔力、沉重质量感与武侠/热血爆发力"
+        },
+        {
+          "knob_id": "lit_side_thinning",
+          "name_zh": "受光侧线宽衰减度",
+          "name_en": "Lit-Side Line Thinning",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（四周等厚）至 85%（强迎光侧极细或局部断线）",
+          "unit": "%",
+          "default_baseline": "55%",
+          "low_end_effect": "0%-15%：纯平面贴纸感，不与画面光源产生光学联动",
+          "high_end_effect": "55%-85%：强光源仿佛真实冲淡物体迎光边，立体感与空气感瞬间立住"
+        },
+        {
+          "knob_id": "base_line_thickness_permille",
+          "name_zh": "基准外轮廓占画幅短边千分比",
+          "name_en": "Base Outline Width Permille",
+          "value_type": "continuous_range",
+          "range_or_options": "1.2‰（极细精雕）至 6.0‰（粗重版画/热血粗框）",
+          "unit": "permille_short_edge",
+          "default_baseline": "2.8‰（手机竖屏清晰不糊）",
+          "low_end_effect": "1.2‰-1.8‰：大屏细腻精致，但压缩进手机 9:16 竖屏易断线发虚",
+          "high_end_effect": "4.0‰-6.0‰：强海报图形张力，近景极抓眼，远景需降细以免堵死五官"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "主体外轮廓形成连续清晰边界，内部衣褶与肌肉线明显细于外框（约为外框 40%-60%）",
+        "背光侧轮廓、下颌与衣领交接处、鞋底踩地接触线显著加粗变重（形成力学卡点）",
+        "强主光直射的肩顶与额头边缘线条明显变细变轻，呈现光线溢出的通透感"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "手机竖屏物理像素小且经过平台视频码率二次压缩，基准线宽切忌细于 2.2‰，建议 2.5‰–3.8‰ 高闭合轮廓，避免压缩后线条发灰断裂。",
+        "horizontal_16_9": "横屏大画幅容得下 1.8‰–2.5‰ 的精致细线，可更细致地区分前景粗线、中景细线与远景无线的三阶线宽景深。"
+      },
+      "when_to_use": [
+        "所有需要经受视频扩散模型动态驱动、讲究跨帧不糊不沸腾的连载漫剧",
+        "用极简 2–3 阶平涂出高级立体感与重量感，避免靠堆砌复杂阴影拖慢生产",
+        "通过结构咬合重卡点线强化握物力度、脚步落地沉重感与格斗张力"
+      ],
+      "when_not_to_use": [
+        "严格追求无轮廓纯厚涂油画或无边扁平矢量绘本的特殊风格段落",
+        "大远景群演小人身上仍强行套用 5‰ 粗黑外框，会把远处人物画成糊成黑团的墨点"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D2-07-cel_shading_quantization",
+          "relation": "synergy",
+          "combined_effect": "高闭合 3:1 方差轮廓线 + 二阶/三阶平涂是 AI 漫剧连载稳帧黄金组合（RULE-SYN-03）。"
+        },
+        {
+          "target_dimension_or_card": "D3.1 单光源强侧逆光",
+          "relation": "synergy",
+          "combined_effect": "受光侧线宽衰减 70% 配合强侧逆光，背光侧加粗沉墨，单靠线条就把强光压迫感翻倍。"
+        },
+        {
+          "target_dimension_or_card": "D4.2 高速大远景推拉运镜",
+          "relation": "prerequisite",
+          "combined_effect": "大幅运镜前必须提高外轮廓闭合率至 90% 以上，否则背景快速滑动会把低闭合主体边缘拉碎。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "主体采用[闭合率X%]外轮廓，线宽呈现[Y:1]明显粗细变化：迎光侧线条变细变轻，背光侧与[具体承重/结构咬合部位]线条加粗压重，内部衣褶线细一档，远景背景转为弱线或无线。",
+        "avoid_words": [
+          "精致完美线稿",
+          "手绘大师线条",
+          "超精细细节描边",
+          "矢量线条"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "用精准英文物理描述「clean closed ink outlines with expressive 3:1 line weight variation, thicker weighted lines in shadowed folds and contact occlusion points, ultra-fine broken lines along sunlit edges, thinner interior seam lines」。",
+          "frame_precision_video": "首帧锁死线宽后，视频提示词补充「preserve crisp closed outer lineart weight without melting or edge jitter during motion」，有效抑制帧间边缘融化。",
+          "node_graph_pipeline": "在 ComfyUI 中先用 Lineart Anime 预处理器提取并微调外框闭合度，以 0.65-0.80 权重注入 ControlNet 锁死结构线。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "雪夜铁闸前重靴踩冰的力学卡点线",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "outline_closure_pct": "95%高闭合",
+            "line_weight_variance_ratio": "4.2:1强变化",
+            "lit_side_thinning": "65%（提灯侧极细）",
+            "base_line_thickness_permille": "3.4‰"
+          },
+          "director_ir": "9:16 竖屏低机位靴部至膝部近景推镜。暗冷雪夜铁闸前，高闭合强方差手绘墨线配二阶硬影平涂。角色提着右侧暖黄风灯踏步踩上薄冰，左侧迎光面裤管与靴面线条纤细通透；右侧背光面与靴底死死压进冻雪的接触缝隙线条骤然加粗至 4 倍重墨卡点，薄冰沿重墨接触点裂开三道锐细冰纹，重量感无需夸张特效已扑面而来。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16低角度近景，2D原创手绘高闭合墨线动画质感，4:1强烈线宽粗细变化配二阶冷调平涂。寒夜冻雪铁闸前，一只厚重旧皮战靴重重踩进薄冰雪层，右侧暖黄风灯照亮的迎光裤管与靴面边缘线条极细轻盈；背光侧轮廓、脚踝皮带咬合褶皱以及靴底紧压冰面的接触缝隙线条显著加粗压重如浓墨卡点，靴底周围裂出三条极细脆冰裂纹，背景铁闸化为弱灰细线与暗蓝雪夜。",
+            "prompt_en": "Vertical 9:16 low-angle close-up, original 2D hand-drawn animation with crisp closed ink outlines and bold 4:1 line weight variation over 2-tone cool cel shading. In front of a frostbound iron gate at night, a heavy worn leather boot stomps down onto thin crusted ice; the lit right edge catching warm lantern light thins to delicate hairline ink, while the shadowed side, ankle strap creases, and contact occlusion seam where the sole crushes into snow thicken into bold heavy weighted ink anchors, three fine ice cracks radiating outward against a softly lined dark-blue background."
+          },
+          "why_original": "用低角度单脚踏冰镜头证明「结构咬合加粗线」本身就能传递沉重质量与冷暖光学，彻底跳脱空喊线条精致的陈词。"
+        },
+        {
+          "title": "烈日屋顶天台少女推开铁门的强光断线",
+          "genre": "campus_slice",
+          "knob_settings": {
+            "outline_closure_pct": "80%（受光顶边局部微断）",
+            "line_weight_variance_ratio": "2.6:1",
+            "lit_side_thinning": "80%强迎光变细",
+            "base_line_thickness_permille": "2.4‰"
+          },
+          "director_ir": "16:9 横屏逆侧光中景。正午刺目晴空天台铁门处，清透三阶白昼平涂。短发女生用力推开锈迹铁门，迎向正午烈日的发顶、肩线与手臂外沿线条大幅变细并在高光极点微妙断开融入晴空白光；手臂推压铁门把手的指缝、门框阴影内侧与校服背光衣褶则保留清晰加粗深靛细线，空气炙热通透感自然溢出。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9横屏中景，2D清透白昼现代动画质感，2.6:1柔和线宽变化与三阶高明度平涂。正午炽热晴空下，短发少女在天台楼梯口用力推开厚重斑驳铁门；面向烈日的头顶碎发、左肩与前臂受光侧轮廓线极度纤细并在强光边缘局部断开融入亮天空，背光右肩、手掌紧推门把的接触阴影处与衬衫折痕保留稳重加粗的深蓝灰线，远景白云与城市天际线完全无轮廓线呈清透色块。",
+            "prompt_en": "16:9 horizontal medium shot, original 2D crisp daylight animation style with graceful 2.6:1 line weight variation and bright 3-tone cel shading. Under blazing midday sky on a school rooftop, a short-haired girl pushes open a heavy weathered steel door; the sunlit hair crown, left shoulder, and forearm outlines thin dramatically and subtly break open into bright white sky light, while shadowed folds and the hand-to-handle pressure seam retain firm weighted slate-blue ink lines, distant cumulus clouds rendered completely lineless."
+          },
+          "why_original": "把光学受光衰减律用在普通校园推门日常里，展示线条如何替代廉价滤镜表达正午强光空气感。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D2-05-colored_vs_ink_lineart",
+      "dimension": "D2",
+      "sub_axis": "D2.2",
+      "axioms": [
+        "AX2",
+        "AX3"
+      ],
+      "name_zh": "色线、黑线与无线融合光谱",
+      "name_en": "Colored Lineart, Black Ink & Lineless Spectrum",
+      "aliases_deconstructed": [
+        "彩线上色",
+        "线稿上色",
+        "黑线动画",
+        "无边平涂",
+        "远景无线"
+      ],
+      "one_line_hook": "跳出「所有线稿一律纯黑」的惯性，通过线条色相继承度与景深线色衰减坡度控制画面通透度、皮肤质感与空间纵深。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "纯黑线条（明度 0%）对相邻高明度色块（如浅色皮肤、白衣、晴空）产生极高局部对比度，人眼会将其强行解读为硬质隔离边界（AX3）。当线条继承物体固有色相并将明度压暗 40%–55%（色线），同时按前中后景递减线条对比度（AX2 空气透视），皮肤立刻显得柔和透气，画面无需虚化滤镜就自然拉出三层纵深。",
+        "why_it_works": "同一张构图，仅把纯黑线换成深赤褐/深靛彩线或景深分级线色，就能瞬间把「硬派暗黑悬疑」切换成「高空气感明朗番剧」或「温润电影剧场质感」。",
+        "failure_mode_if_misunderstood": "在暗夜打斗高反差戏里把主角外轮廓做成极浅低对比彩线，会导致主体轮廓瞬间被暗背景吞噬；或在纯白昼柔美青春戏里给少女鼻梁和嘴唇画粗死黑框，人脸显得生硬显脏像木偶。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "line_hue_inheritance",
+          "name_zh": "线条色相继承度",
+          "name_en": "Line Hue Inheritance",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（中性纯黑/炭灰线）至 100%（随材质局部染色：肤暖棕/发深靛/衣深褐）",
+          "unit": "%",
+          "default_baseline": "60%（皮肤与浅物用彩线，深色服饰与重影用深炭线）",
+          "low_end_effect": "0%-20%：凌厉硬派漫画印刷感、高对比冲击力与冷峻压迫感",
+          "high_end_effect": "75%-100%：通透温润、皮肤鲜活不显脏、充满光线漫射呼吸感"
+        },
+        {
+          "knob_id": "line_value_drop_pct",
+          "name_zh": "线条相对固有色明度落差",
+          "name_en": "Line Value Drop Below Fill",
+          "value_type": "continuous_range",
+          "range_or_options": "15%（柔弱隐线近似无线）至 85%（强反差硬切）",
+          "unit": "%",
+          "default_baseline": "50%",
+          "low_end_effect": "15%-25%：边界隐约融进光影，偏向无轮廓绘本或梦境氛围",
+          "high_end_effect": "65%-85%：强视觉边界切割，缩到小屏依然棱角分明"
+        },
+        {
+          "knob_id": "depth_line_fade_gradient",
+          "name_zh": "前中后景线条对比衰减坡度",
+          "name_en": "Depth-Graded Line Contrast Fade",
+          "value_type": "discrete_levels",
+          "range_or_options": "全场等黑线 / 前黑中灰后无线 / 主角强色线+背景全无线",
+          "unit": "mode",
+          "default_baseline": "前黑中灰后无线（商业连载最稳空间层级）",
+          "low_end_effect": "全场等黑线：背景建筑和主角抢夺视线，画面扁平杂乱",
+          "high_end_effect": "前重中轻后无线：不开廉价高斯模糊也能一眼拉开十米空间景深"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "人物面部轮廓、鼻翼与锁骨线呈暖赤棕或柔和深褐，与浅暖肤色自然融合无死黑硬框",
+        "逆光强射边缘的轮廓线被光染成暖橙红或青白亮线，仿佛光线穿透皮肤与薄衣",
+        "前景主角拥有清晰深色边界，中景家具转为中灰低对比细线，远处建筑与天空完全呈现无线纯色块"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏画面拥挤，强烈建议采用「主角深炭/深色线 + 中远景弱线或无线」，防止背景建筑黑线在窄屏幕里和主角头发打架。",
+        "horizontal_16_9": "横屏大空间里，前景极暗深墨线、中景灰蓝彩线、远景无线大气色块的三层衰减，可营造极强的宽银幕纵深感。"
+      },
+      "when_to_use": [
+        "青春日常、治愈奇幻、细腻情感特写中消除纯黑线对皮肤和柔光氛围的生硬割裂",
+        "商业连载漫剧需要不开强烈背景模糊就把主角从复杂街景里清晰抠出来时",
+        "强夕阳或火光逆光特写，需要靠透光红边线表现半透明次表面散射质感时"
+      ],
+      "when_not_to_use": [
+        "黑白木刻版画、硬派暗黑刑侦或极端强反差格斗需要刀砍斧劈的纯粹黑墨冲击力时",
+        "视频压缩码率极低且背景极其复杂的暗景里使用极低对比浅彩线，容易糊成无边色团"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D3.4 空气透视与远景散射衰减",
+          "relation": "synergy",
+          "combined_effect": "远景线条退为无线色块叠加空气灰蓝散射，空间纵深感成倍拉升，完全不需要假散景模糊。"
+        },
+        {
+          "target_dimension_or_card": "D2-09-ink_mineral_woodcut_substrate",
+          "relation": "contrast_tension",
+          "combined_effect": "主体保留清晰深靛彩线平涂，背景采用无线水彩纸纹绘本底色，形成极有高级感的复古动画层叠美感。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "前景主体采用[色相继承彩线：皮肤暖棕线/衣物深靛线 或 深炭黑线]，明度压暗[X%]；中景物体退为低对比灰调细线；远景完全采用无轮廓线扁平色块，强逆光边缘线条染为[暖橙/青白]透光亮边。",
+        "avoid_words": [
+          "通透画风",
+          "高级日系上色",
+          "柔美线条",
+          "不要黑边（纯否定词常失效）"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "用正向具体色名取代纯否定句：写「warm burnt-sienna linework on skin, deep indigo lines on clothing, muted slate-grey thin lines on midground props, completely lineless painterly background」，模型遵循度极高。",
+          "frame_precision_video": "在微光或夕阳逆光运镜中点名「colored rim outlines glowing warm orange along backlit hair and cheek edges」，能稳定保留通透透光感。",
+          "node_graph_pipeline": "生图完成后可在后期或 ComfyUI 节点中对线稿通道做局部色相着色（Lineart Colorization）并按深度图（Depth Map）衰减远景线条不透明度。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "温室花房晨雾中采药师的暖棕彩线特写",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "line_hue_inheritance": "90%材质继承彩线",
+            "line_value_drop_pct": "42%",
+            "depth_line_fade_gradient": "主角强色线+背景全无线"
+          },
+          "director_ir": "9:16 竖屏胸像特写。玻璃药房洒满低角度暖金晨光，三阶清透平涂配极轻纸纹。年轻采药师俯身轻托一株透亮荧光药草，皮肤轮廓与鼻翼全部采用柔和暖赤棕细线，白麻衣褶用浅青灰彩线，受强晨光穿透的耳廓与发丝边缘线染为淡橘红亮边；身后玻璃花架与浓雾绿植完全去轮廓线，化作柔和明暗色块，人像鲜活呼吸感拉满。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16胸像特写，2D清透玄幻动画质感，90%色相继承彩线配三阶高明度平涂。洒满暖金晨光的旧玻璃药房里，年轻采药师低头轻捧一株半透明淡青药草，脸颊与手指轮廓为柔和暖赤棕细线（绝无死黑硬框），浅白麻衣褶皱用灰青细线，迎向晨光的耳缘与发丝边线透出暖橘红亮光；背后层叠的草药架与湿润雾气绿植完全采用无轮廓线柔和色块，自然拉开前景人物与环境纵深。",
+            "prompt_en": "Vertical 9:16 bust close-up, original 2D luminous fantasy animation look with 90% hue-inherited colored lineart and airy 3-tone cel shading. Inside a sunlit glass apothecary filled with warm morning haze, a young herbalist gently cradles a translucent pale-jade herb; skin contours and fingers are drawn in soft warm terracotta-brown lines instead of harsh black, linen folds in muted blue-grey lines, and backlit ear rims and hair strands glow with delicate orange-red rim lines; background herb racks and misty foliage are painted completely lineless in soft value blocks."
+          },
+          "why_original": "把色线继承与景深退线用在东方采药玄幻题材里，彻底洗掉传统玄幻漫剧发黑发脏的塑料仙侠味。"
+        },
+        {
+          "title": "高架立交雨夜狙击点的三层景深线色",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "line_hue_inheritance": "35%（前景近黑、中景深靛）",
+            "line_value_drop_pct": "70%",
+            "depth_line_fade_gradient": "前黑中灰后无线"
+          },
+          "director_ir": "16:9 横屏深纵深过肩镜头。暴雨夜高架桥维护平台，复古胶片赛璐珞质感。最前景观测员兜帽与测距仪边缘采用锐利深炭黑闭合粗线（强对比锚定前景）；中景雨幕里的护栏与桥墩退为细弱深靛蓝彩线；远景湿滑立交车流与城市高楼彻底去掉轮廓线，只以冷青与暗橙湿润反光色块铺陈，零景深虚化即显震撼空间纵深。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9横屏深纵深过肩视角，2D复古胶片感都市悬疑动画，三层景深分级线色配二阶硬边赛璐珞与轻度35mm暗部颗粒。暴雨夜高架维护平台上，前景观测员防水兜帽与金属测距仪轮廓采用锐利粗重的深炭黑闭合线；中景被雨丝切割的混凝土护栏与钢铁桥墩退为纤细低对比深靛蓝彩线；远处延绵雨夜立交车灯与高楼彻底无轮廓线，仅靠冷青雾气与暗橙车灯倒影色块层层后推。",
+            "prompt_en": "16:9 horizontal deep-space over-the-shoulder shot, original 2D retro-film urban thriller animation with depth-graded lineart contrast, 2-tone cel shading, and fine 35mm shadow grain. On a rain-lashed highway maintenance ledge, the foreground spotter's waterproof hood and metallic rangefinder are framed in bold crisp charcoal-black closed outlines; midground concrete railings and steel pillars fade into thin low-contrast dark-indigo lines; distant wet overpasses and city towers turn completely lineless in cool-cyan mist and smeared amber taillight blocks."
+          },
+          "why_original": "用三层线条衰减在纯二维平面里建出电影广角纵深，替代容易糊坏二次元线稿的高斯背景虚化。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D2-06-stroke_pressure_hatching_density",
+      "dimension": "D2",
+      "sub_axis": "D2.2",
+      "axioms": [
+        "AX1",
+        "AX3",
+        "AX6"
+      ],
+      "name_zh": "压感顿挫、干湿飞白与排线疏密",
+      "name_en": "Stroke Pressure, Dry-Brush & Hatching Density",
+      "aliases_deconstructed": [
+        "飞白墨线",
+        "手绘排线",
+        "炭笔笔触",
+        "交叉影线",
+        "狂草情绪线"
+      ],
+      "one_line_hook": "把起收笔压感顿挫与干笔飞白当作力道和情绪读数器，同时严控排线疏密与覆盖率，规避视频模型 3D VAE 高频沸腾闪烁。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "大脑会把笔锋落纸的摩擦力、起笔顿压和急拖飞白直觉解码为施力肌肉的紧绷程度与精神躁动感（AX1 + AX3）。而排线本质是用高频线条间距密度模拟连续灰阶；一旦在视频扩散模型的 3D 因果 VAE 时空压缩下叠加全屏高速位移，过密的细排线会突破 Patch 频带上限，引发灾难性像素闪烁沸腾（AX6，对应全库 RULE-CON-02）。",
+        "why_it_works": "在情绪紧张、愤怒爆发或古风武侠斩击镜里加入适度起笔顿挫、枯笔飞白与局部粗疏排线，能瞬间摆脱冰冷数码感；守住排线间距与覆盖率阈值，就能在动起来时既生猛又不闪屏。",
+        "failure_mode_if_misunderstood": "在快速环绕或高速横摇的打斗镜里，让角色全身衣服和背景铺满密集交叉细排线，视频模型会立刻吐出满屏蠕动雪花与融化线条。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "stroke_pressure_jerk",
+          "name_zh": "起收笔压感顿挫度",
+          "name_en": "Stroke Entry-Exit Pressure Accent",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（平滑均匀矢量笔）至 100%（强起笔方顿+锋利甩尾出锋）",
+          "unit": "%",
+          "default_baseline": "50%",
+          "low_end_effect": "0%-20%：平静、机械秩序、日常轻快现代感",
+          "high_end_effect": "75%-100%：剑拔弩张、筋骨紧绷、江湖霸气或失控杀意"
+        },
+        {
+          "knob_id": "dry_brush_break_rate",
+          "name_zh": "笔触干湿飞白破损率",
+          "name_en": "Dry-Brush Feathered Break Rate",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（全湿润实线）至 70%（高速拖笔强烈枯墨飞白）",
+          "unit": "%",
+          "default_baseline": "15%（仅发梢、衣摆或刀弧受力处露出）",
+          "low_end_effect": "0%-5%：精致工业番剧与清透校园日常",
+          "high_end_effect": "45%-70%：极强粗糙荒凉质感、暴力撕裂感与泼墨写意气势"
+        },
+        {
+          "knob_id": "hatching_spacing_tier",
+          "name_zh": "排线线距疏密档",
+          "name_en": "Hatching Line Spacing Tier",
+          "value_type": "discrete_levels",
+          "range_or_options": "无排线 / 稀疏粗短平行线（视频安全） / 中等单向排线 / 密集交叉网格（仅静帧安全）",
+          "unit": "tier",
+          "default_baseline": "稀疏粗短平行线（视频安全）",
+          "low_end_effect": "无排线：纯干净色块平涂，跨帧稳定性最高",
+          "high_end_effect": "密集交叉网格：静态漫画插图张力极强，但禁止进高速运镜视频"
+        },
+        {
+          "knob_id": "hatching_area_coverage_pct",
+          "name_zh": "排线阴影面积覆盖比",
+          "name_en": "Hatching Area Coverage",
+          "value_type": "continuous_range",
+          "range_or_options": "0% 至 45%（动态镜头建议锁定 ≤ 20%）",
+          "unit": "%_shadow_area",
+          "default_baseline": "15%（仅点缀于眼窝、颧骨下沿与衣褶最暗折角）",
+          "low_end_effect": "0%-10%：清爽干净，突出色块与主体剪影",
+          "high_end_effect": "25%-45%：浓重心理压抑与版画质感，需锁静止机位或极慢推镜"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "角色握拳指节、眉心皱褶与刀锋轨迹轮廓可见明显的起笔方顿与收笔锐利出锋",
+        "阴影交界处出现 4-8 根清晰可数、走向顺应形体曲面的粗短平行排线，而非密如纱窗的碎线网",
+        "发梢或衣角急甩末端呈现毛糙枯笔飞白质感，而非平滑高斯羽化模糊"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏近景特写（如双眼压迫、拔刀握柄）极其适合放大顿挫粗线与少量眼下粗排线；全身远景务必清掉面部排线防止小屏糊成黑斑。",
+        "horizontal_16_9": "横屏可在静止广角对峙中给前景柱影和地面暗区施加局部粗木刻排线，同时保持移动人物轮廓干脆清爽。"
+      },
+      "when_to_use": [
+        "武侠斩击、热血格斗、心理压抑与情绪骤然失控的近景特写",
+        "用干笔飞白替代廉价数码羽化，给赛璐珞平涂注入手工呼吸感",
+        "在静止定格或顿帧画面里局部加粗疏排线拉满漫画印刷张力"
+      ],
+      "when_not_to_use": [
+        "高速 360 度环绕运镜、大跨度快速横摇镜头里铺设密集交叉细排线（直接触犯 RULE-CON-02）",
+        "治愈软萌日常剧里对少女脸颊使用粗糙枯笔黑线与重交叉排线"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D4.2 高速大范围环绕/横摇运镜（RULE-CON-02）",
+          "relation": "conflict_avoid",
+          "combined_effect": "密集排线撞上高速全局像素位移会立刻诱发 3D VAE 高频闪烁，此时必须把排线退回纯色硬影块。"
+        },
+        {
+          "target_dimension_or_card": "D5.2 动量滞留顿帧与蓄力爆发",
+          "relation": "synergy",
+          "combined_effect": "顿帧静止的 4 帧内机位零大位移，恰是叠加枯笔飞白与粗排线爆破力度的最佳安全窗口。"
+        },
+        {
+          "target_dimension_or_card": "D2-11-medium_break_emotional_spike",
+          "relation": "synergy",
+          "combined_effect": "常态零排线顺滑线稿在精神失控单镜骤然切入 70% 飞白粗顿挫线，视觉惊悚感成倍放大。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "轮廓线采用[起笔顿挫+收笔出锋]的[干湿枯墨/炭笔]质感，在[具体受力边/衣角]露出[X%]枯笔飞白；阴影边缘仅点缀[稀疏可数的粗短平行排线，覆盖率≤20%]，绝不使用细密交叉网纹，机位保持[静止/微推]以保排线不闪。",
+        "avoid_words": [
+          "超精细密排线",
+          "万根发丝",
+          "素描精细排线",
+          "狂乱涂鸦"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "用「bold calligraphic brush strokes with heavy entry pressure, tapered dry-brush feathered tips, and sparse thick parallel hatch strokes strictly along shadow rims (no fine crosshatching mesh)」锁定视频安全排线。",
+          "frame_precision_video": "搭配静止或极缓慢单向推镜，并在时间轴中把粗笔触飞白绑定到单次挥臂或拔刀弧线上，其余时段保持干净线条。",
+          "cinematic_physics_video": "降低文本里对静态排线的强调，把枯笔飞白作为高速挥动瞬间的动态轨迹描述，减少模型对静止纹理的误算。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "旧当铺算盘匠死扣铜钱的焦炭顿挫特写",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "stroke_pressure_jerk": "85%强顿挫",
+            "dry_brush_break_rate": "30%指节与袖边飞白",
+            "hatching_spacing_tier": "稀疏粗短平行线（视频安全）",
+            "hatching_area_coverage_pct": "18%"
+          },
+          "director_ir": "9:16 竖屏静止特写手部与半截案面。昏黄油灯斜照，焦炭粗墨与低饱和岩彩平涂。老匠人干枯手指死死扣住一枚裂口铜钱压在黑木柜台上，指节折角与发力筋络以极强起笔方顿粗墨勒出，袖口粗糙边缘带 30% 枯笔飞白；仅在掌下暗影交界处排布 6 条清晰可数的粗短平行墨线，机位完全锁死静止，仅见指关节微微发白颤动。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16静止机位手部特写，2D原创焦炭粗墨手绘动画配低饱和哑光平涂。昏黄油灯斜照旧黑木柜台，老匠人瘦削苍老的右手死死扣压一枚带缺口的旧铜钱。指节转折、青筋与压桌指尖以强烈起笔顿挫的粗黑枯墨线勾勒，深灰麻布袖口边缘带明显干笔飞白；仅在手掌下方硬阴影边缘保留数条稀疏清晰可数的粗短平行墨线（无细密网纹）。0.0-2.5秒机位绝对静止，手指关节因暗自使力轻微发白颤动，油灯微光稳定不闪烁。",
+            "prompt_en": "Vertical 9:16 locked static close-up on a hand, original 2D charcoal dry-ink animation with muted matte cel shading. Under low amber oil-lamp side light on a dark timber counter, a weathered old hand clamps down tightly over a notched bronze coin. Knuckle angles, taut tendons, and pressing fingertips are drawn with forceful heavy-entry calligraphic black ink and dry-brush feathered edges along the rough hemp cuff; only 6 bold, widely spaced parallel hatch strokes accentuate the cast shadow rim (zero dense crosshatching). 0.0-2.5s camera remains completely locked as knuckles tremble subtly under clenched tension."
+          },
+          "why_original": "用锁死机位的单手特写安全发挥顿挫墨线与稀疏排线的极限情绪压迫，同时完全避开视频高频闪烁雷区。"
+        },
+        {
+          "title": "审讯室强白光下嫌疑人眼窝粗排线崩压",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "stroke_pressure_jerk": "78%",
+            "dry_brush_break_rate": "22%",
+            "hatching_spacing_tier": "稀疏粗短平行线（视频安全）",
+            "hatching_area_coverage_pct": "15%（严控于眼窝与鼻梁暗侧）"
+          },
+          "director_ir": "16:9 横屏极缓前推大特写。惨白单顶灯审讯室，深普鲁士蓝与冷白版画平涂。面对桌面摊开的证物照片，嫌疑人低垂眼睑，头顶冷白强光切出刀切硬影，眉骨下方眼窝与鼻侧暗区切入 5–7 道间距宽阔的粗黑垂直短排线替代柔和过渡灰，嘴角线条微颤起顿，镜头 3 秒仅前推 3%，纹丝不闪却窒息感十足。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9横屏面部大特写，2D高压悬疑版画动画质感，强起笔顿挫硬黑墨线配近二值深蓝冷白块面。审讯室惨白单顶灯垂直砸下，低头的年轻男子半张脸切入纯黑硬边阴影，唯独深陷的眉骨下方眼窝与鼻梁暗侧刻入数道粗重、间距宽阔的垂直短木刻排线（无细密碎线），发丝边缘带少量干笔毛刺，冷白光反射在紧缩的瞳孔上，整幅画面冷峻克制充满心理窒息感。",
+            "prompt_en": "16:9 horizontal extreme close-up of a face, original 2D high-tension graphic print animation with forceful weighted black ink outlines and stark Prussian-blue and cold-white binary shading. Under a harsh overhead interrogation bulb, razor-sharp black shadows cleave across the bowed face of a young suspect, with only 6-8 bold, wide-spaced vertical woodcut hatch strokes carved inside the sunken eye sockets and nose shadow (no fine mesh hatching), subtle dry-brush grit along hair ends, pinprick white light glinting off constricted pupils."
+          },
+          "why_original": "将版画粗排线精准约束在眼窝暗部 15% 面积里，兼顾心理惊悚视觉爆发与动态视频零闪烁工程边界。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D2-07-cel_shading_quantization",
+      "dimension": "D2",
+      "sub_axis": "D2.3",
+      "axioms": [
+        "AX2",
+        "AX3",
+        "AX6"
+      ],
+      "name_zh": "二阶与三阶赛璐珞明度量化",
+      "name_en": "2-Tone & 3-Tone Cel Shading Quantization",
+      "aliases_deconstructed": [
+        "赛璐珞平涂",
+        "二分阴影",
+        "三分平涂",
+        "硬边明暗",
+        "日漫平涂"
+      ],
+      "one_line_hook": "把连续曲面光学压缩为 2 到 3 阶硬边色块并做阴影色相冷暖偏移，同时拿到最高小屏辨识度与 AI 视频跨帧稳帧红利。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "现实漫反射遵循余弦连续渐变，但二维动画把明度分布通过阶跃函数量化为 2 阶（亮面 + 主阴影）或 3 阶（亮面 + 主阴影 + 深闭塞阴影/反光带）（AX2）。同时真实环境存在天空散射与反弹光，阴影色相必须相对固有色偏冷或偏暖 15–30 度而非简单混黑。大块均匀色平面大幅降低高频像素噪声，显著提升扩散视频模型 3D 自注意力的跨帧一致性（AX6，对应 RULE-SYN-03）。",
+        "why_it_works": "清脆的明暗交界线直接告诉观众光源方向和头骨转折，在手机小屏里零糊片；色相偏移让肤色和浅衣阴影干净通透，彻底摆脱脏灰廉价感。",
+        "failure_mode_if_misunderstood": "只写「阴影」不写阴影色相偏移和硬边界，模型默认用喷枪柔边加纯黑糊在脸上，瞬间退化成脏灰发油的半成品 3D 质感。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "quantization_step_count",
+          "name_zh": "明度量化阶数",
+          "name_en": "Value Quantization Steps",
+          "value_type": "discrete_levels",
+          "range_or_options": "2 阶（明+暗） / 3 阶（明+主暗+深闭塞影或窄反光） / 4 阶（细化剧场级）",
+          "unit": "steps",
+          "default_baseline": "3 阶",
+          "low_end_effect": "2 阶：极致利落图形化，最适合高速热血打斗、复古胶片与轻喜剧",
+          "high_end_effect": "3-4 阶：立体层次丰富且维持清爽平面感，适合精品长篇连载与近景文戏"
+        },
+        {
+          "knob_id": "shadow_area_ratio_pct",
+          "name_zh": "主体阴影面积占比",
+          "name_en": "Subject Shadow Area Ratio",
+          "value_type": "continuous_range",
+          "range_or_options": "15%（高调晴朗）至 75%（低调悬疑剪影）",
+          "unit": "%",
+          "default_baseline": "38%",
+          "low_end_effect": "15%-28%：明朗轻快、喜剧日常或晴空正午通透体感",
+          "high_end_effect": "55%-75%：压抑、危险逼近、夜晚潜行与强戏剧冲突感"
+        },
+        {
+          "knob_id": "shadow_hue_shift_deg",
+          "name_zh": "阴影色相偏移方向与幅度",
+          "name_en": "Shadow Hue Shift Angle",
+          "value_type": "directional_vector",
+          "range_or_options": "冷偏 15-35°（蓝紫/青灰） ↔ 中性 0°（慎用易脏） ↔ 暖偏 15-30°（赭红/深棕）",
+          "unit": "degrees",
+          "default_baseline": "白昼冷偏 22°（微提纯）；暖灯暗室暖偏 20°",
+          "low_end_effect": "0° 纯加黑：皮肤发青发灰像病态塑像，画面浑浊",
+          "high_end_effect": "20°-30° 明确色相偏移：阴影干净清透自带环境散射空气感"
+        },
+        {
+          "knob_id": "terminator_edge_sharpness",
+          "name_zh": "明暗交界线锐度",
+          "name_en": "Shadow Terminator Sharpness",
+          "value_type": "continuous_range",
+          "range_or_options": "50%（局部微柔过渡）至 100%（刀切零羽化硬边）",
+          "unit": "%",
+          "default_baseline": "92%（刀切硬边为主，仅脸颊柔和弧面留极窄微过渡）",
+          "low_end_effect": "50%-65%：偏半厚涂柔和感，但容易滑向模糊数码喷枪味",
+          "high_end_effect": "90%-100%：极高二次元锐度，视频生成不易糊边"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "角色脸颊、下颌与衣袖上呈现清晰分明的 2 到 3 个扁平色块层级，交界线如刀切利落无多余喷枪雾化",
+        "白昼浅色皮肤的阴影面呈现干净微偏紫红或冷青灰的通透色调，绝无死灰脏黑",
+        "视频高速运动时，色块边界随姿态整体移动，不出现表面颗粒乱闪或阴影融化漂移"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "手机竖屏推荐 2–3 阶硬边平涂 + 35%–50% 清晰阴影占比，即使室外阳光下用手机看屏幕，人物立体结构依然锐利不发白。",
+        "horizontal_16_9": "横屏可对前景近景主角给 3 阶含深闭塞阴影的细腻平涂，中景配角自动降级为 2 阶平涂以突出视觉主次。"
+      },
+      "when_to_use": [
+        "绝大多数商业连载 AI 漫剧的主力着色方案（稳帧、控本、清晰度三项全优）",
+        "高速打斗戏需要角色动态清晰、不因表面光影乱闪消耗算力和视觉注意力时",
+        "从油腻写实 3D 渲染把画面强行拉回纯正二次元平面美学时"
+      ],
+      "when_not_to_use": [
+        "特意追求油画厚涂肌理、写实皮肤次表面毛孔或重度水墨自然晕染的特殊艺术片",
+        "所有场景无脑锁死 20% 极小阴影，会导致悬疑夜戏毫无压迫感像在影棚开全灯"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D2-04-outline_closure_line_weight",
+          "relation": "synergy",
+          "combined_effect": "高闭合外轮廓 + 2-3 阶硬边平涂组成 RULE-SYN-03 稳帧双核，大幅压低 AI 视频废片率。"
+        },
+        {
+          "target_dimension_or_card": "D3.1 点光源硬影几何",
+          "relation": "synergy",
+          "combined_effect": "明确单侧硬光源给 2 阶平涂提供真实几何投影逻辑，避免赛璐珞阴影乱飘在脸上不知光从哪来。"
+        },
+        {
+          "target_dimension_or_card": "D2-09-ink_mineral_woodcut_substrate",
+          "relation": "synergy",
+          "combined_effect": "在平涂暗部轻叠 12%-18% 纸纹或 35mm 胶片微粒，立刻消除廉价矢量软件的冰冷电子味。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "采用[2阶/3阶]刀切硬边赛璐珞平涂，无喷枪平滑渐变；主体阴影面积约占[X%]，阴影色相向[冷蓝紫/深赭暖褐]偏移且保持通透不混黑，严禁 3D 光滑塑胶高光。",
+        "avoid_words": [
+          "精致3D渲染",
+          "光滑通透肌肤",
+          "柔光磨皮渐变",
+          "某知名动漫公司画风"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "用精确光学短语「crisp 2-tone hard-edged cel shading, clean razor-sharp shadow terminators with zero airbrush gradients, cool-violet shifted clean shadows never muddied with black, flat matte skin finish」彻底压死 3D 滑移。",
+          "frame_precision_video": "在首帧锁死平涂阶数后，视频指令追加「maintain flat 3-tone hard-edge cel shading blocks cleanly locked to anatomy without drifting into smooth 3D gradients」。",
+          "cinematic_physics_video": "若使用偏写实物理视频模型（如 Veo/Kling），务必将「2D flat hard-edge cel animation」置于提示词最前 5 词，并在首帧图里用极高锐度硬影锚定模型潜空间。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "正午海港集装箱顶二阶平涂冷紫影追逐",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "quantization_step_count": "2阶硬边平涂",
+            "shadow_area_ratio_pct": "42%",
+            "shadow_hue_shift_deg": "冷偏25°（清透靛蓝紫）",
+            "terminator_edge_sharpness": "98%刀切硬边"
+          },
+          "director_ir": "9:16 竖屏高速跃顶跟拍首帧。晴空正午海港堆场，极细全闭合黑线与 2 阶刀切平涂。背着白色防撞箱的快递跑酷少女凌空跃过锈红集装箱间隙，正午硬直射光在她白短夹克和麦色皮肤上切出占 42% 面积的清透冷靛紫硬阴影，零喷枪渐变，在蓝天反差下如剪纸般凌厉干净。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16仰角动态定格，2D原创二阶硬边赛璐珞平涂动画，全闭合利落黑线，严禁任何喷枪柔光渐变。晴空强直射正午阳光下的海港货运堆场，一名背负白色硬壳箱的短发跑酷少女纵身跃过锈红集装箱缝隙，全身42%面积落入刀切般锐利的清透冷靛紫色阴影（绝不发灰混黑），受光面明亮干爽，极简平涂色块在高速跃起姿态中保持极致锐度与高对比。",
+            "prompt_en": "Vertical 9:16 low-angle action still, original 2D crisp 2-tone hard-edged cel shading animation with closed ink outlines and zero airbrush gradients. Over a sun-drenched harbor container yard under harsh midday sun, a short-haired courier leaping across rusty-red shipping containers with a white hardcase wears razor-sharp flat shadows covering 42% of her body, hue-shifted toward clean cool indigo-violet rather than muddy grey, crisp lit planes popping cleanly against clear bright sky."
+          },
+          "why_original": "用正午冷紫阴影偏移演示 2 阶平涂在露天高强光动作戏里的极致清晰度与抗灰脏技巧。"
+        },
+        {
+          "title": "炉火炼丹房三阶暖褐影平涂对峙",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "quantization_step_count": "3阶（受光+主影+深闭塞影）",
+            "shadow_area_ratio_pct": "60%",
+            "shadow_hue_shift_deg": "暖偏20°（深赭红褐）",
+            "terminator_edge_sharpness": "90%"
+          },
+          "director_ir": "16:9 横屏近景对峙。昏暗青铜丹炉室，断续干墨线配 3 阶哑光平涂。下方炉膛暖橙火光打亮年轻丹师下颌与手腕（第 1 阶亮面），脸颊上半部与宽袖落入深赭红褐主阴影（第 2 阶，占 60% 面积），眼眶深处、发际与衣领折叠夹角压出极窄暗炭青深闭塞影（第 3 阶），全无廉价光晕却厚重如剧场定格。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9横屏近景，2D原创三阶哑光赛璐珞平涂与断续墨线。幽暗古旧炼丹室内，底部青铜火炉向上投射炽热暖橙底光，清晰分出三层硬边明度色块：下颌、鼻底与抬起的手腕为明亮暖金受光面，额头、双肩与宽大麻袖落入60%面积的温润深赭褐一级主阴影，眼窝深处与领口发际夹缝压入窄条深青黑二级闭塞深影，边界如刀切割、表面干爽哑光杜绝3D塑胶反光。",
+            "prompt_en": "16:9 horizontal close-up, original 2D 3-tone matte cel shading with slightly broken ink outlines. Inside a dim bronze alchemy chamber lit from below by glowing orange furnace fire, three distinct hard-edged value tiers sculpt the young alchemist: bright warm-gold lit planes along jaw, nose underside, and raised wrists; a 60% primary shadow tier shifted cleanly to deep burnt-umber brown across brow and sleeves; and narrow deep slate-black occlusion shadow accents tucked inside eye sockets and collar folds, completely matte with zero plastic 3D gloss."
+          },
+          "why_original": "以低位炉火 3 阶暖褐阴影替代常见的冷蓝赛璐珞套路，展示量化阶数和色相偏移对玄幻戏剧氛围的精准调控。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D2-08-painterly_impasto_edge_control",
+      "dimension": "D2",
+      "sub_axis": "D2.3",
+      "axioms": [
+        "AX2",
+        "AX3",
+        "AX6"
+      ],
+      "name_zh": "厚涂笔触融合与软硬边缘分配",
+      "name_en": "Painterly Impasto & Hard-Soft Edge Control",
+      "aliases_deconstructed": [
+        "厚涂插画风",
+        "油画感动画",
+        "无线厚涂",
+        "笔触质感",
+        "半厚涂"
+      ],
+      "one_line_hook": "靠「焦点区刀切硬笔触 + 非焦点区柔边融并」拉出厚涂的空气厚重感，并借宽扁大笔面防止视频生成出现油画蠕动翻车。",
+      "difficulty": "advanced",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人眼只在中央凹注视点解析高锐度边缘，余光区域天然处于低频模糊态（AX3）。厚涂绘画正是利用「失边与硬边分配（Lost & Found Edges）」模拟真实视觉焦点：把 25%–35% 的锐利笔刷刀口集中在眉眼、武器锋刃与高光转折，其余 65%–75% 暗部边缘柔化融进背景色（AX2）。进入视频模型时，细碎点彩笔触会引发严重帧间蠕动，必须用大尺度宽扁笔面稳住空间频率（AX6）。",
+        "why_it_works": "打破平涂的扁平边界，同时避开全图磨皮的廉价空气喷枪感，赋予史诗奇幻、厚重历史与心理悬疑极高的电影美术溢价。",
+        "failure_mode_if_misunderstood": "到处揉软所有边缘导致画面像没擦干净的泥团（俗称画脏画腻）；或在高速动作镜头里堆满碎小油画点彩，视频扩散后整张脸像爬满蠕动的油彩斑块。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "hard_to_soft_edge_ratio",
+          "name_zh": "焦点硬边与次要柔边占比",
+          "name_en": "Hard-to-Soft Edge Ratio",
+          "value_type": "ratio",
+          "range_or_options": "15:85（极度梦幻雾化）至 60:40（凌厉刀画厚涂）",
+          "unit": "ratio",
+          "default_baseline": "30:70（30% 锐利焦点硬边 + 70% 柔化融合边缘）",
+          "low_end_effect": "15:85：空灵飘渺、水雾梦境感，但容易失焦发软",
+          "high_end_effect": "50:50-60:40：极具雕塑感与粗犷刮刀张力，动作视频稳定度更高"
+        },
+        {
+          "knob_id": "brush_plane_scale",
+          "name_zh": "笔触块面尺度",
+          "name_en": "Brushstroke Plane Scale",
+          "value_type": "discrete_levels",
+          "range_or_options": "细碎点彩（高沸腾风险） / 中等平头笔面 / 宽大扁刷刮刀块面（视频稳健）",
+          "unit": "scale",
+          "default_baseline": "宽大扁刷刮刀块面",
+          "low_end_effect": "细碎点彩：静帧细节丰富，动起来极易产生帧间闪烁蠕动",
+          "high_end_effect": "宽大扁刷块面：概括力强、色面结构明确，视频模型跨帧极易保持"
+        },
+        {
+          "knob_id": "hue_temperature_weave",
+          "name_zh": "相邻笔触冷暖混色幅度",
+          "name_en": "Adjacent Stroke Temperature Shift",
+          "value_type": "continuous_range",
+          "range_or_options": "5%（单色平顺厚涂）至 40%（浓郁印象派冷暖色块互咬）",
+          "unit": "%",
+          "default_baseline": "22%",
+          "low_end_effect": "5%-10%：沉稳克制、接近平滑三维概念艺术",
+          "high_end_effect": "30%-40%：强烈绘画笔意与油画颜料厚重层次，适合定场与特写"
+        },
+        {
+          "knob_id": "impasto_relief_strength",
+          "name_zh": "颜料厚堆浮雕反光感",
+          "name_en": "Impasto Relief Texture",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（平滑哑光水粉）至 65%（明显刮刀厚涂堆料边缘）",
+          "unit": "%",
+          "default_baseline": "25%（克制微肌理，保面部清晰）",
+          "low_end_effect": "0%-15%：清爽哑光粉画质感，极易融入动画流水线",
+          "high_end_effect": "45%-65%：强烈手工油画实物感，宜仅用于慢镜空镜或情绪静态定格"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "人物眼眶、鼻尖高光、刃口与受光颊骨呈现干净利落的宽扁刷硬切面",
+        "人物背光肩线、深影发尾与远景建筑边缘自然失边融进暗色环境，不再拉出硬轮廓框",
+        "放大可见大块有方向的平头刷块面概括光影转折，脸部五官绝无泥泞脏灰过渡"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏厚涂必须拉高焦点硬边占比到 40% 左右，锁牢面部眼睛、嘴唇和手部动作的锐利块面，防止手机小屏缩图显得糊软。",
+        "horizontal_16_9": "横屏大气空镜与史诗中远景可将前景边缘失边柔化到 70%，让宽扁刮刀笔触把云层、山岩与角色浑然融合。"
+      },
+      "when_to_use": [
+        "玄幻神话、历史史诗、暗黑奇幻的开场气氛定场、高潮慢镜头与关键概念海报",
+        "需要摆脱平涂低龄感、拉出高溢价美术电影厚重氛围的精品微叙事短片",
+        "配合首尾帧或低幅缓慢运镜（如 3 秒慢推、发丝微动）保留最高画质质感"
+      ],
+      "when_not_to_use": [
+        "每秒 24 帧极限高速贴身格斗混战或大幅度极速环绕镜头（极易引发笔触蠕动失真）",
+        "追求低算力高频日更的 80 集快产竖屏网文漫剧（画风一致性维护成本远高于赛璐珞平涂）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D4.2 极慢推镜或静态凝视机位",
+          "relation": "synergy",
+          "combined_effect": "低幅度匀速镜头让宽扁厚涂笔触稳稳贴在结构面上，呈现接近手绘油画动画电影的高级质感。"
+        },
+        {
+          "target_dimension_or_card": "D2-09-ink_mineral_woodcut_substrate",
+          "relation": "synergy",
+          "combined_effect": "宽笔触厚涂叠入粗麻与岩彩砂粒基底，天然诞生独特东方壁画史诗风（如 LS-05）。"
+        },
+        {
+          "target_dimension_or_card": "D5.1 高速大跨度无遮挡连续旋转打斗",
+          "relation": "conflict_avoid",
+          "combined_effect": "厚涂高频颜料肌理叠加剧烈肢体旋转极易糊成油彩泥团，动作戏需提高硬边比例或切回简化平涂。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "采用宽扁刷块面厚涂（无细碎点彩），严格分配软硬边缘：[眼睛/关键道具/受光转折]使用刀切锐利笔触硬边（占35%），[背光暗部轮廓与远景]使用柔边失边融进环境（占65%），保留克制冷暖笔触交错与哑光质感。",
+        "avoid_words": [
+          "油画厚涂风（过于泛化）",
+          "精致细腻笔触",
+          "唯美梦幻光影",
+          "知名数字厚涂画师名"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "明确写「broad flat-brush blocky painterly style with deliberate lost-and-found edges: crisp palette-knife hard edges locking eyes, nose bridge, and lit rim, soft blended lost edges melting shadow shoulders into the atmosphere, subtle matte gouache-impasto texture, zero muddy airbrushing」。",
+          "keyframe_control_video": "用 FLF2V 首尾帧夹逼高质感厚涂首尾图，文本严格限制运动幅度并声明「broad painted brushwork stays anchored cleanly to forms without crawling or shimmering」。",
+          "cinematic_physics_video": "用慢动作、衣发微飘、光影缓缓扫过等低频运动驾驭厚涂，避开剧烈镜头抖动。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "沙暴古碑前盲眼石匠的宽刷失边特写",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "hard_to_soft_edge_ratio": "35:65",
+            "brush_plane_scale": "宽大扁刷刮刀块面",
+            "hue_temperature_weave": "25%（赭红暖面嵌冷石青暗笔）",
+            "impasto_relief_strength": "32%"
+          },
+          "director_ir": "16:9 横屏极缓前推近景。黄昏沙暴古碑旁，宽扁笔刷岩彩厚涂。盲眼老石匠半侧身抚摸石碑凹槽，缠满粗布的额头、鼻梁折角、石匠手背与凿刃处用利落锐利的宽扁刷硬切面锁住视线；他背光侧的旧袍肩线与身后翻滚的黄沙石碑边缘完全失边融进冷石青暮霭，哑光岩粉质感沉郁如千年壁画。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9横屏近景，2D原创宽扁刷块面岩彩厚涂动画质感，严格控制35%锐利硬边与65%柔化失边。黄昏风沙掠过的残破古石碑前，盲眼老石匠抬起粗糙手掌轻触碑文凹槽；缠额粗布折角、高挺鼻梁、布满老茧的手背与玄铁石凿边缘以刀切般利落的宽扁平刷硬块面死死锁住焦点，背光肩廓、后背麻袍与远处沙尘完全柔边失边融进冷石青暮色，赭暖受光块面中自然交错冷青灰暗笔触，整体干哑厚重零油腻塑胶反光。",
+            "prompt_en": "16:9 horizontal close-up, original 2D broad flat-brush mineral-pigment painterly animation look with disciplined 35% hard focal edges and 65% lost soft edges. Beside an eroded ancient stele in a dusk sandstorm, a blind elder mason touches carved inscriptions; crisp blocky palette-knife strokes anchor his wrapped brow, nose bridge, weathered knuckles, and iron chisel edge, while his shadowed shoulder contour and robes softly dissolve into slate-blue twilight dust, warm burnt-ochre planes interwoven with cool azurite shadow strokes, dry earthy matte finish."
+          },
+          "why_original": "通过精确写明「哪 35% 留硬边、哪 65% 融进风沙」，彻底避免厚涂 AI 出图发糊发脏，并适配缓推视频稳帧。"
+        },
+        {
+          "title": "雪夜孤灯渡口失边水粉氛围空镜",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "hard_to_soft_edge_ratio": "25:75",
+            "brush_plane_scale": "宽大扁刷块面",
+            "hue_temperature_weave": "30%（冷青雪夜嵌暗金灯影）",
+            "impasto_relief_strength": "20%"
+          },
+          "director_ir": "9:16 竖屏开场 2.5 秒微慢推镜。暴雪冰河渡口，厚重哑光水粉厚涂。画面中上部一盏挂在木桩上的昏黄铁灯与舟子漆黑帽檐切出极锐利硬边成为绝对视觉锚点；四周冰河、黑木舟尾与漫天寒雪的轮廓全部柔化失边，由宽阔的灰蓝与暖琥珀厚涂色块层层包裹，雪粒缓缓斜飘，零线稿却张力惊人。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "竖屏9:16极缓前推建立镜，2D原创宽笔刷水粉厚涂动画，无黑线框，25%焦点硬边与75%柔化失边。大雪纷飞的暗蓝冰河渡口，画面中上部挂在朽木桩上的老旧铜灯与船夫压低的斗笠边缘以锐利干脆的宽刷硬切面锁死视觉重心，暖琥珀灯火在湿润黑木上反射出几道宽阔平刷亮色块；其余船尾、冰岸与远处黑林轮廓全部柔边融进深蓝雪雾，雪片缓慢斜落，厚重笔触色块稳固贴合形体不抖动闪烁。",
+            "prompt_en": "Vertical 9:16 ultra-slow push-in establishing shot, original 2D lineless broad-brush gouache painterly animation with 25% sharp focal edges and 75% soft lost edges. At a snowbound frozen river ferry under deep slate-blue night, a hanging brass lantern and the ferryman's lowered hat brim hold crisp blocky hard edges anchoring the upper-middle frame, warm amber light reflecting in bold flat strokes across wet dark timber; hull edges, icy banks, and distant pines melt softly into swirling snow mist as snowflakes drift slowly with painterly brush strokes staying rock-steady."
+          },
+          "why_original": "把厚涂软硬边分配用于竖屏开场 3 秒悬疑定场，利用极低幅度慢推和宽笔面兼得电影绘本感与零蠕动稳帧。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D2-09-ink_mineral_woodcut_substrate",
+      "dimension": "D2",
+      "sub_axis": "D2.3",
+      "axioms": [
+        "AX2",
+        "AX3",
+        "AX6"
+      ],
+      "name_zh": "水墨岩彩、木刻版画与胶片物理基底",
+      "name_en": "Ink-Mineral, Woodcut & Film Physical Substrates",
+      "aliases_deconstructed": [
+        "水墨动画质感",
+        "岩彩纸纹",
+        "木刻版画风",
+        "复古赛璐珞胶片颗粒",
+        "去AI塑料味"
+      ],
+      "one_line_hook": "向纯数码画面注入真实物理载体的光学指纹（宣纸渗化、矿石砂粒、木刻刀痕、胶片银盐与微溢色），一举消灭廉价电子塑料感。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "观众一眼识别「廉价 AI 味」，核心诱因是画面呈现零微结构的绝对平滑数码表面（缺乏物理光散射微肌理）（AX2）。不同真实媒介具有互斥的光学行为：生宣水墨靠纤维毛细晕染与大片留白呼吸；岩彩靠粗矿石粉粒哑光散射；木刻靠二值刀痕切影；35mm 赛璐珞胶片靠暗部微银盐颗粒、抬高微靛黑位与高亮处轻度暖红光学溢色（Halation）。",
+        "why_it_works": "只要把这层物理媒介基底压在 10%–35% 的恰当强度区间，原本单薄的 2 阶平涂立刻产生真实触觉温度与博物馆/剧场级辨识度。",
+        "failure_mode_if_misunderstood": "第一，把物理基底调到 60% 以上脏噪点糊掉五官；第二，把动态视频里每一帧都让扩散模型随机重算纸纹，导致整屏像静态贴图卡在人物脸上滑动或雪花乱闪（应把固定纸纹强度压低或交由后期统一合成）。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "substrate_medium_type",
+          "name_zh": "物理媒介基底类型",
+          "name_en": "Physical Substrate Medium Type",
+          "value_type": "discrete_levels",
+          "range_or_options": "生宣水墨留白 / 粗麻岩彩矿砂 / 木刻粗卡纸 / 35mm胶片赛璐珞 / 冷压水彩纸",
+          "unit": "medium",
+          "default_baseline": "35mm胶片赛璐珞（泛用度最广）",
+          "low_end_effect": "轻度 35mm 胶片或细宣纸：兼容 90% 现代与古风漫剧，稳帧度高",
+          "high_end_effect": "重度粗麻岩彩或强木刻刀痕：风格辨识度极高，需精控镜头运动幅度和后期叠层"
+        },
+        {
+          "knob_id": "substrate_grain_visibility",
+          "name_zh": "基底肌理可见强度",
+          "name_en": "Substrate Grain Visibility",
+          "value_type": "continuous_range",
+          "range_or_options": "5%（微不可察润色）至 50%（强烈实物触感，动态镜建议 ≤ 25%）",
+          "unit": "%",
+          "default_baseline": "18%",
+          "low_end_effect": "5%-12%：保留纯净清透感，只悄悄打断冰冷矢量平滑感",
+          "high_end_effect": "35%-50%：纸纤维或胶片颗粒直接构成视觉主角，但高速动态易脏"
+        },
+        {
+          "knob_id": "edge_bleed_or_carve_index",
+          "name_zh": "边缘毛细渗化或刀刻破损度",
+          "name_en": "Edge Bleed or Carve Grit Index",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（机械洁净边）至 60%（明显墨晕水痕或木刻锯齿刀口）",
+          "unit": "%",
+          "default_baseline": "20%",
+          "low_end_effect": "0%-10%：现代精工赛璐珞动画边缘",
+          "high_end_effect": "40%-60%：极具东方写意渗墨或手工版画粗粝手工力量"
+        },
+        {
+          "knob_id": "optical_halation_bloom",
+          "name_zh": "高亮光学溢色与黑位微抬度",
+          "name_en": "Optical Halation & Lifted Black Floor",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（纯哑光纸媒无溢色）至 40%（复古胶片高亮微红青光晕+暗部微靛黑位）",
+          "unit": "%",
+          "default_baseline": "纸媒 0%；胶片动画 22%",
+          "low_end_effect": "0%：彻底干哑的宣纸、岩彩与版画纯印刷质感",
+          "high_end_effect": "20%-40%：瞬间唤起黄金时代复古赛璐珞胶片摄影台光学魅力"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "平涂暗部色块不再像电脑油漆桶填充，而是隐约透出细腻纸纤维、矿粉颗粒或 35mm 银盐微粒",
+        "水墨镜头的背景留白直接显出温润米黄宣纸底色，墨色边缘呈自然毛细渗化而非羽化灰雾",
+        "复古胶片动画的窗框亮光或刀锋高光边缘伴随极窄一圈柔和暖橙红光学溢色（Halation）"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏视频经短视频平台压缩后极易把大颗粒噪点压成马赛克色块，视频生成时基底肌理强度严格压在 10%–20%，并在 1080p 导出后期统一轻叠颗粒层。",
+        "horizontal_16_9": "横屏高码率交付（如 B 站 / YouTube 4K 超分）能完整展现 25%–35% 粗麻岩彩砂粒与精致胶片溢色光晕。"
+      },
+      "when_to_use": [
+        "觉得画面「太干净、太数码、像廉价向量或 AI 塑料图」需要立刻注入真实手工触感时",
+        "为原创 IP 建立差异化辨识壁垒（如全网都在做普通光滑二次元，你做宣纸墨痕或复古胶片赛璐珞）",
+        "用物理基底明确区分回忆、梦境、传说讲述与现实正片两条时间线"
+      ],
+      "when_not_to_use": [
+        "往同一张画面里同时堆砌「水墨晕染 + 赛博胶片溢色 + 厚重油画刮刀 + 网点纸」，媒介物理互相打架直接变脏",
+        "在 480p 低清测试阶段就死磕细微纸纤维，低分辨率会把所有微颗粒直接糊掉"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D2-07-cel_shading_quantization",
+          "relation": "synergy",
+          "combined_effect": "2 阶平涂 + 18% 35mm 胶片暗部微粒与轻度光学溢色，直接重现无版权风险的复古电影动画灵魂。"
+        },
+        {
+          "target_dimension_or_card": "D2-10-six_knob_style_synthesizer",
+          "relation": "prerequisite",
+          "combined_effect": "物理媒介基底正是六旋钮拼装器的第 4 号旋钮，决定了画风的触觉温度。"
+        },
+        {
+          "target_dimension_or_card": "D7.4 环境底噪与模拟声场纹理",
+          "relation": "synergy",
+          "combined_effect": "粗纸水墨或复古胶片视觉搭配轻微模拟磁带暖底噪或纸页摩擦拟音，跨模态质感统一感倍增。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "画面承载于[具体物理基底：微温宣纸/粗麻岩彩/35mm赛璐珞胶片/粗卡木刻]，基底肌理克制在[15%-25%]避免糊脸，边缘呈现[自然渗墨/刀刻锯齿/赛璐珞实边]，高光遵循[纯哑光无溢色 或 轻微胶片暖红溢色与暗部微靛黑位]。",
+        "avoid_words": [
+          "电影胶片感（过于模糊）",
+          "古风国画大师风格",
+          "重度做旧噪点",
+          "复古滤镜"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "用具体物理载体词取代泛泛的复古词：「subtle warm mulberry rice-paper fiber substrate with natural capillary ink bleed along wet shadow rims and untouched paper-white negative space」或「authentic cel-on-film look with fine 35mm shadow grain, slightly lifted deep-indigo blacks, and subtle warm red halation along bright specular edges」。",
+          "frame_precision_video": "动态镜头把纸纹强度写轻（「light consistent substrate tooth without frame-to-frame noise boil」），避免模型每帧重新随机撒噪点。",
+          "node_graph_pipeline": "在工业管线里，生图/视频层只出干净边缘与色块，最终 15% 纸纤维或 35mm 胶片颗粒交由后期合成软件（AE/达芬奇/剪映）统一叠加，跨镜一致性 100% 且零闪烁。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "生宣墨断竹林静态刺客的毛细晕染",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "substrate_medium_type": "生宣水墨留白",
+            "substrate_grain_visibility": "25%",
+            "edge_bleed_or_carve_index": "45%湿墨渗化与枯笔飞白",
+            "optical_halation_bloom": "0%（纯干哑纸面）"
+          },
+          "director_ir": "9:16 竖屏极简留白定格镜。整幅画面 65% 保留未经着色的温润米白生宣纸纤维作为空寂负空间；下方浓墨枯笔劈出三竿斜竹，画面中上部一名黑衣女剑客立于竹梢，披风下摆在湿润处向宣纸纤维微微毛细晕开淡墨灰痕，唯独腰间系带抹出一笔干哑朱砂矿红，全片绝对哑光无任何数码反光。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16高留白武侠动画定格，原创生宣水墨与矿红点彩质感。65%画幅留作温润微黄的原生宣纸纤维空白，画面底部以枯笔飞白浓墨斜挥数竿黑竹，中上部一名瘦削黑衣女剑客单足轻立竹梢，衣摆与长发末端呈现水墨渗入纸纤维的自然湿润淡灰晕染边，面部与短刀保持干脆浓墨实笔，腰间束带仅抹一笔干哑朱砂矿红，整体彻底哑光吸光，杜绝一切现代3D光泽与柔光滤镜。",
+            "prompt_en": "Vertical 9:16 minimalist wuxia still, original raw mulberry paper ink-wash animation aesthetic. Over 65% of the frame remains untouched warm-ivory handmade paper fiber negative space; bold dry-brush black bamboo stalks slash across the lower edge while a slender dark-robed swordswoman perches near the upper center, her cloak hem bleeding organically into the paper fibers with soft wet-ink capillary fringes, crisp dense ink anchoring her face and blade, a single dry matte cinnabar-red sash breaking the monochrome, completely matte with zero digital gloss."
+          },
+          "why_original": "真正按生宣的「65% 纸白留白 + 毛细渗化 + 干哑零反光」光学机制建图，彻底摆脱泛滥的亮光仙侠伪水墨。"
+        },
+        {
+          "title": "1980s 感复古胶片雨夜自动贩卖机等待镜",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "substrate_medium_type": "35mm胶片赛璐珞",
+            "substrate_grain_visibility": "20%暗部微粒",
+            "edge_bleed_or_carve_index": "8%手工赛璐珞实边",
+            "optical_halation_bloom": "28%暖红青白轻度溢色+微靛黑位"
+          },
+          "director_ir": "16:9 横屏静谧长镜。深夜湿滑巷口孤零零亮着一台老式饮料贩卖机，2 阶硬边赛璐珞人物与手绘微刷痕背景分离。暗部天空与砖墙黑位微抬呈深靛蓝并浮现均匀 35mm 暗部银盐颗粒，贩卖机惨白灯箱与雨水高光边缘向四周渗出极轻微的暖橙红光学溢色（Halation），零工作室名却自带浓郁胶片摄影台质感。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏静态长镜头，原创2D复古赛璐珞胶片动画质感。深夜雨巷路口，穿深绿雨衣的青年低头站在孤零零发亮的旧饮料贩卖机前。人物采用清晰闭合细黑线与二阶硬边赛璐珞平涂，背景湿墙呈现柔和手绘水粉质感；画面暗部黑位微抬为深靛蓝并带均匀细腻的35mm银盐颗粒，贩卖机灯箱边缘与地面积水反光带出轻微暖红光学溢色光晕。0.0-3.5秒仅细雨斜落、贩卖机灯管微微闪颤一次，人物轻吐白气，画面颗粒与线条稳固克制。",
+            "prompt_en": "16:9 horizontal static atmospheric shot, original 2D retro cel-on-film animation aesthetic. On a quiet rain-slicked alley corner at night, a young man in a dark-green raincoat stands beneath a glowing vintage vending machine. Character rendered in crisp closed outlines and clean 2-tone hard cel shading slightly layered over a hand-painted gouache wet brick background; shadows lift slightly to deep indigo-blue with subtle uniform 35mm silver-halide grain, and the bright lightbox rim casts a delicate warm-red optical halation bloom across wet reflections. 0.0-3.5s steady slanted drizzle, one subtle fluorescent tube flicker, a slow puff of cold breath."
+          },
+          "why_original": "不提任何复古动画公司或导演名字，纯靠「赛璐珞叠层反差 + 深靛微抬黑位 + 35mm 暗部粒 + 轻度 Halation」四个真实摄影台物理量复原复古胶片美学。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D2-10-six_knob_style_synthesizer",
+      "dimension": "D2",
+      "sub_axis": "D2.4",
+      "axioms": [
+        "AX2",
+        "AX3",
+        "AX6"
+      ],
+      "name_zh": "去版权六旋钮画风合成引擎",
+      "name_en": "Copyright-Free Six-Knob Style Synthesizer",
+      "aliases_deconstructed": [
+        "万能画风咒语",
+        "套用工作室名",
+        "画师串",
+        "画风抄配方",
+        "Look-Spec样式表"
+      ],
+      "one_line_hook": "彻底抛弃受版权保护的工作室与画师名拐杖，仅凭六个正交美术旋钮自由拼装出法律零风险、跨集可锁死的原创 IP 画风样式表。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "concept_script",
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "一切二维与准三维漫剧画风都由六个正交光学与视知觉变量唯一确定（AX2 + AX3）：外轮廓闭合与线宽方差、明度量化阶数、阴影边界硬度、物理媒介基底肌理、饱和度天花板与主色相数、高光与光学溢出规则。抛弃高版权风险且跨模型必失效的厂牌名，直接用这六个物理旋钮组装成固定 Look-Spec 样式表，即可在任何生图或视频模型里稳定复现独家美学（AX6）。",
+        "why_it_works": "一是从根源杜绝版权纠纷与审核拦截；二是避开全网撞车的训练集均值坑，凭 2 个突出旋钮打出账号独家视觉招牌；三是六旋钮可直接映射成不同模型听得懂的底层光学原语，换代不报废。",
+        "failure_mode_if_misunderstood": "把六个旋钮全部同时拉到极高复杂度（例如强破边粗墨 + 重粗麻颗粒 + 满屏高饱和撞色 + 强湿面镜面反射），视觉信息立刻互相打架脏成一团；好画风永远只突出 2 个标志旋钮，其余 4 个克制托底。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "k1_outline_closure_variance",
+          "name_zh": "K1 外轮廓闭合度与线宽方差",
+          "name_en": "K1 Outline Closure & Weight Variance",
+          "value_type": "discrete_levels",
+          "range_or_options": "无线块面 / 闭合等宽彩线 / 闭合高方差墨线 / 断续枯笔粗墨线",
+          "unit": "preset",
+          "default_baseline": "闭合 3:1 线宽方差墨线或深靛彩线",
+          "low_end_effect": "无线或等宽细彩线：轻盈现代、清新柔美或极简扁平",
+          "high_end_effect": "断续枯笔粗墨线：强烈江湖力道、版画张力或原始生猛感"
+        },
+        {
+          "knob_id": "k2_shading_quantization",
+          "name_zh": "K2 着色明度量化阶数",
+          "name_en": "K2 Shading Quantization Steps",
+          "value_type": "discrete_levels",
+          "range_or_options": "2阶极端二值 / 2阶平涂 / 3阶含深影平涂 / 4阶宽刷厚涂",
+          "unit": "steps",
+          "default_baseline": "3阶含深影平涂",
+          "low_end_effect": "2阶：极致平面利落、高速打斗与悬疑强对比",
+          "high_end_effect": "4阶宽刷厚涂：厚重电影氛围、史诗雕塑体积感"
+        },
+        {
+          "knob_id": "k3_shadow_edge_hardness",
+          "name_zh": "K3 阴影边界硬度",
+          "name_en": "K3 Shadow Edge Hardness",
+          "value_type": "continuous_range",
+          "range_or_options": "25%（大面积雾化柔影）至 100%（刀切零羽化硬影）",
+          "unit": "%",
+          "default_baseline": "90%（刀切硬影）",
+          "low_end_effect": "25%-45%：水雾氤氲、梦境或油画厚涂失边感",
+          "high_end_effect": "85%-100%：锋利明快的二次元动画边界，小屏极清晰"
+        },
+        {
+          "knob_id": "k4_substrate_texture",
+          "name_zh": "K4 物理媒介基底肌理",
+          "name_en": "K4 Physical Substrate Texture",
+          "value_type": "discrete_levels",
+          "range_or_options": "纯净数码零粒 / 15%宣纸纤维 / 20%35mm胶片暗部粒 / 30%粗麻岩彩砂粒 / 25%木刻卡纸",
+          "unit": "medium",
+          "default_baseline": "15%-20% 轻度宣纸或 35mm 暗部粒",
+          "low_end_effect": "纯净零粒：极度清爽波普与科幻蓝图质感",
+          "high_end_effect": "粗麻岩彩或重卡纸：强烈实物触觉与厚重文化气息"
+        },
+        {
+          "knob_id": "k5_saturation_hue_budget",
+          "name_zh": "K5 饱和度天花板与主色相数",
+          "name_en": "K5 Saturation Cap & Hue Budget",
+          "value_type": "discrete_levels",
+          "range_or_options": "30%双色+1刺点 / 45%低饱和2色+1刺点 / 60%冷暖对撞 / 75%明快三色波普",
+          "unit": "budget",
+          "default_baseline": "45%-55% 克制双主色 + 单一高纯情绪刺点",
+          "low_end_effect": "30%-45%：冷峻高级、心理压抑与电影级克制美学",
+          "high_end_effect": "65%-75%：明朗青春、波普轻喜与高能明快节奏"
+        },
+        {
+          "knob_id": "k6_specular_highlight_rule",
+          "name_zh": "K6 高光渲染与光学溢出规则",
+          "name_en": "K6 Specular Highlight & Halation Rule",
+          "value_type": "discrete_levels",
+          "range_or_options": "纯哑光零高光 / 仅金属留极窄硬白线 / 扁平白色块高光 / 湿面拉丝反射+轻度胶片溢色",
+          "unit": "mode",
+          "default_baseline": "整体哑光 + 眼眸与金属极窄硬白高光",
+          "low_end_effect": "纯哑光：古风纸本、岩彩壁画与暗童话干爽触感",
+          "high_end_effect": "拉丝反射+微溢色：雨夜霓虹潮湿赛博与复古胶片摄影台质感"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "整套提示词与 Style Bible 里找不到任何一个商业动画工作室、画师或知名 IP 名称",
+        "随机抽取同一剧集第 1 集与第 20 集的单帧截图并排，六大旋钮读数（线宽、平涂阶数、纸粒、饱和上限、高光形态）完全一致",
+        "仅拨动其中 2 个旋钮（如 K4 换粗麻矿砂 + K5 压低饱和度），立刻生成一套全新独立画风"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏连载组合六旋钮时，优先锁定高辨识度配比（K1 高闭合、K2 2-3阶、K3 ≥85% 硬影、K4 肌理 ≤20%），确保低码率手机端不糊不脏。",
+        "horizontal_16_9": "横屏可大胆调高 K4 媒介肌理（25%-35%）与 K2 宽刷块面层次，在大屏幕上释放更细腻的电影工艺感。"
+      },
+      "when_to_use": [
+        "启动任何一部新原创 AI 漫剧 IP，需要打造既独一无二又零侵权风险的视觉招牌时",
+        "把客户模糊的参考需求（「要像某大厂但不能侵权抄袭」）拆解成六组可微调物理参数时",
+        "同一制作团队同时运营 3 个不同题材漫剧账号，需要快速拉开彼此肉眼可辨的画风区隔时"
+      ],
+      "when_not_to_use": [
+        "在单个镜头里把 6 个旋钮全部拉到极端复杂档造成感官过载与视频频闪",
+        "只填 1 个旋钮（例如只写「赛璐珞」而放空线宽、基底、饱和上限与高光），留给模型太多自由发挥空间导致跨镜随机漂移"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D2-12-style_token_drift_lock",
+          "relation": "synergy",
+          "combined_effect": "六旋钮拼出 Look-Spec 后立刻用 Token 冻结协议固化成全季常量前缀，确保 30 集零漂移。"
+        },
+        {
+          "target_dimension_or_card": "D2-11-medium_break_emotional_spike",
+          "relation": "contrast_tension",
+          "combined_effect": "常态锁死稳健六旋钮基线，高潮单镜刻意突变其中 2-3 个旋钮，制造震慑级媒介越界爆发。"
+        },
+        {
+          "target_dimension_or_card": "D3.3 全集色彩弧线与色温对抗",
+          "relation": "synergy",
+          "combined_effect": "K5 定死全剧饱和度天花板与主色相预算，D3.3 在该安全壳内按集推进情绪色温弧线，和谐不打架。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "Look-Spec 样式表：[K1线闭与线宽] + [K2量化阶数] + [K3阴影硬度] + [K4物理基底与强度] + [K5饱和上限与主色+单一刺点] + [K6高光规则]，严禁任何版权厂牌词，并附防滑向3D塑料负向锚。",
+        "avoid_words": [
+          "某知名动画工作室风格",
+          "某知名漫画大师画风",
+          "国漫巅峰画质",
+          "顶级二次元风格"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "将完整 6 旋钮前缀置于风格段，首帧生图阶段 100% 吃满六项约束并生成 3 张风格锚图（Style Anchor Plates）归档。",
+          "frame_precision_video": "首帧已定型时，视频提示词压缩为「K1 + K2 + K4」三个核心稳定旋钮词，腾出注意力给逐秒动作时间轴。",
+          "keyframe_control_video": "多参考工作流直接挂入 1-2 张本 Look-Spec 风格锚图，文本仅保留防退化底线（如「维持2D硬边平涂与哑光纸感，禁止滑向光滑3D渲染」）。",
+          "node_graph_pipeline": "用本 Look-Spec 生成的 15-20 张跨场景样图训练私有原创 Style LoRA（权重 0.65-0.8），实现整季全自动风格锁死。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "原创配方 LS-01 墨石机关平涂风实战：铜锁密室机关",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "k1_outline_closure_variance": "82%断续干墨线(4:1方差)",
+            "k2_shading_quantization": "3阶哑光矿石平涂",
+            "k3_shadow_edge_hardness": "90%刀切硬影",
+            "k4_substrate_texture": "15%细腻宣纸纤维",
+            "k5_saturation_hue_budget": "45%青石墨灰+旧赭+单一朱砂红刺点",
+            "k6_specular_highlight_rule": "整体哑光仅铜刃留极窄冷白硬高光"
+          },
+          "director_ir": "9:16 竖屏机关特写接人物侧影。幽暗石室中，机关师蹲在巨大的八角青铜锁盘前拨动最后一枚榫栓；整幅画面严格执行 LS-01 六旋钮配方，墨青与旧赭构成沉静低饱和基底，唯一刺眼的朱砂红印封在锁芯正中，青铜齿边缘仅划出 1 像素级冷白硬高光，零版权词却极具东方硬核机关美学签名。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16中近景，原创LS-01墨石机关平涂风：断续微枯墨线带4:1强粗细压感，三阶低饱和哑光矿物平涂，90%刀切深青灰硬阴影，15%细腻宣纸纤维底纹，饱和度严控在45%以内的青石墨灰与旧赭双色基调、仅在核心封条给单一高纯朱砂红刺点，整体哑光仅金属齿刃留极窄冷白硬高光。幽暗石室里，白发机关师半蹲于巨型八角青铜齿轮锁盘前，修长手指缓缓旋动青铜榫栓，锁芯正中一道鲜艳朱砂封条正被齿轮缓缓撕裂。",
+            "prompt_en": "Vertical 9:16 medium close-up, original Look-Spec LS-01 ink-stone flat animation style: slightly broken dry-ink outlines with expressive 4:1 weight variance, 3-tone matte muted mineral cel shading, 90% razor-sharp slate-blue cast shadows, 15% subtle mulberry paper fiber grain, restrained 45% saturation ink-slate and weathered ochre palette broken solely by a single vivid vermilion seal accent, matte finish with razor-thin cool white specular lines strictly on bronze gear teeth. Inside a dim stone vault, a silver-haired artificer crouches before a giant octagonal bronze lock dial, slender fingers turning a brass pin as the central vermilion wax seal begins to split."
+          },
+          "why_original": "完整演示六旋钮独立拼装出的新中式硬核机关原创画风，不含任何厂牌或大师借壳，可直接沉淀为整部连载剧的商业招牌。"
+        },
+        {
+          "title": "原创配方 LS-07 工业蓝图机甲硬边赛璐珞风实战：轨道舱门出击",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "k1_outline_closure_variance": "98%闭合精密黑线+0.35x内部拼缝线",
+            "k2_shading_quantization": "3阶精准几何切面平涂",
+            "k3_shadow_edge_hardness": "98%机械锐利硬影",
+            "k4_substrate_texture": "10%半哑光喷漆与轻微掉漆磨损",
+            "k5_saturation_hue_budget": "45%工业冷灰+深军蓝+警示黄刺点",
+            "k6_specular_highlight_rule": "仅装甲折角棱线与目镜留极窄锐利高光"
+          },
+          "director_ir": "16:9 横屏低角度舱门仰拍。近地轨道弹射甲板，严格执行 LS-07 六旋钮配方。半哑光冷灰与深军蓝涂装的工业重型作业机甲单膝伏在滑轨上，闭合精密工程细线勾勒出硬朗八角装甲切面，3 阶刀切阴影清晰区分机甲几何折角，左肩警示黄条纹编号成为唯一高纯视觉锚，棱角边磨损处透出极细冷白金属棱光。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9横屏低角度仰拍，原创LS-07工业蓝图机甲赛璐珞风：98%高精度全闭合细黑外轮廓配极细装甲拼缝线，精准三阶几何切面平涂，98%机械刀切硬阴影，半哑光冷灰与深军蓝工业喷漆带轻微棱角掉漆磨损，整体饱和度克制在45%以内仅在左肩涂装高纯警示黄编号条纹，仅装甲折角棱线与狭长光学目镜保留极窄锐利白高光。近地轨道弹射舱门大开，重型作业机甲单膝伏于液压滑轨蓄势待发，舱外冷白地球弧光从背后切出锐利轮廓。",
+            "prompt_en": "16:9 horizontal low-angle shot, original Look-Spec LS-07 industrial blueprint mecha cel animation look: 98% precision closed fine black outlines paired with ultra-thin panel seam lines, crisp 3-tone geometric plane-break cel shading, 98% razor-hard mechanical shadows, semi-matte painted cool-grey and deep-navy armor with subtle chipped-edge wear, restrained 45% saturation broken solely by high-chroma hazard-yellow shoulder stencil stripes, razor-thin white specular glints restricted to beveled armor ridges and narrow optical visor. A heavy orbital utility mech kneels on a launch rail before an open airlock framed by stark Earth-limb backlight."
+          },
+          "why_original": "只拨动 6 个旋钮就把同一套合成架构从东方机关彻底无缝切换到硬核工业机甲，证明零版权旋钮体系的跨题材统治力。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D2-11-medium_break_emotional_spike",
+      "dimension": "D2",
+      "sub_axis": "D2.4",
+      "axioms": [
+        "AX3",
+        "AX5",
+        "AX2"
+      ],
+      "name_zh": "媒介越界与单镜画风爆破",
+      "name_en": "Medium-Break Emotional Spike",
+      "aliases_deconstructed": [
+        "情绪突变画风",
+        "黑白粗线暴走",
+        "剧画风特写",
+        "画风切换爆发",
+        "背景抽色"
+      ],
+      "one_line_hook": "在常态画风建立稳定心理预期后，于杀意决堤或真相揭晓的 1-3 秒单镜内突变 2-3 个画风旋钮，不用复杂运镜也能打出窒息级震慑。",
+      "difficulty": "advanced",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "视知觉与注意力系统对恒定基线会迅速适应，而对「世界物理媒介规则本身被打破」的突变更敏感（AX3 + AX5，对应全库 RULE-SYN-05）。当整集 95% 画面都维持低饱和顺滑平涂，情绪崩盘瞬间突然抽空背景环境、将线宽拉扯到 5:1 粗粝枯墨并切入极端二值高反差与单一高纯单色背景，大脑会瞬间判定「角色内心已压倒客观物理世界」。",
+        "why_it_works": "极低成本制造极高记忆爆点：甚至不需要大范围镜头运动或昂贵粒子特效，单靠 1.5 秒静止或微震特写切换美术媒介，就能把情绪势能瞬间顶破天花板。",
+        "failure_mode_if_misunderstood": "第一，每 10 秒就乱切一次画风，观众会误判成 AI 抽卡画风漂移事故而非导演调度；第二，媒介突变时连角色发型切口、面部标记一起画变样，导致观众认不出还是同一个人。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "mutated_knob_count",
+          "name_zh": "突变画风旋钮数量",
+          "name_en": "Mutated Style Knob Count",
+          "value_type": "discrete_levels",
+          "range_or_options": "1 个（微寒意抽色） / 2-3 个（强情绪越界，最佳区间） / 全部 6 个（极易认不出角色）",
+          "unit": "knobs",
+          "default_baseline": "3 个（突变线宽枯墨 + 突变二值硬影 + 抽空背景换单色）",
+          "low_end_effect": "1 个：仅局部抽色压暗，适合轻悬疑警觉",
+          "high_end_effect": "2-3 个：强视觉休克且牢牢保住人物拓扑识别，情绪杀伤力最大"
+        },
+        {
+          "knob_id": "bg_decolor_purge",
+          "name_zh": "背景写实信息抽空率",
+          "name_en": "Background Reality Purge Rate",
+          "value_type": "continuous_range",
+          "range_or_options": "30%（压暗去饱和）至 100%（物理场景彻底消失，替换为纯血红/纯黑/冷白粗刷抽象背景）",
+          "unit": "%",
+          "default_baseline": "90%（近乎彻底抽空，聚焦角色面部心理崩塌）",
+          "low_end_effect": "30%-50%：仍留在物理房间内，偏压抑写实心理剧",
+          "high_end_effect": "85%-100%：彻底剥离客观时空，强迫观众直视角色极致情绪"
+        },
+        {
+          "knob_id": "line_chaos_roughness",
+          "name_zh": "线条失控毛糙度",
+          "name_en": "Linework Chaos & Roughness",
+          "value_type": "continuous_range",
+          "range_or_options": "20%（收紧硬朗黑线）至 95%（剧烈颤抖焦炭飞白粗墨线）",
+          "unit": "%",
+          "default_baseline": "78%",
+          "low_end_effect": "20%-40%：极度冰冷、理性断电的机械杀意",
+          "high_end_effect": "75%-95%：濒临发疯、暴怒嘶吼或精神碎裂的生理失控感"
+        },
+        {
+          "knob_id": "spike_duration_ms",
+          "name_zh": "媒介越界持续时长与回切节奏",
+          "name_en": "Medium-Break Duration Window",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "400ms（极短惊悸闪切）至 2800ms（高潮压迫定格）",
+          "unit": "ms",
+          "default_baseline": "1400ms（约 1.4 秒后利落回切常态基线）",
+          "low_end_effect": "400-800ms：潜意识一闪而过的杀机或不安预兆",
+          "high_end_effect": "1800-2800ms：整集最高潮翻转定格，超时则削弱稀缺震慑感"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "角色发型切口、耳饰、领口和五官骨相 100% 保持原样，但线条突然转为极粗焦炭干笔且阴影塌缩为纯黑二值块面",
+        "身后原本的教室、客厅或街景在 1 帧硬切间彻底消失，变为纯深红、纯黑或惨白粗笔刷底幕",
+        "1-2 秒后立刻无缝切回常态温和 Look-Spec，形成强烈的「刚才那一秒真的发生了吗」的心理余震"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏极度适合用单人近景大头特写执行媒介越界：人物占据竖屏中央 70%，纯色爆裂背景和粗黑阴影瞬间充满整块手机屏，是 3 秒开局钩子和 15 秒翻面的绝佳手段。",
+        "horizontal_16_9": "横屏可采用「左右极不对称偏置构图」，角色偏置左三分之一切入粗墨二值，右侧三分之二全空留作巨幅血红或纯黑负空间，孤立窒息感成倍放大。"
+      },
+      "when_to_use": [
+        "日常温和画风下，角色表面微笑却在一瞬间显露灭顶杀意或发现致命背叛时",
+        "每集 1-2 处最高势能情绪翻面点（配合 D1.3），需要不涨成本拉满传播记忆点时",
+        "用 0.5 秒极短粗墨闪切充当心理恐慌或记忆创伤闪回触发器"
+      ],
+      "when_not_to_use": [
+        "全集本来就已经是极端粗墨二值版画风格（基线本身已拉满，缺乏对比落差）",
+        "单集 90 秒内滥用 5 次以上，导致观众感官麻木并怀疑制作团队控不住画风一致性"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D7.3 撞击/翻面前 80ms 预真空静音",
+          "relation": "synergy",
+          "combined_effect": "硬切进媒介越界粗墨特写的同时彻底抽空所有背景音乐和环境声，只留一声极细耳鸣或心跳低频，寒毛直竖效果拉满。"
+        },
+        {
+          "target_dimension_or_card": "D6.2 瞳孔微缩与嘴角僵停微编码",
+          "relation": "synergy",
+          "combined_effect": "极端二值黑白阴影盖住上半张脸，唯独微缩泛白的瞳孔在暗影中亮出，表演穿透力瞬间翻倍。"
+        },
+        {
+          "target_dimension_or_card": "D2-14-anti_drift_character_topology",
+          "relation": "prerequisite",
+          "combined_effect": "越界单镜必须死锁主角核心拓扑识别锚点（发型缺口、眼镜、耳饰），绝不能因换媒介导致换脸变人。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "硬切媒介越界单镜（严守与参考图完全相同的角色骨相与[2个拓扑锚点]）：突然打破常态柔和平涂，将线条切为[极粗焦炭颤抖干墨线]，人物面部转为[纯黑二值极端硬影+亮白瞳孔]，彻底抽空原背景替换为[纯深红/纯黑粗刷抽象底幕]，持续[1.4秒]极微高频震动。",
+        "avoid_words": [
+          "黑化特效",
+          "恐怖氛围拉满",
+          "风格突然大变",
+          "漫画风暴走"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "用 Flux Kontext / Nano Banana 3 直接以常态角色近景首帧为底图做定向重绘：锁死构图和脸部结构，只下指令替换媒介为「raw jagged charcoal black ink, stark binary pure-black and white shadows, background purged to solid crimson brush wash」。",
+          "frame_precision_video": "强烈建议「拆成独立 1.5 秒硬切单镜」单独生成并剪辑拼接，绝不要强求视频模型在 1 条连续 5 秒镜里自行渐变切换画风（极易出现半成品融脸过渡帧）。",
+          "audio_synthesis": "硬切进越界单镜的精确第 0 帧立刻硬切掉所有温暖 BGM，换入 60ms 真空静默 + 极低频 45Hz 嗡鸣。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "明亮教室里发现同桌偷换试卷的 1.2 秒血红粗墨翻面",
+          "genre": "campus_slice",
+          "knob_settings": {
+            "mutated_knob_count": "3个(粗墨线+二值硬影+抽空单色背景)",
+            "bg_decolor_purge": "100%替换为纯猩红粗刷底幕",
+            "line_chaos_roughness": "82%剧烈焦炭干笔颤线",
+            "spike_duration_ms": "1200ms硬切回常规画面"
+          },
+          "director_ir": "9:16 竖屏硬切特写。前 1 秒仍是 LS-04 清透白昼色线校园教室；主角低头看清被调包的答题卡瞬间，0 帧硬切进入媒介越界镜：女孩斜切齐刘海、圆框左镜腿缺口与校服领结位置 100% 不变，但所有柔顺彩线骤变为极粗颤抖焦炭黑墨，上半张脸压入刀切纯黑阴影只剩微缩惨白瞳孔，教室窗景彻底蒸发光转为满屏粗刷暗猩红底色，持续 1.2 秒极微震颤后硬切回晴朗教室。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16心理爆发大特写，严格锁死参考角色相同的斜切齐刘海、圆框眼镜与深蓝水手领结位置，但刻意打破日常清透画风执行媒介越界：线条骤变为极具攻击性的粗重焦炭干笔颤抖黑墨，面部转为极端黑白二值硬阴影（额头与鼻梁上方压入大块纯黑，仅留眼镜片下骤缩的纯白锐利瞳孔与紧抿唇线），原教室场景100%抽空替换为粗犷干刷暗猩红纯色抽象底幕，无任何写实透视与渐变灰阶。",
+            "prompt_en": "Vertical 9:16 extreme psychological break close-up, preserving the exact asymmetric fringe, round glasses frame, and navy ribbon topology of the reference character while violently breaking the bright slice-of-life medium: linework mutates into raw trembling heavy charcoal dry-ink, facial shading collapses into stark binary pure-black and chalk-white blocks casting heavy shadow across the upper brow with tiny glaring white constricted pupils beneath the glasses, classroom background 100% purged into raw dry-brushed dark crimson flat backdrop, zero soft gradients."
+          },
+          "why_original": "把媒介越界从常见玄幻打斗移入最温和的校园考场悬疑里，利用前后基线最大落差造出极强反差爆点。"
+        },
+        {
+          "title": "温柔茶馆老板擦杯瞬间闪现 0.6 秒版画杀机",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "mutated_knob_count": "2个(硬切二值版画+冷白底幕抽空)",
+            "bg_decolor_purge": "95%抽空为冷白粗纸底",
+            "line_chaos_roughness": "45%冰冷硬利刻刀线",
+            "spike_duration_ms": "600ms极短闪切"
+          },
+          "director_ir": "16:9 横屏极短 0.6 秒闪切镜头。常态下是暖黄复古胶片茶馆；客人念出一个禁忌人名瞬间，画面插播 0.6 秒冰冷木刻版画特写：老板擦拭瓷杯的右手与低垂微笑侧脸瞬间褪去全部暖色与茶馆背景，仅剩冷白粗纸底色上刀刻般冰冷锐利的纯黑阴刻线条与杯沿一道冷青反光，0.6 秒后立刻切回暖黄笑脸，观众脊背发凉。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏0.6秒极短媒介越界闪切镜头，保持茶馆老板圆眼镜与围裙肩带完全一致，瞬间剥离暖黄茶馆环境转为冰冷木刻版画风格：背景95%抽空为惨白粗纹卡纸，老板低垂微笑的半张脸与紧握瓷杯布巾的右手化为刀刻般冷硬锐利的纯黑二值块面与极少量粗短阴刻白线，瓷杯裂纹处划过一道冰冷青白高光。0.0-0.6秒机位锁死，仅捏住布巾的指节收紧发白一毫米，随后利落切出。",
+            "prompt_en": "16:9 horizontal 0.6-second stark medium-break flash cut, preserving the teahouse owner's round spectacles and apron strap topology while violently stripping away warm ambience into stark cold woodcut print style: 95% background purged to raw cold-white cardstock, his bowed smiling half-face and hand gripping a porcelain cup rendered in razor-cold binary pure black ink and sparse sharp white carved gouges, one icy cyan glint on the cup rim. 0.0-0.6s locked static camera as knuckles tighten one millimeter before snapping back."
+          },
+          "why_original": "区别于狂躁暴走式粗墨，展示「极低毛糙度 + 极短 600ms 冰冷木刻闪切」如何表达高智商反派的冷静杀意。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D2-12-style_token_drift_lock",
+      "dimension": "D2",
+      "sub_axis": "D2.4",
+      "axioms": [
+        "AX6",
+        "AX2"
+      ],
+      "name_zh": "风格 Token 冻结与跨模型画风保真",
+      "name_en": "Look-Token Freeze & Cross-Model Style Fidelity",
+      "aliases_deconstructed": [
+        "画风锁死",
+        "Style Token",
+        "防滑向3D网红脸",
+        "画风删层排障",
+        "风格与场景分离"
+      ],
+      "one_line_hook": "把六旋钮画风抽离为全局不可篡改的 Look-Token 常量并与场景正文物理隔离，彻底终结长剧连载写到第 10 集画风越飘越像廉价 3D 的顽疾。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "跨 60 个分镜靠人工反复手打画风词，必然引入语义偏移和词汇冲突；加之主流商业视频模型底层训练集包含海量写实 3D 与通用高光二次元，一旦提示词对媒介锚点表述松动，潜空间就会向高密度均值坍缩成油腻塑料 3D 或网红脸（AX6）。将 Look-Spec 抽成不可改动的只读 Token 常量、把画风 80% 负担前置到低成本首帧生图、视频段仅传「风格锚图 + 精简防退化负向锚」，就能跨越不同模型家族维持高度统一的视觉语言。",
+        "why_it_works": "全剧修改一个视觉决定（例如把纸纹从 25% 降到 15%）只需改一处 Token 定义并批量重编，同时把「场景动作」与「画风渲染」完全解耦，彻底消除写动作时顺手把画风写歪的问题。",
+        "failure_mode_if_misunderstood": "在已经挂入极强风格化首帧与风格参考图的多参考视频流里，又在文本末尾粘入 200 字冗长画风词与自相矛盾的光影形容，导致图像与文本条件互斥，画面边缘反而出现鬼影和抖动。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "style_to_scene_token_ratio",
+          "name_zh": "风格词与场景动作词权重占比",
+          "name_en": "Style-to-Scene Token Budget Ratio",
+          "value_type": "ratio",
+          "range_or_options": "首帧生图 40:60 ↔ 多参考视频 15:85（图扛画风、文扛动作）",
+          "unit": "ratio",
+          "default_baseline": "T2I 阶段 35:65；I2V/多参考阶段 15:85",
+          "low_end_effect": "T2I 阶段风格词少于 15%：模型立刻滑回默认平庸通用画风",
+          "high_end_effect": "视频阶段风格词超过 50%：挤占动作注意力预算，人物变僵硬木偶"
+        },
+        {
+          "knob_id": "anti_3d_drift_suppression",
+          "name_zh": "去通用塑料 3D 负向压制强度",
+          "name_en": "Anti-Plastic-3D Negative Suppression",
+          "value_type": "discrete_levels",
+          "range_or_options": "轻度（原生动漫模型如 Niji/AniSora） / 强力（偏写实通用模型如 Veo/Flux/Kling）",
+          "unit": "level",
+          "default_baseline": "强力压制（正向写死 2D 扁平哑光 + 负向排除 3D 光滑反光）",
+          "low_end_effect": "轻度：在通用写实大模型上极易长出写实毛孔与油亮高光",
+          "high_end_effect": "强力：把偏写实引擎牢牢摁在纯正二维赛璐珞或版画轨道内"
+        },
+        {
+          "knob_id": "style_anchor_plate_count",
+          "name_zh": "全局风格锚图数量",
+          "name_en": "Global Style Anchor Reference Plates",
+          "value_type": "discrete_levels",
+          "range_or_options": "0 张（纯文赌运气） / 1 张（单场景锚） / 2-3 张（昼/夜/特写三母版风格锚）",
+          "unit": "plates",
+          "default_baseline": "3 张（覆盖室外亮景、室内暗景、近景人物五官）",
+          "low_end_effect": "0 张：长剧跨集极易因不同场景光照触发画风漂移",
+          "high_end_effect": "3 张：无论切到白天、黑夜还是大特写，都有同源色阶与线宽母版兜底"
+        },
+        {
+          "knob_id": "layer_debug_step",
+          "name_zh": "画风退化删层排障切入位",
+          "name_en": "Style Drift Layer Debug Entry",
+          "value_type": "discrete_levels",
+          "range_or_options": "第1层查量化与高光(去3D油光) → 第2层查线闭线宽 → 第3层查基底肌理 → 第4层查饱和上限",
+          "unit": "step",
+          "default_baseline": "按 1→2→3→4 顺序每次只改 1 层",
+          "low_end_effect": "同时胡乱改动全部 6 项：根本不知道哪一词修好了画风",
+          "high_end_effect": "单变量逐层定位：3 次以内必找出退化根因并永久回写进全局 Token"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "分镜表里看不到零散手写的风格形容词，全部由统一的 `{LOOK_TOKEN_ID}` 常量编译注入",
+        "用偏写实视频模型（如 Veo 3.1 / Kling 4.5）生成的动态成片，从第 0 秒到第 10 秒结尾始终保持哑光硬边 2D 平涂，不出现后半段逐渐变油变 3D 的「画风回弹」",
+        "昼景、夜景与特写三张母版风格锚图并排陈列，线宽规范、阴影锐度与基底颗粒完全一致"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏首帧画幅窄，风格锚图务必也做成 9:16 或与目标画面一致的构图比例输入多参考系统，防止横图风格锚强行把竖屏构图拉扁或误改景别。",
+        "horizontal_16_9": "横屏宽画幅可采用 16:9 风格锚图锁住前景人物与背景分层肌理的准确反差比，确保横摇时背景画风不与前景脱节。"
+      },
+      "when_to_use": [
+        "超过 10 个镜头的连续短片或 30 集连载漫剧，动工前必须建立全局风格锁定纪律时",
+        "发现跨模型协作（如 Niji 7 出首帧 + Kling/Veo/Seedance 出视频）后半段出现画风退化滑回 3D 时",
+        "多人协作或由 AI Agent 批量生成 80 个镜头提示词，必须杜绝风格词越写越散时"
+      ],
+      "when_not_to_use": [
+        "只需要一次性出 1 张测试概念图的头脑风暴阶段（可先灵活拨动 D2-10 六旋钮，定版后再冻结 Token）",
+        "强迫不同叙事定位的完全独立两部新剧共用同一张旧 Style LoRA 导致品牌串味"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D2-10-six_knob_style_synthesizer",
+          "relation": "prerequisite",
+          "combined_effect": "必须先用六旋钮拼装出无版权 Look-Spec，再交由本卡冻结为全局 Token 与三母版风格锚图。"
+        },
+        {
+          "target_dimension_or_card": "D8.1 跨镜一致性四层锁定体系",
+          "relation": "synergy",
+          "combined_effect": "本卡交付的 3 张母版风格锚图与 Token 前缀直接喂入 D8.1 的风格锁层（Style-only IPAdapter / Multi-Ref / Style LoRA）。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "工程分离格式：`[SCENE_ACTION_IR]` + `[LOOK_TOKEN_REF: id]`。编译至 T2I 时展开完整六旋钮中英前缀与防 3D 负向锚；编译至多参考视频时挂载 `@Style_Anchor` 图，文本仅保留最前 5 词媒介锁与 1 句防退化约束。",
+        "avoid_words": [
+          "保持相同画风（无锚图时纯文本空喊无效）",
+          "更精致一点",
+          "更有质感",
+          "大师级统一风格"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "把冻结后的 `LOOK_PREFIX` 完整无改动贴在每张首帧固定位置（推荐末尾或开头统一位置），绝不在单镜场景正文里夹带冲突风格词（如在哑光版画剧里混写「glossy cinematic bokeh」）。",
+          "cinematic_physics_video": "偏写实视频模型必须在提示词最前 5 个词硬钉媒介底线（如「2D flat hard-edge cel animation, matte finish」），并在结尾加 1 句防退化指令防止后半段滑回 3D。",
+          "keyframe_control_video": "Seedance 2.5 / Vidu Q3 / Muse Video 2 等多参考引擎，额外占用 1 个参考图槽位常驻 `@Style_Anchor_Plate`，正文仅用 15% 词量重申「严格遵循 @Style_Anchor 线条粗细与二阶平涂，绝不转向写实立体光影」。",
+          "node_graph_pipeline": "ComfyUI 中用 IPAdapter Style-only（权重 0.55–0.70）或自训原创 18 图 Style LoRA 独立绑定画风分支，与人物 PuLID/LoRA 物理分通道运行。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "同一 Look-Token 从 T2I 首帧到偏写实视频模型的保真编译",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "style_to_scene_token_ratio": "首帧35:65 / 视频15:85",
+            "anti_3d_drift_suppression": "强力压制（前5词钉死2D平涂哑光）",
+            "style_anchor_plate_count": "3张(昼/夜/特写)",
+            "layer_debug_step": "第1层查量化与高光去3D油光"
+          },
+          "director_ir": "9:16 竖屏跨引擎编译示范。场景动作：暴雨屋檐下，白发女刀客单手扶笠抬头望向远处火光。全局锁定 `LOOK_TOKEN: LS-01`（墨石机关平涂风）。在首帧生图阶段喂入完整六旋钮；转入偏写实物理视频模型驱动 4 秒动态时，挂入首帧图与夜戏风格锚图，文本把画风压精为开篇 5 词媒介钉与末尾防 3D 漂移指令，确保全程雨夜不滑向油亮 CG。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "2D手绘哑光三阶平涂动画，严格沿用输入首帧的断续干墨线与LS-01墨石机关画风。9:16竖屏低机位缓推，暴雨黑瓦屋檐下，白发女刀客左手轻按缺口斗笠边缘缓缓抬头望向画外火光，细碎湿发与旧麻衣袖随冷风滞后摆动，斜飞雨丝从前景掠过。全程锁死干爽哑光硬边平涂与低饱和青灰岩彩基调，严禁后段滑向油腻3D立体光滑渲染或写实皮肤毛孔反光。",
+            "prompt_en": "2D flat matte 3-tone cel animation, strictly locked to the input keyframe's broken dry-ink outlines and LS-01 ink-stone aesthetic. Vertical 9:16 slow low-angle push-in beneath rain-lashed black tiles: the silver-haired swordswoman steadies her notched bamboo hat with her left hand and slowly lifts her gaze toward offscreen firelight, damp hair strands and hemp sleeves trailing naturally in the cold gust as diagonal rain streaks past. Strictly preserve dry matte hard-edged cel shading and muted slate mineral tones throughout, preventing any drift toward glossy 3D CGI lighting or photorealistic skin sheen."
+          },
+          "why_original": "示范如何用「前 5 词媒介钉 + 精简防滑移约束」把同一份原创 Token 无损编译给容易跑偏成写实 3D 的视频引擎。"
+        },
+        {
+          "title": "多参考连载工作台调用 @Style_Anchor 防画风分裂",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "style_to_scene_token_ratio": "多参考视频15:85",
+            "anti_3d_drift_suppression": "强力压制",
+            "style_anchor_plate_count": "3张(@Style_LS02_Night常驻)",
+            "layer_debug_step": "第3层锁暗部35mm颗粒不沸腾"
+          },
+          "director_ir": "16:9 横屏多参考资产绑定镜头。场景动作：修车铺霓虹雨夜里，机械师合上铁卷门转身离开。同时传入角色母版 `@Char_Mech`、场景母版 `@Scene_Garage` 与风格母版 `@Style_LS02_Night`（潮汐霓虹胶片动画风）；正文彻底不写外貌长段与冗长色板，85% 篇幅专写拉门受力与转身节奏，仅用 15% 声明严格锚定 `@Style_LS02_Night` 的深靛彩线与 2 阶平涂。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "资产绑定：主体 @Char_Mech、场景 @Scene_Garage、全局画风硬锁定 @Style_LS02_Night（保持其极细闭合深靛彩线、二阶赛璐珞人物与轻微35mm暗部胶片质感，绝不滑向写实3D）。16:9横屏中景固定机位。0.0-1.8秒，@Char_Mech 双手下拉沉重波纹铁卷门，门底砸中湿滑水洼溅起细小水花，臂膀随惯性轻顿；1.8-4.0秒，其松手单肩扛起橙色工具箱转身步入冷青雨雾深处，背影剪影与地面拉丝暗橙反光保持清晰稳定。",
+            "prompt_en": "Asset bindings: subject @Char_Mech, environment @Scene_Garage, global style locked strictly to @Style_LS02_Night (preserving its crisp closed thin dark-indigo colored outlines, 2-tone cel character shading, and subtle 35mm shadow grain with zero drift into 3D CGI). 16:9 horizontal locked medium shot. 0.0-1.8s: @Char_Mech pulls down the heavy corrugated shutter with both hands, bottom edge splashing wet pavement as shoulders settle with weight. 1.8-4.0s: releases handle, slings the orange toolbox over one shoulder, and walks into the cool-cyan rain mist over streaked amber puddle reflections."
+          },
+          "why_original": "完整落地「Look-Token + 多参考常驻风格锚 + 15:85 词量分工」的工业连载标准写法。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D2-13-cultural_era_motif_abstraction",
+      "dimension": "D2",
+      "sub_axis": "D2.5",
+      "axioms": [
+        "AX3",
+        "AX2"
+      ],
+      "name_zh": "文化母题与时代特征的几何抽离",
+      "name_en": "Cultural & Era Motif Geometric Abstraction",
+      "aliases_deconstructed": [
+        "世界观美术设定",
+        "东方赛博混搭",
+        "时代感设计",
+        "场景文化符号"
+      ],
+      "one_line_hook": "拒绝贴牌式「朝代名+科幻词」大杂烩，把世界观提炼为 1 套主几何母题 + 2 种材质老化态 + 1 套连接工艺，贯穿建筑、服饰与道具三尺度。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "concept_script",
+        "visual_dev",
+        "keyframe_t2i"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "完形心理学的相似律与延续律（AX3）让大脑把反复出现的同一几何角度、连接工艺和材质磨损状态自动归类为「统一真实的世界观」。相反，给 AI 输入笼统的文化拼贴大词（如「唐风赛博蒸汽朋克」），模型只能从训练集随机抓来飞檐、齿轮与霓虹硬粘在一起，材质老化规律与结构工艺互相违背，瞬间暴露廉价塑料主题乐园感（AX2）。",
+        "why_it_works": "观众不需要读三百字背景旁白：看到城门是 45 度倒角黑铸铁配白盐霜、主角衣扣也是倒角铸铁配粗麻捆扎、手中令牌同样如此，2 秒内就会彻底相信这个原创架空文明真实运转过一百年。",
+        "failure_mode_if_misunderstood": "只在宏大背景建筑里画了特色符号，角色衣服却穿着默认现代卫衣或泛滥仙侠纱裙，宏观与微观彻底割裂；或者在古代世界观里不列时代禁忌清单，让 AI 偷偷塞入拉链、LED 灯带与塑料插扣穿帮。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "motif_geometric_complexity",
+          "name_zh": "母题几何复杂度",
+          "name_en": "Motif Geometric Complexity",
+          "value_type": "discrete_levels",
+          "range_or_options": "极简单几何（如45°倒角/钝角梯形，视频极稳） / 复合双几何 / 繁复雕花卷草（高穿模风险）",
+          "unit": "tier",
+          "default_baseline": "极简单几何 + 1 种辨识连接工艺",
+          "low_end_effect": "极简单几何：可无损从百米建筑缩放到厘米纽扣，视频零闪烁",
+          "high_end_effect": "繁复雕花：静态精图华丽，进动态视频全变成融化乱码噪点"
+        },
+        {
+          "knob_id": "scale_penetration_depth",
+          "name_zh": "大中小三尺度渗透率",
+          "name_en": "Macro-Meso-Micro Scale Penetration",
+          "value_type": "discrete_levels",
+          "range_or_options": "仅建筑层（1层） / 建筑+服饰武器（2层） / 建筑+服饰+道具+UI边框全渗透（3层）",
+          "unit": "layers",
+          "default_baseline": "全 3 层渗透（世界观沉浸感拐点）",
+          "low_end_effect": "仅 1 层：角色像穿越进绿幕摄影棚的游客",
+          "high_end_effect": "全 3 层：任意切到门环、手腕扣件或特写道具都能 1 秒认出同部作品"
+        },
+        {
+          "knob_id": "era_hybrid_contrast",
+          "name_zh": "时代材质跨界反差度",
+          "name_en": "Era Material Hybrid Contrast",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（纯正单一历史考据）至 75%（两种跨时代材料靠同一连接逻辑焊死）",
+          "unit": "%",
+          "default_baseline": "35%（旧材新构，新奇但不违和）",
+          "low_end_effect": "0%-15%：严肃历史正剧考据质感，辨识度偏传统",
+          "high_end_effect": "45%-75%：极具话题性的原创架空奇观（如生铁榫卯配半透明琥珀聚碳酸酯）"
+        },
+        {
+          "knob_id": "surface_weathering_age",
+          "name_zh": "环境做旧磨损程度",
+          "name_en": "Environmental Weathering Age",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（崭新无尘样板间）至 85%（重度盐碱结霜/掉漆氧化/水渍剥落）",
+          "unit": "%",
+          "default_baseline": "45%（带有生活使用痕迹的真实可信度）",
+          "low_end_effect": "0%-10%：冰冷无菌实验舱或廉价未开封塑料布景感",
+          "high_end_effect": "40%-75%：立刻带出气候、湿度、贫富阶层与文明年代史"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "宏大建筑檐口、角色领口扣件与掌心道具共享同一套可辨认的折角几何与连接工艺（如铁箍热缩、快拆棘轮扣或竹篾榫卯）",
+        "所有金属、石材或布料表面遵循一致的环境气候老化逻辑（如海边盐霜结在水线、潮湿雨镇木脚发黑起苔）",
+        "画面里绝不出现违背世界观年代黑名单的穿帮工业零件（如古代戏出现尼龙拉链或现代塑胶扣）"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏难以展开宽阔大远景建筑，更依赖中观服饰扣件与微观近景道具把世界观母题塞进特写和中景里，让观众看人物上半身就感受到时代脉搏。",
+        "horizontal_16_9": "横屏开场可用大远景建筑天际线确立几何母题，紧接着切入中景衣甲连接件特写，完成宏观到微观的视觉呼应。"
+      },
+      "when_to_use": [
+        "筹备全新架空玄幻、原创古风、硬核科幻或奇幻漫剧，需要避免落入「千篇一律页游模板世界观」时",
+        "用 2 秒无台词空镜和服饰特写向观众高效交待气候、科技水平与文明工艺时"
+      ],
+      "when_not_to_use": [
+        "强写实当代现代都市日常剧（直接采用真实当代生活物件即可，强造架空几何母题反而显得中二假大空）",
+        "试图把四种互不相容的文化体系无过滤硬塞进同一件衣服上"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D2-15-series_style_bible_protocol",
+          "relation": "prerequisite",
+          "combined_effect": "提炼出的 1 套几何母题 + 2 种材质白名单 + 年代禁忌黑名单，必须直接固化进全季 Style Bible 第 3 节。"
+        },
+        {
+          "target_dimension_or_card": "D3.4 空气透视与气候介质粒子",
+          "relation": "synergy",
+          "combined_effect": "材质老化态与气候粒子严格对齐（如盐碱结霜配干燥浮盐尘、桐油纸伞配细密湿雨雾），世界观真实度成倍飙升。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "世界观贯穿单一几何母题[如：钝角梯形与楔形豁口 / 45°倒角与三条散热槽]，限定核心材质与老化态为[材质A+具体环境老化]与[材质B+使用磨损]，结构全部采用[明确连接工艺]，并严格排除[年代穿帮黑名单]。",
+        "avoid_words": [
+          "中国风赛博朋克",
+          "东方蒸汽朋克",
+          "神秘古代科技感",
+          "史诗魔幻世界观"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "完全删掉大类文化标签，直接用具体形态、材质与连接件描述场景和服饰，例如「trapezoidal black-stone salt-crusted towers, iron-banded raw hemp tunics fastened with crossed hemp cords and notched iron clasps, zero zippers or plastic buckles」。",
+          "cinematic_physics_video": "让老化材质在运动中展现物理特性（如风吹起硬挺盐碱帆布、湿滑油纸伞面滚落水珠），强化世界观实感。",
+          "node_graph_pipeline": "先用同一母题词组批量生成 4 张世界观资产情绪板（建筑/门窗/衣扣/器物），作为场景生成的公共参考底座。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "盐碱潮汐铁匠国：钝角梯形与结霜生铁的三尺度渗透",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "motif_geometric_complexity": "极简单几何(钝角梯形+楔形豁口)",
+            "scale_penetration_depth": "全3层渗透(建筑+服饰+道具)",
+            "era_hybrid_contrast": "20%硬核古工质感",
+            "surface_weathering_age": "65%水线白盐霜与晒硬帆布"
+          },
+          "director_ir": "16:9 横屏定场中远景。墨石平涂画风。荒凉盐滩潮汐边，黑石砌成的防潮高台房屋呈醒目钝角梯形，墙脚一米高度齐刷刷结着发白的干燥盐霜壳；前景缓步走过的铸铁工匠身着晒硬原色盐碱帆布梯形立领短褂，护臂以黑铁箍热缩套合并用粗麻绳斜向交叉捆扎，腰间挂着一枚带楔形豁口的黑铁算筹，建筑、衣着与腰牌一眼同源。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9横屏建立中远景，原创2D断续干墨线与三阶哑光岩彩平涂。苍茫干燥盐滩边，一座座钝角梯形轮廓的黑石防潮矮屋错落矗立，屋墙底部齐刷刷结满一层泛白干硬的潮汐盐霜，门框由热缩黑铁箍加固。前景侧身走过一名铸铁匠，身穿晒得硬挺的原色粗帆布梯形高立领短褂，前臂护甲由酸化黑铁箍与斜向交叉粗麻绳捆扎固定，腰间悬挂一枚刻有楔形豁口的生铁腰牌，全程严禁拉链、塑料与发光霓虹，建筑与服饰共用严谨统一的梯形几何与盐霜铁箍语法。",
+            "prompt_en": "16:9 horizontal establishing medium-wide shot, original 2D broken dry-ink linework with 3-tone matte mineral cel shading. Along a stark tidal salt flat stand low trapezoidal black-stone buildings encrusted with a pale dried salt-frost line along their bases, doorways reinforced with shrunk-fit black iron bands. Walking across the foreground, a forge artisan wears a stiff sun-bleached raw canvas tunic with a matching trapezoidal standing collar, bracers bound by oxidized iron bands and diagonal coarse hemp cords, and a notched cast-iron tally tag at his waist; unified trapezoidal motif and salt-weathered iron joinery across architecture and attire, zero zippers or plastics."
+          },
+          "why_original": "不用「废土武侠」空词，完全靠「钝角梯形 + 铁箍麻绳连接 + 白盐霜老化」凭空立起一个观众 2 秒就能记住的原创架空文明。"
+        },
+        {
+          "title": "轨道赤道集装箱城：45度倒角与棘轮束带的工业渗透",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "motif_geometric_complexity": "极简单几何(45°切角矩形+三条平行散热槽)",
+            "scale_penetration_depth": "全3层渗透(舱体+夹克+终端道具)",
+            "era_hybrid_contrast": "55%旧铝板配半透明琥珀聚碳酸酯",
+            "surface_weathering_age": "48%棱角掉漆与灰尘油渍"
+          },
+          "director_ir": "9:16 竖屏过道中近景。复古胶片赛博动画风。堆叠的 45 度倒角掉漆冷灰铝板货舱走廊里，外墙一律压印三条平行散热百叶；靠墙检修的调度员穿着同款肩背压印三条散热槽的深蓝机能短夹克，胸前全由外露金属快拆棘轮扣与黄色防静电编织带拉紧；他低头查看一台 45 度切角、半透明磨砂琥珀外壳的便携终端，建筑、制服与手持设备浑然一体。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16中近景，原创2D深靛闭合细彩线配二阶硬边赛璐珞与轻度35mm暗部胶片颗粒。近地轨道堆叠金属货舱窄廊内，舱壁由边缘掉漆的45度切角冷灰铝板拼装而成，板面压印三条标志性平行散热槽。靠墙而立的调度员身穿深蓝机能短夹克，肩部同样压有三条平行散热凸筋，衣襟不使用拉链而改用外露铝制快拆棘轮扣与明黄防静电织带扣紧；他单手操作一台45度切角、半透明磨砂琥珀色外壳的手持终端，冷青廊灯与琥珀微光映照统一工业母题。",
+            "prompt_en": "Vertical 9:16 medium close-up, original 2D crisp closed dark-indigo linework with 2-tone hard cel shading and light 35mm shadow grain. Inside a tight orbital cargo-module corridor built from chipped cool-grey aluminum panels featuring 45-degree chamfered corners and three signature parallel cooling vents, a dispatcher leans against the wall in a navy utility jacket bearing matching three-rib shoulder vents, fastened via exposed aluminum ratchet buckles and yellow anti-static webbing straps instead of zippers, inspecting a chamfered translucent matte-amber polycarbonate handheld terminal."
+          },
+          "why_original": "绕开泛滥的霓虹汉字招牌套路，靠「45 度切角 + 三条散热槽 + 棘轮黄束带 + 磨砂琥珀壳」做出极有硬科幻辨识度的原创世界观。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D2-14-anti_drift_character_topology",
+      "dimension": "D2",
+      "sub_axis": "D2.5",
+      "axioms": [
+        "AX6",
+        "AX3"
+      ],
+      "name_zh": "防 AI 漂移角色拓扑锚点与四视图规范",
+      "name_en": "Anti-Drift Character Topology & Turnaround Spec",
+      "aliases_deconstructed": [
+        "角色三视图",
+        "人物设定集",
+        "Settei规范",
+        "防换脸提示词",
+        "表情差分表"
+      ],
+      "one_line_hook": "把角色抽象为 3-5 个跨视角不变的几何拓扑识别锚点，并压制成中性平光四视图与六表情锚点表，根治 AI 漫剧换镜变脸换衣顽疾。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "扩散模型跨镜头产生人物漂移的根本原因有二（AX6）：一是上游文本缺乏跨角度不变的强空间拓扑锚点（仅靠「帅气黑发少年」潜空间方差极大）；二是参考图自带强烈方向光影或遮挡姿态，把错误投影烤进参考特征，或在挂入参考图后仍在文本里冗长复述五官引发图文条件互殴。用 3–5 个不对称高显著度拓扑锚点 + 纯中性无影平光四视图（正/半侧/侧/背）+ 去除高频碎纹，可把主体一致性底座拉到最高。",
+        "why_it_works": "四视图补齐了背面与侧面服饰结构，消灭拍过肩镜、背影镜时 AI 瞎编衣服的惨剧；中性平光母版保证角色放到雪夜、火场或正午晴空都能正确吃光不泛假。",
+        "failure_mode_if_misunderstood": "用带强烈夕阳逆光和炫酷战斗动作的艺术海报当角色参考图，结果所有夜景镜头角色脸侧都莫名粘着一块橘红反光；或在服装胸前设计繁复蕾丝格纹，动起来直接糊成频闪乱码。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "topology_anchor_count",
+          "name_zh": "强制拓扑识别锚点数量",
+          "name_en": "Mandatory Topology Anchor Count",
+          "value_type": "discrete_levels",
+          "range_or_options": "1-2 个（易撞脸） / 3-5 个（跨镜锁稳黄金区） / 8+ 个（超出注意力预算随机丢件）",
+          "unit": "anchors",
+          "default_baseline": "4 个（发型切口 + 面部唯一标记 + 领肩剪裁 + 1 件不对称小饰物）",
+          "low_end_effect": "1-2 个：换个景别立刻漂成路人大众脸",
+          "high_end_effect": "8+ 个：每镜随机丢两三件挂饰，反而制造严重穿帮"
+        },
+        {
+          "knob_id": "anchor_asymmetry_salience",
+          "name_zh": "拓扑锚点不对称显著度",
+          "name_en": "Anchor Asymmetry Salience",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（完全左右对称）至 85%（明确左/右单侧独特切口、单耳饰或斜向系带）",
+          "unit": "%",
+          "default_baseline": "60%（左右明确区分，防镜像翻转穿帮）",
+          "low_end_effect": "0%-15%：左右完全对称平庸服饰，特征辨识偏弱",
+          "high_end_effect": "55%-75%：跨镜头极易快速核验身份与左右朝向轴线"
+        },
+        {
+          "knob_id": "costume_pattern_simplification",
+          "name_zh": "服化纹样高频简化等级",
+          "name_en": "Costume High-Frequency Simplification",
+          "value_type": "discrete_levels",
+          "range_or_options": "大块 3 色素面剪裁（视频极稳） / 局部粗几何滚边 / 满身细碎刺绣蕾丝格纹（高沸腾禁区）",
+          "unit": "level",
+          "default_baseline": "大块 3 色素面剪裁（65/25/10 面积比）+ 局部粗辨识徽章",
+          "low_end_effect": "大块素面剪裁：视频模型零闪烁、零融化，动作流畅度最高",
+          "high_end_effect": "满身细碎纹样：直接撞上 RULE-CON-02，每帧花纹都在剧烈爬动变形"
+        },
+        {
+          "knob_id": "turnaround_view_coverage",
+          "name_zh": "资产设定视图覆盖完整度",
+          "name_en": "Turnaround View & Expression Coverage",
+          "value_type": "discrete_levels",
+          "range_or_options": "仅正面单图 / 正+半侧双图（T2配角） / 正+半侧+侧+背四视图+6表情锚点表（T1主角必选）",
+          "unit": "pack",
+          "default_baseline": "四视图 + 6 表情锚点表（纯中性无影平光）",
+          "low_end_effect": "仅正面单图：一转身拍背影或过肩镜，后背衣服立刻自由发挥大变样",
+          "high_end_effect": "四视图+六表情表：360 度机位切换与极端悲喜表演均牢牢锁死骨相与衣着"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "角色四视图横排并列于纯灰/纯白无影中性背景，四个视角的头顶、眼线、肩线、腰带与鞋底严格齐平",
+        "画面彻底零戏剧逆光与强投影，人物呈自然微张 A-pose（双臂离躯干 25-30 度不遮挡衣身侧面）",
+        "服饰呈现清晰的 65/25/10 大块配色剪裁与 3-5 个醒目拓扑锚点，绝无细碎高频碎花与蕾丝"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏连载角色拓扑锚点必须重点前置到锁骨以上与肩领区域（发型切口、面部标记、领口不对称扣件、肩带），因为竖屏 70% 镜头是胸部以上中近景，藏在靴子上的锚点几乎露不出来。",
+        "horizontal_16_9": "横屏全身与中景占比更高，可把 4 个拓扑锚点均匀分布在头部、肩领、腰带偏置配件与下摆切口四个高度层。"
+      },
+      "when_to_use": [
+        "任何 T1 主角与核心反派正式投入分镜首帧与视频生产前的必经硬闸门",
+        "准备给连载长剧（20 集以上）训练轻量角色 LoRA 前构造高质量无光影污染数据集时",
+        "使用 Seedance 2.5 / Vidu Q3 / Muse Video 2 / Flux 2 多参考工作流锁脸锁衣时"
+      ],
+      "when_not_to_use": [
+        "仅在过场镜头里出现 2 秒钟且全程背影的 T3 路人群演（过度制作四视图纯粹浪费算力）",
+        "把带强彩色霓虹反光或大透视动态姿势的概念海报直接充当四视图母版"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D8.1 跨镜一致性四层锁定体系",
+          "relation": "prerequisite",
+          "combined_effect": "高质量无影平光四视图与六表情表是 D8.1 多图参考锁定和轻量 LoRA 训练的唯一干净输入源。"
+        },
+        {
+          "target_dimension_or_card": "D6.2 眼眉口耳肩手六部位微编码",
+          "relation": "synergy",
+          "combined_effect": "6 档表情锚点表提前钉死怒吼、冷笑、瞳缩时的骨相边界，确保 D6 大幅度表演不崩脸。"
+        },
+        {
+          "target_dimension_or_card": "D4.2 高速运镜防高频闪烁（RULE-CON-02）",
+          "relation": "synergy",
+          "combined_effect": "主动清除服化高频碎纹改为 65/25/10 素面色块，大幅提升剧烈运镜下的画面洁净度。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "资产母版生成：标准四视图（正面/四分之三/正侧/背面水平齐平），A-pose 微张，纯白/50%中性灰无影背景与 100% 均匀平光，锁死[3-5个精确拓扑锚点 + 65/25/10 素面配色比，无高频碎纹] + `[LOOK_PREFIX]`。挂参考图进分镜后，正文只保留 2 个高频防呆小锚点，严禁重述五官。",
+        "avoid_words": [
+          "绝美精致服饰",
+          "繁复华丽刺绣",
+          "史诗级戏剧光影（设定表严禁）",
+          "帅气古风少年（缺拓扑锚）"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "优先用空间排布极稳的模型（Nano Banana 3 / Seedream 4.5 / Flux 2）一步出 16:9 横排四视图与 2×3 六表情差分表，写死「orthographic turnaround sheet, flat even shadowless studio lighting, solid neutral grey backdrop, strictly aligned horizontal height guides」。",
+          "keyframe_control_video": "多参考绑定时，把四视图拆切或原图直接喂入 `@Char` 槽位，文本恪守「图管长相、文管动作」，只点名 2 个小锚点（如「右鬓铜环麻花辫甩动、左领锈红扣不丢」）。",
+          "node_graph_pipeline": "基于四视图与 6 表情表，配合 Flux Kontext 补充 10 张多角度日常光影图，凑满 18-22 张纯净样本喂给 `ai-toolkit` 训出连载主角专属轻量 LoRA。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "新中式机关少女的四视图防漂移母版设定",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "topology_anchor_count": "4个(右鬓铜环细辫+左眼下短疤+不对称高立领+偏左双层皮带)",
+            "anchor_asymmetry_salience": "68%明确左右区隔",
+            "costume_pattern_simplification": "65%墨灰+25%骨白+10%朱砂素面剪裁(零碎刺绣)",
+            "turnaround_view_coverage": "正+半侧+侧+背四视图(中性平光)"
+          },
+          "director_ir": "16:9 横排标准角色设定表（V1 Master）。采用 LS-01 墨石平涂风，纯浅灰无影底幕与 100% 均匀无方向平光。从左至右严格水平对齐正面、四分之三半侧、正侧与背面四个 7.0 头身 A-pose 全身像：短直墨发配右鬓一束穿旧铜环的细辫、左眼尾下方 5 毫米浅竖疤、不对称斜扣梯形立领短褂（65% 墨灰粗麻 + 25% 骨白内衬 + 10% 朱砂左腕缠布，全素面零碎刺绣）、偏左扣环双层黑皮腰带，背面利落剪裁一览无遗。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9标准动画角色四视图设定表，从左到右严格等高水平排列同一角色正面、四分之三半侧、正侧面与背面全身图。自然微张A字站姿，双臂离躯干25度不遮挡衣侧，神情平静。纯浅灰无影中性背景，100%均匀无方向平光（严禁任何强阴影、逆光与反光）。7头身干练少女机关师，锁死4个不可漂移拓扑锚点：1.过耳黑直发配右鬓单束穿旧铜环细辫；2.左眼尾下方一道极细短竖疤；3.不对称梯形斜扣高立领短打麻褂（65%墨灰+25%骨白内衬+10%左手腕朱砂缠布，大块素面剪裁绝无细碎刺绣花纹）；4.偏左扣环双层深褐皮带与利落窄靴。画风锁定LS-01干墨线配三阶哑光平涂，四视图头顶眼线肩腰鞋底完全齐平，无文字水印。",
+            "prompt_en": "16:9 standard animation character turnaround model sheet displaying four equal-height full-body orthographic views aligned horizontally left to right: front, three-quarter, side profile, and back view. Neutral relaxed A-pose with arms 25 degrees clear of torso, calm neutral face. Solid light-grey shadowless backdrop under 100% flat even diffused lighting with zero directional shadows or rim light. 7-head-tall female artificer locked to 4 distinct topology anchors: (1) straight ear-length black hair with one thin right-temple braid threaded through a worn bronze ring; (2) one short fine vertical scar under outer left eye; (3) clean unpatterned asymmetric trapezoidal standing-collar hemp tunic in strict 65% charcoal-grey, 25% bone-white lining, and 10% cinnabar-red left-wrist wrap (zero intricate embroidery); (4) double dark-leather belt buckled off-center left and fitted boots. Style locked to broken dry-ink lines and matte 3-tone cel shading, strict horizontal alignment across all four views, no text."
+          },
+          "why_original": "完整示范如何为竖屏 9:16 主角把全部 4 个锚点前置到头部、领口与手腕，并用纯平光四视图杜绝后续 30 集换脸换衣。"
+        },
+        {
+          "title": "近未来调查员 2×3 六档表情锚点差分表",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "topology_anchor_count": "3个(左偏分白挑染+鼻梁旧白胶布+高领暗灰拉链端)",
+            "anchor_asymmetry_salience": "62%",
+            "costume_pattern_simplification": "纯素面高领暗灰衣领",
+            "turnaround_view_coverage": "2×3六档肩颈以上表情锚点表"
+          },
+          "director_ir": "16:9 横幅 2×3 六格面部特写表情表。LS-02 潮汐胶片深靛彩线平涂，纯中性浅灰无影底色与均匀平光。严格锁死调查员相同脸骨宽度、眼距、左偏分带一缕银白挑染短发、鼻梁偏右一道白色旧创可贴与深灰高领；六格依次呈现平静基线、压抑隐忍、警觉瞳缩、怒极爆发、单侧冷笑与失守脆弱六种精确面部肌肉形变，为全季表演与多参考锁脸提供骨相标尺。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9标准动画角色2×3六格表情锚点设定表，纯浅灰无影中性底色与均匀平光，六格肩颈以上特写严格锁定同一名青年调查员完全一致的脸型骨相、眼距、左偏分黑短发带左额单缕银白挑染、鼻梁偏右贴一枚淡旧白胶布与素面深灰高领。六格从左上到右下清晰呈现六种可观测面部肌肉变化：1平静放松直视；2眉心微拧唇线抿紧隐忍；3上眼睑骤睁瞳孔骤缩警觉；4眉骨深压张口怒吼；5单侧嘴角微牵眼神冰冷嗤笑；6眉头内抬眼眶微红失守脆弱。画风锁死极细闭合深靛彩线与二阶清爽平涂，严禁任何背景场景与多余文字。",
+            "prompt_en": "16:9 standard 2x3 six-panel animation character expression anchor sheet on solid neutral light-grey shadowless background under flat even lighting. Six head-and-shoulders close-ups locking identical cranial bone structure, eye spacing, left-parted short black hair with a single silver streak over the left brow, a small worn white bandage across the right bridge of the nose, and a plain dark-grey turtleneck. Panels top-left to bottom-right show six distinct anatomical muscle shifts: (1) calm neutral baseline; (2) suppressed tension with knitted inner brows and pressed lips; (3) shocked alert with wide upper lids and constricted pupils; (4) fierce shouting rage; (5) cold asymmetric one-sided smirk; (6) vulnerable breakdown with lifted inner brows. Crisp closed thin dark-indigo colored linework and clean 2-tone cel shading, no text labels."
+          },
+          "why_original": "直击「一到愤怒或哭泣戏角色就崩脸」的痛点，用 2×3 标准化表情锚点表在视觉开发阶段就把骨相边界焊死。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D2-15-series_style_bible_protocol",
+      "dimension": "D2",
+      "sub_axis": "D2.5",
+      "axioms": [
+        "AX6",
+        "AX3",
+        "AX2"
+      ],
+      "name_zh": "全季 30 集美术圣经与核心道具资产规范",
+      "name_en": "30-Episode Series Style Bible & Hero Prop Protocol",
+      "aliases_deconstructed": [
+        "美术设定圣经",
+        "Style Bible",
+        "英雄道具三视图",
+        "场景母版资产",
+        "长剧防漂移纪律"
+      ],
+      "one_line_hook": "把全季画风 Token、主角身高比例尺、场景俯视拓扑、英雄道具人体尺度卡与源头回溯纪律收拢为单一真源圣经，保住 30 集连载绝不散架。",
+      "difficulty": "advanced",
+      "production_stages": [
+        "concept_script",
+        "visual_dev",
+        "storyboard",
+        "keyframe_t2i",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "长篇漫剧跨数十集、数百个镜头的视觉崩溃，本质上是多阶段串行生成导致的「链式误差放大（Iterative Drift）」与「缺失尺度参照物」（AX6）。如果第 10 集从第 9 集的视频截帧再生成第 11 集，高频失真会在 5 代内彻底冲垮角色与道具；如果关键武器和场景没有绑定人体手掌/身高比例尺和俯视空间拓扑，扩散模型每镜都会重新猜测物体尺寸与门窗方位（AX3）。",
+        "why_it_works": "建立「T1/T2/T3 三级资产分级 + 永远回溯 V1 母版源头 + 道具刚性人体比例尺 + 场景俯视拓扑三件套」，既把成本压在刀刃上，又能让多名画师或 AI Agent 协同跑完 30 集依然像同一团队手绘。",
+        "failure_mode_if_misunderstood": "一是给龙套路人也全套做四视图把预算烧穿；二是剧情里主角断臂或佩刀折断时，不登记 V2 受损母版资产而仅靠口头补写提示词，导致后续几集断刀一会儿完整一会儿断裂反复穿帮。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "asset_tiering_granularity",
+          "name_zh": "资产三级精度分级策略",
+          "name_en": "Three-Tier Asset Granularity",
+          "value_type": "discrete_levels",
+          "range_or_options": "T1主角与英雄道具(全套四视图/双态卡) / T2常驻配角(双视图) / T3过场群演(仅材质与剪影框)",
+          "unit": "tier",
+          "default_baseline": "严格执行 T1/T2/T3 分级投入",
+          "low_end_effect": "全员 T3 无母版：全剧换脸换景乱成大杂烩",
+          "high_end_effect": "全员硬套 T1：前置美术筹备期拖长 3 倍，商业 ROI 崩盘"
+        },
+        {
+          "knob_id": "source_master_rollback_strictness",
+          "name_zh": "跨集源头母版回溯强制度",
+          "name_en": "V1 Master Source Rollback Strictness",
+          "value_type": "discrete_levels",
+          "range_or_options": "允许链式截帧续生（高漂移事故） / 强制每镜回溯 V1 原始资产母版（零衰减铁律）",
+          "unit": "policy",
+          "default_baseline": "100% 强制回溯 V1 母版（战损换装必立 V2 登记卡）",
+          "low_end_effect": "链式截帧续生：超过 5 个镜头后脸型模糊、线宽变脏、服饰特征逐步丢失",
+          "high_end_effect": "强制回溯 V1 母版：第 30 集的角色锐度、五官与道具精度和第 1 集完全一致"
+        },
+        {
+          "knob_id": "prop_body_scale_lock",
+          "name_zh": "英雄道具人体尺度刚性锚定",
+          "name_en": "Hero Prop Body-Scale Anchor",
+          "value_type": "ratio",
+          "range_or_options": "无参照纯悬浮图 ↔ 明确锁定与手掌/前臂/身高的比例关系（附常态/激活双态）",
+          "unit": "body_ref",
+          "default_baseline": "必附握持手掌参照比例 + 1 处唯一破损识别缺口",
+          "low_end_effect": "无人体参照：短匕首在下一镜自动膨胀成两米巨剑",
+          "high_end_effect": "刚性人体尺度锁：跨景别、跨角色递接传递时道具大小纹丝不动"
+        },
+        {
+          "knob_id": "scene_topology_plate_depth",
+          "name_zh": "核心常驻场景拓扑设定深度",
+          "name_en": "Recurring Scene Topology Pack",
+          "value_type": "discrete_levels",
+          "range_or_options": "单张氛围图 / 俯视拓扑简图 + 空景主建立图 + 2张180°反打视角定锚图",
+          "unit": "pack",
+          "default_baseline": "完整三件套（防门窗与家具跨镜瞬移）",
+          "low_end_effect": "单张氛围图：正反打切镜头时，身后原本是木窗突然变成砖墙",
+          "high_end_effect": "三件套定锚：正反打、过肩镜与 360 度人物走位全部严格服从同一空间坐标"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "项目根目录存在唯一冻结版 `Series Style Bible`，集齐六旋钮 Look-Spec、身高比例尺、阵营矩阵、T1 四视图与英雄道具双态卡",
+        "英雄道具设定卡旁带有清晰手掌握持参照和唯一缺口标注，常态与发光激活态严格同尺寸同轮廓",
+        "核心常驻场景配有空景主建立图与反向 180 度定锚图，双人对话正反打时门窗、挂件与光源方位 100% 严丝合缝"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏 Style Bible 必须在第 1 节写死平台安全区边界（底边 22% 留给字幕/文案、右侧 15% 留给点赞栏），所有场景母版与道具特写都提前避开死角遮挡区。",
+        "horizontal_16_9": "横屏 Style Bible 重点锁定主角团横向并排身高比例尺与宽景场景的左右门窗拓扑坐标，支撑大规模水平镜头调度。"
+      },
+      "when_to_use": [
+        "正式启动 10 集以上商业漫剧连载或多人/多 Agent 协同制片前的立项总冻结",
+        "解决核心神器、钥匙、终端等英雄道具在多集传递中忽大忽小、花纹乱变的问题",
+        "需要反复在 2-3 个高频核心主场景（当铺、诊所、舰桥、教室）里拍完 60% 剧情戏的降本增效剧组"
+      ],
+      "when_not_to_use": [
+        "一次性 30 秒单镜创意测试片（轻量选 1 套 Look-Spec 与 1 张首帧即可，无需大动干戈建全季圣经）",
+        "把 Style Bible 当作只写不看的死文档，实际生图时又凭心情手打新词绕开冻结资产"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D4.5 轴线连续性与工程化分镜脚本",
+          "relation": "synergy",
+          "combined_effect": "本卡的场景俯视拓扑简图直接供给 D4.5 排布 180 度机位与正反打轴线，大幅减少越轴穿帮。"
+        },
+        {
+          "target_dimension_or_card": "D8.2 五大工业化工作流选型矩阵",
+          "relation": "prerequisite",
+          "combined_effect": "T1/T2/T3 资产分级直接决定 D8.2 哪些角色该训轻量 LoRA、哪些走零样本多图参考、哪些用纯文本提速。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "资产卡规范：[道具卡] 纯白无影平光并列展示常态与激活态，附成年人手掌握持比例尺与[1处唯一破损识别缺口]，锁死`[LOOK_PREFIX]`；[场景三件套] 空景无人物建立图 + 基于同空间拓扑的反向 180° 定锚图，确保所有门窗、光源与家具位置跨镜不变。",
+        "avoid_words": [
+          "神秘古老神器（缺尺寸与结构）",
+          "精致室内场景（缺空间拓扑方位）",
+          "自动保持前后一致"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "用 Nano Banana 3 / Seedream 4.5 / Flux Kontext 生成资产母版：先出无人物空景主建立图，再用上下文编辑模式指令「rotate camera 180 degrees inside the exact same room preserving timber color, floor wear, and window style」推导反打母版图。",
+          "keyframe_control_video": "每集新分镜统一用 `@Char_V1`、`@Prop_V1`、`@Scene_V1_Rev` 从母版目录绝对路径拉取参考，严禁拖拽上一镜视频截帧充当输入源。",
+          "node_graph_pipeline": "把 Style Bible 里的 Token、角色 LoRA 路径、道具参考图和场景母版登记成项目 JSON 资产表，让自动化工作台或 Agent 按 ID 自动挂载，实现零人工抄错。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "英雄道具双态尺度卡：缺口玄铁短刃（常态 vs 渗热激活态）",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "asset_tiering_granularity": "T1英雄道具全规格设定卡",
+            "source_master_rollback_strictness": "V1母版唯一真源",
+            "prop_body_scale_lock": "总长等于前臂长(42cm)+单手握柄余两指+刀背半月缺口",
+            "scene_topology_plate_depth": "道具三视角配手掌参照图"
+          },
+          "director_ir": "16:9 横幅英雄道具设定卡（LS-01 墨石平涂风，纯浅灰无影背景与均匀平光）。画面左侧展示常态直刃玄铁窄短刀（附一只虚线轮廓成年人右手握持示范，锁定刃长恰好等于前臂长、握柄余两指，刀背距尖端三分之一处刻有醒目半月缺口，柄缠焦黑麻绳）；画面右侧等大并列激活态，轮廓与缺口尺寸纹丝不动，唯独刀脊三道细窄暗槽透出克制朱砂红微光（严禁整刀糊成白光柱）。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9标准动画英雄道具双态设定卡，纯浅灰无影中性背景与100%均匀平光，画风锁定LS-01断续干墨线配三阶哑光矿石平涂。左右等比例垂直并列同一把窄刃玄铁短刀的两种状态：左侧为常态，刀身长约成年人前臂长，旁附一只素描线成年右手握持比例参照（握柄恰余两指宽），粗糙氧化黑铁刀背距尖端三分之一处有一道清晰半月形识别缺口，柄部斜缠磨损焦黑麻绳；右侧为激活态，外轮廓、长度与半月缺口尺寸100%不变，唯独刀身中脊三条极细刻槽内透出锐利克制的朱砂红灼光（无糊屏外溢光柱），无文字水印。",
+            "prompt_en": "16:9 standard animation hero-prop dual-state model sheet on solid neutral light-grey shadowless background under 100% flat even lighting, locked to LS-01 broken dry-ink outlines and matte 3-tone mineral cel shading. Two identical-scale views arranged side by side of a slim forged black-iron short blade: left shows dormant state with a light-line adult hand grip reference establishing exact forearm length and two-finger pommel clearance, featuring one distinct half-moon notch one-third down the dull spine and frayed charred hemp grip wrap; right shows activated state keeping exact silhouette and notch scale while three narrow central fuller grooves glow with sharp restrained vermilion heat (no blurry light bloom), no text."
+          },
+          "why_original": "把英雄道具最常翻车的「长度乱跳、激活态变光棒」用人体握持比例尺与限定缝隙发光一次根治。"
+        },
+        {
+          "title": "高频常驻主场景反打定锚：暴雨破败当铺 180 度正反母版",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "asset_tiering_granularity": "T1高频常驻主场景",
+            "source_master_rollback_strictness": "V1空景母版唯一真源",
+            "prop_body_scale_lock": "高柜台高度齐人胸口(1.35米)刚性标尺",
+            "scene_topology_plate_depth": "空景主建立图+180度反打视角定锚图"
+          },
+          "director_ir": "16:9 横屏主场景双视角设定母版（空景无人物，LS-02 潮汐胶片平涂风）。上图为主视角（面朝高柜台）：1.35 米高深漆木柜台带竖直黑铁栅栏，左侧旧挂钟停在 11:40，柜台下暖橙台灯亮起；下图为严格遵守同一空间拓扑的 180 度反打视角（从柜台内铁栅栏缝隙向外望）：正面是暴雨冲刷的窄玻璃门与门外冷青湿滑街灯，右侧保留对应墙角的脱皮水渍柱，为全季 15 场当铺对峙正反打锁死零穿帮空间坐标。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9动画高频主场景双视角空景设定母版（上下分屏，画面中绝对无任何人物），锁定LS-02深靛闭合细彩线与复古胶片赛璐珞质感。上屏为主视角建立图：逼仄旧当铺室内，齐胸高深暗木柜台上方装有间距宽阔的黑铁竖栅栏，柜台左侧旧砖墙悬着停在11点40分的圆木挂钟，柜台内侧一盏暖橙绿罩台灯投下清晰硬影。下屏为严格180度反向机位定锚图：从铁栅栏内侧向外望去，前景黑铁竖杆框出对面被暴雨斜打的窄木框玻璃店门，门外透入冷青湿滑街灯微光，墙面脱皮水渍与旧木色泽与上屏100%统一。",
+            "prompt_en": "16:9 animation recurring master environment dual-angle plate (stacked split view, strictly empty with zero characters), locked to LS-02 crisp dark-indigo outlines and retro-film cel shading. Top panel master establishing angle: cramped weathered pawnshop interior featuring a chest-high dark timber counter topped by wide-spaced vertical black iron bars, an old round wall clock stopped at 11:40 on the left brick wall, and a warm amber green-shaded desk lamp casting crisp shadows inside. Bottom panel exact 180-degree reverse-angle anchor plate looking outward through the foreground iron bars toward the narrow rain-lashed glass shopfront door glowing with cold-cyan streetlamp reflections outside, preserving identical peeling plaster and dark timber patina."
+          },
+          "why_original": "以空景主图 + 180 度反打定锚母版直接解决连载室内对话戏「正反打背景大变样」的头号穿帮顽疾。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    }
+  ]
+}

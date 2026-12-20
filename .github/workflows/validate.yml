@@ -1,0 +1,76 @@
+name: Validate First-Principles Library
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Zero-dependency stdlib validation (before installing third-party packages)
+        run: python3 10-无限组合引擎与速查词卡/validate_cards.py --force-stdlib
+
+      - name: Verify byte-identical offline & GitHub Pages HTML mirrors
+        run: cmp -s "10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html" "docs/index.html"
+
+      - name: Zero-dependency CLI coupling, triage, and strict-argument assertions
+        run: |
+          python3 skills/manju-director/scripts/query_library.py --list-dims > /dev/null
+          python3 skills/manju-director/scripts/query_library.py --list-rules > /dev/null
+          python3 skills/manju-director/scripts/query_library.py --list-genres > /dev/null
+          python3 skills/manju-director/scripts/query_library.py --search "顿帧" > /dev/null
+          python3 skills/manju-director/scripts/query_library.py --dim D5 > /dev/null
+          python3 skills/manju-director/scripts/query_library.py --sub D5.2 > /dev/null
+          python3 skills/manju-director/scripts/query_library.py --card D5-01 > /dev/null
+          python3 skills/manju-director/scripts/query_library.py --symptom "换脸" > /dev/null
+          python3 skills/manju-director/scripts/query_library.py --mix D1-01,D5-01,D7-07 --target frame_precision_video > /dev/null
+          python3 skills/manju-director/scripts/query_library.py --random --genre ancient_wuxia --seed 42 > /dev/null
+
+          # Assert sub-axis semantic conflict detection matches workbench (--mix D1-01,D4-06)
+          python3 skills/manju-director/scripts/query_library.py --mix D1-01,D4-06 --json | python3 -c "
+          import json, sys
+          d = json.load(sys.stdin)
+          assert d['coupling_summary']['has_conflict'] is True, f'Expected conflict for D1-01+D4-06: {d}'
+          assert any(a['severity'] == 'conflict' for a in d['coupling_alerts'])
+          "
+
+          # Assert --random --dims D1,D4 --count 2 --seed 399 avoids conflict cleanly
+          python3 skills/manju-director/scripts/query_library.py --random --dims D1,D4 --count 2 --seed 399 --json | python3 -c "
+          import json, sys
+          d = json.load(sys.stdin)
+          assert len(d['selected_cards']) == 2
+          assert d['coupling_summary']['has_conflict'] is False, f'Unexpected conflict: {d[\"coupling_alerts\"]}'
+          "
+
+          # Assert invalid CLI arguments strictly fail with non-zero exit code
+          for bad_args in \
+            "--card D5" \
+            "--card D5-99" \
+            "--dim D0" \
+            "--dims D0" \
+            "--dims D1,D1" \
+            "--random --count 0" \
+            "--search 顿帧 --limit -1" \
+            "--mix D1-01,D5-01 --target invalid_family"
+          do
+            if python3 skills/manju-director/scripts/query_library.py $bad_args >/dev/null 2>&1; then
+              echo "FAIL: expected non-zero exit for: $bad_args"
+              exit 1
+            fi
+          done
+
+      - name: Install pinned jsonschema for Draft 2020-12 validation
+        run: python3 -m pip install --upgrade pip "jsonschema==4.23.0"
+
+      - name: Run full library validation (Draft202012Validator)
+        run: python3 10-无限组合引擎与速查词卡/validate_cards.py

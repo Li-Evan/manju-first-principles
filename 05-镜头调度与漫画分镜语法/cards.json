@@ -1,0 +1,2668 @@
+{
+  "module_id": "05-镜头调度与漫画分镜语法",
+  "dimension": "D4",
+  "schema_version": "1.0.0",
+  "cards": [
+    {
+      "id": "D4-01-wide_angle_perspective_pressure",
+      "dimension": "D4",
+      "sub_axis": "D4.1",
+      "axioms": [
+        "AX2",
+        "AX3",
+        "AX1"
+      ],
+      "name_zh": "超广角近距透视压迫",
+      "name_en": "Wide-Angle Near-Field Perspective Pressure",
+      "aliases_deconstructed": [
+        "鱼眼压迫",
+        "大广角畸变",
+        "极限透视仰拍",
+        "贴脸广角"
+      ],
+      "one_line_hook": "把虚拟摄影机压到离主体极近的位置，用急剧夸张的近大远小比率制造空间撕裂、窒息压迫或巨物威慑。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "几何光学中焦段本身不直接扭曲物体，真正引发透视畸变的是为维持主体画幅占比不变而被迫极度缩短的物距。当镜头距前景手掌或兵器不足 40 厘米时，前景与主体躯干、背景墙面的距离比急剧拉大，画面边缘垂线陡峭向消失点倾斜，前景占比暴涨。",
+        "why_it_works": "人眼在正常社交距离下从不会看到如此剧烈的近大远小落差。大脑接收到极端空间拉伸与贴脸侵略信号，会本能触发防御警觉，直接翻译为失控、狂躁、窒息压迫或力量扑面而来的视觉震慑。",
+        "failure_mode_if_misunderstood": "在模型提示词里只写裸焦距数字而不描述前景物体大小与背景汇聚斜率，多数二次元模型会退化成平庸中景；若同时要求大幅横摇，边缘弧形畸变会导致建筑和五官严重融化穿模。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "equivalent_focal_length_mm",
+          "name_zh": "等效焦段宽度",
+          "name_en": "Equivalent Focal Length",
+          "value_type": "continuous_range",
+          "range_or_options": "14mm - 28mm",
+          "unit": "mm",
+          "default_baseline": "18mm",
+          "low_end_effect": "14-16mm：极端空间撕裂、画面边缘轻微桶形弯曲、癫狂与梦魇级窒息压迫",
+          "high_end_effect": "24-28mm：自然强烈的空间纵深与临场张力，人物脸部基本不变形"
+        },
+        {
+          "knob_id": "foreground_dominance_ratio",
+          "name_zh": "前景贴镜占比",
+          "name_en": "Near-Field Foreground Dominance",
+          "value_type": "ratio",
+          "range_or_options": "15% - 45% 画幅面积",
+          "unit": "%_frame_area",
+          "default_baseline": "28%",
+          "low_end_effect": "15%：轻度纵深强调，适合交代狭长走廊或高耸空间",
+          "high_end_effect": "45%：伸出的武器、鞋底或手掌几乎砸在镜头玻璃上，攻击性极强"
+        },
+        {
+          "knob_id": "camera_pitch_angle_deg",
+          "name_zh": "机位俯仰倾角",
+          "name_en": "Camera Pitch Angle",
+          "value_type": "continuous_range",
+          "range_or_options": "-55度（贴地极仰）至 +55度（悬顶极俯）",
+          "unit": "deg",
+          "default_baseline": "-30度（低机位仰拍）",
+          "low_end_effect": "-55度极仰：赋予主体巨塔般不可撼动的威严或即将踩踏观众的恐惧",
+          "high_end_effect": "+55度极俯：把角色压扁在地面中心，强化孤立、猎物感与精神崩塌"
+        },
+        {
+          "knob_id": "edge_curvature_distortion",
+          "name_zh": "边缘直线弯折度",
+          "name_en": "Peripheral Line Curvature",
+          "value_type": "discrete_levels",
+          "range_or_options": "直线陡峭汇聚 / 轻度边缘微弧 / 强鱼眼弧形弯曲",
+          "unit": "level",
+          "default_baseline": "直线陡峭汇聚",
+          "low_end_effect": "直线陡峭汇聚：保持硬派建筑与机械工业的锐利压迫感",
+          "high_end_effect": "强鱼眼弧形弯曲：适合精神失常、高空坠落或喜剧极致夸张瞬间"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "前景靠近镜头的手掌、刀尖或鞋底面积异常放大，远大于后方角色头部比例",
+        "房间墙角、走廊柱体或高楼垂线不再平行，而是以大于 25 度斜率猛烈向中心或顶底消失点收缩",
+        "角色肩线与面部呈现强烈近大远小纵深感，背景地板与天花板同时在画幅内大面积可见"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏高度优势极度适配超广角俯仰拍，可把贴地鞋尖或高空吊灯直接铺满上下纵轴，注意把主角眼神锁在顶部 18% 到 70% 安全窗内防被底部字幕遮挡。",
+        "horizontal_16_9": "横屏横向视野宽广，超广角更适合把主体压在左右边缘制造失衡压迫，或用两侧向中心剧烈收缩的狭长走廊突出幽闭感。"
+      },
+      "when_to_use": [
+        "需要在一帧之内立刻建立强敌威压、巨物恐惧或武器破屏而出的攻击性时",
+        "表现角色陷入精神偏执、封闭房间窒息或高空坠落失重感时",
+        "9:16 竖屏前 3 秒钩子需要极强空间纵深拉住滑走手指时"
+      ],
+      "when_not_to_use": [
+        "需要细腻美型特写或平实日常共情对话时，超广角贴脸会扭曲五官比例引发滑稽感",
+        "画面包含大量密集直纹建筑且要求高速横摇环绕时，极端透视变化极易诱发扩散模型线条崩坏"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D5.6 镜头力学反馈与极限透视压缩",
+          "relation": "synergy",
+          "combined_effect": "在超广角近距下叠加蓄力冲拳与瞬间微震，前景拳面面积暴涨 2 倍配合地面裂纹直逼镜头，打击压迫力成倍放大。"
+        },
+        {
+          "target_dimension_or_card": "D3.1 顶/底单光源硬阴影",
+          "relation": "synergy",
+          "combined_effect": "冷色顶光或暖色底光切开极度变形的面部轮廓，把超广角的空间扭曲升级为心理惊悚压迫。"
+        },
+        {
+          "target_dimension_or_card": "D4-05-kinetic_tracking_orbital_arc",
+          "relation": "conflict_avoid",
+          "combined_effect": "超广角边缘畸变区叠加超过 60 度的大幅环绕，会导致背景墙面与角色五官剧烈拉伸融化，超广角下优先锁机位或仅做直推直拉。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "等效[14-24mm]极近物距透视，机位位于[低仰/高俯倾角]，前景[具体局部物体]占据[百分比]画幅并急剧放大逼近镜头，背景[建筑/环境线条]以陡峭斜率向远处消失点强烈收缩。",
+        "avoid_words": [
+          "电影感超广角",
+          "震撼鱼眼大片",
+          "史诗级镜头",
+          "某知名动画工作室透视"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "不要只写 '16mm lens'，务必写实几何关系如 'foreshortened bronze gauntlet filling lower-left third of frame, steep converging stone pillars leaning inward toward top vanishing point'。",
+          "cinematic_physics_video": "保持超广角构图下只做单轴直线前推或极轻微竖向压低，避免大角度横摇破坏边缘直线几何。",
+          "frame_precision_video": "首帧锁定极端近大远小关系，视频提示词用百分比写明前景道具位置不变，仅让主体后方躯干与背景风尘微动。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "深海潜水钟舱门破裂前的仰视压迫",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "equivalent_focal_length_mm": "16mm",
+            "foreground_dominance_ratio": "35%",
+            "camera_pitch_angle_deg": "-42度",
+            "edge_curvature_distortion": "轻度边缘微弧"
+          },
+          "director_ir": "9:16 竖屏贴地极低机位仰拍。幽暗锈蚀潜水钟舱内，单盏红橙应急灯自顶部垂直压下。粗细变化硬黑线配二阶冷灰赛璐珞阴暗面。机械师戴着厚重防滑橡胶手套的左手紧压在贴近镜头的玻璃观察窗裂缝上，手套占据左下角 35% 画幅且极其巨大，其身后缩窄的圆形铁壁铆钉线向头顶渗水阀门陡峭汇聚并呈轻微弧形弯曲。0.0-1.5s 机位绝对死锁，高压海水沿裂缝细密喷射白雾打在手套边缘，机械师仰头紧盯上方气压表，瞳孔剧烈收缩。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16贴地低机位极强仰拍，等效16mm近距夸张透视，2D锐利硬墨线配二阶暗青灰赛璐珞阴影，头顶单盏红橙应急灯硬光。锈蚀深海潜水钟狭小舱室内，机械师戴暗黄厚胶手套的左手紧按前景裂缝观察窗，巨大手掌占据画面左下角三分之一面积，四周弯曲铁壁与铆钉排线朝顶部滴水舱盖陡峭向内倾斜汇聚。0.0-2.0秒机位完全死锁零晃动，高压细水雾自窗缝嘶嘶溅射并沿手套滑落，机械师半张脸压在画面中上部紧盯上方压力表，呼吸急促胸口微颤。",
+            "prompt_en": "Vertical 9:16 extreme low-angle floor-level shot with 16mm ultra-wide near-field perspective distortion, crisp 2D black ink linework and hard two-tone slate-gray cel shading under a harsh overhead orange-red emergency lamp. Inside a cramped rusted diving bell, a mechanic's heavy rubber-gloved left hand presses firmly against a cracked porthole right in front of the lens, massively foreshortened to fill the lower-left third while curved riveted iron walls converge steeply inward toward the leaking top hatch. 0.0-2.0s locked static camera, pressurized mist hisses from the crack across the glove knuckles as the mechanic stares upward in the upper-middle frame with shallow trembling breaths."
+          },
+          "why_original": "把超广角近距透视用于封闭工业潜水钟求生场景，用前景巨大防滑手套与顶部汇聚铆钉替代常见的热血拳头，建立独特幽闭窒息感。"
+        },
+        {
+          "title": "机关塔顶少年俯瞰深渊齿轮的极俯眩晕",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "equivalent_focal_length_mm": "18mm",
+            "foreground_dominance_ratio": "25%",
+            "camera_pitch_angle_deg": "+50度",
+            "edge_curvature_distortion": "直线陡峭汇聚"
+          },
+          "director_ir": "16:9 横屏高悬顶极俯拍。薄雾暮色青灰高塔内部，低饱和矿石三阶平涂配细微宣纸肌理。穿灰麻短衣的年轻机关师踩在一根窄黑木梁边缘，其头顶与紧抓断绳的右肩贴近镜头显大，脚下百丈深渊里层层交错的巨型青铜齿轮随陡峭汇聚的木柱直线剧烈缩小至中心黑洞。机位沿垂直轴缓慢下沉 10%，气流掀动他背后麻布衣角，深渊冷风卷起细碎木屑向上飘浮。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏高空垂直大俯拍，等效18mm强烈纵深拉伸透视，2D粗细变化墨线与三阶低饱和矿石岩彩平涂，冷青暮雾间夹杂下方熔炉微弱暖橙反光。高耸木塔内，穿灰麻短衣的少年机关师单脚稳在狭长黑木梁边缘，靠近镜头的头顶与握绳肩臂明显放大，四周粗大木柱沿笔直陡峭斜线猛烈向脚下深渊中心缩聚，百丈深处层层咬合的青铜巨轮渺小而森冷。摄影机保持垂直大俯视极缓向下压近，深渊强风把少年碎发与衣摆向上剧烈吹拂，细碎木灰逆风浮升。",
+            "prompt_en": "16:9 extreme high-angle birds-eye shot with 18mm steep vertical perspective convergence, 2D expressive dry-ink outlines and muted three-tone mineral cel shading in cold twilight mist with faint warm forge glow deep below. Inside a towering wooden clockwork pagoda, a young artificer balances on a narrow black timber beam; his head and rope-gripping shoulder appear oversized near the lens while massive wooden columns plummet in razor-steep straight lines toward tiny interlocking bronze gears deep in the abyss below. Camera slowly descends straight downward as violent updraft whips his linen tunic and stray wood shavings upward."
+          },
+          "why_original": "用正 50 度极俯视结合垂直汇聚木柱构造深渊重力恐惧，在古风机关题材里验证超广角不仅能仰拍威压，也能俯拍造眩晕。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D4-02-telephoto_plane_compression",
+      "dimension": "D4",
+      "sub_axis": "D4.1",
+      "axioms": [
+        "AX2",
+        "AX3",
+        "AX5"
+      ],
+      "name_zh": "长焦空间压缩与窥视抽离",
+      "name_en": "Telephoto Plane Compression & Voyeuristic Detachment",
+      "aliases_deconstructed": [
+        "长焦压缩",
+        "偷拍视角",
+        "背景贴脸巨物",
+        "抽离旁观镜头"
+      ],
+      "one_line_hook": "把摄影机拉到极远处再收窄视野，把前中后景拍扁成相互紧贴的平面剪纸，制造宿命包围、被监视或冷峻抽离的心理张力。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "长焦镜头下物距大幅拉长，前景物体与背景物体的相对距离比趋近于 1，导致近大远小衰减急剧变平。远处十米或数百米外的巨塔、月轮、追兵在画面里的视觉高度不再缩小，仿佛直接贴在主角脊背后方，同时景深变浅将前景遮挡物柔化为暗色框边。",
+        "why_it_works": "空间纵深被压扁后，角色在视觉上仿佛被身后的巨大环境或人群彻底贴身锁死、无处遁形；而拉远的物理观察距离则剥离了亲密共情，把观众变成躲在人群或建筑缝隙后的冷静窥视者或无情命运本身。",
+        "failure_mode_if_misunderstood": "只写「浅景深背景全糊」却不把背景巨物在构图里做大贴近，就会丢掉长焦最迷人的空间压缩压迫感，只剩廉价人像虚化糖水片。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "equivalent_focal_length_mm",
+          "name_zh": "长焦压缩焦段",
+          "name_en": "Telephoto Focal Length",
+          "value_type": "continuous_range",
+          "range_or_options": "85mm - 200mm",
+          "unit": "mm",
+          "default_baseline": "135mm",
+          "low_end_effect": "85mm：柔和压平五官、轻微拉近背景，适合冷峻克制的人物肖像与对话",
+          "high_end_effect": "180-200mm：极端扁平化剪纸层次，远处太阳、列车或追兵墙面般巨幅压顶"
+        },
+        {
+          "knob_id": "bg_scale_looming_ratio",
+          "name_zh": "背景元素视觉放大压迫比",
+          "name_en": "Background Looming Scale Ratio",
+          "value_type": "ratio",
+          "range_or_options": "1:1.5（略大于主体）至 1:6（远景巨物填满整个后景）",
+          "unit": "ratio",
+          "default_baseline": "1:3",
+          "low_end_effect": "1:1.5：适合街道行人与追兵贴近感，保留写实可信度",
+          "high_end_effect": "1:6：强象征性海报构图，一轮暗红残月或铁塔直接吞没主角背后全屏"
+        },
+        {
+          "knob_id": "foreground_obstruction_blur",
+          "name_zh": "前景偷窥遮挡虚化量",
+          "name_en": "Foreground Voyeur Obstruction Blur",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（无前景遮挡）至 35%（强虚化门缝/人影遮挡）",
+          "unit": "%_frame_area",
+          "default_baseline": "18%",
+          "low_end_effect": "0%：纯粹空间压缩与孤立感，偏神性或冷酷宿命观察",
+          "high_end_effect": "30-35%：透过晃动的人群肩缝或百叶窗偷拍，潜伏跟踪感极强"
+        },
+        {
+          "knob_id": "plane_layer_separation",
+          "name_zh": "前中后景平面分离层级",
+          "name_en": "Discrete Depth Plane Layering",
+          "value_type": "discrete_levels",
+          "range_or_options": "两层清晰压缩 / 三层明度递减分层 / 虚前景+锐主体+压扁远景",
+          "unit": "mode",
+          "default_baseline": "虚前景+锐主体+压扁远景",
+          "low_end_effect": "两层清晰压缩：强平面装饰感，适合纯二维手绘海报式定格",
+          "high_end_effect": "虚前景+锐主体+压扁远景：兼顾电影窥视沉浸感与二次元清晰主体剪影"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "远方本应渺小的塔楼、列车头、太阳或追兵在画幅里显得异常庞大且紧贴主体背部",
+        "人物面部与建筑立面几乎没有近大远小斜率，垂直线条保持近乎绝对竖直平行",
+        "主体沿横向快速奔跑时，背景物体以极高角速度拉成平行横向色带滑过"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏利用长焦把远方高塔、巨月或楼宇霓虹压成巨大垂直背景板直接叠在主角头顶，三层明度拉开后无需复杂运镜即可出顶格封面级画面。",
+        "horizontal_16_9": "横屏极适合隔街窥视与长焦横向并跑跟拍，前景连续掠过的电线杆、行人暗影会制造极强潜行节奏感。"
+      },
+      "when_to_use": [
+        "表现角色被暗中跟踪、监视、或者被庞大体制/宿命贴身压迫却浑然不知时",
+        "需要把远方核心地标（悬月、高墙、逼近的装甲车）和主角同框建立直接心理绑定时",
+        "表现人物表面平静行走却内心彻底与世界抽离的孤独感时"
+      ],
+      "when_not_to_use": [
+        "需要强调狭窄空间里伸手可及的贴身肉搏冲击力时（长焦会抹平拳锋向镜头逼近的立体感）",
+        "需要清晰交代复杂室内多人的精确前后物理间距时（压缩会让观众误以为远处的家具就挨着角色）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D4-07-locked_tripod_tension_contrast",
+          "relation": "synergy",
+          "combined_effect": "长焦压缩配绝对锁定机位构成 RULE-SYN-02 悬疑静默锁喉：角色在画面中走动却仿佛原地踏步挣脱不开背景压迫，窒息感拉满。"
+        },
+        {
+          "target_dimension_or_card": "D3.4 空气透视与雾霭分层",
+          "relation": "prerequisite",
+          "combined_effect": "长焦把前中后景拍扁在同一平面，必须靠空气散射把远景暗部抬亮降对比，否则主体剪影会和巨大的背景粘连成一团黑。"
+        },
+        {
+          "target_dimension_or_card": "D4-06-whip_pan_energy_bridge",
+          "relation": "conflict_avoid",
+          "combined_effect": "长焦视野极窄，一旦做高速大幅甩镜极易彻底丢失空间方位，变成无意义的色块乱闪。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "等效[100-200mm]长焦强空间压缩，透过前景[占15-25%暗色虚化遮挡物]远距观察；主体位于中景锐利清晰，身后远处的[巨物/追兵/地标]在视觉上极度放大并紧贴主体背部，建筑线条保持笔直平行，空气薄雾隔开前中后三阶明度。",
+        "avoid_words": [
+          "高端长焦感",
+          "唯美大光圈",
+          "电影偷拍风",
+          "顶级压缩感"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "明确写出「flat compressed telephoto perspective, distant giant clocktower looming huge directly behind the silhouette, parallel vertical lines, dark out-of-focus foreground pillars framing the edges」。",
+          "cinematic_physics_video": "采用极平稳横向微移或完全锁死机位，靠前景暗影遮挡物缓慢擦过画面和主体朝向镜头慢步走来（视觉大小几乎不变）凸显长焦特性。",
+          "keyframe_control_video": "在首帧里把远景巨物尺寸画到预期压迫大小，视频阶段严控镜头几乎不动，仅让雾气与人群前景缓慢流过。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "雾晨站台透过立柱缝隙窥视逃亡证人",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "equivalent_focal_length_mm": "150mm",
+            "bg_scale_looming_ratio": "1:4",
+            "foreground_obstruction_blur": "25%",
+            "plane_layer_separation": "虚前景+锐主体+压扁远景"
+          },
+          "director_ir": "16:9 横屏平视长焦远距观察。阴冷青灰高架轻轨站台，细闭合深靛蓝线配三阶冷灰平涂。前景左右两侧被两根深暗虚焦的混凝土立柱遮去 25% 画面，形成狭窄窥视缝。中景里穿米色旧风衣的证人提着牛皮纸袋缓步走向右侧，面色紧绷；长焦压缩下，身后百米外进站的橙白涂装巨型轻轨车头显得异常庞大，像一头钢铁巨兽直接压在他单薄的背影后方。机位极平稳极缓向右横移 5%，一名黑伞路人的暗影从前景慢速掠过。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏长焦远距偷窥视角，等效150mm强烈空间压缩，2D细靛蓝闭合线稿与冷灰低饱和三阶平涂。阴雨清晨轻轨站台，前景两侧深色虚焦水泥柱构成狭长观察缝隙；缝隙中央穿旧米色风衣的证人低头疾走，其身后远方缓慢进站的巨大橙白轻轨车头因长焦压缩显得无比庞大，仿佛紧贴他肩背逼近。摄影机几乎静止仅做极缓稳健右移，前景偶尔掠过撑黑伞乘客的模糊暗色剪影，站台冷雾柔和隔开主体与后方巨大列车。",
+            "prompt_en": "16:9 long-lens voyeuristic telephoto shot with 150mm heavy spatial compression, 2D crisp dark-indigo closed linework and muted cool-gray three-tone cel shading on a rainy commuter platform. Dark out-of-focus concrete pillars crop the left and right foreground edges into a narrow surveillance gap; in the sharp midground, a tense witness in a worn beige trench coat walks right clutching a paper folder, while an approaching commuter train far behind looms massively oversized directly against his shoulders. Camera glides minimally rightward as dark blurred silhouettes of umbrella-carrying commuters pass slowly across the immediate foreground."
+          },
+          "why_original": "把长焦压缩与前景立柱遮挡结合成都市悬疑跟踪镜头，用逼近的巨大轻轨车头替代常规反派露脸，制造无声的宿命窒息感。"
+        },
+        {
+          "title": "雪原孤客身后压顶的百丈青铜界碑",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "equivalent_focal_length_mm": "180mm",
+            "bg_scale_looming_ratio": "1:6",
+            "foreground_obstruction_blur": "8%",
+            "plane_layer_separation": "两层清晰压缩"
+          },
+          "director_ir": "9:16 竖屏平视超长焦压缩。枯白暮雪荒原，粗细毛边黑墨线配灰白冷青水墨岩彩平涂，唯一暖色刺点是主角腰间半块朱红玉符。中景下三分之一处，穿破旧玄衣的散修独自迎着镜头缓慢跋涉，双腿陷在积雪里；超长焦压缩下，数里外刻满古老裂痕的漆黑青铜巨碑宛如垂直壁立的乌云铁幕，直接填满他头顶上方 70% 画幅。机位完全机械死锁 3 秒，雪片在前景疏落飘过，主角迎面行进但画幅大小几乎不增，强化怎么走都走不出界碑阴影的宿命压迫。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16超长焦平视压缩构图，等效180mm强扁平化纵深，2D干笔黑墨线与低饱和灰白冷青岩彩平涂。暮色雪原中，穿破玄衣、腰悬单一朱红残玉的孤身散修位于画面下三分之一正面迎镜头缓步独行；身后数里外一座布满岁月刻痕的巨型青铜界碑经超长焦压缩后直插画顶，占据上方七成画面，像绝壁般紧压在散修背影之后，冷白雪雾将碑体明度略微抬灰与前景暗衣人物清晰剥离。0.0-3.0秒机位绝对死锁零晃动，唯有斜风吹动衣袂与雪花横掠，散修迈步向前却在画面里仿佛难以挣脱巨碑阴影。",
+            "prompt_en": "Vertical 9:16 super-telephoto 180mm flat compressed shot, 2D dry-ink linework with muted cold-slate mineral wash shading. On a dusk snow plain, a lone tattered dark-robed wanderer with a single vermilion jade shard at his waist trudges slowly straight toward camera in the lower third; miles behind him, an ancient cracked bronze monolith looms absurdly enormous through telephoto compression, filling the upper 70% of frame like a vertical wall directly behind his back, lifted slightly paler by snow mist for crisp silhouette separation. 0.0-3.0s locked tripod frame, only driving snow and fluttering hem move as the wanderer walks forward yet barely grows larger in frame."
+          },
+          "why_original": "用超长焦让角色迎面步行却几乎不放大画幅的视觉悖论，把玄幻世界的天道宿命感落地为纯粹几何压缩现象。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D4-03-counter_zoom_spatial_vertigo",
+      "dimension": "D4",
+      "sub_axis": "D4.1",
+      "axioms": [
+        "AX2",
+        "AX3",
+        "AX4"
+      ],
+      "name_zh": "物距视野反向推拉眩晕",
+      "name_en": "Counter-Zoom Spatial Vertigo",
+      "aliases_deconstructed": [
+        "滑动变焦",
+        "推拉变焦",
+        "眩晕镜头",
+        "空间骤然塌缩"
+      ],
+      "one_line_hook": "机位移动方向与视野宽窄变化完全相反，让中央角色画幅大小死锁不变而身后空间剧烈膨胀或收缩，制造一秒入魂的心理失重。",
+      "difficulty": "advanced",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "光学成像中主体在画面里的尺寸由「焦距 / 物距」的比值决定。当摄影机物理后退（增大物距）的同时等比例拉长焦距（收窄视野），比值保持恒定，主体大小纹丝不动，但背景透视从广角拉伸猛烈转变为长焦压缩，远景墙面仿佛瞬间膨胀扑到主体身后；反向操作则让背景骤然抽离塌缩。",
+        "why_it_works": "现实生活中人眼绝不可能在不改变前方物体大小的前提下看到背后房间骤然变形。视觉系统接收到的矛盾深度信号会直接干扰前庭平衡感，诱发真实的轻微生理眩晕，精准对应噩耗顿悟、记忆崩塌或致命威胁突然贴背的心理震荡。",
+        "failure_mode_if_misunderstood": "纯文生视频直接写「推拉变焦」几乎必变成普通推进或普通拉远，甚至主体跟着胡乱缩放变形；必须拆解成明确背景变形描述，或用首尾帧双图硬锁主体等大与背景透视差。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "zoom_direction_polarity",
+          "name_zh": "空间膨胀/塌缩极性",
+          "name_en": "Background Expansion vs Collapse Polarity",
+          "value_type": "discrete_levels",
+          "range_or_options": "后退拉长焦（背景膨胀逼压）/ 前进扩广角（背景骤退抽离）",
+          "unit": "polarity",
+          "default_baseline": "后退拉长焦（背景膨胀逼压）",
+          "low_end_effect": "前进扩广角：身后空间陡然退远拉长，制造被抛弃、孤立虚无或坠入记忆深渊感",
+          "high_end_effect": "后退拉长焦：身后墙体、人群或深渊扑面压顶，制造瞬间窒息与厄运降临"
+        },
+        {
+          "knob_id": "subject_frame_lock_ratio",
+          "name_zh": "主体画幅尺寸锁定精度",
+          "name_en": "Subject Frame Size Lock Ratio",
+          "value_type": "continuous_range",
+          "range_or_options": "允许 ±3% 微小浮动 至 0% 绝对等大锁死",
+          "unit": "%_variance",
+          "default_baseline": "±2% 近似锁死",
+          "low_end_effect": "±3% 轻微浮动：手绘动画容差更自然，配合呼吸感不显机械",
+          "high_end_effect": "0% 绝对等大锁死：极致恐怖与诡异的心理定格冲击"
+        },
+        {
+          "knob_id": "focal_span_magnitude",
+          "name_zh": "等效焦段跨度",
+          "name_en": "Equivalent Focal Span",
+          "value_type": "discrete_levels",
+          "range_or_options": "中度跨度(35mm↔85mm) / 剧烈跨度(20mm↔135mm)",
+          "unit": "span",
+          "default_baseline": "剧烈跨度(20mm↔135mm)",
+          "low_end_effect": "35mm↔85mm：克制内敛的心理一咯噔，适合悬疑台词顿悟",
+          "high_end_effect": "20mm↔135mm：强烈世界观崩塌或精神冲击波式视觉眩晕"
+        },
+        {
+          "knob_id": "transition_duration_ms",
+          "name_zh": "变形完成时间窗",
+          "name_en": "Perspective Warp Duration",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "500ms（骤然惊吓）至 2500ms（缓慢窒息）",
+          "unit": "ms",
+          "default_baseline": "1200ms",
+          "low_end_effect": "500-800ms：配合一声骤响或真相揭晓瞬间打蒙观众",
+          "high_end_effect": "1800-2500ms：伴随着沉重低频缓慢拉长绝望感"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "画面中央角色头肩比例与屏幕坐标准确保持恒定，既不变大也不变小",
+        "角色身后的走廊墙壁、窗框、树木或建筑在 1-2 秒内肉眼可见地向内膨胀扑近或猛然退缩拉长",
+        "纵深线条的透视倾角从平缓变陡峭（或从陡峭瞬间拉直）"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏上下纵深明显，后方走廊天花板与地板或高耸楼宇的膨胀/塌缩幅度非常惊人，必须把主体稳稳钉在画面正中轴 `X: 50%, Y: 45%` 处。",
+        "horizontal_16_9": "横屏两侧走廊壁面、街灯队列或对称人群同步向内收紧或向外敞开，对称构图下心理眩晕感最为剧烈。"
+      },
+      "when_to_use": [
+        "主角听见一句彻底颠覆世界观的真相、发现自己最信任的队友是内鬼的顿悟瞬间",
+        "主角突然踏入幻境、时间停滞或高空失衡濒临晕厥的刹那",
+        "整集情绪最高峰的唯一一次超级翻面钩子"
+      ],
+      "when_not_to_use": [
+        "一集 2 分钟漫剧里连续用超过 1 次，频繁眩晕会让观众直接产生生理恶心感",
+        "背景是一片空无一物的纯色天空或单调白墙时（缺乏纵深参照物，透视变形完全看不出来）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D6.1 潜台词情绪掩饰链（瞳孔微缩）",
+          "relation": "synergy",
+          "combined_effect": "背景剧烈膨胀的同时，中央角色脸部毫无夸张大叫，仅出现 2 毫米瞳孔骤缩与呼吸停滞，安静到让人背脊发凉。"
+        },
+        {
+          "target_dimension_or_card": "D7.3 低频下潜与环境音抽离",
+          "relation": "synergy",
+          "combined_effect": "空间变形期间把环境嘈杂人声低通滤波闷掉，同时推入缓慢上升的尖锐耳鸣音或沉重亚低频，生理失重感倍增。"
+        },
+        {
+          "target_dimension_or_card": "D4-06-whip_pan_energy_bridge",
+          "relation": "conflict_avoid",
+          "combined_effect": "反向推拉依赖中央主体绝对稳固作为参照锚点，若叠加大角度甩镜或抖动，眩晕参照系瞬间破坏变成画面糊乱。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "中央角色在画面中大小与位置严格锁定不变；在[时间窗]内，摄影机[后退并同步收窄视野/前进并同步扩大视野]，导致其身后带有清晰纵深参照物的[长廊/街景/柱列]急速[膨胀压近/收缩退远]，产生强烈空间变形眩晕。",
+        "avoid_words": [
+          "经典悬疑大师镜头",
+          "酷炫滑动变焦",
+          "电影级眩晕感",
+          "震撼特效变焦"
+        ],
+        "model_adaptations": {
+          "keyframe_control_video": "最稳工业解法：生图阶段制作两张人物像素大小与坐标 100% 重合的关键图，首帧用 24mm 广角远背景，尾帧用 135mm 压扁巨大背景，送入首尾帧插值（Wan 2.2 VACE / Kling 4.0），成功率接近满格。",
+          "cinematic_physics_video": "避免只写 'dolly zoom'，务必补写视觉后果：'counter-zoom perspective warp where the central character stays the exact same size on screen while the long corridor walls behind them rapidly stretch and rush forward'。",
+          "frame_precision_video": "锁定角色胸部以上位于中心 `(50%, 45%)` 不缩放，按 0.0-0.5s 静止、0.5-1.8s 背景急速压缩扑近、1.8-2.5s 停稳的分段脚本下达指令。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "旧书店密道里认出家族印记的走廊塌缩",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "zoom_direction_polarity": "后退拉长焦（背景膨胀逼压）",
+            "subject_frame_lock_ratio": "±2% 近似锁死",
+            "focal_span_magnitude": "剧烈跨度(20mm↔135mm)",
+            "transition_duration_ms": "1200ms"
+          },
+          "director_ir": "16:9 横屏对称中近景。昏暗地下旧书库长廊，两排直抵天花板的深褐木书架向远处昏黄吊灯延伸。干净暗褐细线与三阶暖暗赛璐珞着色。女档案员低头看清手里漆红蜡封图案的一瞬，0.0-0.4s 画面静止；0.4-1.6s 摄影机平滑后退同时视野急剧收窄，中央女档案员头肩大小与位置锁死在画面中央纹丝不动，她身后原本遥远的成排高大书架与昏黄吊灯却在 1.2 秒内急速膨胀压扁、仿佛连成一道厚墙猛扑到她后背；1.6-2.4s 空间定格，她嘴唇微张却发不出声。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "16:9横屏首尾帧插值（首帧为20mm广角纵深书库走廊，尾帧为女档案员大小坐标完全不变但身后高大木书架与暖黄吊灯已135mm急剧膨胀压近贴背）。2D细腻暗褐线稿配三阶低饱和暖暗平涂。前0.4秒画面静止，女档案员垂眼看清手中红蜡封后骤然抬眼；0.4-1.6秒平滑执行反向推拉透视变形，中央人物大小纹丝不动，背后纵深书架墙面猛烈膨胀逼近，微尘在光束中短暂滞浮；1.6-2.4秒稳住收束，人物瞳孔微颤。",
+            "prompt_en": "16:9 start-end keyframe interpolation (start frame: 20mm deep converging wooden archive aisle; end frame: central archivist locked at identical screen scale and coordinates while tall bookshelves and warm hanging lamps behind her expand massively via 135mm compression). 2D clean dark-umber ink lines with muted three-tone cel shading. 0.0-0.4s static hold as she recognizes the red wax seal; 0.4-1.6s smooth counter-zoom perspective warp keeps her head and shoulders frozen in scale while the towering bookshelves rush forward to loom right behind her back; 1.6-2.4s settles rigidly as her pupils tremble."
+          },
+          "why_original": "用地下旧书库密排书架提供极强线性纵深参照，通过首尾帧锁死主体等大，解决纯文字写滑动变焦必崩的痛点。"
+        },
+        {
+          "title": "轨道站玻璃长廊听见母星失联的孤独抽离",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "zoom_direction_polarity": "前进扩广角（背景骤退抽离）",
+            "subject_frame_lock_ratio": "0% 绝对等大锁死",
+            "focal_span_magnitude": "中度跨度(35mm↔85mm)",
+            "transition_duration_ms": "1800ms"
+          },
+          "director_ir": "9:16 竖屏平视对称中景。冷银白金属与幽蓝星光交错的太空站观测长廊，极细闭合靛蓝线配二阶硬边赛璐珞冷光。穿白色修身宇航内衬的通讯官握着骤然熄灭的听筒立于画面正中。0.0-1.8s 摄影机向前推进的同时视野同步拓宽，通讯官身形在屏幕中央保持绝对等大，而他身后原本贴近的弧形观测窗、冰冷金属拱门与窗外蓝白星环却猛然向深远处急速抽离拉长，把他彻底抛弃在骤然空旷的冰冷走廊中央。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "竖屏9:16对称构图，2D极细闭合深蓝线稿与高反差冷青白赛璐珞动画质感。冰冷金属太空站弧形观测长廊中央，穿白灰紧身内衬的通讯官垂手握着熄屏听筒一动不动。镜头平滑向前逼近同时视野同步扩张形成反向推拉透视，中央通讯官在画面里的高度与站位绝对锁定不变，他身后紧贴的金属拱梁与窗外幽蓝星环在1.8秒内急速向深远处拉伸退缩，整条走廊骤然变得绵长空寂，头顶冷白灯管倒影沿金属地面飞速向后延长。",
+            "prompt_en": "Vertical 9:16 symmetrical anime shot, crisp closed dark-blue outlines and crisp cold cyan-white cel shading inside an orbital station observation corridor. Standing dead center holding a dead handset, a communications officer stays strictly locked at identical size and position on screen while a smooth forward-dolly wide-angle counter-zoom stretches the curved metallic arches and blue planetary rings behind him rapidly away into deep distant perspective over 1.8 seconds, stranding him in sudden hollow emptiness as overhead light reflections elongate down the metal floor."
+          },
+          "why_original": "反向操作推拉变焦（前景不变、后景急速抽离拉远），把近未来科幻里的孤绝失联转化为无需一句哭泣台词的空间孤独感。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D4-04-motivated_dolly_velocity_curve",
+      "dimension": "D4",
+      "sub_axis": "D4.2",
+      "axioms": [
+        "AX1",
+        "AX4",
+        "AX5"
+      ],
+      "name_zh": "动机驱动推拉速度曲线",
+      "name_en": "Motivated Dolly Velocity Curve",
+      "aliases_deconstructed": [
+        "推镜头",
+        "拉镜头",
+        "急推特写",
+        "缓拉留白"
+      ],
+      "one_line_hook": "同样是沿 Z 轴靠近或远离主体，用匀速逼近、急起缓刹或缓起急冲三条速度曲线，决定这一镜是冷血宿命、惊觉亮牌还是爆发前冲。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人脑对移动物体的加速度比绝对速度更敏感（AX1 + AX4）。沿纵深轴推进（Dolly In）同步剥离外围环境并强迫视觉焦点收紧到核心秘密；沿纵深轴拉远（Dolly Out）同步引入新环境信息并制造物理与情感抽离。加速度曲线决定了观众神经系统的绷紧斜率。",
+        "why_it_works": "消除模型默认的无性格匀速滑行后，镜头移动本身就成了角色的心理心跳：急推急刹像突然被人拎住衣领对视，极缓匀速推进像无法躲开的慢性毒药，缓拉停顿像惨败后无人理会的冰冷旁观。",
+        "failure_mode_if_misunderstood": "只写「slow zoom in」或「camera pushes in」而无起步状态、加速节点和终点刹停目标，AI 会生成机械缩放（像后期拉大图片，缺乏真实前后景视差）或在终点毫无收束漂过头。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "dolly_direction_vector",
+          "name_zh": "纵深运动方向",
+          "name_en": "Z-Axis Dolly Polarity",
+          "value_type": "directional_vector",
+          "range_or_options": "推进收束（Dolly In）/ 拉远揭示（Dolly Out）",
+          "unit": "direction",
+          "default_baseline": "推进收束（Dolly In）",
+          "low_end_effect": "推进收束：剔除杂音、逼近真相、情绪压力单向攀升",
+          "high_end_effect": "拉远揭示：暴露敌众我寡、孤立无援或灾难现场全貌，制造悲凉或反转"
+        },
+        {
+          "knob_id": "acceleration_profile",
+          "name_zh": "速度曲线形态",
+          "name_en": "Velocity Acceleration Curve",
+          "value_type": "discrete_levels",
+          "range_or_options": "极缓匀速(Linear Creep) / 急起缓刹(Fast-In Ease-Out) / 静后急冲(Hold-Then-Snap)",
+          "unit": "curve",
+          "default_baseline": "急起缓刹(Fast-In Ease-Out)",
+          "low_end_effect": "极缓匀速：宿命感、步步紧逼的压抑悬疑、毫无情绪起伏的冷酷",
+          "high_end_effect": "静后急冲：先冻结 1 秒再瞬间加速扑向目标，爆发力与惊骇度最高"
+        },
+        {
+          "knob_id": "frame_scale_travel_pct",
+          "name_zh": "景别推进跨度",
+          "name_en": "Framing Scale Travel Span",
+          "value_type": "continuous_range",
+          "range_or_options": "10%（微推呼吸）至 65%（跨两档景别大推拉）",
+          "unit": "%_framing_change",
+          "default_baseline": "30%",
+          "low_end_effect": "10-15%：极其克制的心理暗示，观众几乎察觉不到镜头动却感到压迫",
+          "high_end_effect": "55-65%：从大远景孤影一口气切入眼神特写，极强戏剧冲击（须配首尾帧防模糊）"
+        },
+        {
+          "knob_id": "terminal_settle_hold_ms",
+          "name_zh": "终点刹停稳住时长",
+          "name_en": "Terminal Settle Hold Window",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "0ms（加速极值硬切）至 1200ms（稳稳定格逼视）",
+          "unit": "ms",
+          "default_baseline": "600ms",
+          "low_end_effect": "0ms 极值硬切：将动能顺势甩进下一镜，适合打戏起冲",
+          "high_end_effect": "800-1200ms 稳住定格：逼着观众直视揭晓后的表情或惨烈证据，余韵极强"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "推进或拉远过程中，前景门框、雨丝或器物与中景人物之间出现真实视差错位，而非平面数码放大",
+        "速度曲线在时间轴上有肉眼可辨的拐点（如静默 1 秒后猛然加速，终点前迅速减速钉死）",
+        "拉远镜头的尾段清晰露出起幅时藏在画外的关键环境威胁或人数对比"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "Z 轴纵深推拉是竖屏最天然、最稳健的运镜，完全避开窄画幅横向拥挤问题；拉远时优先把新揭示的威胁安排在画面上下纵深线上。",
+        "horizontal_16_9": "拉远揭示时可充分利用左右宽幅，一口气暴露两侧合围的敌军队列或空荡寂寥的横卷厅堂。"
+      },
+      "when_to_use": [
+        "需要把观众注意力从普通环境强制收窄到一件藏着剧毒/机关的小道具或角色眼底时（推）",
+        "开场第一镜靠特写制造错觉，随后拉远推翻观众判断、揭晓宏观反差处境时（拉）",
+        "用真实物理滑轨速度变化代替平庸硬切来驱动情绪爬坡时"
+      ],
+      "when_not_to_use": [
+        "每个普通对话反打镜头都无脑套用慢推（会导致全片节奏拖沓像廉价动态漫画PPT）",
+        "单镜跨度从极远景直推到虹膜大特写却不给尾帧锁定（模型细节在放大 5 倍后必然糊成色块）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D1.1 因果倒置 3 秒开局钩子",
+          "relation": "synergy",
+          "combined_effect": "开场 0.0 秒先紧贴一滩血水或断裂钥匙，随后 1.5 秒急拉起幅揭晓主角正被悬吊在百米高空，3 秒留存率直接拉满。"
+        },
+        {
+          "target_dimension_or_card": "D4-10-foreground_occlusion_vertical_stack",
+          "relation": "synergy",
+          "combined_effect": "推拉穿行过前景虚焦栏杆或门框，利用前景遮挡放大真实三维视差，彻底抹除「廉价数码缩放」塑料感。"
+        },
+        {
+          "target_dimension_or_card": "D2.2 极高密度碎线纹理",
+          "relation": "conflict_avoid",
+          "combined_effect": "大幅快速推拉会让繁复细密花纹在分辨率重采样中剧烈闪烁，推拉跨度超过 40% 时务必精简背景线条层级。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "物理摄影机沿 Z 轴执行[推近/拉远]，经过前景[具体视差参照物]以体现真实空间位移；速度遵循[0-T1静止/慢起 → T1-T2加速穿行 → T2-T3急刹稳住于目标落点]，明确交代[拉远新露出的环境/推进锁定的细节]。",
+        "avoid_words": [
+          "流畅推镜头",
+          "电影感变焦",
+          "丝滑拉镜",
+          "动态镜头感"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "按秒严格写清速度拐点：'0.0-1.0s locked frame -> 1.0-1.8s rapid physical dolly-in past foreground candlesticks -> 1.8-2.6s crisp halt locked tightly on her clenched jaw'。",
+          "cinematic_physics_video": "强调物理机位穿行与前景视差（'physical camera dolly pushes smoothly past the damp iron bars'），绝不用容易被误译为平面数码放大的 'zoom in'。",
+          "keyframe_control_video": "大跨度拉远揭示（超过 50% 幅面变化）务必用首帧锁近景、尾帧锁宏观环境，防止视频模型拉远时胡乱编造穿帮背景。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "茶盏倒影急拉揭晓四周满堂伏兵",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "dolly_direction_vector": "拉远揭示（Dolly Out）",
+            "acceleration_profile": "静后急冲(Hold-Then-Snap)",
+            "frame_scale_travel_pct": "60%",
+            "terminal_settle_hold_ms": "800ms"
+          },
+          "director_ir": "16:9 横屏平视转微仰大拉镜。灰暗木结构驿站二楼，硬朗黑墨线配低饱和枯木褐与铁青三阶平涂，窗缝斜射数道冷白晨光。0.0-0.8s 机位锁死在桌上一只青瓷粗茶盏水面微颤的倒影上；0.8-1.8s 摄影机骤然加速向后物理急拉，掠过案角酒壶与柱梁形成清晰视差，一口气露出独坐桌前的青衫客，以及二楼四面八方走廊栏杆后早已拉满黑铁劲弩的十二名甲士剪影；1.8-2.6s 镜头干脆刹停稳住，唯有微尘在光柱里缓慢浮游。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "16:9横屏首尾帧大跨度拉远插值（首帧为青瓷茶盏水面微震近景，尾帧为木驿站二楼大厅：青衫客居中独坐，两侧与上方栏杆后密布拉弦黑甲弩手暗影）。2D硬墨线与三阶枯褐铁青低饱和平涂，冷晨光自窗缝斜切。0.0-0.8秒画面近乎静止，仅水面漾起细纹；0.8-1.8秒摄影机骤然加速向后平拉，越过前景木柱形成强空间视差，迅速揭开四面合围的肃杀伏兵；1.8-2.6秒镜头稳稳刹停，青衫客纹丝不动，只有光柱灰尘轻飘。",
+            "prompt_en": "16:9 start-end frame wide dolly-out interpolation (start: close-up of rippling tea surface in a celadon cup; end: lone scholar sitting dead center in a timber inn hall surrounded on both flanking balconies by dark silhouettes of crossbowmen with drawn bolts). 2D crisp black ink lines and muted umber-slate three-tone cel shading with cold morning window shafts. 0.0-0.8s locked hold on rippling tea; 0.8-1.8s sudden accelerating physical dolly-back sweeping past foreground timber pillars with crisp parallax to expose the ambush encircling all sides; 1.8-2.6s halts firmly as floating dust hangs in the shafts."
+          },
+          "why_original": "用「静默微物 → 急拉揭示合围」的拉镜速度曲线，在 2.6 秒内零台词完成极具冲击力的开场悬念反转。"
+        },
+        {
+          "title": "机甲驾舱警报灯急推刹停逼视违令手势",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "dolly_direction_vector": "推进收束（Dolly In）",
+            "acceleration_profile": "急起缓刹(Fast-In Ease-Out)",
+            "frame_scale_travel_pct": "35%",
+            "terminal_settle_hold_ms": "900ms"
+          },
+          "director_ir": "9:16 竖屏侧前中近景急推。狭小冰冷金属驾舱内，高闭合锐利黑线配硬边赛璐珞阴暗面，仪表盘冷青底光对抗右侧闪烁的暗红超载警示灯。0.0-0.7s 摄影机猛然前冲穿过前景垂落的黑色数据软管，随后迅速减速并在第 0.7s 精准刹停于驾驶员右手与侧脸的特写；0.7-1.6s 机位完全锁死，驾驶员没有按下黄色弃舱键，而是反手掀开红色保险盖狠狠扣下手动超频闸。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16高闭合黑线硬边赛璐珞动漫质感，幽暗金属机甲驾舱，冷青仪表底光与周期闪烁的暗红警报光。0.0-0.7秒摄影机急起向前平推，贴近掠过前景悬垂的黑色电缆软管带出真实空间视差，随后迅速减速于0.7秒精准刹停在驾驶员紧抿侧脸与操控杆右手上。0.7-1.6秒机位彻底死锁稳住，驾驶员拇指果断顶开透明红保险罩，干脆扣下手动超频拨片，警报红光瞬间映亮指节与坚毅眼角。",
+            "prompt_en": "Vertical 9:16 crisp closed black-ink hard-edged cel animation inside a cramped metallic mecha cockpit lit by cold cyan gauges and pulsing dark-red overload beacons. 0.0-0.7s fast-in physical dolly push glides right past hanging foreground black cables with clear depth parallax, rapidly decelerating to a dead-stop lock on the pilot's grim profile and gloved right hand on the throttle. 0.7-1.6s locked static camera as his thumb flips open the red safety guard and snaps the manual overdrive switch down, red warning light flashing sharply across his knuckles and eye."
+          },
+          "why_original": "用急起缓刹的短促推镜掠过前景电缆软管，把一次按钮动作拍出背水一战的仪式重量，完全替代廉价的平推缩放。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D4-05-kinetic_tracking_orbital_arc",
+      "dimension": "D4",
+      "sub_axis": "D4.2",
+      "axioms": [
+        "AX1",
+        "AX3",
+        "AX6"
+      ],
+      "name_zh": "同速跟拍与受限弧线环绕",
+      "name_en": "Kinetic Tracking & Bounded Orbital Arc",
+      "aliases_deconstructed": [
+        "跟镜头",
+        "环绕运镜",
+        "360度绕拍",
+        "疾跑追拍"
+      ],
+      "one_line_hook": "用与主体绑定的跟拍或严控在 15 到 75 度安全弧度内的半环绕，在释放强烈空间立体感的同时死守 AI 模型的跨帧稳脸红线。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "storyboard",
+        "motion_i2v",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "跟拍（Tracking）把摄影机速度与运动主体耦合，让主体在画面内坐标相对静止，而环境前景与背景按距离反比高速倒退，产生极强速度感；环绕（Orbit）同时施加切向平移与向心旋转，让光影在角色面部轮廓上连续流动。但在扩散模型时空注意力下（AX6），单镜环绕一旦转过 90 度进入首帧未见的背面盲区，模型缺乏 3D 隐式几何记忆，必然编造新发型、换衣服甚至长出双面孔。",
+        "why_it_works": "将环绕角度主动锁死在 20° 到 75° 的「可见正面四分之三弧段」内，既能靠背景旋转视差和侧逆光扫脸打满英雄气场或对峙压迫，又让角色核心识别特征全程留在模型可见上下文里，把一次过片率从 15% 拉升到 80% 以上。",
+        "failure_mode_if_misunderstood": "在 5 秒提示词里贪心写「360 degree epic orbit around the warrior」，模型在第 2 秒转到背后就彻底忘掉脸长什么样，第 4 秒转回正面时已经换了张陌生人的脸，背景建筑也会扭成麻花。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "motion_coupling_mode",
+          "name_zh": "运动耦合模式",
+          "name_en": "Camera-Subject Velocity Coupling",
+          "value_type": "discrete_levels",
+          "range_or_options": "前跟倒退(Leading) / 侧跟并跑(Parallel) / 后跟追击(Chasing) / 定点弧绕(Bounded Arc)",
+          "unit": "mode",
+          "default_baseline": "定点弧绕(Bounded Arc)",
+          "low_end_effect": "前跟倒退：直面奔跑者的神情与喘息，压迫感与情绪共鸣最强",
+          "high_end_effect": "定点弧绕：主体立定蓄势而世界围绕他旋转，最具气场加冕或决斗仪式感"
+        },
+        {
+          "knob_id": "orbital_sweep_angle_deg",
+          "name_zh": "单镜安全环绕弧角",
+          "name_en": "Single-Shot Safe Orbital Sweep Angle",
+          "value_type": "continuous_range",
+          "range_or_options": "15度（微侧转）至 75度（AI 单镜稳脸上限）",
+          "unit": "deg",
+          "default_baseline": "45度",
+          "low_end_effect": "15-30度：稳如磐石的微弧气场转场，人物五官与背景 100% 零崩坏",
+          "high_end_effect": "60-75度：极具动感的半侧身景深翻转（如需更大角度必须拆两镜或走 3D 预演深度控制）"
+        },
+        {
+          "knob_id": "parallax_speed_contrast",
+          "name_zh": "前背景相对流逝速比",
+          "name_en": "Foreground-Background Parallax Speed",
+          "value_type": "discrete_levels",
+          "range_or_options": "低速沉稳 / 中速行进 / 高速贴地疾驰",
+          "unit": "level",
+          "default_baseline": "中速行进",
+          "low_end_effect": "低速沉稳：强调角色冷静气场与环境厚重空间感",
+          "high_end_effect": "高速贴地疾驰：前景地砖、栏杆拉成飞逝残影，速度与肾上腺素爆棚（需降低背景碎纹密度防沸腾）"
+        },
+        {
+          "knob_id": "subject_screen_anchor_lock",
+          "name_zh": "主体屏幕锁位漂移限",
+          "name_en": "Subject Screen Anchor Drift Limit",
+          "value_type": "continuous_range",
+          "range_or_options": "±5%（严格钉死在视觉中心）至 ±18%（允许边缘甩动拉扯）",
+          "unit": "%_frame_width",
+          "default_baseline": "±8%",
+          "low_end_effect": "±5% 钉死中心：极易观看、面部高保真，最利连载稳脸",
+          "high_end_effect": "±18% 边缘拉扯：表现高速变向甩尾或险些脱离追捕的失控冲劲"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "主体在画幅内的横向坐标基本稳住，但其身后的立柱、灯火或远山按近快远慢的几何透视平滑扫移",
+        "环绕弧段全程不超过 75 度，角色从正面平滑转至四分之三侧脸，发饰、伤疤与衣领拓扑零变形",
+        "光影随弧线微转在角色鼻梁与肩甲上平滑游移，展现清晰三维体积"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏宽度极窄，优先使用「前跟倒退」「后跟纵深追击」或「≤45 度小弧环绕」；慎用高速侧跟并跑，因为窄屏里背景建筑来不及辨认就会糊成一团条纹。",
+        "horizontal_16_9": "横屏横向空间富余，极适合高速侧跟并跑与 60-75 度大气弧线环绕，能充分展现宽阔背景旋转视差。"
+      },
+      "when_to_use": [
+        "角色在雨街、屋脊、长廊高速穿行奔跑，需要观众同频体验速度与紧迫感时",
+        "角色亮出底牌、展开兵器或双人对峙站定，需要通过背景旋转视差托举气场时",
+        "用 45 度弧绕顺带把观众视线从角色侧脸平滑引向其身后刚刚浮现的新线索时"
+      ],
+      "when_not_to_use": [
+        "要求单镜无剪辑完成 180° 或 360° 全圆环绕且无 3D 预演/四视图节点约束时（必然触发背面换脸穿模）",
+        "背景布满高密度细排线、雕花栅格或密集复杂人群时（高速弧绕直接撞上 RULE-CON-02 纹理沸腾）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D3.1 侧逆轮廓光",
+          "relation": "synergy",
+          "combined_effect": "45 度弧绕经过逆光轴时，一束明亮轮廓高光会从角色颧骨缓缓扫过发梢，瞬间拉出剧场版级立体质感。"
+        },
+        {
+          "target_dimension_or_card": "D8.1 角色三视图与多参考锁脸",
+          "relation": "prerequisite",
+          "combined_effect": "当环绕跨度需要逼近 60-75 度时，提前垫入正面与四分之三侧面设定参考图可彻底封死侧脸漂移。"
+        },
+        {
+          "target_dimension_or_card": "D2.2 高密排线复杂花纹服饰",
+          "relation": "conflict_avoid",
+          "combined_effect": "高频碎纹叠加高速环绕/侧跟必然在 3D VAE 时空压缩下沸腾融化，运动戏必须大色块简化服装细节。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "摄影机执行[前跟/侧跟/45度受限半弧环绕]，将主体稳锁于画面[坐标区]且始终保持正面至四分之三侧脸可见；背景[简化的粗大环境标尺]按近快远慢视差平滑旋转或向后掠过，严禁绕至完全背面。",
+        "avoid_words": [
+          "360度史诗环绕",
+          "疯狂炫酷绕拍",
+          "无人机自由穿梭",
+          "极致运镜"
+        ],
+        "model_adaptations": {
+          "cinematic_physics_video": "最擅长本卡（如 Kling 4.5 / Sora 2）：明确写出弧角上限与主体锁位，如 'smooth 45-degree counter-clockwise orbital arc around the standing swordsman keeping his face in three-quarter view throughout, background stone arches rotating with crisp parallax'。",
+          "node_graph_pipeline": "若剧情确实需要 120°-180° 大跨度环绕，不要用纯文本硬赌，先在 3D 预演导出深度灰模视频走 Wan 2.2 VACE + 角色 LoRA 锁定几何轨迹。",
+          "keyframe_control_video": "用正面首帧 + 60 度四分之三侧脸尾帧两头夹逼，让模型只插值安全可见弧段，零换脸风险。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "暴雨高架桥顶骑手低机位前跟冲锋",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "motion_coupling_mode": "前跟倒退(Leading)",
+            "orbital_sweep_angle_deg": "15度",
+            "parallax_speed_contrast": "高速贴地疾驰",
+            "subject_screen_anchor_lock": "±8%"
+          },
+          "director_ir": "9:16 竖屏贴地低机位前跟倒退。深夜积水高架桥，闭合深蓝细线配高反差二阶赛璐珞与湿润地面镜面冷青反射。穿暗黄反光工装夹克的改装摩托快递员伏低身躯直冲镜头，车头与她紧锁眉眼的半罩头盔始终锚定在画面中下黄金区 `(50%, 58%)`。摄影机与车头保持恒定 1.5 米距离高速倒退，两侧橙白路灯立柱与护栏以极高视差速率向后拉成干净明暗色带，车轮劈开积水向两侧掀起锐利水幕，镜头带 15 度极小弧线侧滑露出后方紧追的亮红无人机光点。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "竖屏9:16低机位贴地高速前跟倒退，2D锐利闭合深蓝线稿与硬边赛璐珞湿润夜雨质感。积水高架桥上，穿暗黄工装夹克、戴半罩头盔的女骑手俯身驾车全速冲向镜头，车身始终稳锚画面中下部。摄影机与车头等速高速倒退并微幅右滑15度，两侧简化几何路灯杆与雨幕飞速向画面边缘后掠形成强烈纵深视差，车轮压过水洼向左右劈开锐利白浪，微滑角度顺势露出远方追击的两点亮红无人机尾光，角色面部护目镜后的冷静眼神清晰稳定。",
+            "prompt_en": "Vertical 9:16 low-angle high-speed leading tracking shot retreating directly ahead of a speeding motorcycle, 2D crisp closed dark-blue linework with hard-edged wet night cel shading. On a flooded elevated highway, a courier in an ochre utility jacket and half-visor helmet leans low into the rain, locked steadily in the lower-middle frame; camera matches her speed backward with a slight 15-degree right drift, whipping simplified overhead light poles and rain streaks rapidly backward in vivid parallax as tires split sharp sheets of water and the subtle drift exposes two red pursuit drone lights far behind."
+          },
+          "why_original": "用竖屏最稳的高速前跟叠加 15 度微小弧滑，既拉满雨夜飙车动势，又在安全角度内顺手完成了「露出背后追兵」的叙事交代。"
+        },
+        {
+          "title": "残碑沙场拔剑定势 50 度逆光弧绕",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "motion_coupling_mode": "定点弧绕(Bounded Arc)",
+            "orbital_sweep_angle_deg": "50度",
+            "parallax_speed_contrast": "低速沉稳",
+            "subject_screen_anchor_lock": "±5%"
+          },
+          "director_ir": "16:9 横屏低机位受限半弧环绕。夕阳荒漠残碑林，粗粝飞白墨线配三阶暖赭灰岩彩平涂，低垂落日打出一道锋利暖金侧逆轮廓光。穿破旧靛灰长袍的独臂剑客站在前景残碑前单手按住剑柄纹丝不动。摄影机从他正前方平滑匀速向右弧绕 50 度至四分之三侧脸，绝不转入背面；随弧线推进，落日逆光从他右颊发梢缓缓滑过肩头并点亮半截残碑裂痕，远处简化剪影沙丘与残碑错位旋转，枯草与风沙横掠衣摆，角色脸型与独臂左袖锚点全程零漂移。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "16:9横屏首尾帧夹逼50度半弧环绕（首帧正前中景，尾帧向右弧转50度至四分之三侧颜）。2D干笔飞白墨线与暖赭灰三阶低饱和岩彩平涂，暮日低角度锋利暖金轮廓逆光。荒漠残碑间，穿靛灰破袍的独臂剑客单手按剑定立中央；摄影机低机位沉稳匀速右绕50度，全程保持面容与空荡左袖清晰稳定，背景远山沙丘与残碑层叠错位平转，金色夕阳高光随弧线缓缓扫过剑客侧颧与剑格，黄沙细尘横风飘过。",
+            "prompt_en": "16:9 bounded 50-degree orbital arc via start-end keyframes (start: front medium shot; end: 50-degree rightward three-quarter profile). 2D dry-brush expressive ink outlines with muted warm-ochre three-tone mineral cel shading and razor-sharp low sunset rim lighting. Amid desert ruins, a one-armed swordsman in a weathered indigo-gray robe stands motionless with his right hand resting on his hilt; camera arcs smoothly 50 degrees clockwise around him while keeping his face and empty left sleeve strictly consistent, layered stone steles rotating in crisp parallax as golden rim light sweeps across his cheekbone and sword guard."
+          },
+          "why_original": "把易翻车的环绕严格锁死在 50 度首尾帧安全弧段，并主动利用落日逆光随弧线扫脸制造高级立体体积感。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D4-06-whip_pan_energy_bridge",
+      "dimension": "D4",
+      "sub_axis": "D4.2",
+      "axioms": [
+        "AX1",
+        "AX3",
+        "AX4"
+      ],
+      "name_zh": "高速甩镜动能桥接",
+      "name_en": "High-Velocity Whip-Pan Energy Bridge",
+      "aliases_deconstructed": [
+        "甩镜头",
+        "甩镜转场",
+        "急速横摇",
+        "视觉鞭甩"
+      ],
+      "one_line_hook": "用 0.15 到 0.35 秒的极高角速度猛甩把整屏拉成定向运动条纹，将 A 镜的动能和情绪直接鞭打进 B 镜，同时巧妙隐藏两段 AI 切片的硬切接缝。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "storyboard",
+        "motion_i2v",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "当摄影机光轴在 150-350ms 内高速旋转 60 到 120 度，画面在快门曝光和人眼视觉暂留（AX3）下化作高密度平行运动拖影条纹。在这 4 到 8 帧高度模糊的时间窗里，人眼细节辨识暂时挂起，只追踪方向矢量（左→右或上→下）；只要切点两端速度矢量一致，大脑会把完全不同的两段场景或两个时空自动焊成一条连贯能量链。",
+        "why_it_works": "相比平庸的硬切或淡入淡出，甩镜自带强烈角动量惯性（AX1），不仅能压缩时间、制造极速视线切换（如听见异响猛然转头），还是跨时空喜剧反转与多段 AI 镜头丝滑拼接的天然掩体。",
+        "failure_mode_if_misunderstood": "试图让 AI 在单一 5 秒视频里从角色 A 甩镜 180 度直接甩到全新场景里的角色 B，几乎必发生空间扭曲或角色串脸；正确工程做法是拆成「A 镜尾甩出模糊 + B 镜首同向甩入急刹」，在模糊极值帧剪辑对接。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "whip_axis_vector",
+          "name_zh": "甩镜空间方向矢量",
+          "name_en": "Whip-Pan Vector Axis",
+          "value_type": "directional_vector",
+          "range_or_options": "水平左甩 / 水平右甩 / 垂直上甩 / 垂直下甩 / 45度斜甩",
+          "unit": "direction",
+          "default_baseline": "水平右甩（横屏）或垂直下甩（竖屏）",
+          "low_end_effect": "水平甩：最利交代同高度左右对峙、转头应声与横向能量传递",
+          "high_end_effect": "垂直上/下甩：9:16 竖屏王牌，极适合天降重物、跳楼坠落或高低位阶骤换"
+        },
+        {
+          "knob_id": "whip_duration_ms",
+          "name_zh": "甩动模糊时间窗",
+          "name_en": "Whip-Blur Duration Window",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "120ms（3帧极速闪甩）至 400ms（10帧重甩拖尾）",
+          "unit": "ms",
+          "default_baseline": "220ms（约 5 帧）",
+          "low_end_effect": "120-160ms：利落干脆的瞬间惊觉、喜剧吐槽快切或拔刀视线切换",
+          "high_end_effect": "320-400ms：大体积炮弹、列车或跨时空场景切换的沉重能量甩荡"
+        },
+        {
+          "knob_id": "terminal_overshoot_bounce",
+          "name_zh": "终点急刹过冲回弹度",
+          "name_en": "Terminal Brake Overshoot Bounce",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（机械瞬间钉死）至 6%（轻度物理过冲拉回）",
+          "unit": "%_frame_width",
+          "default_baseline": "2.5%",
+          "low_end_effect": "0% 机械钉死：冷峻精准的工业锁定或电子扫描瞄准感",
+          "high_end_effect": "4-6% 过冲拉回：模拟人类转头或重型摄影机惯性刹停，生猛活人感极强"
+        },
+        {
+          "knob_id": "split_stitch_strategy",
+          "name_zh": "双镜拆剪缝合策略",
+          "name_en": "Two-Shot Blur-Peak Stitch Mode",
+          "value_type": "discrete_levels",
+          "range_or_options": "单镜小角甩（同场景≤70度）/ 双镜模糊峰对接（跨场景或防串脸）",
+          "unit": "mode",
+          "default_baseline": "双镜模糊峰对接（跨场景或防串脸）",
+          "low_end_effect": "单镜小角甩：仅限极简同室内 2 米内视线切换",
+          "high_end_effect": "双镜模糊峰对接：工业稳片标配，A 镜末甩出 + B 镜首同向甩入，零穿模"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "过渡瞬间整幅画面沿单一轴线拉出整齐锐利的定向运动拖影条纹（非全向散焦高斯模糊）",
+        "A 镜甩出方向与 B 镜甩入方向 100% 保持同向（如皆为镜头向右急转，画面内容向左飞掠）",
+        "甩动刹停后的第 1 帧清晰出现轻微惯性过冲并立刻回正锁死目标"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏横向宽度太窄，优先使用「垂直上甩/下甩」吃满长轴动能；若做水平甩，时间窗须压紧在 150-200ms 内防眩晕。",
+        "horizontal_16_9": "横屏水平跨度宽裕，极适合用水平高速甩镜在左右两位对峙角色或爆炸起点与落点间完成能量直连。"
+      },
+      "when_to_use": [
+        "角色在安静环境里听见画外突响猛然转头，需要观众同步体会惊觉瞬间时",
+        "喜剧或高燃蒙太奇需要极快节奏把两个反差极大的场景无缝焊在一起时",
+        "需要把抛出的飞刀、炮弹或冲击波动能顺势带向下一镜受击目标时"
+      ],
+      "when_not_to_use": [
+        "悲伤克制的情感慢戏或需要观众冷静观察复杂环境布局的交代镜（高速甩镜会直接砸碎沉静氛围）",
+        "连续 5 秒内来回左右反复急甩超过 2 次（会触发强烈视觉晕车感）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D7.2 遮挡擦除与呼啸瞬态音效",
+          "relation": "synergy",
+          "combined_effect": "在甩镜模糊峰的 220ms 窗口叠加低中频空气鞭甩呼啸声（Whoosh），声音加速度直接骗过大脑把双镜拼缝焊成无缝一镜。"
+        },
+        {
+          "target_dimension_or_card": "D1.3 期待违背反差喜剧翻面",
+          "relation": "synergy",
+          "combined_effect": "A 镜里主角正昂首豪言万丈，0.2 秒右甩切入 B 镜却是被五花大绑扔进柴房的狼狈现状，反差笑点瞬间炸裂。"
+        },
+        {
+          "target_dimension_or_card": "D6.2 细腻六部位微表情",
+          "relation": "conflict_avoid",
+          "combined_effect": "甩镜刹停后必须留出至少 0.6 秒绝对静止稳住，绝不能边甩边演微表情（直接撞上 RULE-CON-01）。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "拆为两镜缝合：A 镜在[T1]末段突然向[右/下]高速猛甩[200ms]，画面拉出强烈定向运动拖影；B 镜以同向高速甩入拖影开场，在[200ms]内急刹并带轻微过冲回正，死锁于目标[角色/物体]清晰画面。",
+        "avoid_words": [
+          "炫酷转场特效",
+          "丝滑一镜到底甩镜",
+          "疯狂晃动镜头",
+          "极致动感"
+        ],
+        "model_adaptations": {
+          "cinematic_physics_video": "对 Kling 4.5 等强调物理动力学的模型，分别生成 A 镜（结尾猛向右甩出运动模糊）和 B 镜（开头自左向右急甩刹停于新主体），在剪辑软件模糊最重处重叠 2 帧切接。",
+          "frame_precision_video": "利用时间轴精准控制起甩秒数：'0.0-1.4s locked frame on speaker; 1.4-1.7s sudden violent whip-pan right into crisp horizontal motion streaks'。",
+          "node_graph_pipeline": "也可用干净定机位出片后，在后期/AE/FFmpeg 用方向性运动模糊（Directional Motion Blur）加 5 帧高速位移动画合成，0 算力废片且方向 100% 精确。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "食堂豪言瞬间右甩揭晓空碗窘境",
+          "genre": "comedy_parody",
+          "knob_settings": {
+            "whip_axis_vector": "水平右甩",
+            "whip_duration_ms": "180ms（约4帧）",
+            "terminal_overshoot_bounce": "4%",
+            "split_stitch_strategy": "双镜模糊峰对接（跨场景或防串脸）"
+          },
+          "director_ir": "16:9 横屏双镜甩镜喜剧反转。明亮午后校园旧食堂，轻快细黑线与高明度二阶清爽平涂。A 镜（0.0-1.3s）：穿白衬衣系松散绿领带的学弟叉腰站立在左三分线，神采飞扬自信挥手宣称自己包圆了全班午饭；1.3-1.5s 镜头突然向右侧极速猛甩拉出锐利水平拖影。B 镜（无缝对接模糊峰）：0.0-0.2s 镜头同向甩入并带 4% 过冲急刹定格在右侧空荡荡的打菜窗口，食堂大叔木着脸竖起一块写着「已售罄」的木牌，一片孤零零的青菜叶静静贴在空铁盆边缘。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏清爽2D校园动画，轻快细黑闭合线稿与高明度二阶赛璐珞明快日照。B镜甩入段：0.0-0.2秒画面以极高速向右甩镜的水平锐利运动拖影开场，在0.2秒骤然急刹并伴随轻微左右惯性过冲回正，精准钉死在空荡的食堂打菜铁台；0.2-1.8秒机位彻底死锁，面无表情的微胖食堂大叔缓缓把一块手写白粉笔木牌竖直拍在空铁盆前，盆沿黏着半片孤零零的青菜叶，日光斜洒空台面。",
+            "prompt_en": "16:9 crisp 2D slice-of-life anime, clean fine black outlines and bright high-key two-tone cel shading in sunlit school cafeteria. Shot B whip-in: 0.0-0.2s opens mid-flight in sharp horizontal directional whip-pan blur sweeping right, slamming into an abrupt stop with a slight 4% overshoot settle right onto an empty stainless steel lunch counter; 0.2-1.8s locked tripod hold as a deadpan cafeteria cook firmly props a blank wooden sign beside an empty steel tray with a lone stray cabbage leaf stuck to its rim."
+          },
+          "why_original": "把甩镜动能用于校园日常反差喜剧，并明确用双镜拆拍法绕开单镜甩镜换场景的 AI 穿模坑。"
+        },
+        {
+          "title": "钟楼屋顶狙击声响起垂直下甩锁定落弹点",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "whip_axis_vector": "垂直下甩",
+            "whip_duration_ms": "200ms（约5帧）",
+            "terminal_overshoot_bounce": "3%",
+            "split_stitch_strategy": "双镜模糊峰对接（跨场景或防串脸）"
+          },
+          "director_ir": "9:16 竖屏垂直下甩能量传导。冷雾霓虹雨夜高塔与湿滑广场，闭合深蓝线稿配硬边冷青高反差赛璐珞。A 镜：高楼楼顶穿灰雨衣的观察员猛然抬头望向高空铁塔，第 1.2s 高处闪出一点刺目白青枪口火花，镜头随即垂直向下极速猛甩 200ms 拉出垂直雨丝流光拖影。B 镜（同向垂直下甩刹停）：0.0-0.2s 垂直急甩入画并在地面急刹微弹，画面精准钉死在湿漉漉青石砖上骤然炸裂冒青烟的焦黑弹坑，碎石与积水呈放射状弹跳，一只沾满泥水的旧皮鞋距弹坑仅剩五厘米戛然停步。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "竖屏9:16垂直急甩入画，2D闭合深靛蓝线稿配冷青暗调硬边赛璐珞雨夜质感。开场前0.2秒镜头自上而下极高速垂直甩落带出锐利纵向动态条纹，随即伴随明显竖向急刹过冲锁死在雨夜湿滑的青石路面上；就在锁定的刹那，路面中央石砖猛然崩裂出一个冒着白烟的焦黑凹坑，碎石与雨水呈放射状炸开，画面右侧一只穿深褐旧皮鞋的脚距离弹坑仅数厘米猛地刹住脚步，水面泛起高频涟漪。",
+            "prompt_en": "Vertical 9:16 high-speed downward whip-tilt entry, 2D closed dark-indigo outlines with high-contrast cold-cyan rainy cel shading. 0.0-0.2s camera whips violently downward in sharp vertical motion streaks, slamming to an abrupt stop with a brief vertical overshoot bounce locked onto wet dark cobblestones; right at impact, a central stone slab shatters into a smoking charred crater spraying sharp gravel and rainwater outward as a muddy leather boot halts just inches away on the right edge."
+          },
+          "why_original": "顺应 9:16 竖屏最长轴采用垂直下甩，把楼顶开火到地面着弹的百米落差压进 0.2 秒的垂直动能条纹里。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D4-07-locked_tripod_tension_contrast",
+      "dimension": "D4",
+      "sub_axis": "D4.2",
+      "axioms": [
+        "AX3",
+        "AX4",
+        "AX6"
+      ],
+      "name_zh": "绝对锁定机位与微晃禁忌",
+      "name_en": "Locked Tripod Tension & Stability Contrast",
+      "aliases_deconstructed": [
+        "固定镜头",
+        "死机位",
+        "静止压迫",
+        "三脚架稳态"
+      ],
+      "one_line_hook": "把摄影机彻底钉死把全局像素位移清零，强迫观众把 100% 视觉算力压在微小表情泄露或极速内动作上，同时最大化 AI 稳帧画质。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "motion_i2v",
+        "acting_lipsync",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "视觉神经系统对运动信号的信噪比高度敏感（AX3）：一旦背景整体滑动，微小的局部变化（如瞳孔缩 2 毫米、手指轻扣桌面）会被全局光流彻底淹没。同时在 3D 因果 VAE 视频扩散模型里（AX6），锁定机位大幅降低时空 Patch 的全图运动熵，使模型能把全部去噪预算集中在角色边缘、表情与前景小动作上，几乎杜绝纹理沸腾。",
+        "why_it_works": "在一连串动态运镜之后突然切入一个纹丝不动的绝对死机位，会瞬间制造「空气凝固、命运已经拍板、无法逃避审视」的高级压迫感；高速动作在静止画框里横穿而过，也比镜头跟着糊成一团显得更迅猛犀利。",
+        "failure_mode_if_misunderstood": "认为「固定镜头 = 画面完全静止像幻灯片」，既没有内部微表演也没有雨雪光尘等物理活气，导致观众误以为视频卡死；或者反过来在隐忍微表演里乱加「电影感手持晃动」，把戏全晃没了。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "camera_drift_tolerance_pct",
+          "name_zh": "机位允许漂移上限",
+          "name_en": "Camera Drift Tolerance",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（绝对机械死锁）至 1.2%（极轻低频呼吸浮动）",
+          "unit": "%_frame_height",
+          "default_baseline": "0%（绝对机械死锁）",
+          "low_end_effect": "0% 机械死锁：冰冷权威、宿命对峙、最高清微表情与最稳 AI 细节",
+          "high_end_effect": "0.8-1.2% 呼吸微浮：略带活人窥视体温，适合极近距离情绪暗涌对话"
+        },
+        {
+          "knob_id": "internal_motion_budget_pct",
+          "name_zh": "画内局部运动占比",
+          "name_en": "Internal Subject Motion Budget",
+          "value_type": "continuous_range",
+          "range_or_options": "3%（仅微呼吸/雨丝/眨眼）至 45%（画框内高速劈斩穿行）",
+          "unit": "%_frame_area",
+          "default_baseline": "12%",
+          "low_end_effect": "3-8%：极度安静的暴风雨前压迫，全靠微表情与空气微动撑场",
+          "high_end_effect": "35-45%：用静止画框衬托角色闪电般斜穿画面的超高相对速度"
+        },
+        {
+          "knob_id": "hold_duration_sec",
+          "name_zh": "锁定凝视持续时长",
+          "name_en": "Locked Hold Duration",
+          "value_type": "continuous_range",
+          "range_or_options": "1.2s（短促冷停）至 4.5s（窒息长凝视）",
+          "unit": "sec",
+          "default_baseline": "2.2s",
+          "low_end_effect": "1.2-1.6s：快节奏漫剧里的精准顿挫喘息点",
+          "high_end_effect": "3.5-4.5s：高阶冷酷幽默或心理凌迟审讯（必须配合强烈信息差防滑走）"
+        },
+        {
+          "knob_id": "stability_contrast_context",
+          "name_zh": "前后镜头动静反差",
+          "name_en": "Pre-Post Motion Contrast Context",
+          "value_type": "discrete_levels",
+          "range_or_options": "狂动急切静 / 连静积压爆 / 对峙双静锁",
+          "unit": "pattern",
+          "default_baseline": "狂动急切静",
+          "low_end_effect": "对峙双静锁：冷峻悬疑推理、谈判博弈的理性压迫",
+          "high_end_effect": "狂动急切静：高速追杀后突然切入 2 秒绝对寂静死机位，反差震慑最强"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "画面四角的门柱、桌沿、地平线等背景像素在整段时间内纹丝不动，零平移零缩放零抖动",
+        "观众目光被自动锁死在画面中唯一在动的 1-2 个物理信号（瞳孔微缩、指节攥白、斜落细雨或穿帧剑光）",
+        "复杂雕花、人物发丝与细排线边缘在跨帧间保持针尖般清晰，无闪烁融化"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏由于画面本来就窄，死机位反而最耐看、最不晃眼；把主体放进黄金窗，用上下飘落雨雪或光尘就能让画面充满生命力。",
+        "horizontal_16_9": "横屏死机位极适合对称或失衡双人构图，让角色从左端安静走到右端而不追随他，制造极强的舞台冷峻感。"
+      },
+      "when_to_use": [
+        "镜头核心是 2 毫米级隐忍微表情（吞咽、眨眼停顿、指节扣桌）或精细嘴型对白时",
+        "背景包含极繁复古建窗格、铠甲细纹或密集排线，运镜必触发纹理沸腾时",
+        "想用绝对静止的坐标系衬托角色在画框内闪电般横穿的高速位移时"
+      ],
+      "when_not_to_use": [
+        "角色在镜头内既无眼神/肢体变化又无风雪光影环境微动，硬撑超过 3 秒会沦为廉价 PPT",
+        "需要带领观众穿过未知长廊探索新空间方位时"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D6.1 潜台词与情绪掩饰链",
+          "relation": "synergy",
+          "combined_effect": "构成 RULE-SYN-02 核心引擎：机位 0% 漂移清除全部背景噪音，把喉结微动或嘴角僵住 0.3 秒的演技精准送进观众眼里。"
+        },
+        {
+          "target_dimension_or_card": "D2.2 复杂精细排线与华丽服饰设定",
+          "relation": "synergy",
+          "combined_effect": "彻底绕开 RULE-CON-02 纹理沸腾，让 AI 视频模型稳定保留精细古风刺绣、繁复机械线条与建筑纹样。"
+        },
+        {
+          "target_dimension_or_card": "D4-06-whip_pan_energy_bridge",
+          "relation": "contrast_tension",
+          "combined_effect": "前一镜高速甩镜冲入、下一镜立刻死锁机位 2 秒不动，一动一静的极致对比让节奏张力翻倍。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "摄影机严格固定在三脚架上绝对静止（零推拉、零摇移、零手持抖动）；所有背景建筑与物件坐标完全锁死，仅让画内[1-2个明确微动主体与环境活气]按精确时间节拍变化。",
+        "avoid_words": [
+          "自然运镜",
+          "电影感呼吸微动",
+          "动感镜头",
+          "手持纪实晃动"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "开篇即写死 'Strictly locked-off tripod shot, zero camera movement, zero pan, zero zoom throughout'，随后把全部字数预算拿去刻画微表情和 1-2 处环境微动。",
+          "cinematic_physics_video": "部分偏好自带运镜的模型（如 Kling 4.5）若不强约束会自动加缓推，必须同时写出 'static locked camera fixed rigidly on tripod' 与背景静止锚点（'the wooden window frame stays completely motionless at frame edges'）。",
+          "keyframe_control_video": "利用同一背景母版生成首帧与微变尾帧（仅主体手部或眼神变化、背景像素 100% 重合），可得到针尖般稳定的剧场版静态凝视镜。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "宗祠议事厅繁复窗格前的零漂移杀机微泄",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "camera_drift_tolerance_pct": "0%（绝对机械死锁）",
+            "internal_motion_budget_pct": "8%",
+            "hold_duration_sec": "2.8s",
+            "stability_contrast_context": "对峙双静锁"
+          },
+          "director_ir": "16:9 横屏 50mm 平视近景，绝对机械死锁机位。暗红漆木宗祠内，背景是极繁复的几何雕花木格窗，冷白冬日雪光透窗投出锐利格栅硬影。精细闭合墨线与低饱和矿石三阶平涂。穿深墨青暗纹直裾的中年族老居中略偏右端坐，双手笼在袖中。0.0-2.8s 摄影机纹丝不动，繁复窗格线条如刀刻般零闪烁；0.0-1.2s 他维持温和微笑听人禀报；1.2-1.8s 微笑嘴角丝毫未垮，但右眼下睑极微弱抽动一下，藏在袖沿下的右手食指骤然绷直轻叩了一下膝盖；1.8-2.8s 手指缓缓松开，唯有窗外细雪斜飘过镂空窗格。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏50mm平视近景，三脚架绝对死锁固定机位，全程零推拉零摇移零抖动。2D精细闭合墨线与低饱和三阶平涂，暗木宗祠内繁复雕花木窗格在背景保持针尖般清晰静止。穿深墨青暗纹长袍的中年族老端坐画面偏右，0.0-1.2秒面带温和克制微笑静听；1.2-1.8秒笑容弧度完全不变，但右眼下睑轻微极细抽动一次，宽袖下露出的右手食指骤然绷紧轻点膝头；1.8-2.8秒指节缓缓放松收回，唯有窗棂外细碎白雪静静斜飘，光影与背景线条零闪烁。",
+            "prompt_en": "16:9 eye-level 50mm close-up, strictly locked-off tripod camera with zero pan, zero push, zero handheld shake throughout. Crisp 2D closed ink linework and muted three-tone cel shading inside a dark timber ancestral hall; intricate wooden lattice window frames in the background stay razor-sharp and completely motionless. A middle-aged clan elder in a dark teal patterned robe sits slightly right of center. 0.0-1.2s he holds a polite gentle smile; 1.2-1.8s his smile stays frozen while his lower right eyelid twitches once subtly and his right index finger peeking from the wide sleeve stiffens and taps his knee once; 1.8-2.8s the finger relaxes back as fine snow drifts silently outside the motionless lattice."
+          },
+          "why_original": "针对古风剧繁复雕花窗格极易触发 AI 纹理沸腾的痛点，用 0% 死锁机位同时保住了精细背景线条和 2 毫米级隐忍微表情。"
+        },
+        {
+          "title": "死锁走廊画框内瞬影斜穿留下的悬空纸页",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "camera_drift_tolerance_pct": "0%（绝对机械死锁）",
+            "internal_motion_budget_pct": "40%",
+            "hold_duration_sec": "2.4s",
+            "stability_contrast_context": "连静积压爆"
+          },
+          "director_ir": "9:16 竖屏平视中景，绝对锁定机位。寂静无人的灰白石砌藏经廊道，两侧高墙对称夹道，午后斜阳把立柱阴影整齐切在地面。干净黑墨线与清爽三阶硬影平涂。0.0-0.9s 廊道空荡绝对静止，仅一缕阳光微尘浮游；0.9-1.2s 一道白衣墨带身影以极高相对速度自前景左缘闪电斜穿画框跃向右后深处，只在 3 帧内留下一道锐利衣袂拖影；1.2-2.4s 机位依然寸步不移，通道重归空旷，但被带起的七八张泛黄符纸在廊道中央猛然卷入半空旋转飘落。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "竖屏9:16绝对固定三脚架静止机位，全程画框四角建筑线条丝毫不动。2D干净硬墨线与高对比三阶赛璐珞光影，空旷寂静的石砌长廊里斜阳投下整齐柱影。前0.9秒长廊寂静无人；第0.9至1.2秒一道白衣束墨带的疾行身影闪电般自左侧切入高速斜穿廊道消失在右后暗影，仅留短暂干脆衣袖残影；随后1.2至2.4秒机位死锁原地不动，被疾风掀翻的七八张泛黄旧纸猛然腾空打旋，在静止阳光柱里缓缓飘落石地。",
+            "prompt_en": "Vertical 9:16 strictly locked-off static tripod shot, stone corridor edges remain completely motionless throughout. Crisp 2D black ink linework and sharp afternoon sunlight shadows across an empty quiet stone gallery. 0.0-0.9s total stillness with drifting dust motes; 0.9-1.2s a white-robed figure with dark sash streaks diagonally across the motionless frame from left edge into deep right shadow in a blistering blur; 1.2-2.4s camera refuses to follow and stays rigidly locked as seven yellowed paper talismans sucked up by the wake swirl high into the sunbeam and flutter down."
+          },
+          "why_original": "反其道而行之，镜头坚决不跟拍疾行者，利用绝对静止画框与滞后翻飞纸页反衬出肉眼追不上的恐怖极速。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D4-08-eye_trace_anchor_relay",
+      "dimension": "D4",
+      "sub_axis": "D4.3",
+      "axioms": [
+        "AX3",
+        "AX4",
+        "AX5"
+      ],
+      "name_zh": "切镜视线锚点坐标接力",
+      "name_en": "Cross-Cut Eye-Trace Anchor Relay",
+      "aliases_deconstructed": [
+        "视线引导",
+        "视觉焦点衔接",
+        "不累眼剪辑",
+        "视觉跳点惊吓"
+      ],
+      "one_line_hook": "用 10% 百分比网格把上一镜末的视觉落点与下一镜初的焦点精确接力：距离压在 18% 内丝滑如水，故意拉到 60% 以上瞬间触发惊吓失重。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人眼切入新镜头后必须经过约 180-250ms 的眼跳（Saccade）才能定位新目标（AX3）。在单镜仅 1.2 秒的快节奏漫剧里，若相邻镜头第一视觉权重焦点（运动突变 > 瞳孔面部 > 最强明暗边缘 > 纯色刺点）在屏幕上满屏乱跳，大脑三分之一的观看时间都耗在「找人」上，认知负荷迅速飙升引发划走（AX5）。",
+        "why_it_works": "提前规划相邻首尾帧的 `(X%, Y%)` 锚点坐标，让快打与对话无缝落在同一视觉热区，观众丝毫不觉得剪得碎却爽感翻倍；而在惊悚突袭或剧情逆转帧故意制造对角线 60%+ 长距反置跳点，能绕过理性直接刺激杏仁核产生心跳漏拍。",
+        "failure_mode_if_misunderstood": "每张首帧图都机械按 AI 默认「正中大头照」生成，或完全不看上一镜落点随意拼图，导致打戏乱成一锅粥、文戏死板无引导。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "anchor_displacement_pct",
+          "name_zh": "跨镜焦点跳转跨度",
+          "name_en": "Cross-Cut Focal Displacement",
+          "value_type": "continuous_range",
+          "range_or_options": "0%-18%（丝滑无缝接力） / 20%-40%（视线自然引导） / 55%-80%（故意惊吓反置）",
+          "unit": "%_frame_diagonal",
+          "default_baseline": "12%（丝滑无缝接力）",
+          "low_end_effect": "0-15%：0.5 秒极速连切也如丝般顺滑，动作因果零延迟直击大脑",
+          "high_end_effect": "60-75%：强制眼球对角线急跳，专用于暗处突袭、鬼影现身或重大反转惊吓"
+        },
+        {
+          "knob_id": "primary_weight_driver",
+          "name_zh": "第一视觉权重驱动源",
+          "name_en": "Primary Visual Weight Driver",
+          "value_type": "discrete_levels",
+          "range_or_options": "局部运动突变 / 瞳孔面部 / 高反差亮边剪影 / 高纯情绪色刺点 / 几何汇聚线",
+          "unit": "driver",
+          "default_baseline": "瞳孔面部",
+          "low_end_effect": "几何汇聚线：柔和引导视线慢速滑向目标，适合开场悬念铺垫",
+          "high_end_effect": "局部运动突变+高纯色刺点：0.1 秒强行劫持眼球，适合快剪打斗与突袭"
+        },
+        {
+          "knob_id": "gaze_vector_handoff",
+          "name_zh": "视线矢量指向接力",
+          "name_en": "Gaze Vector Handoff",
+          "value_type": "discrete_levels",
+          "range_or_options": "同位重合接力 / 沿视线延长线落位 / 故意背离惊吓",
+          "unit": "mode",
+          "default_baseline": "同位重合接力",
+          "low_end_effect": "同位重合接力：把刀尖、门把、瞳孔精准叠在同一像素区，最利高速快切",
+          "high_end_effect": "故意背离惊吓：A 镜人盯着右上角警惕，B 镜威胁却猛然贴在左下角，期待彻底粉碎"
+        },
+        {
+          "knob_id": "reaction_read_window_ms",
+          "name_zh": "单镜视线可读留驻窗",
+          "name_en": "Focal Readability Dwell Window",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "400ms（极速快剪极限）至 1800ms（从容观察）",
+          "unit": "ms",
+          "default_baseline": "900ms",
+          "low_end_effect": "400-600ms：仅在焦点跳转 ≤15% 时才可读，否则观众根本看花眼",
+          "high_end_effect": "1400-1800ms：允许观众在落点停留后再扫视次级环境线索"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "把相邻两镜的切点前后两帧叠在一起对比，两个核心亮点（如刀锋尖端与对方瞳孔）几乎落在同一圆圈内",
+        "画面里绝不出现两个同等亮度、同等高饱和度且互相打架的次要杂物抢夺第一落点",
+        "惊吓反置切镜时，前后帧高对比主体分别位于完全相反的象限（如左下对右上）"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏上下跨度极大（高是宽的 1.78 倍），眼球上下长距离跳跃最容易累，快节奏剪辑务必将连续 3-5 个镜头的视线锚点稳定锁在 `Y: 28%-55%` 的中上黄金带内。",
+        "horizontal_16_9": "横屏人眼左右扫视比上下更轻松，可在左三分线 `(33%, 42%)` 与右三分线 `(67%, 42%)` 之间建立节奏明快的水平乒乓接力。"
+      },
+      "when_to_use": [
+        "每秒切镜超过 1 次的高密度打戏、潜行解谜或高频正反打交锋",
+        "用对角线 65% 反置跳点制造零低成本特效的心理惊吓瞬间",
+        "多人混乱场景里需要观众 0.2 秒立刻抓住唯一关键道具时"
+      ],
+      "when_not_to_use": [
+        "想故意营造失控混乱的战场迷雾感却把所有视线点安排得过于工整机械",
+        "单镜本身就需要观众悠闲浏览环境细节时，不必强行叠死同一像素点"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D3.3 低饱和基调 + 单一高纯情绪色刺点",
+          "relation": "synergy",
+          "combined_effect": "把上一镜红绸扣放在 `(62%, 38%)`，下一镜把一滴朱红漆点或警戒灯也放在 `(60%, 40%)`，颜色刺点自动替眼球锁死无痛转场。"
+        },
+        {
+          "target_dimension_or_card": "D4-11-anticipation_to_impact_closure_cut",
+          "relation": "prerequisite",
+          "combined_effect": "蓄力硬切受击结果之所以不显得跳帧，关键前提之一就是蓄力落点与受击裂口坐标跨度控制在 15% 以内。"
+        },
+        {
+          "target_dimension_or_card": "D3.4 全屏高饱和特效光污染",
+          "relation": "conflict_avoid",
+          "combined_effect": "全屏到处爆白光高饱和火花时，视觉权重梯度瞬间归零（RULE-CON-03），任何视线锚点坐标规划都会彻底失效。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "明确写出本镜第一视觉锚点的画幅百分比坐标 `(X%, Y%)` 以及通过[明度对比/色相刺点/几何指向]压暗非焦点区域，使之与上一镜落点坐标实现[≤15%无缝重合 / ≥60%惊吓对角反置]。",
+        "avoid_words": [
+          "完美黄金构图",
+          "大师级视线引导",
+          "视觉中心突出",
+          "极具层次感"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "生图首帧阶段就用具体画幅位置词钉死坐标，如 'place the glowing amber key sharply at upper-right intersection (x=65%, y=35%), keep lower-left 60% in deep low-contrast slate shadow'。",
+          "frame_precision_video": "采用 10% 百分比坐标网格思路，直接在时间轴里声明核心部位起止百分比坐标，防止视频模型自己把人物漂移回正中央。",
+          "node_graph_pipeline": "在 ComfyUI 用简易灰度明度引导草图或 ControlNet Depth 把相邻两镜首帧的焦点叠在同坐标上批量出图，误差趋近于零。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "暗廊拆弹钳口与倒计时数字的 8% 无缝热区接力",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "anchor_displacement_pct": "8%（丝滑无缝接力）",
+            "primary_weight_driver": "高纯情绪色刺点",
+            "gaze_vector_handoff": "同位重合接力",
+            "reaction_read_window_ms": "600ms"
+          },
+          "director_ir": "9:16 竖屏双镜极速无缝接力。冷青暗灰地下泵房，细闭合黑线与低饱和硬影，全局唯一高纯色是刺目亮红。A 镜（0.7s）：极近特写，戴黑布手套的绝缘钢钳口死死咬住一根亮红色主导线，亮红交点精准锚定在 `(52%, 40%)`，周围暗灰管道全压低明度；钳口微颤骤然合拢剪断。B 镜（0.7s 硬切接力）：拆弹员冷汗滑落的右眼瞳孔精准落在 `(50%, 38%)`（与上一镜红线交点距离仅 3%），瞳孔里清晰倒映出瞬间由红转灭的暗点，观众眼球纹丝未动就完成了「剪线 → 屏息死盯结果」的情绪直撞。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16高反差悬疑2D动画关键帧，极细闭合黑线与冷灰青三阶低饱和硬影。极近特写聚焦拆弹员右眼与眉骨，其紧缩瞳孔精确放置在画面正中偏上黄金位(x=50%, y=38%)作为唯一高对比亮点，瞳仁中央倒映一点骤然熄灭的微弱红光；额角滑落一颗清晰汗珠，四周脸颊与暗灰背景管道大面积压暗降对比度，绝不出现干扰视线的多余亮色杂物。",
+            "prompt_en": "Vertical 9:16 high-contrast suspense 2D anime keyframe, ultra-crisp closed black linework and muted slate-cyan hard cel shading. Extreme close-up of a bomb technician's right eye positioned precisely at upper-center focal anchor (x=50%, y=38%) as the sole high-contrast anchor, a tiny dying red LED glint reflecting dead center in his constricted pupil with a single sweat bead along the brow, surrounding cheek and dark background pipes heavily suppressed in low-value shadow with zero competing bright accents."
+          },
+          "why_original": "用精准的 `(52%, 40%) → (50%, 38%)` 坐标重合，把经典拆弹戏的快剪提炼成可量化的眼球零寻址工程。"
+        },
+        {
+          "title": "雪夜荒庙左下缩身到右上窗棂突袭的 68% 惊吓反置",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "anchor_displacement_pct": "68%（故意惊吓反置）",
+            "primary_weight_driver": "局部运动突变",
+            "gaze_vector_handoff": "故意背离惊吓",
+            "reaction_read_window_ms": "500ms"
+          },
+          "director_ir": "16:9 横屏惊悚对角线反置双镜。阴寒青黑荒废石庙，粗粝木刻感干笔墨线配近二值化强硬黑影。A 镜（1.5s 死锁）：提着微弱油灯的少年背靠破石碑蜷缩在画面极左下角 `(22%, 74%)`，神情惊恐死死盯向左方紧闭的木门，把整个右上区域留成死寂黑影。B 镜（0.6s 毫无预警硬切）：视觉焦点猛然炸在极右上角 `(82%, 24%)`（对角线跨度 68%），一道苍白细长带倒刺的骨爪无声撕裂纸窗探入冷青月光，强制观众眼球从左下极速甩向右上，瞬间诱发惊悚心跳加速。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏暗黑奇幻2D硬墨版画质感，大面积纯黑剪影负空间与冷青月光强硬高光。B镜突袭：画面左下七成空间彻底沉入死黑暗影，唯一高亮强对比动作爆发于极右上角(x=82%, y=24%)的高处破纸窗棂；0.0-0.6秒机位死锁不动，一只苍白细长骨节分明的利爪突然刺破泛白窗纸无声向外撑开，碎纸屑在冰冷月光束中骤然崩散，强制把视线从左下猛扯至右上。",
+            "prompt_en": "16:9 dark-fantasy 2D stark woodcut-ink animation with vast pure-black shadow negative space and razor-sharp cold-cyan moonlight highlights. Shot B ambush: the lower-left 70% of frame sinks into pitch darkness while the sole high-contrast motion explodes at the extreme upper-right anchor (x=82%, y=24%); 0.0-0.6s locked static camera as a pale gaunt clawed hand silently rips right through the moonlit paper lattice window, scattering bright paper shreds to violently yank viewer gaze diagonally across frame."
+          },
+          "why_original": "反向运用坐标接力律，靠左下 74% 到右上 24% 的 68% 对角线硬切制造零血腥却直击本能的惊吓感。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D4-09-dynamic_negative_space_blocking",
+      "dimension": "D4",
+      "sub_axis": "D4.3",
+      "axioms": [
+        "AX3",
+        "AX5",
+        "AX2"
+      ],
+      "name_zh": "动态负空间与堵边窒息构图",
+      "name_en": "Dynamic Negative Space & Short-Siding Pressure",
+      "aliases_deconstructed": [
+        "留白构图",
+        "堵边构图",
+        "压迫感站位",
+        "孤独感留白"
+      ],
+      "one_line_hook": "不再把角色呆板塞进画面正中央，把大片空白本身当成施加在角色身上的重压：面朝空白是开放悬念，脸贴画框背对大片黑空则是无路可退的窒息。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "在图形-背景分离（AX3）中，画框四条边缘不是透明的，观众大脑会把画框边界感知为一道隐形实体墙壁。当角色站在边缘且面向开阔留白，心理通路是打开的；当角色面向贴近的那条画框边（堵边 Short-Siding），其视线瞬间撞上实体画框死墙，背后大片无防备负空间暴露在不可控的暗流中。",
+        "why_it_works": "几乎零成本治愈「AI 生成物永远居中对称」的呆板塑料病；大面积干净简洁的负空间既直接传递孤独、弱小或即将遭到背刺的压迫心理，还为竖屏字幕和二次元简洁剪影留出呼吸空间。",
+        "failure_mode_if_misunderstood": "在负空间里塞满五颜六色的霓虹看板、花哨碎云或无关路人，结果留白变成「杂乱背景」，完全失去几何压迫感；或在轻松日常喜剧里无故用堵边构图，让观众莫名觉得背后要闹鬼。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "negative_space_ratio",
+          "name_zh": "干净负空间占屏比",
+          "name_en": "Clean Negative Space Area Ratio",
+          "value_type": "continuous_range",
+          "range_or_options": "40%（轻度呼吸留白）至 85%（极简吞噬压迫）",
+          "unit": "%_frame_area",
+          "default_baseline": "65%",
+          "low_end_effect": "40-50%：自然舒展的叙事空间，留出对话或移动缓冲余地",
+          "high_end_effect": "75-85%：铺天盖地的苍穹、雪原、黑墙或深海直接把人物压成微尘，孤绝感拉满"
+        },
+        {
+          "knob_id": "gaze_edge_polarity",
+          "name_zh": "视线朝向与画边极性",
+          "name_en": "Gaze-to-Border Polarity",
+          "value_type": "discrete_levels",
+          "range_or_options": "开放顺向留白(Leading Room) / 堵边撞墙压迫(Short-Siding) / 顶部压顶留白(Heavy Headroom)",
+          "unit": "mode",
+          "default_baseline": "堵边撞墙压迫(Short-Siding)",
+          "low_end_effect": "开放顺向留白：期待、前行、远望未来，或在空白处吊住「谁会走入画框」的悬念",
+          "high_end_effect": "堵边撞墙/顶部压顶：无路可逃、谎言即将穿帮、背后潜伏杀机或被绝对权力压垮"
+        },
+        {
+          "knob_id": "negative_space_expansion_rate",
+          "name_zh": "镜内负空间动态吞噬率",
+          "name_en": "In-Shot Negative Space Expansion Rate",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（静态定格负空间）至 +30%（随横移或阴影蔓延扩大留白）",
+          "unit": "%_growth",
+          "default_baseline": "+15%",
+          "low_end_effect": "0%：冷峻克制的画报式孤独构图",
+          "high_end_effect": "+25-30%：镜头缓移或阴影扩张把主角一步步挤向画框死角，心理窒息肉眼可见"
+        },
+        {
+          "knob_id": "negative_space_texture_purity",
+          "name_zh": "负空间视觉纯净度",
+          "name_en": "Negative Space Texture Purity",
+          "value_type": "discrete_levels",
+          "range_or_options": "纯色或极简渐变 / 低对比单一材质(雾墙/静水) / 潜伏隐约线索剪影",
+          "unit": "level",
+          "default_baseline": "低对比单一材质(雾墙/静水)",
+          "low_end_effect": "纯色极简：极致漫画符号感，适合内心崩塌独白",
+          "high_end_effect": "潜伏隐约线索：在身后 65% 空荡冷雾里缓现一道若有似无的暗影轮廓，惊悚度封神"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "角色明确偏离中心轴，位于画面最左/最右 20% 边缘或最下三分之一，绝不居中",
+        "堵边构图时，角色鼻尖离最近画框边的距离不足画幅宽度的 15%，而背后是一整片空旷低对比平面",
+        "大片负空间内部细节被极大压扁简化，绝无杂乱高频装饰物干扰视线"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏上下拉长，**顶部压顶负空间（Heavy Headroom）**威力无敌：把角色压到中下偏上安全区（Y: 55%-72%），头顶上方留出 50% 以上沉重阴云、空旷高墙或巨大暗影，一秒压出喘不过气的绝望感。",
+        "horizontal_16_9": "横屏最擅长水平堵边构图（Short-Siding）：把主角推到画面最右 82% 处面朝右壁，左侧整片 70% 暗淡走廊空空荡荡，观众每多看一秒都在担心左侧黑影里冒出刀子。"
+      },
+      "when_to_use": [
+        "主角陷入孤立无援、被背叛、撒谎心虚或彻底绝望的沉默时刻",
+        "悬疑戏里想暗示「危险正从主角看不见的背后悄悄逼近」时",
+        "为高密度打戏前提供一眼清爽、视觉降压的呼吸构图时"
+      ],
+      "when_not_to_use": [
+        "热血合家欢、团队并肩宣言或需要强调主角绝对主场支配力的场合（此时堵边会削弱主角气场）",
+        "画面本身需要展示大量精密道具线索供观众寻宝时"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D3.2 低调单侧光与暗部吞噬",
+          "relation": "synergy",
+          "combined_effect": "堵边主角身后那 70% 负空间直接用低调负补光压成深沉冷灰黑，只有主角贴边的半侧脸颊亮起一道窄光，绝境压迫感瞬间成型。"
+        },
+        {
+          "target_dimension_or_card": "D1.5 极简台词与沉默气口",
+          "relation": "synergy",
+          "combined_effect": "大片负空间把画面信息熵降到最低，此时哪怕只说一句 4 个字的轻声台词，分量都像砸在寂静空谷里的钟声。"
+        },
+        {
+          "target_dimension_or_card": "D4-01-wide_angle_perspective_pressure",
+          "relation": "contrast_tension",
+          "combined_effect": "前镜用极简大负空间把人压成孤点，下镜瞬间切入超广角贴脸窒息，空间尺度的剧烈反差让观众情绪如坐过山车。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "刻意打破居中对称：将主体放置在画面[极右缘80%且面朝右框形成堵边窒息 / 偏下区域顶留65%沉重压顶空间]；其余[65-80%]区域保持极简低对比[雾墙/空荡铁壁/沉暗天穹]纯净负空间，绝不堆砌无关背景杂物。",
+        "avoid_words": [
+          "极简艺术构图",
+          "唯美大留白",
+          "大师黄金分割",
+          "高级孤独感"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "生图模型有极强的居中偏置，必须用强硬位置限定词对抗：'extreme off-center short-sided framing: subject squeezed tightly against the far right frame border (x=82%) facing right toward the edge, leaving the entire left 75% of the frame as empty low-contrast mist-filled concrete wall'。",
+          "frame_precision_video": "首帧把偏置构图锁死后，视频阶段可做极缓 8% 横移进一步把角色挤向边缘，切忌让模型自己把镜头「修正回正中」。",
+          "cinematic_physics_video": "写明背侧大片空白里缓慢发生的一丝微弱异变（如拉长的入侵影子缓慢爬进左侧空白墙面），把静态负空间激活成动态悬念。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "审讯室贴右画框撒谎者的背后阴影爬行",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "negative_space_ratio": "72%",
+            "gaze_edge_polarity": "堵边撞墙压迫(Short-Siding)",
+            "negative_space_expansion_rate": "+12%",
+            "negative_space_texture_purity": "潜伏隐约线索剪影"
+          },
+          "director_ir": "16:9 横屏 50mm 平视近景堵边构图。冷灰水泥墙面极简无饰的问询室，细闭合黑线与低饱和冷青三阶平涂。穿深灰毛衣的年轻会计被死死挤在画面极右侧 `(82%, 48%)`，鼻尖几乎贴住右画框向右辩解；他身后占据画面左侧 72% 的整片冷灰空墙空无一物，显得极度孤立失衡。0.0-2.5s 摄影机极缓向左微移 10% 将他进一步推向右侧画框死角，同时左侧空白水泥墙上悄然拉长并移入半道手持文件夹的审讯员深暗侧影。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏反居中堵边构图，2D干净闭合细黑线与冷灰青低饱和三阶赛璐珞。极简水泥墙问询室内，穿深灰毛衣的年轻男会计紧贴画面极右侧边缘(x=82%)且脸朝右框边缘紧绷辩解，视线如同撞墙；其背后左侧超过七成的冷灰水泥空墙干净无任何多余摆设。0.0-2.5秒机位极缓向左平移微幅扩大左侧空墙面积，把会计进一步挤向右边死角，与此同时左侧空墙上无声滑入一道高大深暗的站立人影轮廓，压迫感陡增。",
+            "prompt_en": "16:9 extreme off-center short-sided composition, crisp 2D closed black linework and muted cool-gray three-tone cel shading in a bare concrete interrogation room. A nervous young accountant in a charcoal sweater is squeezed tightly against the far right frame edge (x=82%) facing right toward the border as if boxed against a wall, leaving over 70% of the left frame as stark, uncluttered pale-gray concrete wall. 0.0-2.5s ultra-slow leftward camera drift expands the empty void behind him while a tall dark shadow of a standing interrogator silently creeps across the bare left wall."
+          },
+          "why_original": "用极右 82% 堵边 + 左侧空墙缓移暗影，把审讯室嘴硬露馅的心理窒息感拍成一眼即懂的几何力学。"
+        },
+        {
+          "title": "竖屏高墙压顶下孤身弃卒的 70% 顶部沉黑留白",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "negative_space_ratio": "75%",
+            "gaze_edge_polarity": "顶部压顶留白(Heavy Headroom)",
+            "negative_space_expansion_rate": "0%（静态定格负空间）",
+            "negative_space_texture_purity": "低对比单一材质(雾墙/静水)"
+          },
+          "director_ir": "9:16 竖屏平视远中景压顶负空间构图。浓暗铅灰高城石壁外，粗细硬墨线配低饱和青黑岩彩平涂，细雨无声垂直坠落。穿褪色铁甲、肩披破旧枯红短披风的伤兵低头蹲坐在画面中下部偏右安全带 `(62%, 66%)`，整个人仅占画幅不足 15%；他头顶上方高达 70% 的整片竖屏空间被毫无门窗、仅隐约泛出冰冷雨渍的铅黑色百丈城墙彻底封死压顶。0.0-2.4s 机位死锁不动，唯有细雨连绵垂直冲刷巨墙，枯红披风一角湿重垂落。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16极端顶部压顶负空间构图，2D粗细硬黑墨线与低饱和青黑岩彩平涂。高耸冷暗的巨型石砌城墙外，穿磨损暗铁甲、披破旧暗红短披风的孤身伤兵缩小置身于画面中下偏右位置(x=62%, y=66%)低头抱膝，仅占画幅极小面积；其头顶上方整整七成竖屏空间被单调冰冷、仅有细微竖向雨痕的铅黑无窗巨墙完全封死压下，画面底部20%留出深色积水石阶避让字幕区，细雨无声垂落。",
+            "prompt_en": "Vertical 9:16 extreme heavy-headroom negative-space framing, 2D expressive black ink linework and muted slate-black mineral wash cel shading. At the foot of a colossal windowless stone fortress wall, a lone wounded soldier in battered iron armor and a faded crimson half-cloak crouches small in the lower-mid right zone (x=62%, y=66%); the entire upper 70% of the vertical frame is crushed by an oppressive, minimalist expanse of dark rain-streaked stone masonry, leaving dark wet flagstones across the bottom 20% safe margin as thin rain falls straight down."
+          },
+          "why_original": "专攻 9:16 竖屏纵轴的压顶负空间，把人物压进黄金窗下半部同时完美避开底部 20% 字幕遮挡区，兼具艺术压迫与手机端工程可用性。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D4-10-foreground_occlusion_vertical_stack",
+      "dimension": "D4",
+      "sub_axis": "D4.3",
+      "axioms": [
+        "AX3",
+        "AX2",
+        "AX5"
+      ],
+      "name_zh": "前景遮挡景深框与竖屏纵向叠构",
+      "name_en": "Foreground Occlusion Frame & Vertical Depth Stacking",
+      "aliases_deconstructed": [
+        "框中框",
+        "前景虚化遮挡",
+        "竖屏构图法",
+        "前后景叠构"
+      ],
+      "one_line_hook": "在 2D 扁平画面最前方摆入暗色遮挡物，同时把竖屏双人戏从横排改成上下高低与前后纵深叠构，一秒拉出大银幕纵深且精准避开手机 UI 遮挡。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人脑判断平面画面深度最可靠的单眼线索不是模糊度，而是「遮挡关系（Occlusion）与高低透视位阶」（AX3）。在扁平赛璐珞 2D 漫剧里，只要前景物体（门框、栏杆、肩背、刀刃、垂枝）以更低明度遮住画幅边缘 12%-28%，立刻强行确立「近-中-远」三阶深度标尺。而在 9:16 竖屏下，宽长比只有横屏的三分之一，横向并排两人必显逼仄，必须转为「前后纵深（前景肩背 + 中景正脸）」与「上下权力叠层」。",
+        "why_it_works": "前景遮挡一方面消除二维动画常见的贴纸平面感，另一方面充当「囚禁、窥视、阵营隔阂」的心理符号；同时严格绕开手机顶部 12%、底部 22% 和右侧 15% 互动按钮区，保住竖屏核心表演不被界面盖死。",
+        "failure_mode_if_misunderstood": "在 9:16 竖屏里生搬横屏双人并排站位，把两个人挤成紧贴左右边缘的半边脸；或者前景遮挡物过于明亮复杂、遮挡超过 40%，反客为主把主体脸糊住。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "foreground_occlusion_pct",
+          "name_zh": "前景暗框遮挡占比",
+          "name_en": "Foreground Occlusion Coverage",
+          "value_type": "continuous_range",
+          "range_or_options": "10%（单角轻框标尺）至 32%（强狭缝囚禁窥视框）",
+          "unit": "%_frame_area",
+          "default_baseline": "20%",
+          "low_end_effect": "10-15%：优雅建立三维景深层次而不压迫画面呼吸",
+          "high_end_effect": "28-32%：透过狭窄门缝、铁栅或人物肩胛缝死盯主体，囚禁与偷窥压迫极强"
+        },
+        {
+          "knob_id": "depth_tier_count",
+          "name_zh": "画面纵深明度阶层数",
+          "name_en": "Depth Value Layer Count",
+          "value_type": "discrete_levels",
+          "range_or_options": "双层（暗前景+明主体）/ 三层（最暗前景+锐利中景主体+雾灰远景）",
+          "unit": "layers",
+          "default_baseline": "三层（最暗前景+锐利中景主体+雾灰远景）",
+          "low_end_effect": "双层：极简强对比漫画分格感，适合快切特写",
+          "high_end_effect": "三层：电影级空间纵深，且中景主体自动获得最高对比可读性"
+        },
+        {
+          "knob_id": "vertical_power_elevation_ratio",
+          "name_zh": "竖屏上下位阶落差",
+          "name_en": "Vertical Elevation Power Offset",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（前后平视叠构）至 38%（强上下俯仰阶梯落差）",
+          "unit": "%_frame_height",
+          "default_baseline": "22%",
+          "low_end_effect": "0-10%：平等交锋或隐秘交易，用前景过肩暗影建立对话空间",
+          "high_end_effect": "30-38%：上位者立于台阶或屋檐上三分之一压制下方角色，权力高低 0.2 秒立判"
+        },
+        {
+          "knob_id": "ui_safe_zone_compliance",
+          "name_zh": "手机端黄金安全窗锁位",
+          "name_en": "Mobile UI Safe-Zone Alignment",
+          "value_type": "discrete_levels",
+          "range_or_options": "严格锁黄金窗(X:10-82%, Y:18-72%) / 全画幅无 UI 电影模式(16:9)",
+          "unit": "mode",
+          "default_baseline": "严格锁黄金窗(X:10-82%, Y:18-72%)",
+          "low_end_effect": "全画幅电影模式：16:9 横屏自由构图，仅避底部 10% 字幕",
+          "high_end_effect": "严格锁黄金窗：把前景暗框故意摆在底部 22% 或右侧 15% 充当 UI 缓冲垫，核心眼神丝毫不被点赞栏与字幕遮挡"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "画面最前景边缘出现低明度大色块剪影（深暗门框、人物肩背、兵刃、垂枝或铁栅），与中景锐利主体拉开至少 30% 明度差",
+        "9:16 竖屏双人同框采用「近低/远高」或「前景暗肩 + 中景明脸」纵向与纵深叠构，绝无两人水平挤成一排",
+        "角色眼睛、嘴唇和手中核心证物完整落在手机端安全黄金窗内，前景暗部恰好落在底部与右侧边缘"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "本卡是竖屏漫剧构图命门：故意把前景暗色遮挡物（如对手暗影肩背、栏杆、衣袖）布置在画面右下角和最底部 22%，既拉出深度又完美垫给点赞按钮和字幕，让清晰中景人脸稳居左上至中上黄金区。",
+        "horizontal_16_9": "横屏可借左右两侧垂直门柱或窗框做对称或非对称画中画嵌套，配合缓慢横移制造极流畅的前景遮挡视差与天然擦除切点。"
+      },
+      "when_to_use": [
+        "9:16 竖屏需要让两名角色同框对峙、谈判或展示上下权力悬殊时",
+        "二维赛璐珞画面显得像扁平纸片、缺乏空间纵深立体感时",
+        "用门缝、铁栏、刀锋前景框出角色，视觉外化「被监视、被囚禁或隔绝」的潜台词时"
+      ],
+      "when_not_to_use": [
+        "需要毫无阻隔、坦诚直白的全屏正面宣泄或开阔抒情时刻（前景遮挡会制造疏离隔阂感）",
+        "前景遮挡物与中景主角明度完全一致时（会粘连成一团看不清轮廓）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D3.2 前中后景三阶明度分离",
+          "relation": "prerequisite",
+          "combined_effect": "严格执行「前景深暗 15% 明度 → 中景主体 60-85% 高反差 → 远景雾灰 45% 低对比」，2D 画面不靠糊焦也能立出惊人三维深度。"
+        },
+        {
+          "target_dimension_or_card": "D7.2 遮挡擦除自然转场（Wipe Cut）",
+          "relation": "synergy",
+          "combined_effect": "镜头微移让前景暗色立柱或行人肩背短促扫过屏幕 0.15 秒，顺势在纯暗遮挡帧硬切下一时空，隐形转场零违和。"
+        },
+        {
+          "target_dimension_or_card": "D4-02-telephoto_plane_compression",
+          "relation": "synergy",
+          "combined_effect": "长焦镜头下前景门缝自然柔和暗化，同时压缩中远景，瞬间合成顶级悬疑偷窥视角。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "三层纵深叠构：最前景边缘安排[深暗剪影材质遮挡框，占画幅18-25%]并刻意压低明度；中景主体稳锁于[9:16黄金窗 / 16:9三分线]，双人同框采用[前景暗肩背+中景正脸/上下阶梯落差]排布；远景以低对比空气雾气收底。",
+        "avoid_words": [
+          "电影景深构图",
+          "唯美前景虚化",
+          "高级层次感",
+          "大光圈框式构图"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "在生图首帧明确用明度写死三层：'dark silhouetted wooden doorframe framing the right and bottom 20% foreground, sharply lit protagonist framed clearly in the upper-left golden zone (x=38%, y=36%), pale misty street receding in soft low-contrast background'。",
+          "frame_precision_video": "保持前景暗框微动或随极缓平移滑出 5% 视差，切记禁止前景物体越界遮住主角双眼。",
+          "node_graph_pipeline": "可将前景暗剪影层与中景角色层拆两层导出（或用 Nano Banana 3 分层抠图），在剪辑期按 1.8x 速度微移前景层做零畸变 2.5D 视差。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "竖屏茶楼栏杆上下阶梯权力压迫对峙",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "foreground_occlusion_pct": "22%",
+            "depth_tier_count": "三层（最暗前景+锐利中景主体+雾灰远景）",
+            "vertical_power_elevation_ratio": "32%",
+            "ui_safe_zone_compliance": "严格锁黄金窗(X:10-82%, Y:18-72%)"
+          },
+          "director_ir": "9:16 竖屏纵向三层叠构。暮色细雨古镇木楼，粗细变化墨线与三阶冷青暖褐低饱和岩彩平涂。最前景右下角与底部 22% 是立于石阶底端黑衣护卫的深暗虚化肩背与半截长刀柄（顺手承接底部字幕与右侧按钮区）；中景偏上黄金窗 `(42%, 34%)` 处，穿月白鹤氅的年轻世子斜倚二楼朱漆回廊栏杆，手执折扇居高临下俯视，脸上打着屋檐下灯笼的清晰暖光；远景是冷灰雾气虚淡的层叠黑瓦屋顶。0.0-2.2s 机位极缓微升 5%，前景护卫暗肩缓缓下沉，衬得二楼世子的高傲俯视更具压迫力。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16纵向三层纵深构图，2D粗细硬墨线与低饱和矿石三阶平涂，暮雨古镇木楼。最前景右下角及底部22%为阶下黑衣护卫的深暗剪影肩背与暗色刀柄（完美留作字幕与界面缓冲暗区）；中景中上部偏左黄金窗(x=42%, y=34%)处，穿月白长氅的世子凭倚二楼木栏居高俯视，灯笼暖橙侧光精准照亮其冷静面容与折扇；远景为冷青薄雾淡化的青瓦屋脊，三阶明度界限分明绝不粘连。",
+            "prompt_en": "Vertical 9:16 three-tier vertical depth stacking, 2D expressive black ink outlines and muted mineral three-tone cel shading in a rainy timber town. Immediate foreground bottom and lower-right 22% framed by the dark silhouetted shoulder and sword hilt of a guard standing below (serving as a clean dark buffer for subtitles and UI); upper-mid left golden zone (x=42%, y=34%) sharply illuminates a young noble in a pale-white cloak leaning over the second-floor wooden balcony railing looking down under warm lantern sidelight; distant misty slate roofs fade into low-contrast fog."
+          },
+          "why_original": "把 9:16 竖屏的手机 UI 遮挡死角主动转化为前景暗影护卫肩背，兼得上下权力位阶与零 UI 干扰的工程实用性。"
+        },
+        {
+          "title": "透过检修铁栅缝隙偷窥黑市交易的横屏框中框",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "foreground_occlusion_pct": "28%",
+            "depth_tier_count": "三层（最暗前景+锐利中景主体+雾灰远景）",
+            "vertical_power_elevation_ratio": "0%",
+            "ui_safe_zone_compliance": "全画幅无 UI 电影模式(16:9)"
+          },
+          "director_ir": "16:9 横屏长焦前景框中框构图。幽暗潮湿地下货仓，极细闭合深蓝线稿配二阶硬边冷青暗橙赛璐珞。最前景占左右与顶底共 28% 画幅，是近乎纯黑的粗糙金属通风百叶铁栅缝隙；透过狭长亮缝，中景中央两名戴防尘面罩的走私客在单盏冷白顶灯下递交一只发光琥珀色生物培养管；后景是隐没在潮湿蒸汽中的暗青货架剪影。0.0-2.5s 机位贴着百叶栅极缓向右平移 8%，前景黑色铁条产生明显视差缓缓擦过画面，窥视屏息感拉满。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏窥视框中框构图，2D锐利闭合深蓝线稿与冷青暗橙高反差硬边赛璐珞。前景近三成边缘被纯黑粗糙的金属通风百叶铁栅遮挡，透过狭长缝隙清晰望向潮湿地下货仓中央：两名戴工业面罩的交易者立于冷白顶灯下，手递一只泛着刺目琥珀微光的玻璃培养管，背后蒸汽弥漫的暗青货架低对比退后。摄影机紧贴铁栅极缓向右横移，前景黑色铁条带出锐利三维视差缓缓划过视野，强化暗中监视的紧张氛围。",
+            "prompt_en": "16:9 voyeuristic frame-within-a-frame composition, crisp 2D closed dark-blue linework and high-contrast cold-cyan/amber cel shading in a damp underground warehouse. Pitch-black metal ventilation louver bars occlude 28% of the immediate foreground borders; peering sharply through the narrow horizontal gap, two masked smugglers stand under a lone cold overhead lamp exchanging a glowing amber glass canister while misty teal cargo racks recede dimly behind them. Camera glides ultra-slowly rightward right behind the dark louvers, sweeping bold foreground parallax across the gap."
+          },
+          "why_original": "用地下通风百叶铁栅同时完成 2D 画面三维空间标尺与潜伏窥视叙事，且极缓平移铁栅自带零成本三维立体感。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D4-11-anticipation_to_impact_closure_cut",
+      "dimension": "D4",
+      "sub_axis": "D4.4",
+      "axioms": [
+        "AX3",
+        "AX4",
+        "AX6"
+      ],
+      "name_zh": "蓄力前摇硬切受击结果闭合",
+      "name_en": "Anticipation-to-Impact Closure Cut",
+      "aliases_deconstructed": [
+        "漫画省略剪辑",
+        "拔刀瞬斩",
+        "省略中间帧",
+        "一闪秒杀"
+      ],
+      "one_line_hook": "直接把漫画动作格间留白转译为动态硬切：拍稳蓄力前摇极值，彻底删掉 AI 90% 必崩的挥刀缠斗过程，直接硬切落到受击余波定格，让观众大脑自动脑补超音速一击。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "基于 Scott McCloud 动作到动作完形闭合原理（AX3），只要大脑在前一镜看清了明确的发力矢量与蓄力极值，又在下一帧看到了符合因果的破坏结果，神经系统会在 50ms 内自动补齐中间消失的轨迹。由于人类大脑想象出的「极致速度」不受 24fps 帧率与 AI 扩散模型几何穿模（AX6）的限制，省略过程反而比实拍全过程更快、更狠、废片率直降 60% 以上。",
+        "why_it_works": "完全吻合全库黄金协同律 RULE-SYN-04：把 AI 最稳的两类画面（高确定性蓄力静止微动 + 受击后静态/延迟滑落余波）留给模型生成，把 AI 最灾难的高速贴身交锋中间帧彻底交给切镜缝隙与声画桥接。",
+        "failure_mode_if_misunderstood": "A 镜没有给出清晰的攻击方向指向，或切点处没有声画预真空与瞬态裂响桥接，或 B 镜没有保留延迟滑落/扬尘等物理余波证据，观众会觉得中间「漏剪了一段画面」而不是「快到看不清」。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "anticipation_clarity_window_ms",
+          "name_zh": "蓄力前摇读懂窗",
+          "name_en": "Anticipation Readability Window",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "700ms（极速突袭前摇）至 1600ms（沉重压迫蓄力）",
+          "unit": "ms",
+          "default_baseline": "1100ms",
+          "low_end_effect": "700-900ms：冷峻突袭，刚看清拔刀起势或脚蹬碎砖瞬间即切",
+          "high_end_effect": "1300-1600ms：充分展示指节顶开刀镡、重心压低与地面裂纹，积攒巨大势能"
+        },
+        {
+          "knob_id": "omitted_action_gap_ratio",
+          "name_zh": "中间交锋省略跨度",
+          "name_en": "Omitted Mid-Action Gap Span",
+          "value_type": "discrete_levels",
+          "range_or_options": "轻省（仅省接触3帧）/ 重省（省去整段挥击与错身）/ 极省（蓄力直切战后落幕）",
+          "unit": "span",
+          "default_baseline": "重省（省去整段挥击与错身）",
+          "low_end_effect": "轻省：保留挥击起势与受击倒飞，仅切掉最易穿模的肢体碰撞 3 帧",
+          "high_end_effect": "极省：压低重心瞬间硬切到敌人身后的收刀背影与延迟断落木柱，逼格与速度感登顶"
+        },
+        {
+          "knob_id": "result_delayed_evidence_ms",
+          "name_zh": "受击结果物理延迟落差",
+          "name_en": "Delayed Physical Consequence Lag",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "0ms（切入即爆碎）至 600ms（停顿半秒后错位滑落）",
+          "unit": "ms",
+          "default_baseline": "400ms",
+          "low_end_effect": "0-100ms：刚猛重锤砸裂岩地的即刻爆发感",
+          "high_end_effect": "350-600ms：极静定格半秒后物体/盔甲才沿切口缓缓错位滑落，凌厉刀速直冲天灵盖"
+        },
+        {
+          "knob_id": "cut_seam_bridge_mode",
+          "name_zh": "切镜缝隙视听桥接法",
+          "name_en": "Cut-Seam Audiovisual Bridge",
+          "value_type": "discrete_levels",
+          "range_or_options": "纯声音桥接(80ms静音+裂响) / 2帧黑白冲击闪断+声音桥 / 刀光白线横切+声音桥",
+          "unit": "mode",
+          "default_baseline": "2帧黑白冲击闪断+声音桥",
+          "low_end_effect": "纯声音桥接：极冷峻写实悬疑武侠，零花哨特效却寒气逼人",
+          "high_end_effect": "2帧黑白闪断+声音桥：后期叠 2 帧极简反色剪影，传统高燃热血漫剧巅峰爽感"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "A 镜结尾处于清晰蓄力极值帧（如脚蹬碎地、拇指顶开刀镡或枪栓上膛），主体绝未发生复杂扭曲挥砍",
+        "A 镜与 B 镜之间直接跨越掉所有贴身碰撞过程，切点叠 80ms 预真空静音加干脆高频金属/骨裂瞬态",
+        "B 镜第一帧直接呈现已尘埃落定的终局站位，并伴随清晰的延迟物理证据（飘落断发、错位滑落断柱、漫散火星或颤抖刀尖）"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏宽度窄难以展开长距离横向对打，本技法是 9:16 竖屏打戏救命神技：A 镜斜下蓄力指向屏幕中心，B 镜直接斜向对角切开背景物或让敌我分居上下纵深错身定格。",
+        "horizontal_16_9": "横屏可在 B 镜用极宽阔的左右失衡站位展现「一闪错身十步之外」的空间跨度，视觉冲击极强。"
+      },
+      "when_to_use": [
+        "所有涉及刀剑劈斩、高速瞬移、重拳秒杀、枪械急射等 AI 模型极易融手/弯武器/穿模的高速交锋戏",
+        "预算或算力有限，想用 2 个稳健短镜打出远超 10 秒复杂长打戏的高级爽感时",
+        "涉及高烈度击杀但需要安全避开视频模型暴力软审查（只露蓄力与静默结果）时"
+      ],
+      "when_not_to_use": [
+        "剧情要求细致展现双方见招拆招的战术博弈与漫长体力消耗拉锯战时（此时需改用动作迁移或精细首尾帧分解动作）",
+        "A 镜发力意图含糊不清，连观众都看不出角色准备往哪攻击时"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D7.3 预真空静音与瞬态低频",
+          "relation": "prerequisite",
+          "combined_effect": "没有跨切点的 80ms 抽空静音与切入第 1 帧的高频裂响+40Hz 低频，画面的动作省略会显得干瘪突兀；声音一焊上立刻封神。"
+        },
+        {
+          "target_dimension_or_card": "D5.4 后期 1-2 帧黑白反色冲击闪断",
+          "relation": "synergy",
+          "combined_effect": "在 A/B 两镜纯原生干净底片之间，于剪辑期手动插入 2 帧极简黑白剪影冲击帧，0 扩散翻车成本换取剧场版顶级作画感。"
+        },
+        {
+          "target_dimension_or_card": "D4-08-eye_trace_anchor_relay",
+          "relation": "prerequisite",
+          "combined_effect": "保证 A 镜蓄力发力点与 B 镜受击裂口落在相差 ≤15% 的画幅坐标内，观众眼球瞬间完成因果闭合。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "严格拆为两段独立稳定生成，绝不写「拔刀交锋全过程」：A 镜只写[蓄力极值静态微动+明确发力矢量与支点破坏]；B 镜只写[已错身/已收招的稳态终局姿势+延迟 0.4s 发生的物体错位滑落/余波尘烟]；切点交给后期叠加静音、裂响与 0-2 帧闪断。",
+        "avoid_words": [
+          "炫酷高速连招激战",
+          "闪电般拔刀劈砍全过程",
+          "史诗级一闪特效",
+          "顶级作画打斗"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "A 镜写死 0.0-1.1s 压低重心与局部支点龟裂；B 镜写死 0.0-0.4s 终局绝对定格 + 0.4-1.8s 断物缓缓沿斜口错位滑落与微尘浮散。",
+          "cinematic_physics_video": "两镜分别喂入各自高精首帧，避免让 Kling/Sora 自己去连贯演完高速交叉刀刃（防武器变软融化）。",
+          "audio_synthesis": "A 镜尾 80ms 拉空环境雨风声 -20dB；B 镜 0.00s 砸清脆归鞘或金属裂响瞬态 + 低频重音，0.40s 补沉闷木石滑落砸地声。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "冻河冰面断矛起势硬切甲片延迟滑落",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "anticipation_clarity_window_ms": "1000ms",
+            "omitted_action_gap_ratio": "重省（省去整段挥击与错身）",
+            "result_delayed_evidence_ms": "450ms",
+            "cut_seam_bridge_mode": "纯声音桥接(80ms静音+裂响)"
+          },
+          "director_ir": "16:9 横屏双镜 Closure 瞬杀。铅灰冰封河面，枯笔干墨线与灰白冷青岩彩平涂。A 镜（1.0s）：低机位微仰，穿旧羊皮短袄的瘦削枪客压低腰胯单手持半截乌铁断矛，矛尖指向画面右中 `(60%, 46%)`，脚底冰面骤然炸出放射状白纹，右肩微沉如拉满强弓。切点：省去整段突刺交锋，尾 80ms 寒风抽空静音，零花哨闪白直接硬切。B 镜（2.0s）：机位死锁，枪客已背对镜头立于十步外，矛尖斜垂滴落一点冷霜；前景左侧重甲敌将仍保持举刀未落僵直姿态，死寂停顿 0.45 秒后，他胸前厚铁甲沿着一道极细笔直裂口缓缓错位滑开半寸，一缕冰屑无声飘落。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏静态定格余波（B镜闭合），2D干笔硬墨线与灰白冷青低饱和岩彩平涂，冰封冻河。三脚架绝对死锁机位：前景偏左身穿漆黑重甲的魁梧敌将僵直举刀定在原地，远景右侧十步外穿灰旧短袄的枪客已背身收矛静立，矛尾轻颤。0.0-0.45秒全场死寂凝滞，唯有寒风吹动枪缨微摆；0.45-1.8秒重甲敌将胸甲中央一条极细齐整斜缝骤然显现，上半块铁甲缓慢错位滑落半寸，细碎冰霜与铁屑沿着裂口无声坠向冰面。",
+            "prompt_en": "16:9 static post-impact aftermath shot (Shot B closure), 2D dry-ink linework and muted slate-blue mineral wash on a frozen river. Strictly locked-off tripod camera: in the left foreground a heavily armored warlord stands frozen mid-raise with his blade, while ten paces away on the right the lean spearman already stands calmly with his back turned, broken iron spear lowered. 0.0-0.45s eerie breathless freeze save a slight breeze in the tassel; 0.45-1.8s a razor-thin diagonal seam splits silently across the warlord's iron breastplate as the upper half slowly slides half an inch off-axis, shedding fine frost dust onto the ice."
+          },
+          "why_original": "连黑白闪白都省去，仅凭「踩裂冰面起势 → 死寂停顿 0.45 秒后铁甲无声错位滑落」的纯物理 Closure 闭合，零 AI 融武器风险且凌厉感封顶。"
+        },
+        {
+          "title": "赛博天台电磁狙击扣机硬切远端信号塔腰斩",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "anticipation_clarity_window_ms": "900ms",
+            "omitted_action_gap_ratio": "极省（蓄力直切战后落幕）",
+            "result_delayed_evidence_ms": "300ms",
+            "cut_seam_bridge_mode": "2帧黑白冲击闪断+声音桥"
+          },
+          "director_ir": "9:16 竖屏双镜极省闭合。酸雨黑夜高层工业天台，闭合深蓝硬线配冷青与高纯品红电弧赛璐珞。A 镜（0.9s）：极近特写，狙击手戴碳纤手套的食指紧贴金属扳机，电磁枪管侧缝积聚刺目白青高压电流并在 `(50%, 44%)` 处骤然收缩成一点极亮白斑，扳机压下半毫米。切点：尾 80ms 雨声抽空 + 后期插 2 帧纯黑白反色剪影闪断。B 镜（2.0s 硬切）：远景冷雾中百米高的漆黑合金信号塔稳立画面中央，0.0-0.3s 塔身腰部亮起一道极细品红灼痕却纹丝不动；0.3-2.0s 整座上半截巨塔沿着灼痕缓慢错位倾斜崩落，高空电弧如暴雨倾泻。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "竖屏9:16赛博雨夜硬边赛璐珞动画（B镜结果定格），闭合深蓝细线与冷青暗调，仅塔腰一道高纯品红炽热切口。雨雾中百米高漆黑金属信号塔耸立画面中轴，前0.3秒巨塔仿佛完好无损却在腰部横贯一道极细刺目品红光痕，雨丝垂直坠落；0.3秒后庞大上半截铁塔突然沿斜切面缓慢错位滑移开始失重倾斜，成片蓝白过载电弧与暗色碎钢从断口喷涌倾泻，摄影机随远方巨物崩塌极微弱震颤一次后死锁。",
+            "prompt_en": "Vertical 9:16 rainy cyberpunk hard-edged cel animation (Shot B consequence hold), closed dark-blue linework in cold cyan gloom with a single blazing magenta sear line. A hundred-meter black steel relay tower stands dead center in falling rain; for the first 0.3 seconds the tower appears eerily intact save a razor-thin glowing magenta cut across its waist; after 0.3s the massive upper half slowly slides off-axis along the diagonal seam and begins toppling, bursting blue-white overload arcs and dark steel debris into the night fog as the locked camera registers a brief distant tremor."
+          },
+          "why_original": "省去乏味廉价的「子弹慢镜头飞行」套路，用「扳机压下半毫米 → 2 帧闪断 → 信号塔腰部先僵持 0.3 秒再错位倾塌」把电磁武器恐怖威力拉满。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D4-12-aspect_stillness_atmosphere_montage",
+      "dimension": "D4",
+      "sub_axis": "D4.4",
+      "axioms": [
+        "AX3",
+        "AX4",
+        "AX5"
+      ],
+      "name_zh": "面向式静止凝视与留白积压",
+      "name_en": "Aspect-to-Aspect Stillness & Atmosphere Accumulation",
+      "aliases_deconstructed": [
+        "空镜抒情",
+        "静止帧",
+        "留白呼吸",
+        "暴风雨前宁静"
+      ],
+      "one_line_hook": "把时间按住暂停，连续切过 2 到 4 个 95% 静止而仅 5% 环境微动的细节碎片，低算力造出暴风雨前的窒息气压或劫后余韵。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "源自东亚漫画极高频使用的「面向到面向（Aspect-to-Aspect）」格间转场（AX3）：叙事时间几乎停摆，镜头在同一物理空间内横向掠过多个细碎静物（滴水的铁管、微晃的灯穗、桌面茶雾、空荡木椅）。同时契合感官适应律（AX4）：在连续高密冲突前或高潮后强行插入 3-5 秒低动作熵的「间（Ma）」，能瞬间重置观众感官阈值，让紧随其后的爆发显得威力倍增（规避 RULE-CON-04）。",
+        "why_it_works": "相比让 AI 生成一个容易漂移变形的长横摇空镜，用 3 个 1.4 秒「95% 绝对锚死 + 5% 单点环境微动」的极简碎片镜硬切，不仅彻底零换脸零崩坏、极省生成算力，还能传递远超台词的孤寂、压抑或世界观呼吸感。",
+        "failure_mode_if_misunderstood": "开场前 3 秒就堆 4 个无冲突纯风景静物空镜，违背竖屏留存规律（AX5），观众直接划走；或者画面 100% 死静态毫无风雪光尘与单点音效，沦为廉价 PPT 电子相册。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "fragment_shot_count",
+          "name_zh": "空间碎片组接镜数",
+          "name_en": "Spatial Fragment Shot Count",
+          "value_type": "discrete_levels",
+          "range_or_options": "2 镜（紧凑喘息）/ 3 镜（经典氛围积压）/ 4 镜（悲剧余韵收尾）",
+          "unit": "shots",
+          "default_baseline": "3 镜（经典氛围积压）",
+          "low_end_effect": "2 镜：竖屏快节奏漫剧高潮前的极简 2.5 秒深呼吸",
+          "high_end_effect": "4 镜：16:9 横屏长片或单集高潮惨败后的强烈悲凉余韵"
+        },
+        {
+          "knob_id": "ambient_micro_motion_pct",
+          "name_zh": "单镜环境活气微动比",
+          "name_en": "Ambient Micro-Motion Ratio",
+          "value_type": "continuous_range",
+          "range_or_options": "2%（一滴水/微尘浮游）至 12%（斜雨/帘动/水面慢波）",
+          "unit": "%_frame_area",
+          "default_baseline": "5%",
+          "low_end_effect": "2-4%：空气彻底凝滞的死寂压迫，全靠孤立单点声响撑住时间",
+          "high_end_effect": "10-12%：带着季节气温与风向流动的诗意抒情氛围"
+        },
+        {
+          "knob_id": "shot_hold_cadence_sec",
+          "name_zh": "单碎片留驻时长",
+          "name_en": "Per-Fragment Hold Duration",
+          "value_type": "continuous_range",
+          "range_or_options": "0.9s（紧绷前奏）至 2.4s（舒展留白）",
+          "unit": "sec",
+          "default_baseline": "1.4s",
+          "low_end_effect": "0.9-1.1s：暴风雨即将落下的倒计时式不安压迫",
+          "high_end_effect": "2.0-2.4s：大银幕剧场版情感沉淀，必须挂在已有冲突之后使用"
+        },
+        {
+          "knob_id": "audio_isolation_mode",
+          "name_zh": "声景剥离纯净度",
+          "name_en": "Isolated Foley Audio Mode",
+          "value_type": "discrete_levels",
+          "range_or_options": "纯单点干声(零配乐) / 低频氛围底噪+单点拟音 / 残响钢琴单音",
+          "unit": "mode",
+          "default_baseline": "纯单点干声(零配乐)",
+          "low_end_effect": "纯单点干声：配乐突然撤净，只剩水滴、钟摆或风铃，窒息压迫度最高",
+          "high_end_effect": "残响钢琴单音：柔和悲伤或青春怀旧的记忆余温"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "连续 2-4 个镜头全部采用绝对锁死固定机位，主体构图与边缘线条 100% 稳定无偏移",
+        "每一镜只保留 1 个肉眼清晰可辨的细微物理呼吸动作（水珠坠落、灯芯轻跳、窗纱微鼓、电线轻晃）",
+        "切镜间不推进具体动作剧情，却在 3-4 秒内把环境温度、湿度与危险逼近感一层层压实"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏观众耐心阈值低，面向式静止组接严禁放在 0-3 秒开局，必须放在已立住悬念的中段或高潮翻面前，且压缩到 2-3 镜、总时长 ≤3.5 秒，每镜焦点清晰落于黄金窗中央。",
+        "horizontal_16_9": "横屏容忍度高，极适合用 3-4 个 1.8 秒极简宽幅静物碎片构建高级剧场版空气感与情绪留白。"
+      },
+      "when_to_use": [
+        "大战爆发、拔刀决死或真相摊牌前的 3 秒，用于抽干喧嚣、重置感官阈值并拉高期待势能",
+        "重大角色牺牲或惨胜结束后，替观众留出 4 秒消化余痛的情绪缓冲区",
+        "预算紧张需要用极低抽卡成本拉升全集审美高级感与节奏呼吸感时"
+      ],
+      "when_not_to_use": [
+        "短视频/漫剧最开头的 0-3 秒钩子位（无冲突空镜是第一流失杀手）",
+        "画面里没有赋予任何物理微动和精准环境拟音，沦为死板的静态贴图轮播时"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D7.2 张力呼吸波形（防 15 秒麻木）",
+          "relation": "synergy",
+          "combined_effect": "在连续 12 秒快剪轰炸后突然切入 2.8 秒「三碎片纯水滴干声静默」，再轰然炸入终极高潮，爽感体验远超一路狂轰滥炸。"
+        },
+        {
+          "target_dimension_or_card": "D3.4 空气透视与微尘光柱",
+          "relation": "synergy",
+          "combined_effect": "在几乎静止的 95% 画面里只让几颗被丁达尔光柱照亮的尘埃或雨丝缓慢漂移，瞬间赋予低成本镜片剧场级灵魂。"
+        },
+        {
+          "target_dimension_or_card": "D1.1 3秒开局留存钩子",
+          "relation": "conflict_avoid",
+          "combined_effect": "绝不可把无悬念抒情碎片静物摆在开场前 3 秒，除非第一镜本身直接展示极端反常威胁（如滴血的断指或倒计时的引信）。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "三脚架绝对锁定固定机位，95% 画面静态建筑与器物纹理完全静止，仅保留 1 处具体物理微动[如水滴每隔0.8秒落入浅洼/热茶白雾极缓上升/旧风铃微摆]，配套纯净单点环境拟音，剥离多余人物动作与配乐。",
+        "avoid_words": [
+          "唯美空镜氛围",
+          "治愈日漫静帧",
+          "高级留白意境",
+          "电影抒情空镜"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "最适配 Muse Video 2 等高画质微控引擎：写死 'Strictly locked static camera; 95% of the frame remains motionless; only a single cold water drop gathers on the rusted spout and falls into the puddle at 0.9s sending one quiet ring outward'。",
+          "stylized_image_t2i": "把预算压在极高审美完成度的静态首帧上，再喂入低运动幅度（low motion）I2V，废片率接近 0%。",
+          "audio_synthesis": "切入第一碎片瞬间把 BGM 干脆切掉或快速淡出，仅铺极轻环境底噪叠加 3 个清脆孤立的单点拟音（铁皮滴水 / 电线嗡鸣 / 木地板嘎吱）。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "旧校舍停雨黄昏的三连静物告别余韵",
+          "genre": "campus_slice",
+          "knob_settings": {
+            "fragment_shot_count": "3 镜（经典氛围积压）",
+            "ambient_micro_motion_pct": "6%",
+            "shot_hold_cadence_sec": "1.6s",
+            "audio_isolation_mode": "纯单点干声(零配乐)"
+          },
+          "director_ir": "16:9 横屏 3 镜面向式静默余韵（接在主角彻底告别离开空教室之后）。暖橙夕阳与冷紫阴影交界的旧校园，细闭合暖褐线与清爽三阶平涂。碎片1（1.6s 死锁）：课桌角被夕阳斜切的一只半满玻璃水杯，窗外微风拂过白窗帘底部轻轻鼓起 5 厘米，水面无声晃动一圈细微反光；碎片2（1.6s 死锁）：走廊生锈水龙头末端凝着一粒亮橙水珠，在第 0.8s 垂直坠入石槽溅起两点微星；碎片3（1.8s 死锁）：两张空荡木课桌并排立在拉长的窗框斜影里，仅有几颗细小粉笔灰尘在斜阳束里极缓浮游。全程零对白零配乐，只留窗纱轻响与清脆水滴声。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏绝对固定三脚架静态静物镜（碎片2），2D细腻暖褐闭合线稿与夕阳暖橙冷紫三阶赛璐珞平涂。空荡寂静的旧校舍走廊石砌洗手台近景，95%的瓷砖、锈水龙头与斜阳阴影纹丝不动；0.0-0.8秒一颗映出夕阳橙光的晶莹水珠在老旧黄铜龙头口缓缓膨胀悬垂；0.8-1.6秒水珠终于受重力垂直跌落底部浅水池，激起一圈轻柔克制的细碎涟漪并缓缓散开。纯净单点滴水声伴微弱远处蝉鸣，无配乐无人物。",
+            "prompt_en": "16:9 strictly locked-off static tripod vignette (Fragment 2), 2D crisp warm-umber closed outlines with sunset amber and cool-violet three-tone cel shading. Close-up of a quiet empty school hallway stone sink; 95% of tiles, rusted brass faucet, and long golden shadows remain completely motionless; 0.0-0.8s a single bright orange-lit water drop swells slowly at the tip of the old tap; 0.8-1.6s it detaches and falls straight into the shallow basin below, sending one delicate concentric ripple across the surface. Isolated clear water-drop foley, no music, no characters."
+          },
+          "why_original": "用「水杯窗纱 + 锈龙头水珠 + 空桌粉笔灰」三组极低算力微动静物，零台词完成离别后让人心酸的空气凝结。"
+        },
+        {
+          "title": "暗夜决斗爆发前的三碎片窒息气压积压",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "fragment_shot_count": "3 镜（经典氛围积压）",
+            "ambient_micro_motion_pct": "4%",
+            "shot_hold_cadence_sec": "1.0s",
+            "audio_isolation_mode": "纯单点干声(零配乐)"
+          },
+          "director_ir": "9:16 竖屏 3 镜短促面向式积压（置于剑拔弩张拔刀前 3 秒）。乌云压城石阶古刹前，粗细变化干笔墨线配冷铅灰低饱和平涂，唯一暖点是殿檐残灯。碎片1（1.0s 死锁）：石阶缝隙积水倒映着铁青夜空，第 0.6s 坠入第一颗冰冷雨点打破平静；碎片2（1.0s 死锁）：大殿檐角残破纸灯笼在零风中忽然微微偏摆 3 厘米，火芯拉长轻跳；碎片3（1.0s 死锁）：石阶旁一只落满薄灰的枯枝上，一只停驻的乌鸦猛然振翅斜飞离画。三镜全程抽离配乐，仅闻滴水、纸灯嘎吱与翅风扑棱，下一帧直接炸入刀光。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16绝对死锁静止机位（碎片1），2D干笔飞白硬墨线与低饱和铁青铅灰岩彩平涂。古刹青石板阶梯窄缝间的一小汪浅黑积水占据画面中心黄金带，水面如镜般倒映压顶的铅暗乌云，四周石砖纹丝不动；0.0-0.6秒绝对死寂凝固；0.6-1.0秒一颗清晰冷白雨滴突然垂直砸入水面中央，震碎乌云倒影并荡出一圈锐利同心白环。零配乐，仅一声清脆冷冽的水滴入洼干声。",
+            "prompt_en": "Vertical 9:16 strictly locked static tripod shot (Fragment 1), 2D expressive dry-ink black outlines and muted slate-gray mineral wash cel shading. A small dark puddle trapped between weathered stone temple steps sits dead center in the safe frame zone, mirroring dark brooding storm clouds with complete stillness; 0.0-0.6s eerie motionless silence; 0.6-1.0s the first crisp raindrop strikes straight into the center of the puddle, shattering the cloud reflection into a sharp concentric ripple. Pure isolated raindrop foley, zero music."
+          },
+          "why_original": "把面向式静止转场压缩成 3×1.0 秒紧凑节奏放进 9:16 竖屏决战前夕，既不触发划走又能把暴风雨将至的气压拉到爆表。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D4-13-dynamic_frame_break_and_split_panel",
+      "dimension": "D4",
+      "sub_axis": "D4.4",
+      "axioms": [
+        "AX3",
+        "AX4",
+        "AX6"
+      ],
+      "name_zh": "动态破框越界与漫画分屏语法",
+      "name_en": "Dynamic Frame-Break & Comic Split-Panel Syntax",
+      "aliases_deconstructed": [
+        "破框特效",
+        "出框斩击",
+        "漫画分屏",
+        "多格同步反应"
+      ],
+      "one_line_hook": "先用动态黑边建立视觉画格秩序，在爆发帧让兵器或冲击直接戳破黑边越界，并用独立出片+后期几何斜切拼版实现零串脸的漫画多格同步爆发。",
+      "difficulty": "advanced",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "观众潜意识把视频画幅黑边或屏幕边界认定为不可逾越的二维物理容器（AX3）。当画面内部力量强到把拳锋、刀弧或能量碎片直接探出黑边覆盖其上，或者瞬间把压窄的画框炸成满屏时，大脑的边界恒常性被暴力击穿，瞬间获得近似 3D 出屏的真实压迫感。而动态分屏（Polyptych）则把原本线性串行的 3 秒反应压缩到同一 0.8 秒并行爆发，时间信息密度骤翻 3 倍（AX4）。",
+        "why_it_works": "结合工程分工铁律（AX6）：绝不强求视频扩散模型在单次提示词里直接画多格漫画或自带黑边破框（极易串脸扭框），而是前期只产 100% 干净单镜底片，后期用纯几何遮罩/抠图合成黑边越界与斜切分屏，成本极低、线条锋利如刀、成片辨识度秒杀千篇一律的全屏视频。",
+        "failure_mode_if_misunderstood": "在视频模型提示词里硬写「3-panel comic split screen showing A, B and C at the same time」，结果生成歪歪扭扭不断呼吸融化的假边框和三张互相串脸的畸形面孔；或者在 9:16 竖屏里把分屏竖着切成三条细面条，完全看不清人脸。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "panel_rhetoric_mode",
+          "name_zh": "漫画版面动态模式",
+          "name_en": "Dynamic Comic Layout Mode",
+          "value_type": "discrete_levels",
+          "range_or_options": "黑边越界破框 / 压窄炸满屏 / 2-3格斜切同步分屏",
+          "unit": "mode",
+          "default_baseline": "黑边越界破框",
+          "low_end_effect": "黑边越界破框：单主体必杀技、怪物探出头爪时的极致立体出屏压迫",
+          "high_end_effect": "2-3格斜切分屏：同一秒并发展示「眼瞳+扣扳机手+脚踏碎地」或双人隔空对峙"
+        },
+        {
+          "knob_id": "letterbox_bleed_overflow_pct",
+          "name_zh": "黑边遮幅与越界突出度",
+          "name_en": "Letterbox Width & Bleed Overflow",
+          "value_type": "continuous_range",
+          "range_or_options": "8%黑边+局部越界4% 至 18%重遮幅+兵器完全冲破画顶",
+          "unit": "%_frame_height",
+          "default_baseline": "12%黑边+越界8%",
+          "low_end_effect": "8%轻黑边：克制精致的微破框，适合悬疑探手或刀尖出界",
+          "high_end_effect": "18%重压遮幅瞬间撕裂/大范围出界：高潮必杀核爆级视觉释放"
+        },
+        {
+          "knob_id": "panel_divider_angle_deg",
+          "name_zh": "分屏斜切格线倾角",
+          "name_en": "Split-Panel Gutter Slant Angle",
+          "value_type": "continuous_range",
+          "range_or_options": "0度（冷静平直切割）至 18度（锋利动能斜切）",
+          "unit": "deg",
+          "default_baseline": "10度",
+          "low_end_effect": "0度平直：精密监控、冷酷对比与平行时间线悬疑",
+          "high_end_effect": "10-18度斜切：自带漫画爆发冲劲，配合纯黑粗边线+1像素白描边极具二次元张力"
+        },
+        {
+          "knob_id": "panel_stagger_entry_ms",
+          "name_zh": "多格梯次弹出间隔",
+          "name_en": "Multi-Panel Staggered Entry Offset",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "0ms（同时炸开）至 180ms（唰-唰-唰三连拍弹入）",
+          "unit": "ms",
+          "default_baseline": "110ms",
+          "low_end_effect": "0ms 同时炸开：单拍重音瞬间亮出双人正反面镜像状态",
+          "high_end_effect": "100-150ms 梯次弹出：配合三声短促锐响逐格压入，把观众心跳一步步拽到嗓子眼"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "常态蓄力期存在上下（或左右）清晰锐利的纯黑电影/漫画遮幅边，爆发帧武器、披风或冲击波局部清晰压盖在纯黑边之上",
+        "分屏版面中每一格画风、线宽和人脸保持 100% 独立高清不串脸，格间黑线笔直锐利零扭曲呼吸",
+        "9:16 竖屏分屏严格按「上-中-下横向条状」切分，16:9 横屏按「左-中-右竖条或斜切双格」排布"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏分屏必须**横向切条**（上/中/下 2 到 3 条，斜切 8-12 度），每条宽幅充足正好放进双眼特写、握刃手和蹬地足；严禁左右竖切。破框则优先采用「蓄力期压成中间 4:3 小方窗 → 爆发帧瞬间撕开满屏 9:16」。",
+        "horizontal_16_9": "横屏天然带上下 12% 遮幅黑边空间，极适合让直冲天际的剑气、巨兽利爪或跃起角色头顶直接压盖到上下黑边之上，分屏则优选左右斜切双格或三联竖条。"
+      },
+      "when_to_use": [
+        "角色释放全集最核心的必杀技、解除封印或巨物破墙而出的情绪顶点",
+        "同一 0.8 秒内必须同时交待敌我双方眼神、各自手部藏招或三处连锁机关同时触发时",
+        "想在饱和同质化的 AI 视频流里，瞬间打上高辨识度「漫画感原创签名」时"
+      ],
+      "when_not_to_use": [
+        "每 10 秒就来一次破框或分屏（边界规则一旦被滥用，打破边界就再也没有震撼力了）",
+        "试图偷懒直接用一句文生视频 Prompt 让模型原生画出多格漫画分屏（必触发串脸与歪框翻车）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D8.2 前期净底片 + 后期代码/合成双轨管线",
+          "relation": "prerequisite",
+          "combined_effect": "前期用视频模型只跑干净单人满屏底片（或 Nano Banana 3 分层抠图），后期用剪映/AE/Canvas 合成黑边越界与 110ms 梯次斜切分屏，零穿模且画质拉满。"
+        },
+        {
+          "target_dimension_or_card": "D7.3 三连短促拟音卡点",
+          "relation": "synergy",
+          "combined_effect": "三格横条按 110ms 间隔依次滑入并精准踩在三声清脆金属棘轮/快门卡点音上，视听节奏爽到起飞。"
+        },
+        {
+          "target_dimension_or_card": "D4-01-wide_angle_perspective_pressure",
+          "relation": "synergy",
+          "combined_effect": "超广角把伸向镜头的拳头或兵器急剧放大，随后让这只放大到极致的局部越过上下黑边探出画框，立体出屏感爆棚。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "严禁在单条视频 Prompt 写多格分屏。按「单格独立生成 + 后期版面合成」拆解：为每一格单独输出干净纯主体镜头（留足目标裁切带），或为破框镜头在干净全幅底片中确保主体前景突出部分对比清晰便于后期抠层越过 12% 黑色遮幅。",
+        "avoid_words": [
+          "三格漫画分屏视频",
+          "自动破框3D出屏特效",
+          "震撼漫画排版一镜生成",
+          "炫酷动态分镜框"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "针对竖屏三格横条分屏，直接生成 3 张宽扁局部特写底图（眼睛带 / 握柄手带 / 踏地鞋带），保证统一画风 Token 与色温。",
+          "frame_precision_video": "对每一格独立跑 1.2s 极稳微动短片（如眼睛骤缩、手指扣紧、靴跟踩碎石块），绝不在同一视频画幅内强塞多格。",
+          "node_graph_pipeline": "在 ComfyUI 或剪映/AE/代码画布中对主体前沿提取蒙版（Alpha Matte），将纯黑遮幅放在背景与前景越界层之间，实现 100% 锐利零锯齿的破框效果。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "竖屏三连斜切横条同步爆发拔枪瞬间",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "panel_rhetoric_mode": "2-3格斜切同步分屏",
+            "letterbox_bleed_overflow_pct": "10%格间黑粗边",
+            "panel_divider_angle_deg": "12度",
+            "panel_stagger_entry_ms": "110ms"
+          },
+          "director_ir": "9:16 竖屏三格横向斜切漫画分屏（前期 3 条独立干净单镜 + 后期 12 度斜切合成，持续 1.3s）。雨夜冷青霓虹巷口，闭合深靛蓝细线配高反差硬边赛璐珞与唯一亮橙刺点。0.00s 上格滑入（条镜 A）：女赏金猎人冷青雨雾中的狭长双眼猛然凝视左侧，瞳孔映出一点亮橙反光；0.11s 中格滑入（条镜 B）：她腰间黑皮枪套旁戴半指手套的右手食指骤然勾上亮橙保险栓弹出清脆火花；0.22s 下格滑入（条镜 C）：右靴铁跟在积水石板猛然拧转 30 度溅起一扇白浪。三格之间以 12 度斜切纯黑粗框隔开并带极细冷白描边，三镜同步滞留 0.8s 后全屏合并爆出枪火。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "（单格独立底片·中格条镜B，后期将裁为12度斜切横条合成）16:9宽条局部特写，2D锐利闭合深靛蓝线稿与高反差冷青硬边赛璐珞雨夜质感。三脚架绝对死锁机位，深暗湿润的黑色战术皮枪套横置于画面中轴，一只戴磨损黑露指手套的右手自右侧极快探入；0.0-0.4秒指腹精准搭上枪尾那枚唯一高纯亮橙色保险拨片；0.4-0.9秒拇指干脆上推解锁，机械保险弹开溅出两颗极细冷白火星，雨滴沿枪套皮革滑落。",
+            "prompt_en": "(Standalone clip for Middle Strip Panel B, later composited with 12-degree slanted black comic gutters) Wide horizontal extreme close-up, crisp 2D closed dark-indigo linework and high-contrast cold-cyan rainy cel shading. Locked tripod camera framing a wet dark leather holster centered horizontally; a gloved hand snaps in from right, 0.0-0.4s thumb catches the sole bright orange safety latch; 0.4-0.9s snaps the latch open crisply kicking two tiny white sparks as raindrops bead along the leather."
+          },
+          "why_original": "示范正确的多格分屏工业拆法：单格独立出宽条高清特写、绝不让 AI 原生画格子，后期 110ms 梯次斜切拼进 9:16 竖屏，0 串脸且漫画节奏拉满。"
+        },
+        {
+          "title": "重锤破框越过上下黑边的 16:9 压迫斩击",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "panel_rhetoric_mode": "黑边越界破框",
+            "letterbox_bleed_overflow_pct": "14%黑边+越界11%",
+            "panel_divider_angle_deg": "0度（冷静平直切割）",
+            "panel_stagger_entry_ms": "0ms（同时炸开）"
+          },
+          "director_ir": "16:9 横屏破框越界爆发（前期干净满屏底片 + 后期 14% 上下纯黑遮幅抠层越界）。阴暗灰白工业反应堆穹顶，粗硬黑线与低饱和铁灰平涂配单一刺目炽黄热能核心。前 0.8s 上下覆盖严整的 14% 纯黑电影遮幅，中型工程机甲压低机械双膝于下中景蓄力，背后涡轮喷出热浪；0.8-1.5s 机甲挥起烧得通红的巨型工业液压破拆锤自左下朝右上超广角狂甩逼近镜头，后期将极近放大的炽黄锤头与飞溅火星层压盖在上方 14% 纯黑遮幅之上，锤尖几乎戳破屏幕顶缘，冲击波顺势震碎画面边界感。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "（破框原生干净底片，不画黑边，留足上下边缘便于后期加14%遮幅与锤头抠层越界）16:9横屏超广角低机位仰拍，2D硬朗粗墨线与铁灰工业三阶赛璐珞，阴暗反应堆穹顶内唯一高纯炽黄热光。前0.8秒重型工业工程机甲沉膝压低重心于画面下中，巨型通红液压破拆锤藏于左下后侧蓄势，蒸汽自肩阀猛喷；0.8-1.6秒机甲爆发挥臂自左下朝右上猛力甩出炽热巨锤直扑镜头上方，近大远小效应让烧红锤头在画幅顶部极度放大清晰锐利，背景暗冷铁壁保持干净低对比以利后期精准提取越界蒙版。",
+            "prompt_en": "(Clean full-bleed base plate for post-production 14% letterbox frame-break composite, no black bars baked in) 16:9 ultra-wide low-angle shot, bold 2D mechanical ink lines with muted industrial iron-gray three-tone cel shading and blazing yellow-orange thermal core glow. 0.0-0.8s a heavy utility mecha squats low in the lower-middle frame, venting pressurized steam as its white-hot hydraulic demolition hammer coils back in lower-left; 0.8-1.6s it swings violently upward toward the top-right lens edge, foreshortening the glowing hammerhead huge and razor-sharp near the top border against a dark low-contrast reactor dome for crisp matte extraction."
+          },
+          "why_original": "明确把「干净底片留抠层对比度」写进前期提示词、把黑边越界交给后期合成，展示 AI 漫剧破框效果的唯一可靠量产路径。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D4-14-axis_continuity_topdown_staging",
+      "dimension": "D4",
+      "sub_axis": "D4.5",
+      "axioms": [
+        "AX3",
+        "AX1",
+        "AX6"
+      ],
+      "name_zh": "180度轴线锁定与俯视平面预演",
+      "name_en": "180-Degree Axis Locking & Top-Down Staging Previz",
+      "aliases_deconstructed": [
+        "不越轴",
+        "正反打规则",
+        "站位平面图",
+        "视线匹配"
+      ],
+      "one_line_hook": "开拍前先画一张 30 秒俯视站位平面图锁死 180 度安全机位半球，强行给没有跨镜空间记忆的 AI 模型装上外部三维罗盘。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "观众在观看连续剪辑时，大脑会在后台实时维护一张二维屏幕左右方向与三维真实空间对应的心理地图（AX3）。只要同一场戏的全部机位落在双人连线（180 度轴线）的同一侧半球内，角色 A 就恒定居左向右看、角色 B 恒定居右向左看，运动追逐也恒定左进右出（AX1 矢量守恒）。由于当前视频模型逐镜孤立生成且完全丢失跨镜三维记忆（AX6），必须靠外部俯视平面预演图与逐镜强制左右/朝向声明来扛住连续性。",
+        "why_it_works": "一举根治 AI 多镜头短剧剪到一起后「两人对着同一侧空气吵架」「追兵一会儿往左跑一会儿往右跑」的业余穿帮，让 10 个独立抽卡切片严丝合缝咬成真实可信的统一空间。",
+        "failure_mode_if_misunderstood": "只写「角色 A 与角色 B 对话反打」，不在每条首帧提示词里明写「位于画面左侧三分线、身体侧向右方、视线平向右方」，扩散模型 50% 概率随机翻转人物朝向导致无意越轴。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "camera_hemisphere_lock",
+          "name_zh": "安全机位半球锁向",
+          "name_en": "Safe Camera Hemisphere Lock",
+          "value_type": "discrete_levels",
+          "range_or_options": "南侧半球锁定(A左看右/B右看左) / 北侧半球锁定(B左看右/A右看左)",
+          "unit": "hemisphere",
+          "default_baseline": "南侧半球锁定(A左看右/B右看左)",
+          "low_end_effect": "单半球全程锁死：观众零空间解码负担，注意力 100% 留给台词与表演",
+          "high_end_effect": "严禁无过渡在两半球间随机横跳"
+        },
+        {
+          "knob_id": "eyeline_pitch_match_deg",
+          "name_zh": "正反打视线俯仰匹配角",
+          "name_en": "Eyeline Vertical Pitch Match",
+          "value_type": "continuous_range",
+          "range_or_options": "0度（等高平视）至 ±25度（高低站坐/阶梯俯仰对视）",
+          "unit": "deg",
+          "default_baseline": "0度（等高平视）",
+          "low_end_effect": "0度：平等谈判、冷静博弈、日常自然交流",
+          "high_end_effect": "±20-25度：上位者俯视（A 朝右下看）严格配下位者仰视（B 朝左上看），高低位差瞬间立住"
+        },
+        {
+          "knob_id": "axis_reset_transition_method",
+          "name_zh": "合法洗轴过渡手段",
+          "name_en": "Legal Axis Reset Method",
+          "value_type": "discrete_levels",
+          "range_or_options": "中性正背/顶俯镜洗轴 / 角色走位重建新轴 / 镜内弧移过轴 / 极近局部特写重置",
+          "unit": "method",
+          "default_baseline": "中性正背/顶俯镜洗轴",
+          "low_end_effect": "中性顶俯镜/局部特写：AI 执行成本最低、零穿帮的洗轴法",
+          "high_end_effect": "镜内弧移过轴：电影感最强但须控制在 ≤75° 且配合首尾帧锁定"
+        },
+        {
+          "knob_id": "staging_participant_cap",
+          "name_zh": "单场轴线复杂度上限",
+          "name_en": "Active Axis Complexity Cap",
+          "value_type": "discrete_levels",
+          "range_or_options": "双人单轴 / 三人三角三轴(须含转头桥接镜) / 追逐单向运动轴",
+          "unit": "topology",
+          "default_baseline": "双人单轴",
+          "low_end_effect": "双人单轴：最稳健，适合快节奏 9:16 竖屏高频反打",
+          "high_end_effect": "三人三角三轴：切到第三人前必插「听者转头望向 C」或「三人同框桥接镜」切换轴线"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "把整场戏所有单人反打镜并排铺开，A 的面朝方向全部一致指向右侧，B 的面朝方向全部一致指向左侧",
+        "A 镜里的窗外光源方向与背景主要地标（门、窗、柱）在 B 镜反打中精确处于逻辑对应的相反侧",
+        "连续奔跑、追击或飞箭镜头的运动方向始终维持一致（如全为左进右出），直到出现明确掉头或中性过渡镜"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏因无法经常给双人宽幅同框，观众更依赖单人反打里的朝向来定位空间！竖屏正反打切忌把人都画成正脸盯镜头，必须保持明显的 30-45 度微侧朝向（A 偏左朝右、B 偏右朝左），否则观众立刻迷糊两人到底面没面对面。",
+        "horizontal_16_9": "横屏可先给一个清晰的过肩双人中景建立左右拓扑与背景窗门关系，随后切单人正反打时视线落位更加自然从容。"
+      },
+      "when_to_use": [
+        "一切 2 人以上的对白交锋、审讯、谈判、交易与三人三角对峙戏",
+        "任何跨越多于 2 个镜头的连续追逐、行军、弹道射箭与空间探索戏",
+        "多人混战前先给观众确立清晰敌我左右阵营方位时"
+      ],
+      "when_not_to_use": [
+        "剧情恰好抵达背叛揭穿、人格分裂或陷入幻境的唯一核心翻面帧，此时应主动切用 D4-15 故意破轴制造空间失重",
+        "纯抽象意识流闪回、超现实梦魇蒙太奇或完全无物理交互的孤立空镜段落（不存在需要维护的双人空间坐标）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D3.1 一致主光源方位传递",
+          "relation": "prerequisite",
+          "combined_effect": "如果俯视图定死窗光在北侧，那么南侧半球拍 A（左看右）时冷窗光必打在 A 脑后右侧逆光，反打 B（右看左）时窗光必打在 B 脑后左侧逆光；光位和轴线互为双锁，空间可信度 100%。"
+        },
+        {
+          "target_dimension_or_card": "D4-16-ir_coupled_ai_storyboard_spec",
+          "relation": "prerequisite",
+          "combined_effect": "俯视平面图产出的「机位半球 + 左右朝向 + 视线俯仰角」直接填入工程化分镜表第 7 列，成为下游生图与审片的硬核查依据。"
+        },
+        {
+          "target_dimension_or_card": "D4-15-intentional_axis_break_betrayal",
+          "relation": "contrast_tension",
+          "combined_effect": "唯有先用本卡把 3-5 个镜头锁得纹丝不乱，随后切入 D4-15 故意破轴那一刀才具有震撼灵魂的反差破坏力。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "依据俯视平面图在每条镜头的 IR 中硬编码三项方位词：[主体所在屏幕左/右位置] + [身体与眼神精确朝向及俯仰角] + [相对背景主光源/门窗位于画面哪一侧]，禁止只写抽象的「正反打」。",
+        "avoid_words": [
+          "自然正反打",
+          "专业电影轴线",
+          "流畅镜头衔接",
+          "对话反打镜头"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "生图首帧阶段必须逐字写死方向，如 Shot A 写 'positioned on the left third facing three-quarter right, looking slightly upward toward right off-screen, cold window light on left back'；Shot B 写 'positioned on the right third facing three-quarter left, looking slightly downward toward left off-screen, cold window light on right back'。",
+          "node_graph_pipeline": "可在 3D 预演舞台（如 Toonflow / Blender 简易白模）摆好双人朝向与机位半球，一键批量导出各镜深度图喂给 ControlNet，实现 100% 物理级零越轴。",
+          "frame_precision_video": "视频提示词里增加明确防翻转约束：「角色维持面朝右侧微仰视线，不向左侧转头或改变屏幕左右站位」。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "长桌药案双人高低落差正反打严守视线与光位轴",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "camera_hemisphere_lock": "南侧半球锁定(A左看右/B右看左)",
+            "eyeline_pitch_match_deg": "+20度（站立俯视配坐姿仰视）",
+            "axis_reset_transition_method": "中性正背/顶俯镜洗轴",
+            "staging_participant_cap": "双人单轴"
+          },
+          "director_ir": "9:16 竖屏双镜严格锁轴反打（俯视图预设：冷月木窗位于北墙，站立捕头 B 居东面朝西，坐凳证人 A 居西面朝东，全部机位落于南侧安全半球）。镜 A（坐姿证人）：位于画面偏左 `(38%, 48%)`，身体与面部向右呈 35 度侧身，眼睛清晰向上抬起 20 度盯向画面右上方画外，背后北窗冷月光勾出其左侧背影轮廓。镜 B（站立捕头反打）：位于画面偏右 `(62%, 38%)`，身体与面部向左呈 35 度侧身，目光清晰向下压低 20 度逼视画面左下方画外，同一北窗冷月光准确勾出其右侧背影轮廓。两镜剪接时视线在空间中精准交汇，光位逻辑严丝合缝。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "（镜B·严守南侧半球反打首帧）竖屏9:16高闭合硬墨线与低饱和冷青暖褐三阶平涂，夜审木厅。站立的玄衣捕头精确置于画面中上偏右黄金区(x=62%, y=38%)，身体与面庞呈35度朝向画面左侧，眼神冷峻向下压低20度直视画面左下方画外（严格匹配前镜坐姿证人的右上仰视）；北墙窗外冷青月光准确落在捕头右侧肩背与发梢形成锐利轮廓逆光，左手按住腰间铁尺，画面左下前景虚暗留白承接空间呼应。",
+            "prompt_en": "(Shot B strictly locked to south hemisphere reverse-shot keyframe) Vertical 9:16 crisp closed black ink lines and muted slate-cyan/umber three-tone cel shading in a night timber hall. A standing dark-robed constable is placed precisely in the upper-right zone (x=62%, y=38%), body and head angled 35 degrees toward frame-left, eyes gazing firmly downward 20 degrees toward off-screen lower-left (precisely matching the seated witness's upward-right eyeline); cold cyan moonlight from the north window crisply rims his right back shoulder and hair edges."
+          },
+          "why_original": "同时把 180 度左右轴、±20 度视线高低仰俯角、以及同一窗户逆光左右翻转三者一起锚死，演示多镜空间连续性的完整物理核查法。"
+        },
+        {
+          "title": "矿道三岔口追逐戏的中性顶俯镜无痛洗轴",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "camera_hemisphere_lock": "南侧半球锁定(A左看右/B右看左)",
+            "eyeline_pitch_match_deg": "0度（等高平视）",
+            "axis_reset_transition_method": "中性正背/顶俯镜洗轴",
+            "staging_participant_cap": "追逐单向运动轴"
+          },
+          "director_ir": "16:9 横屏三镜洗轴转向调度。昏暗废矿通风主道，硬朗工业黑线配冷灰与橙黄警示灯三阶平涂。镜 1（旧轴）：小型双足侦察机甲从画面左侧高速冲向右侧（左进右出），后方蓝白激光束追击。镜 2（中性垂直上帝俯拍洗轴，1.0s）：机位垂直 90 度悬于三岔口正上方，清楚交代机甲冲入中心岔口猛然急停蹬墙折向另一条斜岔通道，彻底中和旧左右方向。镜 3（新轴稳立）：机甲在新管道内合法以「右进左出」方向全速冲出，同时顺势露出前方豁然开朗的出口亮光，观众空间方位丝毫不乱。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "（镜2·90度垂直上帝俯拍洗轴镜）16:9横屏绝对垂直顶视俯拍，2D硬朗工业墨线与冷灰暗橙三阶赛璐珞。地下废弃矿道金属三岔路口正上方固定机位：一台磨损灰白轻型双足侦察机甲自画面左侧高速冲入路口中央，右脚猛蹬金属转角护壁激起一串橙黄火星，干脆折转方向朝画面下方斜岔道全速冲刺离去，后方两道追击冷白激光擦过原转角轰碎警示灯。",
+            "prompt_en": "(Shot 2 neutral 90-degree top-down axis-reset shot) 16:9 strict overhead birds-eye locked camera, bold 2D mechanical ink lines with muted cool-gray and amber industrial cel shading. Directly above a metallic three-way underground mine junction, a weathered light bipedal scout mecha sprints into center from the left corridor, kicks hard off the corner bulkhead in a spray of orange sparks, and pivots sharply down the branching lower-left tunnel as twin pursuing white laser beams scorch the empty corner behind it."
+          },
+          "why_original": "用 1 秒垂直三岔口顶俯中性镜优雅完成动作追逐戏的合法洗轴，零眩晕把运动矢量从左向右安全过渡到新方向。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D4-15-intentional_axis_break_betrayal",
+      "dimension": "D4",
+      "sub_axis": "D4.5",
+      "axioms": [
+        "AX3",
+        "AX5",
+        "AX4"
+      ],
+      "name_zh": "故意破轴心理背叛与空间翻盘",
+      "name_en": "Intentional Axis Break for Betrayal & Disorientation",
+      "aliases_deconstructed": [
+        "故意越轴",
+        "跳轴惊悚",
+        "反转破轴",
+        "镜像背叛"
+      ],
+      "one_line_hook": "先用 3 到 5 个规矩稳轴镜头让观众大脑彻底放心，再在揭穿背叛或身份反转的那一帧突然跨过 180 度镜像翻转左右站位，打出直击前庭神经的翻盘剧震。",
+      "difficulty": "advanced",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "大脑一旦建立起稳定的左右空间预测模型（A 恒左看右、B 恒右看左），就会转为低能耗自动巡航。在核心反转台词落下的瞬间毫无缓冲跨过 180 度轴线硬切，屏幕左右阵营突然镜像对调，视觉预测模型发生 150ms 剧烈报错（AX3 期待违背），引发轻微空间失重与刺痛警觉，观众会下意识把这种生理剧震投射为「世界翻盘、信赖崩塌、猎人与猎物角色互换」（AX5）。",
+        "why_it_works": "只要同步叠加至少 1 个跨维度突变信号（焦段切换、光色冷暖倒转或声音骤停），观众瞬间能区分出「有意为之的高级翻盘」与「剪辑穿帮」，用零特效零算力打出堪比核爆级的文戏冲击。",
+        "failure_mode_if_misunderstood": "前面压根没立稳至少 3 个规矩稳轴镜头就胡乱越轴，或者越轴那一刀既没踩在剧情核心翻面句上又没叠加任何光色/焦段/声音突变信号，观众只会觉得剪辑业余或 AI 抽卡左右画反了。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "pre_break_stability_shots",
+          "name_zh": "破轴前稳轴铺垫镜数",
+          "name_en": "Pre-Break Stable Anchor Shots",
+          "value_type": "discrete_levels",
+          "range_or_options": "3 镜（紧凑竖屏底线）/ 4-6 镜（最稳信任建立）",
+          "unit": "shots",
+          "default_baseline": "4 镜",
+          "low_end_effect": "3 镜：快节奏竖屏悬疑反转的最低空间预期门槛",
+          "high_end_effect": "5-6 镜：充分麻醉观众空间警惕性，破轴那一帧的刺痛反转感倍增"
+        },
+        {
+          "knob_id": "axis_flip_angle_deg",
+          "name_zh": "跨轴翻转角度",
+          "name_en": "Cross-Axis Flip Angle",
+          "value_type": "continuous_range",
+          "range_or_options": "135度（斜侧错位）至 180度（彻底镜像对调）",
+          "unit": "deg",
+          "default_baseline": "180度",
+          "low_end_effect": "135度：轻微不安、关系裂痕初现、怀疑种子埋下",
+          "high_end_effect": "180度镜像对调：彻底背叛、反客为主、多重人格降临、幻境暴露"
+        },
+        {
+          "knob_id": "co_occurring_signal_shift",
+          "name_zh": "防误判穿帮的跨维同步信号",
+          "name_en": "Co-Occurring Anti-Mistake Signal",
+          "value_type": "discrete_levels",
+          "range_or_options": "焦段突切(50mm→20mm) / 光色冷暖骤翻 / 环境音骤停抽空 / 三信号齐发",
+          "unit": "signal",
+          "default_baseline": "焦段突切+环境音骤停",
+          "low_end_effect": "单一焦段或声音突变：冷峻克制的心理悬疑一咯噔",
+          "high_end_effect": "三信号齐发：向全屏宣告旧秩序彻底粉碎，绝无被误判穿帮可能"
+        },
+        {
+          "knob_id": "post_break_lock_shots",
+          "name_zh": "破轴后新半球锁稳镜数",
+          "name_en": "Post-Break New-Hemisphere Lock Shots",
+          "value_type": "discrete_levels",
+          "range_or_options": "立即锁死新半球至少 2-4 镜（绝不反复横跳）",
+          "unit": "shots",
+          "default_baseline": "3 镜",
+          "low_end_effect": "2 镜：短促反转直接接断章悬念卡点",
+          "high_end_effect": "3-4 镜：在新翻转后的权力格局里完整走完余下摊牌交锋"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "前 3-5 镜严格维持「A 居左朝右、B 居右朝左」的稳定平视对话秩序",
+        "在揭露致命真相的瞬间，A 骤然跳到画面右侧且朝左逼视（或 B 翻至左侧），左右阵营干脆镜像倒置",
+        "破轴那一帧精准伴随背景冷暖光色异变、镜头由 50mm 骤切 20mm 微仰广角或雨声/背景音戛然而止"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏空间本就紧凑，破轴时务必配合「站位由偏左 35% 骤跳偏右 65% + 同步切低机位 22mm 广角微仰 + 声音抽空」，才能确保手机小屏观众一秒感受到翻盘震慑而非单纯看错脸。",
+        "horizontal_16_9": "横屏左右水平跨度大，破轴前后左右象限的镜像互换冲击力最为直白猛烈，像猛地把观众椅子搬到桌子对面。"
+      },
+      "when_to_use": [
+        "挚友/师长/盟友撕下伪装亮出真正立场的背叛摊牌帧",
+        "原本处于绝对劣势的弱者吐出一句底牌彻底反杀掌局的权力反转帧",
+        "角色在镜子、记忆闪回或精神分裂中骤然切换第二人格的刹那"
+      ],
+      "when_not_to_use": [
+        "普通信息交代对话或动作打斗空间定位段落（只会把观众看迷糊）",
+        "同一场戏 60 秒内反复破轴超过 1 次（破两次等于没轴，彻底失去参照基准）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D4-14-axis_continuity_topdown_staging",
+          "relation": "prerequisite",
+          "combined_effect": "没有前面 3-5 镜严格按 D4-14 建立起坚固的空间地图，就没有后面破轴瞬间打碎地图的剧烈失重感。"
+        },
+        {
+          "target_dimension_or_card": "D1.3 期待违背与情绪翻面",
+          "relation": "synergy",
+          "combined_effect": "剧本层面的「谁才是真正猎人」反转与镜头层面的「左右镜像越轴」在同一帧严密重合，双重翻盘威力叠加。"
+        },
+        {
+          "target_dimension_or_card": "D4-01-wide_angle_perspective_pressure",
+          "relation": "synergy",
+          "combined_effect": "前 4 镜全用 50mm 平视稳轴，破轴第 5 镜猛然越轴并切入 20mm 仰拍压迫，空间坐标与透视畸变双重暴击。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "前[3-4]镜锁定南侧半球（A居左朝右、50mm平视、稳暖光）；在反转关键镜强制切入北侧相反半球：将 A 改置于画面[右侧65%且朝左冷视]，同步叠加[22mm微仰广角 + 冷青逆光压暗暖灯 + 声音骤空]，并随后在新半球稳定锁死 2-3 镜。",
+        "avoid_words": [
+          "炫技越轴剪辑",
+          "迷惑视角",
+          "大师反转运镜",
+          "混乱空间感"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "明确对照前镜首帧反向编写破轴首帧坐标与光位：前镜写 'on left third facing right, warm key from right'，破轴镜写 'flipped across axis: now dominating right third (x=66%) facing left in steep 22mm low-angle pressure, cold cyan doorway backlight replacing warm glow'。",
+          "frame_precision_video": "破轴镜切入后前 0.5 秒机位绝对死锁，迫使观众把注意力全砸在已经翻转的新方位与冰冷台词上。",
+          "audio_synthesis": "精准在破轴切点前 60ms 切断背景环境雨声或轻柔铺底配乐，留出真空静音再吐出冰冷揭穿台词。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "雪夜茶室和谈中揭穿暗棋的 180 度镜像反杀",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "pre_break_stability_shots": "4 镜",
+            "axis_flip_angle_deg": "180度",
+            "co_occurring_signal_shift": "焦段突切+光色骤翻+环境音骤停",
+            "post_break_lock_shots": "3 镜"
+          },
+          "director_ir": "16:9 横屏故意破轴翻盘镜（承接前 4 镜南侧稳轴：落魄书生居左朝右低眉顺眼、权贵门客居右朝左傲慢端茶、全暖黄炭炉光 50mm 平视）。第 5 镜破轴瞬间：毫无过渡直接跨过 180 度切入北侧相反半球！落魄书生骤然翻占画面右侧三分线 `(68%, 44%)` 面朝左冷眼逼视，镜头同步从 50mm 平视猛切 22mm 低机位微仰；背后原本没入镜的北窗被寒风吹开一条缝，刺骨冷青雪光盖过暖炉火光切亮他半边冷脸；同时炭火噼啪与炉水沸声骤然抽空。他轻扣茶盖压低声音道出对方密库暗号，猎人与猎物方位在一帧内彻底易主。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏180度故意破轴反转镜，2D硬朗干笔墨线与高反差三阶岩彩平涂。机位骤然翻越至茶案北侧，等效22mm微仰广角压迫感：前四镜原本缩在左边的青衫书生此刻突然占据画面右侧三分线(x=68%, y=44%)并冷峻面朝左侧逼视画外；背后猛然吹开一线的木窗倾泻进刺骨冷青雪光，强硬盖过下方炭炉残余暖光；0.0-0.4秒机位绝对死锁，他右手食指与中指稳稳将青瓷茶盖「咔」一声压扣死在盏口，嘴角毫不带笑，冷雪细粒斜飘入室。",
+            "prompt_en": "16:9 intentional 180-degree axis-break reversal shot, bold 2D dry-ink linework and high-contrast three-tone mineral cel shading. Camera abruptly crosses to the opposite north hemisphere with a tense 22mm slight low-angle push: the humble scholar who stayed on frame-left for the previous four shots suddenly dominates the right third (x=68%, y=44%) glaring coldly left off-screen; a cracked wooden window behind him floods harsh cold-cyan snow light overpowering the dying warm brazier glow; 0.0-0.4s strictly locked camera as two fingers decisively snap a celadon tea lid shut with ice-cold composure."
+          },
+          "why_original": "完整示范「前 4 镜稳轴暖光 50mm → 第 5 镜越轴 180° + 冷光 22mm 仰拍 + 炉声抽空」的四重保险破轴配方，绝不被误看成穿帮。"
+        },
+        {
+          "title": "玻璃镜廊人格切换的竖屏镜像破轴",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "pre_break_stability_shots": "3 镜",
+            "axis_flip_angle_deg": "180度",
+            "co_occurring_signal_shift": "焦段突切(50mm→20mm) + 环境音骤停",
+            "post_break_lock_shots": "2 镜"
+          },
+          "director_ir": "9:16 竖屏心理悬疑故意破轴镜（前 3 镜：疲惫女法医始终位于左侧 36% 朝右凝视洗手台镜面，50mm 平视冷白柔光，水龙头持续流水声）。第 4 镜破轴反转：机位直接越过镜面轴线 180 度落入「镜内视角」，画面左右瞬间镜像翻转！她骤然站在画面右侧 66% 朝左直勾勾盯向原本属于自己的左侧位置，等效焦段突切 20mm 极近轻度压迫，单盏冷白顶灯拉出眼眶深黑硬影，流水声在切点瞬间彻底死寂；她缓缓抬手抹去镜面水雾，眼底浮现截然不同的冷酷笑意。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16故意越轴镜像反转近景，2D精细闭合黑线与冷青白强硬顶光二阶赛璐珞。机位突然跨过镜面轴线180度反拍，等效20mm近距压迫感：原本在前三镜居左的疲惫女法医骤然翻转占据画面中上偏右(x=66%, y=40%)并微仰冷视左前方，头顶单灯在她眼窝与颧骨下投下刀切般深黑硬影；0.0-1.6秒机位彻底死锁，她神态截然一变，嘴角极缓慢勾起一丝冰冷诡谲的弧度，右手食指在前景玻璃水雾上慢划出一道清晰透明斜痕，水声彻底消失。",
+            "prompt_en": "Vertical 9:16 intentional 180-degree mirror-axis break close-up, fine closed black ink linework and stark overhead two-tone cold-white cel shading. Camera abruptly crosses across the mirror plane in a tense 20mm near-field perspective: the exhausted female coroner previously anchored on frame-left suddenly flips to dominate upper-right (x=66%, y=40%) gazing coldly left, harsh top lighting carving deep hard black shadows beneath her brow; 0.0-1.6s locked static camera as her expression shifts alien and chilly, her right index finger slowly dragging a crisp clear diagonal streak across the steamed foreground glass in dead silence."
+          },
+          "why_original": "把「跨过镜面轴线 180 度翻转」与冷硬顶光、水声骤停绑定，用纯粹空间轴线错位演绎双重人格降临，零浮夸变身光效。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D4-16-ir_coupled_ai_storyboard_spec",
+      "dimension": "D4",
+      "sub_axis": "D4.5",
+      "axioms": [
+        "AX6",
+        "AX5",
+        "AX4"
+      ],
+      "name_zh": "导演IR耦合的工程化AI分镜表",
+      "name_en": "Director-IR Coupled Engineering Storyboard Spec",
+      "aliases_deconstructed": [
+        "AI分镜表",
+        "分镜脚本模板",
+        "多模型路由清单",
+        "防废片分镜标准"
+      ],
+      "one_line_hook": "把分镜表从「手写文学画面描述」升级为绑定 7 槽位 Director IR、明确多模型路由与前期/后期职责切分的防废片工程图纸。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "商业 AI 漫剧 70% 的算力浪费都发生在「把单镜动作塞超标、未锁资产就直接抽视频、强让扩散模型原生出后期特效、以及用错模型家族」（AX6 + RULE-CON-05）。通过把每镜强制拆解为单一情绪翻面（AX5）、≤2 个动作阶段、固定冻结镜号、明确 7 槽位 IR、前期净底片 vs 后期合成边界、以及 4 次重跑熔断阈值，就能把不可控的「盲目抽卡」转变为可预算、可回滚的确定性工程管线。",
+        "why_it_works": "直接沿用心理节拍拆戏、镜号冻结、四卡前置锁定与四级审片机制，向右扩展出 Closure 接续类型、视线锚点 XY 与 6 类模型家族路由，让任何团队成员或 Agent 拿到表即可直接批量编译出片。",
+        "failure_mode_if_misunderstood": "在分镜表里写「第 3 镜（5 秒）：主角推门冲入大战五名黑衣人并释放全屏烈焰特效后帅气收刀」，单镜塞入 4 个动作阶段、6 个主体和复杂特效，送进任何视频模型都会触发交叉注意力崩塌与无底洞返工。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "single_shot_motion_budget",
+          "name_zh": "单镜动作因果阶段上限",
+          "name_en": "Single-Shot Action Stage Budget",
+          "value_type": "discrete_levels",
+          "range_or_options": "1 阶段微动（最稳）/ 2 阶段因果（单镜硬顶，超标必须拆镜）",
+          "unit": "stages",
+          "default_baseline": "1-2 阶段（交互主体 ≤ 2 个）",
+          "low_end_effect": "1 阶段微动：微表情、凝视、单点蓄力，一次过片率高达 85%+",
+          "high_end_effect": "2 阶段因果（如蓄力→出手）：严格守住 RULE-CON-05 上限，严禁塞入第 3 阶段"
+        },
+        {
+          "knob_id": "gen_to_edit_trim_ratio",
+          "name_zh": "生成时长与成片裁剪余量比",
+          "name_en": "Generation-to-Edit Trim Margin",
+          "value_type": "ratio",
+          "range_or_options": "生成 5.0s 剪取 1.2s-2.5s / 生成 10.0s 剪取 4.0s-7.0s",
+          "unit": "ratio",
+          "default_baseline": "生成 5.0s 剪取 1.5s-2.2s（预留前后起止缓冲）",
+          "low_end_effect": "大余量裁剪：只取 AI 物理运动最稳的黄金中段，彻底切掉头尾漂移帧",
+          "high_end_effect": "长段接续：仅限有对白或一镜到底叙事，且前后至少留 1 秒呼吸余量"
+        },
+        {
+          "knob_id": "native_vs_post_comp_split",
+          "name_zh": "前期原生与后期合成切分闸",
+          "name_en": "Native-Gen vs Post-Comp Responsibility Split",
+          "value_type": "discrete_levels",
+          "range_or_options": "模型只出干净运动底片 / 冲击帧·速度线·破框·分屏·预静音·超分划归后期",
+          "unit": "split_rule",
+          "default_baseline": "模型只出干净底片 + 后期精准叠加漫剧修辞",
+          "low_end_effect": "强塞给视频模型原生出所有效果：抽卡费翻 5 倍且画面脏乱",
+          "high_end_effect": "严格切分职责：模型稳脸稳动态，剪映/AE/代码画布精确控毫秒卡点与锐利线条"
+        },
+        {
+          "knob_id": "reroll_circuit_breaker_cap",
+          "name_zh": "单镜抽卡重跑熔断上限",
+          "name_en": "Per-Shot Reroll Circuit Breaker Cap",
+          "value_type": "discrete_levels",
+          "range_or_options": "第 3 次改首帧或提示词 / 第 4 次强制熔断降级拍法",
+          "unit": "attempts",
+          "default_baseline": "4 次封顶强制降级",
+          "low_end_effect": "无熔断盲抽 20 次：直接烧穿单集利润账本",
+          "high_end_effect": "4 次熔断：立刻把环绕改死机位、贴身战改 D4-11 蓄力硬切受击、纯文改首尾帧夹逼"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "分镜表内每个镜号定稿冻结（插镜记 05b 绝不重排），逐行标清 7 槽位 IR、视线锚点 XY 与目标模型家族",
+        "审片严格执行「四卡资产定稿 → 首帧全过审 → 再批量跑视频」三道硬闸门，首帧不对绝不烧一条视频算力",
+        "表中单独设有「前期原生 vs 后期合成」与「音画桥接」两列，从源头杜绝让视频模型硬算冲击帧与多格分屏"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏分镜表必须在「锚点 XY」列强制核验核心眼睛与道具落在 `X:10%-82%, Y:18%-72%` 黄金窗，并在「生成/成片时长」列把单镜成片均值控制在 1.3-2.4 秒高密度区间。",
+        "horizontal_16_9": "横屏分镜表可适当放宽成片时长至 2.0-4.5 秒，并在轴线列额外标注左右前景遮挡物与长距离横向视差衔接。"
+      },
+      "when_to_use": [
+        "任何超过 5 个镜头的 AI 漫剧单场戏、45-90 秒微叙事短片或连载多集剧作开拍前",
+        "需要把同一套剧本分别发包给不同模型（如文戏走 Muse 2、打戏走 Kling 4.5、转场走 Wan 2.2 VACE 首尾帧）混合生产时",
+        "团队多人协作或交给 Coding Agent 批量调度生成与记账复盘时"
+      ],
+      "when_not_to_use": [
+        "仅为了摸索画风气氛随便抽 2 张概念灵感图的前期发散探索阶段（此时过度填表会扼杀初期灵感）",
+        "单人即兴剪辑 10 秒内纯氛围短片或单镜头实验测试时（直接写单镜 7 槽 IR 即可，无需强凑 14 列整场工程表）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D8.3 跨模型第一性原理编译协议",
+          "relation": "synergy",
+          "combined_effect": "分镜表只保存模型无关的 7 槽位 Director IR 与模型家族路由标签，由 D8 编译层一键转成 Muse/Kling/Seedance/Wan 对应语法，底稿资产永不过期。"
+        },
+        {
+          "target_dimension_or_card": "D8.4 全链路翻车故障树与精准修复",
+          "relation": "synergy",
+          "combined_effect": "当分镜表某镜触发第 3-4 次熔断时，直接按故障树定位是首帧构图、运镜超标还是动作超载，精准单变量外科修复。"
+        },
+        {
+          "target_dimension_or_card": "D4-11-anticipation_to_impact_closure_cut",
+          "relation": "synergy",
+          "combined_effect": "分镜表里的「熔断降级拍法」第一预案就是把高翻车贴身缠斗原地拆成蓄力硬切受击两镜，立刻转危为安。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "每一行分镜严格输出 14 项工程字段（冻结镜号 / D1 翻面目的 / Closure 接续 / 锚点 XY / 焦段景别 / 运镜安全级 / 轴线半球 / 资产垫图锁 / 7 槽 IR / 模型家族路由 / 生成与成片时长 / 前后期切分 / 音画桥接 / 4次熔断状态），审核通过后再编译下发。",
+        "avoid_words": [
+          "自由发挥补全细节",
+          "一键全自动出成片",
+          "高燃长镜打斗含一切特效",
+          "不限次数重抽"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "分镜表中标为「微表情/静止凝视/精细线条锁定」的镜号统一路由给精确帧窗模型，生成 5s 剪取最稳 1.5-2.2s。",
+          "cinematic_physics_video": "表中标为「推拉加速/前跟冲锋/介质破坏」的镜号路由给宏观物理运镜模型，480p 草稿锁轨迹再无改动升清。",
+          "keyframe_control_video": "表中标为「大跨度拉远/Counter-Zoom/50度弧绕/受击余波闭合」的镜号强制走首尾帧双图夹逼，绝不纯文盲抽。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "把失控的 5 秒混战单镜按工程表拆解为 3 镜稳产流水线",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "single_shot_motion_budget": "1-2 阶段（交互主体 ≤ 2 个）",
+            "gen_to_edit_trim_ratio": "生成 5.0s 剪取 1.5s-2.2s",
+            "native_vs_post_comp_split": "模型只出干净底片 + 后期精准叠加漫剧修辞",
+            "reroll_circuit_breaker_cap": "4 次封顶强制降级"
+          },
+          "director_ir": "【重构前病态单镜】：5 秒内主角闪避三把飞剑、贴身踹飞两名敌人再一剑劈碎石柱（6 阶段+3 主体，实测连抽 8 次全员融脸穿模）。【按 14 列工程表拆解后 3 镜】：S08a（生成 5s/剪 1.2s，路由 frame_precision）：锁定机位，主角压低身形反手握柄蓄势，前景一根暗红石柱边缘被剑风削落碎屑；S08b（后期 0.1s 缝隙）：80ms 预真空静音 + 2 帧黑白反色闪断跳过贴身交锋；S08c（生成 5s/剪 1.8s，路由 keyframe_control 首尾帧）：低机位 24mm 广角余波，主角立于断柱后收剑微喘，停顿 0.3s 后厚重石柱沿斜切口轰然错位滑落，碎尘漫起。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "（重构后 S08c 工程标准单镜，首尾帧锁死且仅含单一因果阶段）竖屏9:16低机位24mm微仰，2D粗细变化硬墨线与低饱和矿石平涂。首帧：前景粗大暗红石柱横贯一道极细亮白切痕暂未倒塌，后方穿灰白短打的年轻剑修稳立收剑，左额短疤与青铜剑穗清晰一致；尾帧：石柱上半截沿斜缝大幅错位滑落，碎石尘烟呈放射状腾起。中间过渡：0.0-0.3秒全场死锁凝固仅衣袂轻颤；0.3-1.8秒沉重石柱轰然沿斜口滑脱坠落，地面震起低伏灰浪，镜头仅做极短促竖向微震随即锁稳。",
+            "prompt_en": "(Refactored S08c engineering-spec single shot via start-end keyframes, strictly single causal stage) Vertical 9:16 low-angle 24mm shot, 2D expressive ink outlines and muted mineral cel shading. Start frame: a thick dark-crimson stone pillar in foreground bears a razor-thin bright diagonal seam still holding intact while the gray-clad swordsman stands calmly sheathing behind it with consistent brow scar and bronze tassel; end frame: upper pillar half slides heavily off the slanted seam amid rising dust plumes. Transition: 0.0-0.3s motionless suspense hold; 0.3-1.8s massive stone half shears smoothly off and plunges with rolling floor dust and a brief damped vertical camera jolt."
+          },
+          "why_original": "直面 AI 漫剧最高频的「单镜超载烧钱惨案」，用真实的前后重构对照演示工程化分镜表如何把废片率压到近零。"
+        },
+        {
+          "title": "跨三类模型家族协同路由的雨夜车站追捕 3 镜工程包",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "single_shot_motion_budget": "1-2 阶段（交互主体 ≤ 2 个）",
+            "gen_to_edit_trim_ratio": "生成 5.0s 剪取 1.5s-2.2s",
+            "native_vs_post_comp_split": "模型只出干净底片 + 后期精准叠加漫剧修辞",
+            "reroll_circuit_breaker_cap": "4 次封顶强制降级"
+          },
+          "director_ir": "16:9 横屏同一场戏 3 镜按物理特长精准分流不同模型家族（共用同一 @Style_WetFilmCel 画风 Token 与南侧稳轴）：S12（路由 frame_precision_video，剪 1.8s）：死锁长焦近景，逃亡者在候车柱后掩饰剧烈喘息、喉结吞咽微表演；S13（路由 cinematic_physics_video，剪 1.6s）：低机位贴地高速前跟倒退，穿雨衣追捕者踩碎水洼冲过检票闸机，水幕向两侧炸开；S14（路由 keyframe_control_video，剪 2.0s）：首尾帧锁死从检票口车票特写急拉揭示整座被铁闸封死的空荡候车大厅。后期统一进剪映草稿叠加 -16 LUFS 响度与 J-cut 警笛声。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "（工程包 S13·宏观物理运镜专属路由，仅聚焦高速前跟与水花反作用）16:9横屏低机位贴地前跟倒退，2D极细闭合深蓝线稿与湿润冷青暗橙硬边赛璐珞雨夜质感。昏暗地下地铁检票厅，穿黑色长雨衣的追捕者位于画面偏左朝镜头斜前方全速冲刺跃过金属闸机，摄影机同步低姿高速倒退并穿过闸机立柱带出鲜明前景视差，皮靴重重踏碎地面浅水洼向两侧炸出锐利水花，雨衣下摆随剧烈加速向后拉直翻飞，单镜只做冲跃这一单一动作不加额外打斗。",
+            "prompt_en": "(Production pack S13 routed specifically to cinematic physics engine, isolating forward tracking and water physics) 16:9 low-angle retreating leading tracking shot, crisp 2D closed dark-blue linework with wet rainy cold-cyan/amber hard cel shading. Inside a dim metro turnstile concourse, a pursuer in a dark rain slicker vaults full-speed over a steel turnstile toward camera-right; camera retreats rapidly at low level gliding past turnstile posts with crisp parallax as boots shatter shallow floor puddles into sharp lateral spray sheets and the slicker snaps backward under acceleration, strictly one clean action stage."
+          },
+          "why_original": "示范如何依据 14 列工程分镜表把同一场戏的文戏、跑酷、大拉远精准拆发给最擅长的三类视频模型家族，实现质量与 ROI 双优。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    }
+  ]
+}

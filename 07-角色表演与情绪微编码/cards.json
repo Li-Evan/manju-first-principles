@@ -1,0 +1,2018 @@
+{
+  "module_id": "07-角色表演与情绪微编码",
+  "dimension": "D6",
+  "schema_version": "1.0.0",
+  "cards": [
+    {
+      "id": "D6-01-five_stage_suppression_arc",
+      "dimension": "D6",
+      "sub_axis": "D6.1",
+      "axioms": [
+        "AX5",
+        "AX3",
+        "AX6"
+      ],
+      "name_zh": "五阶段情绪掩饰时间链",
+      "name_en": "Five-Stage Emotional Suppression Arc",
+      "aliases_deconstructed": [
+        "微表情表演",
+        "有层次的演技",
+        "隐忍克制演法",
+        "防演过头"
+      ],
+      "one_line_hook": "把单一情绪词拆成触发、想要、藏住、漏出、收回五个按秒物理阶段，同时根治 AI 演过头与面瘫两极翻车。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "motion_i2v",
+        "acting_lipsync",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "戏剧张力来自内在欲望势能与外在防御阻力的落差（AX5）；视频扩散模型面对抽象情绪词时潜空间方差过大，极易退化为面瘫或剧烈嘶吼（AX6），而按秒分段的五阶段物理动作序列能把注意力锁定在 1 至 2 处微小位移上，并通过末尾收回段截断模型的时序放大惯性。",
+        "why_it_works": "观众看到角色极力想压住本能却从单一部位漏出破绽时，大脑完形机制（AX3）会自动补足十倍于画面幅度的心理压迫感，远比张嘴咆哮更耐看且更稳脸。",
+        "failure_mode_if_misunderstood": "遗漏第五阶段「收回」或在同一镜里给超过 3 个部位同时下动作指令，扩散模型会在镜头后半段顺着惯性把微表情放大成五官抽搐与变脸漂移。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "suppression_latency_ms",
+          "name_zh": "触发到掩饰滞后窗",
+          "name_en": "Trigger-to-Suppression Latency",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "250ms - 1200ms",
+          "unit": "ms",
+          "default_baseline": "500ms",
+          "low_end_effect": "250-400ms：训练有素的间谍、老练权谋家，几乎在受刺激瞬间就拉起防线",
+          "high_end_effect": "800-1200ms：普通人或重击之下短暂失神，随后才想起强装镇定"
+        },
+        {
+          "knob_id": "leakage_intensity_ratio",
+          "name_zh": "内在势能与外显幅度比",
+          "name_en": "Internal Potential to External Leakage Ratio",
+          "value_type": "ratio",
+          "range_or_options": "5:1（极度克制）至 5:3（二次元文戏常规）至 5:5（彻底破防）",
+          "unit": "ratio",
+          "default_baseline": "5:2",
+          "low_end_effect": "5:1：冷峻悬疑与强自控力角色，脸部几乎不动仅一处肌肉泄密",
+          "high_end_effect": "5:4-5:5：全集核心高潮失守，需配合 D6.3 高夸张档位切入"
+        },
+        {
+          "knob_id": "leakage_channel_count",
+          "name_zh": "单镜泄密部位预算",
+          "name_en": "Leakage Channel Budget per Shot",
+          "value_type": "discrete_levels",
+          "range_or_options": "1 个部位 / 2 个部位",
+          "unit": "channels",
+          "default_baseline": "2 个部位（1 面部 + 1 手或颈喉）",
+          "low_end_effect": "仅 1 个部位动：极高电影压迫感，最适合 3 秒以内快镜与易演过头的模型",
+          "high_end_effect": "2 个部位错峰接力：层次最丰富，严禁在 5 秒内突破 2 处上限"
+        },
+        {
+          "knob_id": "recovery_completeness",
+          "name_zh": "末段面具收回完成度",
+          "name_en": "Tail Recovery Completeness",
+          "value_type": "continuous_range",
+          "range_or_options": "30%（余波未平）至 100%（彻底复位冰冷面具）",
+          "unit": "%",
+          "default_baseline": "90%",
+          "low_end_effect": "30%-50%：保留一丝摇晃与脆弱，适合悲情共情桥段",
+          "high_end_effect": "90%-100%：深沉城府或反杀决心落定，同时稳稳刹住视频模型尾帧漂移"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "镜头前 0.8 秒出现明确的习惯动作骤停（如翻页手停顿、端杯定格）作为外部触发锚点",
+        "中段泄密仅集中在 1 至 2 个指定解剖部位，其余面部区域保持明确物理静止",
+        "镜头最后 1.0 至 1.5 秒内，微绷的肌肉回落平整、视线移开或复位，尾帧姿态收束干净"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏节奏快且屏幕窄，需将五阶段压进 2.8-4.0 秒内，把泄密部位集中在上半身胸上近景（眼睑、喉结、单手入画），避免全身远景吃掉微变化。",
+        "horizontal_16_9": "横屏可舒展至 4.5-6.5 秒，利用三分线构图同框容纳面部与桌面手部，把「藏住」停顿拉长到 1.5 秒以上制造窒息静音感。"
+      },
+      "when_to_use": [
+        "悬疑权谋、情感博弈、卧底试探与战前压怒等任何存在潜台词的文戏特写",
+        "发现 AI 角色反复演成张嘴咆哮狂魔或彻底僵硬面瘫、急需拉回可控范围时"
+      ],
+      "when_not_to_use": [
+        "时长低于 1.5 秒的极速过场闪回，时间窗不够展开完整五阶段过程",
+        "需要 L5 瞬态 Q 版喜剧爆笑的段落，喜剧靠瞬间比例崩坏而非缓慢克制回收"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D4.1 长焦静止机位（RULE-SYN-02 悬疑静默锁喉）",
+          "relation": "synergy",
+          "combined_effect": "85mm 浅景深完全静止机位清除背景位移噪声，将观众全部注意力锁死在角色 1-2 处微泄密部位上。"
+        },
+        {
+          "target_dimension_or_card": "D4.2 大幅手持晃动或高速甩镜（RULE-CON-01）",
+          "relation": "conflict_avoid",
+          "combined_effect": "全局像素大幅位移会直接淹没微表情像素变化，使五阶段演法彻底失效，必须锁稳机位。"
+        },
+        {
+          "target_dimension_or_card": "D7.4 极轻生理拟音（吸气/吞咽/布料轻响）",
+          "relation": "synergy",
+          "combined_effect": "在漏出阶段叠入一声极轻的喉结吞咽或指尖摩擦纸页声，把微弱画面信号放大一倍。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "0.0-[T1]s 习惯动作因刺激骤停（触发）→ [T1]-[T2]s 拉起平静姿态与静锁部位（藏住）→ [T2]-[T3]s 仅放行[1-2个物理部位具体位移]（漏出）→ [T3]-[T4]s 肌肉松开回复中性表情并移回视线（收回）；显式加物理禁止项。",
+        "avoid_words": [
+          "愤怒",
+          "悲痛欲绝",
+          "表情自然",
+          "很有演技",
+          "内心戏十足"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "按 0.0-0.8s / 0.8-2.4s / 2.4-4.0s 精确切分秒段，明确写出每个时间窗里动哪一处、哪一处绝对不动。",
+          "cinematic_physics_video": "降低动作形容词强度，务必加上 locked-off static camera、mouth stays firmly closed 与最后 1 秒 returns to a calm neutral expression 防止越演越大。",
+          "keyframe_control_video": "首帧锁定刚受刺激的静态瞬间，尾帧锁定收回后的冷峻常态，视频提示词只写中段单次吞咽或指节攥紧的微弱起伏曲线。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "档案室女法医认出失踪兄长编号表带",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "suppression_latency_ms": "450ms",
+            "leakage_intensity_ratio": "5:1",
+            "leakage_channel_count": "2 个部位（瞳孔+戴手套手指）",
+            "recovery_completeness": "95%"
+          },
+          "director_ir": "9:16 竖屏固定近景，2D 精细闭合墨线与三阶冷灰平涂，冷白顶灯照亮档案桌。扎低马尾戴黑框眼镜的年轻女助手低头核对装有旧钢表的透明证物袋。0.0-0.7s 她翻动证物袋的右手骤然停住，目光钉死表壳编号；0.7-1.6s 她抿薄双唇，颈前轻咽一次，戴手套的手指无声把塑料袋边缘捏出深折痕；1.6-2.8s 门外传来脚步声，她慢闭眼睑半秒遮住微缩瞳孔并松开手指；2.8-4.0s 她平稳抬头看向画外右上方，全脸肌肉重置为冷淡职业神情，全程闭嘴无泪。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16绝对固定近景，2D干净闭合墨线配三阶低饱和冷灰平涂，档案室冷白顶灯照亮桌面与人物。扎低马尾戴细黑框眼镜穿白大褂的女助手低头按着装有划痕旧钢表的透明证物袋。0.0-0.7秒她核对证物的右手骤然定格不动，视线锁死表壳；0.7-1.6秒双唇向内轻抿变薄，颈前微咽一次，戴手套的手指无声攥紧捏出塑料袋折痕；1.6-2.8秒她慢闭双眼半秒掩盖微缩瞳孔并缓缓松手；2.8-4.0秒她平稳抬头看向右上方画外，全脸复位成冷静无波的职业表情。嘴巴全程紧闭不露齿，无泪水，头部动作极克制。",
+            "prompt_en": "Vertical 9:16 strictly locked-off close-up, 2D clean closed ink linework with 3-tone muted cool-gray cel shading under overhead fluorescent archive lighting. A young female assistant in thin black glasses, low ponytail, and white lab coat inspects a scratched steel watch inside a clear evidence bag. 0.0-0.7s: her gloved hand abruptly freezes mid-motion, eyes fixed on the watch case. 0.7-1.6s: her lips press thinly inward, a subtle swallow moves her throat, and her gloved fingers silently clench the plastic edge into crisp creases. 1.6-2.8s: she closes her eyelids slowly for half a second to conceal her contracted pupils while forcing her fingers to release. 2.8-4.0s: she steadily lifts her gaze toward upper-right off-screen, facial muscles resetting into a calm, neutral mask. Mouth stays firmly closed, no tears, zero head shaking."
+          },
+          "why_original": "原创现代法医档案室悬疑情境，用手套折痕与慢闭眼双部位接力完成 4 秒竖屏五阶段压缩演法。"
+        },
+        {
+          "title": "盐商账房面对钦差查账隐藏暗格钥匙",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "suppression_latency_ms": "350ms",
+            "leakage_intensity_ratio": "5:2",
+            "leakage_channel_count": "2 个部位（肩线+拇指）",
+            "recovery_completeness": "90%"
+          },
+          "director_ir": "16:9 横屏等高近景，粗粝干笔墨线配三阶暖褐岩彩平涂与宣纸颗粒。午后窗棂斜光切过老账房清癯的半侧脸庞与摊开的旧账簿。0.0-1.0s 画外传来铁甲靴声，他拨算盘的右手突然卡停在一颗木珠上；1.0-2.2s 他脊背微不可察地绷直半秒，随即垂眼压低呼吸，左手掌心在桌面下悄然盖住一枚黄铜小钥匙，拇指用力抵住桌沿微微发白；2.2-3.8s 他借势微低头拨动一颗算珠掩盖停顿；3.8-5.0s 双肩缓缓沉回常态，面色如常地抬头拱手迎向画外。85mm 长焦极慢前推 2% 后稳住。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏电影感古风动漫近景，干笔粗墨线与三阶低饱和褐灰矿石平涂及细宣纸肌理，午后木窗暖黄侧光斜打在瘦削老账房与算盘账簿上。长焦固定镜头近乎静止。老账房正低头拨动算盘，听见画外动静瞬间手指骤然停在算珠上，脊背微绷半秒后迅速放松压平呼吸；左手不着痕迹地滑向桌沿压住一枚小铜钥匙，拇指指节微紧发白，眼睑低垂不露惊色；两秒后他顺势轻拨一颗算珠打破停顿，双肩沉稳回落，抬眼平静看向右侧画外。全程嘴唇紧闭，克制平滑，无夸张面部扭曲。",
+            "prompt_en": "16:9 horizontal close-up in stylized 2D dry-ink linework with muted 3-tone mineral cel shading and subtle paper grain. Warm afternoon slatted window light falls across a gaunt senior bookkeeper and his wooden abacus. Nearly static telephoto framing. Mid-calculation, his fingers abruptly halt on a wooden bead at an off-screen sound; his spine stiffens for half a second before he deliberately drops his breath and lowers his eyelids. His left hand subtly slides to cover a small brass key at the table edge, thumb knuckle paling slightly under pressure. Two seconds later he casually clicks one bead to mask the pause, shoulders settling smoothly as he lifts a composed gaze toward right off-screen. Lips stay closed throughout, restrained motion, zero overacting."
+          },
+          "why_original": "把五阶段掩饰链落到古风账房拨算盘与藏铜钥匙的日常动作中断里，零套话且兼具 16:9 空间信息量。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D6-02-counter_emotion_masking",
+      "dimension": "D6",
+      "sub_axis": "D6.1",
+      "axioms": [
+        "AX5",
+        "AX3",
+        "AX6"
+      ],
+      "name_zh": "反向面具与表里错位演法",
+      "name_en": "Counter-Emotion Masking & Affective Dissonance",
+      "aliases_deconstructed": [
+        "皮笑肉不笑",
+        "笑里藏刀",
+        "强颜欢笑",
+        "反差城府"
+      ],
+      "one_line_hook": "把上半脸眼眉与下半脸口颌拆成两条反向控制轨，用嘴角微笑配冰冷眼睑制造不寒而栗的表里错位。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v",
+        "acting_lipsync"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人类识别真实情绪时，会同时比对受意识控制的下半脸口周肌群（颧大肌）与较难伪装的眼轮匝肌和内眉肌（AX3 面部认知机制）。当嘴角拉起礼貌弧度而眼周纹丝不动、眼睑平直无笑意时，视觉系统立刻判定为危险伪装或强撑崩溃，瞬间引爆高信息差张力（AX5）。",
+        "why_it_works": "普通 AI 提示词写「假笑」会让模型陷入语义模糊，拆成「嘴角对称轻扬 + 下眼睑平直不隆起 + 视线零温度定格」的空间分区物理指令，能绕开模型均值化直接产出冷峻反差感（AX6）。",
+        "failure_mode_if_misunderstood": "在提示词里混入「阴险奸笑」「嘴角疯狂上扬」等词，模型会立刻把嘴角拉到耳根变成滑稽卡通反派，彻底破坏优雅压迫感。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "upper_lower_face_split",
+          "name_zh": "上下半脸肌群反差度",
+          "name_en": "Upper-vs-Lower Facial Muscle Split",
+          "value_type": "discrete_levels",
+          "range_or_options": "轻度客套（眼淡嘴笑）/ 冷峻杀意（眼压冷定+嘴礼貌微扬）/ 强撑悲痛（内眉微抬+嘴勉强牵笑）",
+          "unit": "mode",
+          "default_baseline": "冷峻杀意（眼压冷定+嘴礼貌微扬）",
+          "low_end_effect": "轻度客套：职场或社交试探，疏离但不显露直接敌意",
+          "high_end_effect": "冷峻杀意或强撑悲痛：观众 0.5 秒看穿表里撕裂，戏剧压迫拉满"
+        },
+        {
+          "knob_id": "mask_onset_speed_ms",
+          "name_zh": "假面具拉起速度",
+          "name_en": "Mask Onset Speed",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "200ms（机械秒切换）至 1000ms（勉强挤出）",
+          "unit": "ms",
+          "default_baseline": "450ms",
+          "low_end_effect": "200-350ms：训练极深或非人感反派，微笑像开关一样瞬间挂上",
+          "high_end_effect": "700-1000ms：强颜欢笑的脆弱感，让观众看见拉起嘴角的吃力过程"
+        },
+        {
+          "knob_id": "dissonance_hold_sec",
+          "name_zh": "错位凝视维持时长",
+          "name_en": "Dissonance Hold Duration",
+          "value_type": "continuous_range",
+          "range_or_options": "1.0s - 3.5s",
+          "unit": "s",
+          "default_baseline": "2.0s",
+          "low_end_effect": "1.0-1.5s：轻描淡写的职场暗讽或快节奏竖屏过招",
+          "high_end_effect": "2.5-3.5s：令人坐立难安的心理施压，迫使对手先开口破防"
+        },
+        {
+          "knob_id": "mask_slip_trigger",
+          "name_zh": "面具卸除节点",
+          "name_en": "Mask Drop Trigger",
+          "value_type": "discrete_levels",
+          "range_or_options": "保持到底不卸 / 对手转身瞬间0.3秒抹平笑容 / 镜末手部动作泄密",
+          "unit": "mode",
+          "default_baseline": "对手转身瞬间0.3秒抹平笑容",
+          "low_end_effect": "保持到底：留给观众余韵猜测，最克制高级",
+          "high_end_effect": "转身秒抹平笑容：竖屏爽剧极高辨识度的黑化翻面钩子"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "嘴角保持闭口对称轻扬弧度，但下眼睑平直无向上挤压，眼角无任何笑纹",
+        "上眼睑略微下压遮住约三分之一虹膜，视线保持笔直不眨眼",
+        "转身或视线移开后的 0.3 秒内，嘴角弧度如断电般迅速落回完全水平直线"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏近景要把脸部纵向放大至画幅 45% 以上，确保观众一眼同时扫到「眼睑冷平」与「唇角轻扬」的上下半脸对比；面具秒撤最适合卡在竖屏集尾断章。",
+        "horizontal_16_9": "横屏可在人物身旁留出空旷负空间或前景虚化的对手背影，用空间留白强化「当面微笑、背后撤笑」的层次感。"
+      },
+      "when_to_use": [
+        "塑造笑面虎反派、隐忍复仇主角或口是心非的高智商博弈角色",
+        "人物刚遭受致命背叛却必须当面稳住局面、筹划反击的关键翻面镜头"
+      ],
+      "when_not_to_use": [
+        "角色设定本就是直率冲动型性格，强行皮笑肉不笑会破坏人设统一性",
+        "远景或多人大中景里人脸占比小于 15%，上下半脸肌群反差根本看不清"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D3.1 单侧硬顶光或底侧冷暖分割光",
+          "relation": "synergy",
+          "combined_effect": "让明亮侧光打亮微笑的下半脸，同时把暗影压在额眉与双眼上，视觉上把表里分裂直接劈开两半。"
+        },
+        {
+          "target_dimension_or_card": "D6-10 接触道具形变读数",
+          "relation": "synergy",
+          "combined_effect": "脸上维持完美服务微笑，下个切镜展示桌下捏皱的纸条或按下静默警报的手指，反差杀伤力成倍放大。"
+        },
+        {
+          "target_dimension_or_card": "D1.3 情绪势能高频翻面",
+          "relation": "prerequisite",
+          "combined_effect": "必须在剧作上先交代观众知晓的秘密信息差，观众才能读懂微笑背后的反杀寒意。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "分区锁定下半脸[闭口对称轻扬礼貌弧度、不露齿不夸张] + 反向设定上半脸[上眼睑平直下压、下眼睑无笑纹无隆起、瞳孔冷定不瞬] → 维持[X]秒 → 在[触发点]将唇角迅速撤回平直线。",
+        "avoid_words": [
+          "皮笑肉不笑",
+          "邪魅一笑",
+          "阴险奸笑",
+          "笑里藏刀",
+          "疯狂上扬"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "先用生图模型定死上下半脸反差首帧：明确写 polite closed-lip smile paired with flat cold heavy-lidded eyes and zero cheek raise。",
+          "frame_precision_video": "分两段编写：0.0-2.5s 维持嘴角礼貌轻扬而眼睛完全不眨不带笑意；2.5-3.8s 目送画外人物离开后，嘴角在 0.4 秒内彻底拉平归零，目光转冷。",
+          "keyframe_control_video": "用首帧（挂起冷笑面具）与尾帧（面具彻底撤去成冷漠直线唇）做首尾帧插值，彻底避免中段嘴型扭曲。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "钟表匠师微笑收下背叛徒弟递来的发条盒",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "upper_lower_face_split": "冷峻杀意（眼压冷定+嘴礼貌微扬）",
+            "mask_onset_speed_ms": "400ms",
+            "dissonance_hold_sec": "2.2s",
+            "mask_slip_trigger": "对手转身瞬间0.3秒抹平笑容"
+          },
+          "director_ir": "16:9 横屏过肩反打近景，细密铜版排线风配低饱和暗金与冷青双色阶。昏暗工坊工作台前，暖黄台灯照亮白发老钟表匠下半脸，额头与双眼落在冷暗影中。0.0-0.8s 前景虚化的徒弟递上黄铜发条盒后退出画面右侧；0.8-3.0s 匠师双手稳接发条盒，闭口嘴角挂起一丝温和工整的弧度，但上眼睑平直压低遮住三分之一灰蓝虹膜、下眼睑毫无隆起、目光冰冷不动；3.0-4.2s 确认画外脚步远去，他唇角在 0.3 秒内如断线般彻底拉平，低眼凝视盒盖划痕。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏电影近景，精细暗黑奇幻2D手绘线条与低饱和暗金冷青赛璐珞平涂，工坊暖黄台灯照亮老钟表匠下半脸，暗影轻覆额眼。0.0-0.8秒前景人物交出黄铜发条盒后退向右侧画外。0.8-3.0秒白发老匠师双手捧着发条盒，双唇闭合挂起温和克制的礼貌微笑，但上眼睑沉平下压、下眼睑完全无笑纹隆起、灰蓝双眸毫无温度且不眨眼。3.0-4.2秒他目送右侧画外后，嘴角在半秒内瞬间抹平变回冰冷直线，视线垂落到手中的黄铜盒。机位固定，口唇全程闭合不露齿，无夸张皱眉。",
+            "prompt_en": "16:9 horizontal close-up, intricate dark-fantasy 2D ink linework with muted antique-gold and cold-teal cel shading inside a dim clockmaker workshop; warm desk lamp lights the lower face while cool shadow rests across the brow. 0.0-0.8s: a blurred foreground figure hands over a brass spring box and exits right. 0.8-3.0s: the white-haired master holds the box with a polite, symmetric closed-lip smile, yet his upper eyelids remain flat and heavy with zero lower-lid crinkle and cold unblinking steel-blue eyes. 3.0-4.2s: once the off-screen presence leaves, his smile vanishes in 0.4 seconds into a flat rigid line as his gaze drops to the brass lid. Locked camera, closed lips throughout, no exaggerated grimace."
+          },
+          "why_original": "把反向面具演法与冷暖分界光结合进原创暗黑奇幻钟表工坊，演绎「微笑收礼→秒撤面具」的完整心理倒转。"
+        },
+        {
+          "title": "义体诊所前台保持服务微笑按下静默警报",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "upper_lower_face_split": "轻度客套转冷峻杀意",
+            "mask_onset_speed_ms": "250ms",
+            "dissonance_hold_sec": "2.4s",
+            "mask_slip_trigger": "镜末手部动作泄密"
+          },
+          "director_ir": "9:16 竖屏中近景，干净锐利深靛色线配高对比霓虹赛璐珞平涂，冷青诊所柜台背光衬出短发女前台轮廓。0.0-1.0s 她抬头看见进门伪装顾客脸上的通缉疤痕，瞳孔微顿 0.25 秒便迅速拉起标准职业闭口微笑；1.0-3.2s 她保持端正微笑礼貌微微颔首，但眼眸高光暗沉、双眼毫无弯弧且死盯对方右肩；3.2-4.0s 脸部笑容丝毫未变，画面下缘露出的左手食指却在金属柜台暗槽里沉稳按下微亮红光的静默按钮。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "竖屏9:16固定中近景，锐利深靛色闭合线与赛博冷青高对比赛璐珞动画，玻璃柜台泛出微冷反光。首帧锁定短发诊所女前台抬头瞬间，尾帧锁定她保持标准闭口职业微笑而左手食指已按亮柜台下暗红按钮。视频中段平滑过渡：她在0.3秒内迅速挂起对称克制的闭口微笑并极轻颔首，下眼睑始终平直无笑意、双眼冷定毫无温度；脸部笑容纹丝不动的同时，画面底部左手平稳移向柜台内侧凹槽，沉稳压下一枚微亮品红警报键。严格保持首尾帧脸型与服饰，无大幅晃动。",
+            "prompt_en": "Vertical 9:16 locked medium close-up, crisp closed dark-indigo linework with high-contrast cold-cyan cyberpunk cel shading at a sleek clinic desk. Interpolate cleanly from start frame (short-haired receptionist looking up) to end frame (holding a polite closed-lip smile while her left index finger presses a hidden crimson alert button beneath the counter). Smooth mid-shot motion: within 0.3s she snaps on a symmetric professional closed-lip smile and gives a tiny courteous nod, yet her lower eyelids stay completely flat and her eyes remain cold and unblinking; while her face holds the frozen polite smile unchanged, her left hand at bottom frame steadily depresses the recessed crimson switch. Strict facial consistency, locked camera."
+          },
+          "why_original": "用赛博前台职业假笑配桌下静默警报按钮，证明反向面具在 9:16 竖屏悬疑开局里的极高信息密度。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D6-03-ocular_focus_blink_cadence",
+      "dimension": "D6",
+      "sub_axis": "D6.2",
+      "axioms": [
+        "AX3",
+        "AX5",
+        "AX6"
+      ],
+      "name_zh": "眼眸焦距、高光与眨眼节拍编码",
+      "name_en": "Ocular Focus, Catchlight & Blink Cadence Encoding",
+      "aliases_deconstructed": [
+        "眼神戏",
+        "眼神拉丝",
+        "心虚躲闪",
+        "眼里没光了"
+      ],
+      "one_line_hook": "把虚幻的「眼神戏」拆成上眼睑遮瞳率、视线偏移角、眨眼节拍与虹膜高光四条可调物理参数，零变形演活心理。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v",
+        "acting_lipsync"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人眼视觉扫描优先级把「对方眼眸」排在静止人脸最高位（AX3）。在二次元造型里，眼眶面积占全脸 25% 至 40%，极小的眼睑遮盖度、虹膜高光亮度与视线落点角度改变，就能在几乎不改动脸部几何轮廓的前提下，把角色心境从温柔切到冷酷或心虚（AX6 零变脸红利）。",
+        "why_it_works": "传统提示词写「眼神充满悲伤与坚定」对视频模型毫无可执行的几何含义；写清「上眼睑下垂遮住半瞳、虹膜高光暗淡、视线向右下撇开 15 度后停顿 0.5 秒再拉回」，模型能直接驱动眼部局部像素精确响应。",
+        "failure_mode_if_misunderstood": "在提示词里写「眼珠不停转动」「眼神闪烁」，扩散模型容易生成高频抽搐眨眼或斗鸡眼错位，严重破坏角色尊严与美感。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "upper_eyelid_coverage",
+          "name_zh": "上眼睑遮瞳率",
+          "name_en": "Upper Eyelid Iris Coverage",
+          "value_type": "continuous_range",
+          "range_or_options": "15%（警觉睁圆）至 65%（倦怠/冷漠/审视）",
+          "unit": "%",
+          "default_baseline": "30%",
+          "low_end_effect": "15%-20%：惊愕、警觉、毫无防备或纯真专注",
+          "high_end_effect": "50%-65%：极度冷峻、居高临下审视、厌倦或彻底死心"
+        },
+        {
+          "knob_id": "gaze_aversion_angle_deg",
+          "name_zh": "视线偏移角",
+          "name_en": "Gaze Aversion Angle",
+          "value_type": "directional_vector",
+          "range_or_options": "0°（死锁直视）至 ±30°（侧下/侧上躲闪）",
+          "unit": "deg",
+          "default_baseline": "15° 向右下短促撇开后拉回",
+          "low_end_effect": "0° 锁死直视：摊牌、压迫、毫不退让",
+          "high_end_effect": "15°-30° 短促侧下撇开：撒谎心虚、暗恋害羞或隐藏真相"
+        },
+        {
+          "knob_id": "blink_interval_pattern",
+          "name_zh": "眨眼节拍模式",
+          "name_en": "Blink Cadence Pattern",
+          "value_type": "discrete_levels",
+          "range_or_options": "全镜0眨眼凝视 / 单次慢闭0.6s重开 / 紧张急促双连眨",
+          "unit": "pattern",
+          "default_baseline": "单次慢闭0.6s重开",
+          "low_end_effect": "全镜0眨眼：狩猎锁定、识破谎言的恐怖定力",
+          "high_end_effect": "急促双连眨：被戳中心事瞬间防御系统短暂乱码"
+        },
+        {
+          "knob_id": "iris_catchlight_retention",
+          "name_zh": "虹膜高光保留度",
+          "name_en": "Iris Catchlight Retention",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（全灭暗眼）至 100%（清亮双高光）",
+          "unit": "%",
+          "default_baseline": "75%",
+          "low_end_effect": "0%-20%：绝望失神、麻木空洞或黑化冷酷",
+          "high_end_effect": "85%-100%：希望燃起、动心瞬间或清澈天真"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "头部几乎不转动，仅虹膜在眼眶内完成一次干净利落的 15 度偏移与回位",
+        "上眼睑沿明确弧线缓慢压低或平稳闭合 0.5 秒后再睁开，不出现高频抖动",
+        "虹膜内高光点面积随心理转折出现可肉眼分辨的明暗衰减或重亮"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏极度偏爱眼部大特写或半脸条形特写，把双眼放在上三分线位置，眼睑遮盖与高光亮暗变化在手机端具备极高辨识度。",
+        "horizontal_16_9": "横屏可把双眼切成宽幅窄条大特写（仅露眉骨到鼻梁），利用 16:9 横向宽展放大左右视线转移的空间跨度。"
+      },
+      "when_to_use": [
+        "双人静默对峙、暗恋偷看、审讯拆穿谎言、心死转折等需要极低动作成本传递高密情绪的镜头",
+        "担心做大表情引发主角换脸时，把全部表演预算集中到眼睑与视线"
+      ],
+      "when_not_to_use": [
+        "中远景或全身景别里，眼球像素宽度不足 20 像素，视线偏移与高光变化完全不可见",
+        "快速奔跑打斗镜头中，观众视觉追随身体轨迹而非细微眨眼"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D6-07 阴影覆眼与瞳孔高频震颤",
+          "relation": "synergy",
+          "combined_effect": "把虹膜高光保留度降到 0% 并叠加上半脸硬边阴影，瞬间从日常微心理升级为高压黑化压迫。"
+        },
+        {
+          "target_dimension_or_card": "D7.1 视线切点（Eyeline Cut）",
+          "relation": "synergy",
+          "combined_effect": "在角色视线偏移落定后的第 3 帧硬切到他所看之物，无缝接通叙事因果。"
+        },
+        {
+          "target_dimension_or_card": "D4.2 快速环绕运镜（RULE-CON-01）",
+          "relation": "conflict_avoid",
+          "combined_effect": "镜头绕角色旋转时观众无法读取细微视线偏移角，眼部微编码必须配固定或极慢直线推进机位。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "特写锁稳头颅与下半脸 → 设定初始[上眼睑遮瞳率+虹膜高光状态] → 在[T1-T2]执行单次明确[视线角度偏移或慢闭眼0.6s或双连眨] → 在[T2-T3]视线回正或定格；严禁无序频繁眨眼。",
+        "avoid_words": [
+          "眼神拉丝",
+          "目光如炬",
+          "眼波流转",
+          "眼神充满故事",
+          "眼里闪烁着光芒"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "逐秒交代眨眼次数与视线方向，例如 '0-1.2s steady gaze; 1.2-1.8s quick double blink and eyes dart 15 degrees down-right; 1.8-3.0s eyes return calmly forward'。",
+          "cinematic_physics_video": "强调 head stays almost completely still, only the pupils and eyelids shift subtly，避免模型用大幅转头代替眼神偏转。",
+          "stylized_image_t2i": "生图定调时直接用数值化视觉语言指定 heavy-lidded half-closed eyes, diminished small iris catchlight 或 bright dual specular highlights in large anime irises。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "天文社女生借递星图掩饰偷看前排同学",
+          "genre": "campus_slice",
+          "knob_settings": {
+            "upper_eyelid_coverage": "25%",
+            "gaze_aversion_angle_deg": "向左上偷瞥 18° 后急转向下 25°",
+            "blink_interval_pattern": "紧张急促双连眨",
+            "iris_catchlight_retention": "95%"
+          },
+          "director_ir": "9:16 竖屏胸上近景，清爽暖调 2D 细致闭合色线与柔和三阶明快平涂。放学后金色斜阳穿过教室窗帘落在浅棕短发女生脸颊，她双手捧着卷起的蓝色星图站在课桌旁。0.0-1.2s 她头保持微低，仅双眼虹膜向画面左上方轻悄偏移 18 度偷看画外同学，清澈双高光闪动；1.2-1.8s 画外似有回望动静，她立刻出现一次急促双连眨，视线迅速垂落回星图表面，耳廓边缘透出一点淡红；1.8-3.2s 她嘴唇轻抿，稳住呼吸双手递出星图。机位固定，无夸张脸红变形。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16固定胸上近景，清透暖调2D细闭合棕线与三阶柔和赛璐珞平涂，黄昏暖阳斜照教室。浅棕短发女高中生怀抱卷起的蓝白星图。0.0-1.2秒她头部保持微低不动，仅清亮带双高光的眼眸悄悄向左上方斜瞥，表情安静；1.2-1.8秒她突然急促轻眨双眼两次，视线立刻慌忙收回低垂看回手中星图，露出的耳尖泛起极淡微红；1.8-3.2秒她轻轻抿一下唇，稳住姿势将星图向前递出一点。镜头完全固定，面部清秀稳定不夸张，仅靠眼珠移动、双连眨与微红耳尖演活害羞。",
+            "prompt_en": "Vertical 9:16 locked chest-up close-up, crisp warm-brown closed 2D ink linework with soft 3-tone bright cel shading in golden late-afternoon classroom sunlight. A short light-brown-haired high school girl holds a rolled blue star chart. 0.0-1.2s: keeping her head slightly lowered and still, only her bright dual-catchlight irises glide discreetly upward-left to steal a glance off-screen. 1.2-1.8s: caught off guard, she executes a quick nervous double blink and immediately darts her gaze back down to the chart as a faint blush tints the tip of her ear. 1.8-3.2s: she lightly presses her lips together and steadies herself to offer the chart forward. Static camera, clean subtle eye acting, zero cartoonish distortion."
+          },
+          "why_original": "把青春暗恋的微妙悸动全部拆解为「偷瞥 18° + 急促双连眨 + 淡红耳尖」，证明低夸张 L1 眼部微编码在校园日常题材的极致感染力。"
+        },
+        {
+          "title": "炼丹阁长老识破伪造灵草时的静默压迫凝视",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "upper_eyelid_coverage": "55%",
+            "gaze_aversion_angle_deg": "0°（死锁不瞬）",
+            "blink_interval_pattern": "全镜0眨眼凝视",
+            "iris_catchlight_retention": "25%"
+          },
+          "director_ir": "16:9 横屏窄幅眼鼻大特写（构图框定从眉弓到鼻尖），冷硬墨线与低饱和青灰矿石平涂，药炉暗橙火光自画面下缘斜扫长老眼底。0.0-1.5s 白眉老者原本垂眼查看手中干枯药草，上眼睑覆盖近半虹膜；1.5-2.4s 他头部几乎不动，双眸却由下而上缓缓抬升直刺镜头前方，虹膜高光由清晰转为暗淡针尖微光；2.4-4.5s 双眼彻底定格 0 眨眼直视，上眼睑保持 55% 沉平压迫线，唯独炉火橙影在暗淡眼白上极慢晃动。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏极近距离眼部特写（画面仅覆盖眉骨至鼻梁），硬朗国风2D墨线配三阶暗青灰矿石平涂，下方丹炉暗橙微光斜映眼底。白眉清瘦长老最初垂目向下，上眼睑沉平遮住一半虹膜；随后头骨纹丝不动，仅双眸缓慢平稳抬起直视镜头正前方，虹膜高光黯淡缩小成冰冷细点，此后整整两秒双眼死死凝视一眨不眨，仅有炉火微弱橙影在暗沉瞳仁边缘轻晃。绝对固定长焦机位，零皱眉夸张动作。",
+            "prompt_en": "16:9 horizontal extreme close-up framing only brow ridge to nose bridge, sharp ink linework with muted 3-tone slate mineral cel shading, dim warm orange alchemy furnace reflection rising from below. A white-browed elder initially gazes downward with heavy upper eyelids covering half his irises. Keeping his skull completely motionless, his eyes slowly lift to lock directly into the lens as his iris catchlights dim to cold pinpoints; for the remaining two seconds he holds an unwavering, zero-blink heavy-lidded stare while faint furnace light flickers across the dark irises. Locked telephoto camera, zero brow contortion."
+          },
+          "why_original": "全镜零台词、零露嘴，单靠上眼睑 55% 遮瞳率、高光骤暗与 0 眨眼直视就在 16:9 窄特写里压出修仙老谋深算的窒息感。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D6-04-jaw_throat_breath_leakage",
+      "dimension": "D6",
+      "sub_axis": "D6.2",
+      "axioms": [
+        "AX1",
+        "AX3",
+        "AX5"
+      ],
+      "name_zh": "口颌咬肌、喉结吞咽与肩胸泄压编码",
+      "name_en": "Jaw Tension, Throat Swallow & Shoulder-Breath Leakage",
+      "aliases_deconstructed": [
+        "咽口水",
+        "咬牙隐忍",
+        "暗自松口气",
+        "如释重负",
+        "浑身紧绷"
+      ],
+      "one_line_hook": "避开容易演崩的嘴部大动作，改用唇线抿薄、单次喉结吞咽、腮侧咬肌微鼓与肩线骤沉精准传递窒息与释压。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "storyboard",
+        "motion_i2v",
+        "acting_lipsync",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "自主神经系统面对威胁、隐忍或骤然解除警报时，会在呼吸肌（肩胸升降）、咽喉括约肌（吞咽反射）与咀嚼肌（下颌咬合）产生极难伪装的力学位移（AX1）。这些位移幅度大于眼球却远离嘴唇露齿雷区，在二次元画面中既高可读又极难触发面部畸变（AX3 & AX6）。",
+        "why_it_works": "相比容易导致牙齿融化的「咬牙切齿」，写「闭唇变薄 + 咬肌轻鼓一次」或「双肩紧绷上提 1.5 厘米停住再缓慢塌沉」具备清晰的剪影与阴影变化，甚至在背影和侧影镜里都能让观众秒懂情绪翻面。",
+        "failure_mode_if_misunderstood": "写出「大口喘气」「浑身剧烈颤抖」会导致角色胸肩高频抽风、颈部线条闪烁断裂；有效编码必须规定单次明确周期（如 1 次吞咽或 1 次吸气滞停后下沉）。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "lip_compression_level",
+          "name_zh": "唇线抿紧内卷度",
+          "name_en": "Lip Compression & Inward Press",
+          "value_type": "discrete_levels",
+          "range_or_options": "自然松合 / 抿平变薄 / 向内紧卷压出下巴微纹",
+          "unit": "level",
+          "default_baseline": "抿平变薄",
+          "low_end_effect": "自然松合：平静伪装或情绪已消化",
+          "high_end_effect": "向内紧卷：强咽委屈、死忍不反驳或忍住痛呼"
+        },
+        {
+          "knob_id": "swallow_cycle_ms",
+          "name_zh": "喉结吞咽周期",
+          "name_en": "Throat Swallow Cycle Duration",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "350ms（急促紧张）至 800ms（沉重难咽）",
+          "unit": "ms",
+          "default_baseline": "550ms",
+          "low_end_effect": "350-450ms：突遇盘问时的本能心虚与紧张",
+          "high_end_effect": "650-800ms：面对绝境或做出残酷抉择时的沉重压迫"
+        },
+        {
+          "knob_id": "shoulder_elevation_cm",
+          "name_zh": "肩线紧绷上提与骤沉落差",
+          "name_en": "Shoulder Elevation & Drop Delta",
+          "value_type": "continuous_range",
+          "range_or_options": "0.5cm（极微起伏）至 3.0cm（明显松懈泄气或惊悚绷起）",
+          "unit": "cm",
+          "default_baseline": "1.5cm",
+          "low_end_effect": "0.5-1.0cm：极度克制的呼吸滞停，不轻易暴露破绽",
+          "high_end_effect": "2.0-3.0cm：适用于背影、侧影或生死关头解除警报后的彻底泄压"
+        },
+        {
+          "knob_id": "jaw_masseter_pulse",
+          "name_zh": "咬肌单次发力脉冲",
+          "name_en": "Single Jaw Masseter Clench Pulse",
+          "value_type": "discrete_levels",
+          "range_or_options": "无 / 侧脸咬肌轻鼓1次后松弛 / 伴随下颌微收5°",
+          "unit": "pulse",
+          "default_baseline": "侧脸咬肌轻鼓1次后松弛",
+          "low_end_effect": "无：柔和隐忍、无攻击性",
+          "high_end_effect": "咬肌轻鼓+下颌微收：压抑极怒与克制回击冲动的硬派男主/反派经典信号"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "角色双唇始终闭合不露齿，仅下颌角侧影线条出现一次清晰短促的收紧隆起与回落",
+        "颈部前侧光影随喉结上下移动完成一次 0.5 秒周期位移（少年/女性角色表现为锁骨窝随屏息轻陷）",
+        "双肩轮廓线先卡在紧绷高位停顿 0.8 秒，随后随极轻呼气顺畅下沉 1.5 至 2 厘米"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏天然贴合「下半脸 + 脖颈 + 双肩」的纵向人体结构，非常适合用略偏低的侧近景突出喉结吞咽阴影与肩线骤沉。",
+        "horizontal_16_9": "横屏常搭配人物侧脸 3/4 构图或背影长镜头，利用肩线轮廓与画面水平参照物（窗框、仪表台）对比，让 2 厘米的肩部沉落一眼可见。"
+      },
+      "when_to_use": [
+        "需要传递极强紧张、隐忍暴怒、死里逃生松气或认命绝望，同时坚决避免露牙崩脸的镜头",
+        "背影镜头、侧脸剪影或头盔/面具遮挡上半脸时，靠喉颈与肩胸继续演透戏"
+      ],
+      "when_not_to_use": [
+        "角色穿着极厚重僵硬的全封闭盔甲或超高硬领大衣，彻底遮死脖颈与肩线轮廓变化",
+        "动作戏里全身处于高速位移状态，微小的肩胸起伏会被大肢体运动吃掉"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D3.1 侧逆光勾勒颈侧与肩线轮廓",
+          "relation": "synergy",
+          "combined_effect": "一道窄侧光切过颈前喉结与肩线高光边缘，让 5 毫米的吞咽阴影变化与肩部沉落清晰倍增。"
+        },
+        {
+          "target_dimension_or_card": "D7.4 单点呼吸/咽喉干声拟音",
+          "relation": "synergy",
+          "combined_effect": "在喉结滚动或肩线沉落的同一帧压入极低环境噪中的一声干吞咽或轻呼气，听觉瞬间接管身体共感。"
+        },
+        {
+          "target_dimension_or_card": "D6-11 开口气口与话咽回去",
+          "relation": "synergy",
+          "combined_effect": "嘴唇微张欲言→喉结一咽把话压回→抿紧双唇，三者衔接构成无声胜有声的顶级戏剧停顿。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "侧近景或背影锁稳轮廓 → 强加侧光突出颈颌与肩线阴影 → 在[T1-T2]执行[闭唇抿薄/咬肌单次轻鼓/喉结缓慢上下吞咽一次] → 在[T2-T3]肩胸滞气停顿后缓缓下沉[X]cm 释放压力；严禁张口露齿。",
+        "avoid_words": [
+          "咬牙切齿",
+          "大口喘息",
+          "浑身发抖",
+          "心提到了嗓子眼",
+          "气得发抖"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "对喉结和咬肌用具体光影位移词描述：a subtle shadow shifts down his neck as his Adam's apple moves once in a slow swallow; his jawline tightens briefly along the cheek without opening his mouth。",
+          "cinematic_physics_video": "强调呼吸停滞与重力泄压感：holds his breath with rigid lifted shoulders for one full second, then slowly lets his chest and shoulders drop in quiet relief。",
+          "audio_synthesis": "在吞咽帧叠入 -22 LUFS 极近距离干燥喉部轻响，在肩沉帧叠入轻缓鼻腔呼气声，严禁大声叹气抢戏。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "驿站驿卒听见密信里念出自己家乡地名时强压呼吸",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "lip_compression_level": "抿平变薄",
+            "swallow_cycle_ms": "600ms",
+            "shoulder_elevation_cm": "1.5cm（紧绷后微沉）",
+            "jaw_masseter_pulse": "侧脸咬肌轻鼓1次后松弛"
+          },
+          "director_ir": "9:16 竖屏 3/4 侧近景，粗粝墨线与三阶低饱和土褐平涂，寒夜油灯暖橙侧光照亮年轻驿卒侧颈、下颌与左肩。0.0-1.0s 画外军官念出屠村地名，驿卒端着马槽草料停住，双肩骤然绷高约 1.5 厘米卡死呼吸；1.0-2.4s 他的双唇向内紧抿变薄，下颌侧影咬肌清晰鼓起一次后松开，暖灯映照的颈前喉结缓慢上下吞咽一次；2.4-3.8s 他强行把僵直的双肩缓慢沉落回常态，低垂眼睑继续装作木讷杂役。机位锁死，嘴唇全程紧闭。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16固定3/4侧近景，粗墨线配三阶暗褐低饱和赛璐珞古风动漫，夜间暖橙油灯侧光照出年轻瘦削驿卒的下颌线、颈侧与粗布肩线。0.0-1.0秒他侧立身影突然停顿，双肩猛然绷紧上提一点并屏住呼吸；1.0-2.4秒双唇紧闭抿成细直线，侧脸咬肌在光影下短暂鼓紧一次随即放松，颈前喉结伴随阴影清晰缓慢地上下吞咽一次；2.4-3.8秒他强迫僵紧的双肩缓缓沉回松弛位置，眼睑低垂面无波澜。全程绝不张嘴露牙，摄影机完全固定。",
+            "prompt_en": "Vertical 9:16 locked three-quarter side close-up, bold ink linework with 3-tone muted earth-brown cel shading; warm oil-lamp side light sculpts the jawline, neck, and coarse linen shoulders of a lean young post-station courier. 0.0-1.0s: his posture abruptly stiffens, shoulders lifting slightly as he holds his breath. 1.0-2.4s: lips press thinly inward into a tight line, the jaw muscle briefly clenches once along his cheek shadow before relaxing, and his Adam's apple moves clearly in one slow swallow. 2.4-3.8s: he forces his tense shoulders to drop smoothly back down, eyelids lowered in a dull servant facade. Lips stay firmly sealed, static camera, zero teeth shown."
+          },
+          "why_original": "把油灯侧光与颈喉、咬肌、肩线三点联动，在 9:16 竖屏里不靠正面大表情就演透底层的惊骇与城府。"
+        },
+        {
+          "title": "轨道仓驾驶员氧气跌破红线又瞬间恢复时的肩线泄压",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "lip_compression_level": "向内紧卷转自然松合",
+            "swallow_cycle_ms": "450ms",
+            "shoulder_elevation_cm": "2.5cm（骤沉泄压）",
+            "jaw_masseter_pulse": "无（主打屏息与卸力）"
+          },
+          "director_ir": "16:9 横屏驾驶舱斜后侧近景（含头盔透明面罩内侧脸与双肩装甲），干净工业硬线配冷蓝仪表盘光与暗红警报闪光。0.0-1.6s 红色警报频闪，女驾驶员胸肩绷高死锁、唇线向内紧抿、锁骨窝随屏息微微内陷，紧盯前方屏幕；1.6-2.2s 控制台暗红警报切为稳定冷绿，仪表轻响一声；2.2-4.5s 她僵直的颈部先轻咽一口气，紧接着双肩与整个胸廓明显沉降 2.5 厘米呼出长气，紧抿的唇线彻底松开，靠回座椅背垫。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏科幻机甲驾驶舱斜侧近景，硬朗干净2D工业线条与高对比赛璐珞着色。透明头盔面罩内，女驾驶员沐浴在闪烁暗红仪表光中，双肩高耸紧绷、屏息不动、双唇紧抿，锁骨处明显收紧。中段仪表盘红光瞬间转为稳定柔和冷绿光；她先轻微咽气一次，随即僵紧的双肩与胸膛顺着重力明显下沉卸力，紧绷的下颌与唇线松弛下来，微微仰靠回座椅头枕。镜头微稳固定，动作平滑真实，无夸张哭笑。",
+            "prompt_en": "16:9 horizontal angled close-up inside a mecha cockpit, crisp industrial 2D linework with high-contrast cel shading. Behind a clear helmet visor lit by pulsing red warning consoles, a female pilot sits rigid with elevated shoulders, locked breath, tightly pressed lips, and tense collarbone lines. Mid-shot, the red glare switches to a steady calm emerald status glow; after one subtle throat swallow, her rigid shoulders and chest visibly drop downward in heavy physical release as her lips soften and she leans gently back against the headrest. Steady camera, smooth weight-driven posture shift, no melodramatic crying."
+          },
+          "why_original": "在半封闭机甲头盔遮挡条件下，利用红转绿灯光触发「锁骨屏息→双肩骤沉 2.5cm」的纯躯干力学演活劫后余生。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D6-05-hand_finger_micro_choreography",
+      "dimension": "D6",
+      "sub_axis": "D6.2",
+      "axioms": [
+        "AX1",
+        "AX3",
+        "AX6"
+      ],
+      "name_zh": "手部指节与动作骤停微编排",
+      "name_en": "Hand Knuckle Tension & Micro-Motion Arrest",
+      "aliases_deconstructed": [
+        "小动作演技",
+        "紧张搓手",
+        "握紧拳头",
+        "手部特写加戏"
+      ],
+      "one_line_hook": "用手指习惯动作的瞬间骤停、指节发白攥紧与触物前悬停，在不碰主角人脸的前提下演透内心剧震。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "手部拥有极高神经支配密度且常处于对手视线盲区（桌下、袖中、身侧），是人类最容易泄露无意识压力的末端器官（AX1 肌肉张力传导）。在视知觉规律里，「持续运动突然骤停」比「静止开始运动」产生更强的异常警觉信号（AX3）；而在 AI 视频生成中，把高张力微演技单独切给手部特写，彻底规避了换脸漂移（AX6）。",
+        "why_it_works": "单切一个 1.5 至 2.5 秒的手部特写，不仅成本远低于强逼全脸微表情，还天然在剪辑上打断「正脸接正脸」的单调循环，瞬间拉升整部漫剧的电影叙事高级感。",
+        "failure_mode_if_misunderstood": "在提示词里让双手十指互相交叉揉搓或做复杂翻转，扩散模型会立刻触发六指、手指融合穿模；AI 手部微表演必须坚持单手清晰轮廓、固定支撑物锚点与单方向简单位移。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "grip_tension_level",
+          "name_zh": "抓握发力与指节泛白等级",
+          "name_en": "Grip Tension & Knuckle Blanching",
+          "value_type": "discrete_levels",
+          "range_or_options": "轻搭放松 / 指腹压紧支点 / 缓慢收拢至指节泛白",
+          "unit": "level",
+          "default_baseline": "缓慢收拢至指节泛白",
+          "low_end_effect": "轻搭放松：松弛日常基线或强迫自己装作毫不在意",
+          "high_end_effect": "缓慢收拢至指节泛白：强压怒火、杀机蓄满或死撑恐惧"
+        },
+        {
+          "knob_id": "motion_to_stillness_stop",
+          "name_zh": "习惯动作骤停锐度",
+          "name_en": "Habitual Motion-to-Stillness Arrest",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "100ms（刀切式死停）至 600ms（渐慢凝滞）",
+          "unit": "ms",
+          "default_baseline": "150ms",
+          "low_end_effect": "100-200ms：正在敲桌、转笔或摩挲袖口的手指瞬间死停，传递强烈危险警觉",
+          "high_end_effect": "450-600ms：听见噩耗或心神动摇时的失神迟滞"
+        },
+        {
+          "knob_id": "finger_hover_hesitation_ms",
+          "name_zh": "触物前指尖悬停迟疑窗",
+          "name_en": "Pre-Contact Finger Hover Hesitation",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "0ms（直触）至 900ms（距物 2cm 悬停缩回）",
+          "unit": "ms",
+          "default_baseline": "500ms",
+          "low_end_effect": "0ms：果断执行或无心理包袱",
+          "high_end_effect": "500-900ms：极度克制的动摇、不敢碰触真相或最后一刻忍住冲动"
+        },
+        {
+          "knob_id": "framing_face_decouple",
+          "name_zh": "与面部构图解耦方式",
+          "name_en": "Hand-to-Face Framing Decouple",
+          "value_type": "discrete_levels",
+          "range_or_options": "独立单手大特写 / 桌下隐蔽切镜 / 前景虚化人脸+实焦单手",
+          "unit": "mode",
+          "default_baseline": "独立单手大特写",
+          "low_end_effect": "独立单手大特写：AI 出图最稳、零多指风险、剪辑冲击最干脆",
+          "high_end_effect": "虚焦人脸+实焦手：一镜双层对比，适合 16:9 横屏长焦慢戏"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "清晰可见五根手指的解剖轮廓且不交叉叠压，手掌稳定依托在桌面、衣料或单一道具上",
+        "原本有规律的轻敲或摩挲在某一帧彻底冻结，紧接着仅指关节发力微收并出现局部皮肤泛白高光",
+        "指尖伸向关键物件并在距离 1 至 2 厘米处停顿半秒，随后缓慢曲起撤回袖口"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏切出独立手部大特写时，将手掌斜置 30 至 45 度贯通画面中下部，避开底部字幕安全区（下 20% 留给台词，手部主体落于画面纵轴 40%-70%）。",
+        "horizontal_16_9": "横屏擅长用景深分层把实焦单手压在右下前景、虚化冷静面孔留在左后背景，一镜同时交代表里两套戏。"
+      },
+      "when_to_use": [
+        "对话戏中需要插入反应切镜、替代枯燥的正反打对口型画面时",
+        "角色当众必须保持绝对面无表情，只能通过桌下或袖中手部向观众泄露真实情绪时"
+      ],
+      "when_not_to_use": [
+        "要求双手十指高频交错纠缠或快速结印（超出单镜手部拓扑安全区，易生多指畸形）",
+        "画面已经安排了大幅度全身动作或双人近景缠斗，再塞手指微动完全无人注意"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D6-02 反向面具与表里错位",
+          "relation": "synergy",
+          "combined_effect": "镜 A 角色当面微笑，镜 B 切到桌下骤停并指节发白的单手，构成零台词的高密度心理反转。"
+        },
+        {
+          "target_dimension_or_card": "D6-10 接触道具形变读数",
+          "relation": "synergy",
+          "combined_effect": "给手部提供一个易变形脆性载体（纸边、火柴、瓷柄），把抽象发力可视化为物体弯折或裂纹。"
+        },
+        {
+          "target_dimension_or_card": "D8.4 融手穿模排障约束",
+          "relation": "prerequisite",
+          "combined_effect": "手部特写必须先在首帧生图阶段核验五指解剖完全正确、手指彼此分离，再送入视频模型做极小幅发力运动。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "单手特写固定于[明确支撑物]，首帧锁死清晰五指轮廓不交叉 → 0-[T1]s 执行[规律微动或伸手动作] → [T1]s 骤然静止停顿 → [T1]-[T2]s 指节沿单一方向微收泛白或悬停缩回；明确写明保持五指清晰不变形。",
+        "avoid_words": [
+          "手足无措",
+          "焦躁搓手",
+          "青筋暴起",
+          "激动颤抖",
+          "十指紧扣"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "先用生图锁死清晰单手五指姿态与支撑物体，明确写 anatomically accurate five fingers resting clearly on the table surface, clean ink contours。",
+          "frame_precision_video": "限定小幅度单向运动：0-1.0s index finger taps lightly twice on the brass handle; 1.0-1.2s tapping abruptly stops dead; 1.2-2.6s all four fingers slowly tighten around the handle until knuckles turn pale。",
+          "keyframe_control_video": "用首帧（手掌放松摊开）和尾帧（手掌在原位收拢成拳）夹逼生成，能把 AI 手指畸变率压到最低。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "拍卖师举锤前手指在铜铃柄上突然停住摩擦",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "grip_tension_level": "缓慢收拢至指节泛白",
+            "motion_to_stillness_stop": "120ms（刀切式死停）",
+            "finger_hover_hesitation_ms": "0ms",
+            "framing_face_decouple": "独立单手大特写"
+          },
+          "director_ir": "9:16 竖屏桌面斜俯手部大特写，锐利干净 2D 墨线与高对比三阶冷金赛璐珞平涂。深红绒布拍卖台上，一只修长白皙戴黑丝半截手套的右手搭在暗黄铜手铃木柄上。0.0-0.9s 食指有节奏地沿木柄轻滑摩挲两次，松弛自信；0.9-1.1s 画外报出一个绝密暗号数字，食指的滑动瞬间刀切般死停不动；1.1-2.5s 手掌其余四指缓慢收拢扣死铜铃木柄，露出的指关节在顶光下渐渐收紧泛白，台面绒布被指尖压出轻微凹陷。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16固定斜俯手部大特写，干净锐利2D黑线与高对比三阶赛璐珞平涂，深红绒布拍卖台面上放着一只黄铜手铃。一只解剖准确的修长右手戴黑色半截露指手套，五指轮廓清晰不重叠，轻搭在木质铃柄上。0.0-0.9秒食指沿木柄从容轻敲滑动两次；0.9-1.1秒食指动作瞬间戛然而止彻底定格；1.1-2.5秒整只手缓慢收拢抓紧木柄，露出的指节随发力逐渐绷紧泛白，掌根压出暗红绒布微凹。机位完全固定，严格保持五指清晰不变形。",
+            "prompt_en": "Vertical 9:16 locked angled top-down extreme close-up of a single hand, crisp 2D black ink contours with high-contrast 3-tone cel shading on a dark crimson velvet auction table. A slender right hand in a black fingerless glove with five anatomically clear, separated fingers rests on the wooden handle of a brass auction bell. 0.0-0.9s: the index finger taps calmly twice along the wood. 0.9-1.1s: the tapping abruptly freezes dead still. 1.1-2.5s: all fingers slowly tighten around the handle as the exposed knuckles tense and blanch pale, pressing subtle indentations into the crimson velvet. Locked camera, clean steady five-finger anatomy."
+          },
+          "why_original": "用拍卖台露指手套与「轻敲骤停→指节泛白」两步动作，零露脸拍出都市悬疑局势瞬间逆转的窒息警觉。"
+        },
+        {
+          "title": "守灯人把涂满蜡泪的火柴悬停在灯芯前又缓缓捏断",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "grip_tension_level": "缓慢收拢至折断临界",
+            "motion_to_stillness_stop": "300ms",
+            "finger_hover_hesitation_ms": "750ms（距灯芯 2cm 悬停）",
+            "framing_face_decouple": "前景实焦单手+后景虚化冷脸"
+          },
+          "director_ir": "16:9 横屏浅景深特写，粗粝干笔墨线配冷蓝与暖橙低饱和赛璐珞平涂。右前景实焦展示一只布满旧疤的粗糙右手捏着一根未燃的长木火柴，左后景虚化出守灯人垂眼沉默的半侧脸轮廓。0.0-1.0s 右手平稳举着火柴逼近熄灭的青铜灯芯；1.0-1.8s 磷头在距灯芯仅 2 厘米处骤然停住悬停 0.8 秒，画面一片静默；1.8-3.5s 手指缓缓撤回半寸，拇指与食指反向缓慢施压，细木柴杆在指间轻微弯曲后干脆折成两截，守灯人虚化的面孔自始至终纹丝不动。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏电影浅景深特写，暗黑奇幻干笔墨线配冷蓝暗调与微弱暖橙边光。前景右侧实焦是一只粗糙带浅疤的右手捏着一根长木火柴，五指轮廓分明；左后景深度虚化着守灯人冷漠静止的侧脸剪影。手举火柴缓缓靠近熄灭的旧铜油灯芯，在距灯芯两厘米处突然悬停凝滞近一秒；随后手指无声回撤一点，拇指与食指缓慢发力向内挤压，将细木火柴干脆压弯折断，细碎木屑轻落，背景中人物面孔全程静止不动。固定长焦镜头，动作沉稳克制。",
+            "prompt_en": "16:9 horizontal shallow-depth close-up in dark-fantasy dry-ink 2D animation with cold slate tones and faint warm rim light. Sharp right foreground shows a weathered scarred right hand holding a long unlit wooden match with five clear fingers; deep soft-focus left background holds the lamp-keeper's motionless profile. The hand guides the match toward a cold bronze wick, abruptly hovering two centimeters away in silent hesitation for nearly a full second; then the fingers pull back slightly and thumb presses against forefinger with quiet deliberate force, bending and cleanly snapping the wooden stem as tiny splinters drop while the blurred face behind stays utterly still. Static telephoto lens, clean hand anatomy."
+          },
+          "why_original": "通过 16:9 景深分层把「悬停 0.8 秒犹豫」与「无声折断火柴」演在前景单手上，不用一句台词交代主角决定放弃求救的悲壮抉择。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D6-06-anime_exaggeration_gearbox",
+      "dimension": "D6",
+      "sub_axis": "D6.3",
+      "axioms": [
+        "AX3",
+        "AX5",
+        "AX6"
+      ],
+      "name_zh": "写实到漫画六级夸张变速箱",
+      "name_en": "L0-L5 Realism-to-Manga Exaggeration Gearbox",
+      "aliases_deconstructed": [
+        "二次元演技",
+        "动漫表情张力",
+        "国漫微表情与颜艺",
+        "画风夸张度控制"
+      ],
+      "one_line_hook": "把表演夸张度设为 L0 写实微颤到 L5 极简 Q 版崩坏的 6 档可控变速箱，随剧情势能精准挂挡且绝不画崩。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "concept_script",
+        "visual_dev",
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "视觉抽象度与概念情绪解码速度成正比，与写实肉体共情成反比（AX3）。同一部漫剧的常态戏需要稳定在低档位（L0-L1）建立角色可信度，唯有当戏剧势能击穿临界线（AX5 期待违背或情绪过载）时，通过临时升档打破日常视觉基线，才能同时榨出沉浸感与二次元独有的符号爆破力。",
+        "why_it_works": "解决两大通病：一是照搬实拍克制进 2D 竖屏显得像木偶（该挂 L1 却死守 L0）；二是盲目放飞颜艺毁掉正剧质感或触发 AI 融脸（跨两档以上未走硬切首帧而在单段 I2V 里硬变形，违背 AX6 拓扑安全区）。",
+        "failure_mode_if_misunderstood": "在单一连续视频镜里命令扩散模型把 7 头身正剧角色直接扭曲成 L3 极端几何崩坏或 L5 Q 版，潜空间跨拓扑插值必然生成令人不适的恐怖谷畸形肉块。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "exaggeration_tier",
+          "name_zh": "表演夸张档位",
+          "name_en": "Exaggeration Gearbox Tier",
+          "value_type": "discrete_levels",
+          "range_or_options": "L0写实微颤 / L1动画强化(1.3x) / L2覆眼瞳颤 / L3几何弹性崩坏 / L4局部漫符 / L5瞬态Q版坍缩",
+          "unit": "tier",
+          "default_baseline": "L1动画强化（漫剧80%常态基线）",
+          "low_end_effect": "L0-L1：高可信度正剧、悬疑权谋与日常情感，保持正常解剖比例",
+          "high_end_effect": "L3-L5：情绪彻底破防高潮或极速反差笑点，靠打破比例规则释放冲击"
+        },
+        {
+          "knob_id": "anatomy_elasticity_ratio",
+          "name_zh": "五官解剖弹性倍率",
+          "name_en": "Facial Anatomy Elasticity Ratio",
+          "value_type": "continuous_range",
+          "range_or_options": "1.0x（严格写实）至 2.2x（漫画弹性拉伸）",
+          "unit": "multiplier",
+          "default_baseline": "1.35x",
+          "low_end_effect": "1.0x-1.2x：电影级半写实厚涂或 3D 质感，杜绝变形失真",
+          "high_end_effect": "1.8x-2.2x：高燃热血或癫狂破防瞬间的眉弓锐角拉伸与眼眶张力"
+        },
+        {
+          "knob_id": "transition_cut_mode",
+          "name_zh": "跨档切换机制",
+          "name_en": "Tier Transition Cut Mode",
+          "value_type": "discrete_levels",
+          "range_or_options": "同镜平滑过渡（仅限跨1档） / 独立首帧硬切跳档（跨≥2档强制）",
+          "unit": "mode",
+          "default_baseline": "跨1档平滑，跨2档以上强制硬切",
+          "low_end_effect": "同镜平滑：适合 L1→L2 压光覆眼或 L0↔L1 情绪递增",
+          "high_end_effect": "硬切跳档：彻底绕开扩散模型跨拓扑融脸，保留干脆利落的漫画分格节奏"
+        },
+        {
+          "knob_id": "hold_duration_sec",
+          "name_zh": "高档位停留时长上限",
+          "name_en": "High-Tier Hold Duration Cap",
+          "value_type": "continuous_range",
+          "range_or_options": "0.8s - 2.5s",
+          "unit": "s",
+          "default_baseline": "1.5s",
+          "low_end_effect": "0.8-1.2s：快节奏竖屏吐槽、瞬态破功与极短心理休克",
+          "high_end_effect": "2.0-2.5s：单集最大情绪高潮崩坏定格，超过 2.5 秒观众易产生审美疲劳"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "常态镜头稳定锚定在 L1 基准档，角色头身与五官拓扑跨镜高度统一",
+        "情绪跨临界点瞬间，线条粗细、明暗阶数或头身比发生有规划的定向跃迁（而非无序失真）",
+        "高档位极值镜头停留不超过 2.5 秒即硬切回正剧基准档，形成清晰视觉呼吸差"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏观看画面小且刷屏决策时间不足 2 秒，推荐整体档位比横屏上调 0.5 至 1 档，用更明确的 L1 眼眉斜度与果断的 L2/L4 切档保住小屏穿透力。",
+        "horizontal_16_9": "横屏像素信息充裕，80% 文戏可压稳在 L0.5-L1.5 区间，把 L3 与 L5 严格保留给全集核心爆发或明确喜剧节拍。"
+      },
+      "when_to_use": [
+        "立项确定一部漫剧全季表演基调时，先锁死「常态基线档 + 允许跳档天花板」防止团队各自为战",
+        "发现二次元角色在手机竖屏里表现平淡无力，或反过来频繁把正剧演成廉价表情包时"
+      ],
+      "when_not_to_use": [
+        "全篇主打极端纪实摄影感的真人仿真短剧（应停留在 L0，不要引入 L3-L5 漫画符号）",
+        "在一集 2 分钟短剧里无规律地每 5 秒乱跳 L0/L3/L5，会导致题材气质彻底分裂"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D2.3 & D3.2 媒介越界情绪爆破（RULE-SYN-05）",
+          "relation": "synergy",
+          "combined_effect": "当表演从 L1 硬切升入 L3 几何崩坏时，同步把画面从规则三阶平涂切为粗粝干笔排线+二值化高反差背景，震慑力翻倍。"
+        },
+        {
+          "target_dimension_or_card": "D7.2 漫画式硬切与速度线转场",
+          "relation": "synergy",
+          "combined_effect": "配合 1 帧白闪或干脆音效硬切完成跨两档跳档，让画风比例变化显得天经地义。"
+        },
+        {
+          "target_dimension_or_card": "D8.1 角色识别锚点锁定",
+          "relation": "prerequisite",
+          "combined_effect": "哪怕跳到 L3 崩坏或 L5 Q 版，必须保留 2 个高频识别锚点（发色/发饰/领结颜色），确保观众 0.1 秒认出仍是同一角色。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "标明本镜目标档位[L0-L5]及锚定识别特征 → 若为 L0-L2 按比例写具体部位微动与光影压迫；若为 L3-L5 先用 T2I 锁死极端变形首帧再以硬切切入，动态层仅加极简微震或局部符号位移，[<=2.5s]后切回基准档。",
+        "avoid_words": [
+          "夸张颜艺",
+          "二次元感拉满",
+          "表情崩坏",
+          "像热血漫一样",
+          "顶级作画演技"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "用精准视觉几何词控制档位：L1 写 clean expressive anime facial proportions；L3 写 stark angular exaggerated brow and jaw lines, wide-eyed high-tension scratchy ink crosshatching, monochrome high-contrast backdrop。",
+          "frame_precision_video": "跨 1 档（如 L1→L2）在单镜内按秒平滑推进；跨 2 档以上坚决拆镜，把高档位作为 1.5-2.0s 独立微动特写镜头生成。",
+          "node_graph_pipeline": "在 ComfyUI 中为常态档位绑定标准角色 LoRA，遇到 L3 干笔崩坏或 L5 Q 版镜时，降低写实控制权重并切入对应手绘线稿 ControlNet 锁住夸张构图。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "丹炉炸盖前炼丹学徒从 L1 专注硬切 L3 极限崩紧",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "exaggeration_tier": "L1 硬切至 L3 几何弹性崩坏",
+            "anatomy_elasticity_ratio": "1.9x",
+            "transition_cut_mode": "独立首帧硬切跳档",
+            "hold_duration_sec": "1.6s"
+          },
+          "director_ir": "9:16 竖屏硬切极近特写（紧接前镜 L1 正常画风炉盖松动）。画面瞬间切入粗粝干笔墨线、二值化炽白与焦黑强反差背景，炼丹学徒（保留额间朱砂系带识别锚点）进入 L3 极限紧张状态：眼眶线条剧烈加粗并轻微抖动、眼白占比骤增、瞳孔缩成针尖、眉弓压成凌厉锐角，紧咬的下颌与脖颈拉出超出写实比例的尖锐折线，炽烈炉火高光自下而上劈裂半张脸。0.0-1.6s 全脸保持极值定格，仅粗墨轮廓线与缩小的瞳孔呈 2 拍 1 抽帧式高频微颤，背景放射状粗干笔线剧烈抖动，1.6s 瞬间硬切炉盖冲天炸开。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16极近面部特写，粗粝干笔手绘墨线与极端高反差黑白赤红二值化漫画风格，背景剥离为密集放射状颤抖粗干笔线。年轻炼丹学徒保留额前朱砂发带识别特征，进入极限紧绷夸张作画状态：眼眶线条粗重锐利、眼白面积大幅扩张、瞳孔缩成发颤小黑点，眉弓压成陡峭锐角，下颌紧咬拉出锋利动漫几何折线，底部刺目炽白火光劈亮下巴。0.0-1.6秒面部极值构图保持定格，仅粗墨外轮廓与缩小瞳孔按粗粝2拍1抽帧节奏高频抖动，额前发丝剧烈震颤。高对比冲击感，不滑回平滑3D质感。",
+            "prompt_en": "Vertical 9:16 extreme facial close-up, raw scratchy dry-ink manga linework with stark high-contrast black, white, and searing crimson cel shading, background stripped to frantic radiating ink hatch lines. Keeping his signature vermilion forehead headband, the young alchemy apprentice snaps into extreme L3 angular distortion: thickened jagged eye contours, widened sclera around trembling pinpoint pupils, sharply angled lowered brows, and an exaggerated angular clenched jawline blasted from below by stark white furnace glare. 0.0-1.6s: extreme pose holds nearly frozen while rough ink lines, pinpoint pupils, and stray hair strands jitter on a choppy 2s cadence. High graphic contrast, zero smooth 3D rendering."
+          },
+          "why_original": "把玄幻炼丹生死一瞬做成「L1 常态→L3 干笔崩紧 1.6s 硬切」，演示跨两档跃迁如何借首帧硬切彻底绕开 AI 融脸。"
+        },
+        {
+          "title": "星际快递员签收天价超重罚单时的阶梯式跨档破防",
+          "genre": "comedy_parody",
+          "knob_settings": {
+            "exaggeration_tier": "L1 平滑切 L4 局部漫符（石化裂纹+汗滴）",
+            "anatomy_elasticity_ratio": "1.5x",
+            "transition_cut_mode": "同镜平滑过渡加局部分层",
+            "hold_duration_sec": "2.2s"
+          },
+          "director_ir": "16:9 横屏中近景，明亮锐利 2D 科幻喜剧闭合线与清爽三阶平涂。星港签收柜台前，穿明黄工装夹克的卷发快递员低头看着悬浮光屏上连续跳出六个零的罚单。0.0-0.8s（L1）他原本自信扬起的嘴角瞬间僵平；0.8-2.2s（跃入 L4）他的脸部与上身色彩迅速褪成灰白石膏色，脸上浮现两道干净漫画石化细裂纹，左额侧滑落一颗清晰漫画汗滴，眼神变成失焦空洞圆环，同时保持背景星港全彩喧闹形成强反差。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9横屏2D科幻喜剧动漫中近景首帧，干净闭合黑线与明亮赛璐珞平涂。喧闹全彩的星港物流柜台前，穿明黄工装夹克的卷发男快递员双手捧着全息罚单面板，但他的面部与上半身突然褪色为灰白石膏质感并爬上两条干净利落的漫画石化裂纹，双眼化为空洞失焦圆环、嘴巴僵成呆滞小矩形，左额角挂着一颗清晰的白蓝漫画汗滴，与背后鲜亮全彩的星港人群形成爆笑色彩反差。仅保留裂纹与汗滴两个漫画符号，构图干净利落。",
+            "prompt_en": "16:9 horizontal 2D sci-fi comedy anime medium close-up keyframe, crisp closed ink outlines with vibrant cel shading. At a bustling full-color spaceport counter, a curly-haired courier in a bright yellow work jacket holds a glowing holographic fine slip, yet his head and upper torso abruptly drain into desaturated pale stone-gray with two clean comic petrification cracks across his cheek, blank hollow ring eyes, a stiff stunned rectangular mouth, and one crisp anime sweatdrop at his left temple, contrasting sharply against the colorful spaceport behind him. Strictly minimal two-symbol iconography, crisp readability."
+          },
+          "why_original": "把 L4 局部去饱和石化符号嫁接到原创星际快递喜剧里，证明夸张档位可以与全彩背景做局部色彩反差而无需扭曲解剖。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D6-07-brow_shadow_pupil_tremor",
+      "dimension": "D6",
+      "sub_axis": "D6.3",
+      "axioms": [
+        "AX2",
+        "AX3",
+        "AX5"
+      ],
+      "name_zh": "阴影覆眼与瞳孔高频震颤符号",
+      "name_en": "Brow-Cast Shadow & High-Frequency Pupil Tremor",
+      "aliases_deconstructed": [
+        "黑化脸",
+        "阴影压眼",
+        "瞳孔地震",
+        "眼神变狠",
+        "杀意特写"
+      ],
+      "one_line_hook": "用刀切硬边额影遮覆上半脸叠加瞳孔骤缩高频微颤与高光熄灭，一秒切出二次元独有的黑化压迫与心理剧震。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "visual_dev",
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "现实光学中微低头不会在鼻梁上方拉出纯黑平面阴影，但二次元借用极硬边阴影（AX2 光学夸张）直接抹去眉眼上半部的可读温和信号，强迫观众视觉全部锁定在暗影深处亮起或骤缩颤动的瞳孔上（AX3 极端局部明度聚焦）。瞳孔骤缩模拟交感神经瞬间过载，零大动作即制造极致危险预期（AX5）。",
+        "why_it_works": "相比让角色张牙舞爪嘶吼，阴影覆眼 + 瞳孔微震既能把人物脸型与五官锁得极稳（几乎不破坏角色识别度），又能在 9:16 手机小屏上以极高对比度瞬间拉住划屏观众的视线。",
+        "failure_mode_if_misunderstood": "用柔和灰色渐变阴影敷衍处理，或者忘了关掉大片糖果色眼眸高光，画面会像普通背光发暗而非心理黑化；同时若瞳孔震动幅度超过眼眶宽度 15%，会显得滑稽像眼球抽风。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "shadow_coverage_zone",
+          "name_zh": "额影覆盖区域",
+          "name_en": "Brow-Cast Shadow Coverage Zone",
+          "value_type": "discrete_levels",
+          "range_or_options": "仅覆上眼睑 / 过鼻梁遮全眼 / 半脸刀切二值化阴影",
+          "unit": "zone",
+          "default_baseline": "过鼻梁遮全眼",
+          "low_end_effect": "仅覆上眼睑：冷峻警告、不悦或暗生戒心",
+          "high_end_effect": "过鼻梁或半脸二值化：彻底黑化、杀意具象化或信仰崩塌"
+        },
+        {
+          "knob_id": "pupil_shrink_ratio",
+          "name_zh": "瞳孔骤缩比例",
+          "name_en": "Pupil Contraction Ratio",
+          "value_type": "ratio",
+          "range_or_options": "1.0（常态）至 0.25（针尖骤缩）",
+          "unit": "ratio",
+          "default_baseline": "0.35",
+          "low_end_effect": "0.6-0.7：突遇反常时的警觉一紧",
+          "high_end_effect": "0.25-0.35：目睹灭顶真相、精神受创或疯狂觉醒的极限震撼"
+        },
+        {
+          "knob_id": "iris_tremor_hz",
+          "name_zh": "瞳孔微震振幅与频率",
+          "name_en": "Pupil Micro-Tremor Intensity",
+          "value_type": "continuous_range",
+          "range_or_options": "0%（死寂冻结）至 3% 眼宽微高频震颤",
+          "unit": "%_eye_width",
+          "default_baseline": "1.5% 高频细颤",
+          "low_end_effect": "0% 死寂不动：彻底冷酷无情的压倒性威压与死心",
+          "high_end_effect": "1.5%-3% 细密震颤：震惊骇然、理智濒临断裂的「瞳孔地震」"
+        },
+        {
+          "knob_id": "catchlight_extinction",
+          "name_zh": "虹膜高光熄灭模式",
+          "name_en": "Iris Catchlight Extinction Mode",
+          "value_type": "discrete_levels",
+          "range_or_options": "全灭纯暗色死眼 / 残存一颗极小冷光针尖点 / 暗影中仅虹膜发微冷光",
+          "unit": "mode",
+          "default_baseline": "全灭纯暗色死眼",
+          "low_end_effect": "全灭暗色死眼：情感彻底抽离、绝望黑化",
+          "high_end_effect": "暗影中残存冷光针尖点：高能捕猎者锁定猎物的致命锋芒"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "额头至鼻梁上方出现一道边缘锐利、带细密竖排线或纯深蓝黑色的非写实压迫阴影带",
+        "阴影下方原本明亮的大片眼眸高光彻底消失，虹膜缩成细小暗环并伴随 1 至 2 像素高频细颤",
+        "下半脸仍保持微亮甚至平静嘴角，与上半脸死黑压迫阴影形成强烈明暗劈裂"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏天然适合「头微低 + 额影覆眼 + 极慢前推」的 3 秒压迫特写，可让观众视线直接撞上画幅上中部的深色阴影与针尖瞳孔，作为前 3 秒钩子或反转翻面转化率极高。",
+        "horizontal_16_9": "横屏可采用极窄眼部横条特写，或让人物居一侧留出大面积暗黑负空间，强化阴影吞噬理智的空间压抑感。"
+      },
+      "when_to_use": [
+        "复仇识破仇敌、发现致命背叛、温顺角色突然展露恐怖实力或黑化觉醒的瞬间",
+        "需要在不破坏主角颜值与轮廓的前提下，一秒内把温和日常戏切进高压暗黑基调时"
+      ],
+      "when_not_to_use": [
+        "日常轻微拌嘴或无关紧要的小摩擦，滥用黑化覆眼会让后续真正高潮彻底失去分量",
+        "环境设定本身是柔美治愈的强逆光漫射镜头，硬塞刀切黑影会显得极其突兀"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D7.3 预真空静音（抽空环境声 0.4s）",
+          "relation": "synergy",
+          "combined_effect": "额影压下与瞳孔骤缩的同一帧彻底掐断背景喧哗，只留低沉耳鸣嗡声，黑化寒意瞬间穿透屏幕。"
+        },
+        {
+          "target_dimension_or_card": "D6-09 无风发丝微幅反重力浮起",
+          "relation": "synergy",
+          "combined_effect": "面部死静覆影同时耳畔几缕发丝微微浮颤，让压迫感从心理溢出到物理空间。"
+        },
+        {
+          "target_dimension_or_card": "D3.3 全屏高饱和霓虹柔光漫反射",
+          "relation": "conflict_avoid",
+          "combined_effect": "满屏高饱和柔光会冲淡额影的纯黑对比度，使用本卡时必须压低背景明度并保持硬边明暗切线。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "特写头微压低 5-8 度 → 在额头至鼻梁上方铺设[刀切硬边深黑/深靛压迫阴影，可带稀疏竖排暗线] → 暗影下[虹膜高光彻底熄灭、瞳孔骤缩至原直径1/3并出现细微高频颤动] → 下半脸保持平静无声；镜头极慢前推 5% 后定格。",
+        "avoid_words": [
+          "黑化",
+          "眼神充满杀气",
+          "恐怖的眼神",
+          "瞳孔地震",
+          "压迫感拉满"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "先锁死极高质量首帧：sharp hard-edged dark indigo shadow casting completely across forehead and eyes, vertical shadow hatching lines across nose bridge, dilated sclera with tiny contracted pupils and zero iris catchlights。",
+          "frame_precision_video": "分两段推进：0-1.2s 头微垂，硬边暗影迅速滑落盖过眉眼、虹膜高光熄灭；1.2-3.0s 镜头极慢前推，缩小至三分之一的瞳孔出现极细高频微震，下半脸纹丝不动。",
+          "cinematic_physics_video": "为防模型把硬边暗影洗成普通柔光，明确强调 stylized hard-edged anime brow shadow concealing upper face, dramatic sudden lighting drop over the eyes, tiny trembling pupils。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "客栈账房认出灭门仇敌腰间玉佩的阴影覆眼特写",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "shadow_coverage_zone": "过鼻梁遮全眼",
+            "pupil_shrink_ratio": "0.35",
+            "iris_tremor_hz": "0%（冰冷死寂冻结）",
+            "catchlight_extinction": "残存一颗极小冷光针尖点"
+          },
+          "director_ir": "9:16 竖屏胸上近景，凌厉新中式硬墨线与二阶硬边暗褐冷青赛璐珞平涂。喧闹酒馆暖黄灯火下，原本堆笑迎客的清瘦年轻账房低眼瞥见来客腰间暗红裂纹玉佩。0.0-1.0s 他原本微微扬起的嘴角缓慢放平，头向下压低 6 度；1.0-2.8s 一片刀切硬边深墨蓝阴影夹带极细暗色竖排线自额发顺势压覆过双眼与鼻梁，阴影下方原本清亮的眼眸高光骤然熄灭，只余缩小的瞳仁中心两点冰冷针尖微光死锁下方，下半张脸仍浸在暖灯中平静无波，镜头极慢匀速前推 6%。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16近景特写，硬朗国风2D墨线与二阶硬边赛璐珞动画，酒馆暖黄背景虚化。清瘦年轻黑发账房身穿素青布衫。0.0-1.0秒他低头看向下方的目光骤然定格，原本客气微扬的嘴角缓慢拉回平直，头部微向下压低；1.0-2.8秒一片边缘如刀切的深靛黑色压迫阴影连同极细竖排阴线覆过他整个额头与双眸，虹膜原有明亮高光彻底熄灭，瞳孔缩小成冰冷死寂的小环并仅留一点极微冷光，暖灯仍照亮他平静无波的下巴与闭合双唇，镜头极慢平稳前推。零龇牙咧嘴，脸型稳定不变。",
+            "prompt_en": "Vertical 9:16 close-up, sharp 2D ink linework with 2-tone hard-edged cel shading inside a softly blurred warm lantern tavern. A slender black-haired young inn bookkeeper in a plain teal tunic. 0.0-1.0s: gazing downward, his polite slight smile smoothly flattens as his head dips slightly. 1.0-2.8s: a razor-sharp solid dark-indigo shadow band with fine vertical gloom hatch lines drops across his forehead, eyes, and nose bridge; bright iris catchlights extinguish completely, leaving shrunk dark irises with only cold pinpoint glints locked motionless while warm light still hits his calm, closed-lip lower face. Slow steady push-in, zero screaming, rock-solid facial structure."
+          },
+          "why_original": "把古风客栈暖灯与刀切冷靛额影做上下半脸切割，用 0% 震颤的冰冷针尖冷光拍出顶级复仇城府。"
+        },
+        {
+          "title": "仿生人维护员读取出自己记忆删除日志的瞳孔震颤",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "shadow_coverage_zone": "仅覆上眼睑与额前压暗",
+            "pupil_shrink_ratio": "0.25（针尖骤缩）",
+            "iris_tremor_hz": "2.2% 高频细颤",
+            "catchlight_extinction": "全灭纯暗色死眼"
+          },
+          "director_ir": "16:9 横屏窄幅双眼大特写，洁净细靛色线与冷白青赛璐珞平涂，面颊倒映滚动的代码冷青微光。0.0-0.8s 维护员正常银灰瞳孔映着数据流；0.8-2.6s 屏幕弹出红字「第 7 次格式化完成」倒影瞬间，上眼睑压下一道冷暗硬边阴影，原本正常的银灰虹膜高光瞬间全灭，中心瞳孔骤缩至原直径四分之一并出现细密高频微颤，眼眶边缘细线条轻微颤动，但面颊与鼻梁绝对静止，背景数据流滚动声瞬间抽空成高频耳鸣。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏极近双眼特写，精致冷峻赛博2D动漫闭合深靛线与高对比赛璐珞平涂，浅冷青代码光影映在鼻梁与眼周。最初人物银灰双眸清澈平静；中段一阵微弱暗红数据光扫过眼底瞬间，额头硬边深暗影微压上眼睑，双眼所有明亮高光瞬间熄灭，瞳孔剧烈收缩至针尖大小并在扩张的眼白中产生极其细密的高频微颤，整个头骨与面颊却僵硬静止一动不动。绝对锁定长焦机位，无夸张歪嘴，冷峻窒息。",
+            "prompt_en": "16:9 horizontal extreme close-up of eyes, clean closed dark-indigo cyberpunk 2D anime linework with high-contrast cel shading, pale cyan scrolling terminal reflections across the nose bridge. Initially clear silver-gray irises read data calmly; mid-shot a faint red data flash sweeps across the eyes, a hard dark brow shadow lowers over the upper lids, all bright iris catchlights snap off completely, and the pupils abruptly contract to trembling pinpoints inside widened sclera with fine high-frequency micro-tremor while the cheekbones and skull stay frozen rigid. Locked telephoto shot, stark psychological shock, no caricatured mouth."
+          },
+          "why_original": "把二次元「瞳孔地震」精确拆解为「高光熄灭 + 直径缩至 1/4 + 2.2% 细密高频微颤」，落地到科幻仿生人自我认知崩塌瞬间。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D6-08-chibi_snap_manga_iconography",
+      "dimension": "D6",
+      "sub_axis": "D6.3",
+      "axioms": [
+        "AX3",
+        "AX4",
+        "AX5"
+      ],
+      "name_zh": "瞬态 Q 版崩坏与局部漫符外挂",
+      "name_en": "Snap Chibi Collapse & Localized Manga Iconography",
+      "aliases_deconstructed": [
+        "Q版切换",
+        "豆豆眼",
+        "青筋汗滴漫符",
+        "石化吐槽",
+        "搞笑反差"
+      ],
+      "one_line_hook": "通过硬切独立镜在 0.8 到 2.0 秒内把正剧角色瞬态坍缩成 2.5 头身豆豆眼或挂上 1 到 2 个精简漫符，炸出高转化喜剧反差。",
+      "difficulty": "advanced",
+      "production_stages": [
+        "concept_script",
+        "visual_dev",
+        "storyboard",
+        "keyframe_t2i",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "喜剧的本质是高度严肃预期在一瞬间被荒诞事实击碎（AX5 期待违背）。把 7 头身精致造型突然硬切坍缩为 2.5 头身极简几何图形（豆豆眼、波浪嘴、单色平铺底），等于用最高视觉压缩比宣告「角色尊严瞬间清零」（AX3）；控制在 0.8-2.0 秒后迅速切回正剧，利用极短时间反差避免笑点泄气（AX4）。",
+        "why_it_works": "相比让正剧模型硬做滑稽鬼脸导致画风油腻失真，独立生成干净的极简 Q 版首帧或 1-2 个精简漫符并以硬切插入，成本极低、绝不崩脸，且在 9:16 竖屏信息流中具备极高完播与互动传播力。",
+        "failure_mode_if_misunderstood": "在同一个视频镜里要求角色「缓缓变形缩小成 Q 版」（必然触发融脸灾难），或者一次往脸上贴满青筋、汗滴、感叹号、黑气四五个漫符把画面糊成廉价贴纸墙，以及 Q 版停留超过 4 秒拖垮节奏。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "proportion_collapse_ratio",
+          "name_zh": "头身比瞬态坍缩档位",
+          "name_en": "Proportion Collapse Tier",
+          "value_type": "discrete_levels",
+          "range_or_options": "原比例+局部漫符(L4) / 3头身Q版(轻反差) / 2头身极简豆豆眼(极速爆笑)",
+          "unit": "tier",
+          "default_baseline": "2.5头身极简豆豆眼",
+          "low_end_effect": "原比例+局部漫符：不打破严肃世界观底线，仅给一丝尴尬或无语舒压",
+          "high_end_effect": "2头身极简豆豆眼：装帅一秒破功的核弹级喜剧落差"
+        },
+        {
+          "knob_id": "icon_symbol_density",
+          "name_zh": "外挂漫符数量上限",
+          "name_en": "Manga Iconography Symbol Cap",
+          "value_type": "discrete_levels",
+          "range_or_options": "0个（纯极简豆豆眼）/ 1个主导漫符 / 2个组合漫符（硬上限）",
+          "unit": "symbols",
+          "default_baseline": "1个主导漫符（汗滴或青筋）",
+          "low_end_effect": "0-1个：清爽高级、像一线商业番剧的干练笑点",
+          "high_end_effect": "2个组合：高能暴走吐槽（严禁超过 2 个以防廉价杂乱）"
+        },
+        {
+          "knob_id": "snap_back_latency_sec",
+          "name_zh": "崩坏后弹回正剧时长",
+          "name_en": "Snap-Back Latency to Normal Style",
+          "value_type": "continuous_range",
+          "range_or_options": "0.8s - 2.2s",
+          "unit": "s",
+          "default_baseline": "1.4s",
+          "low_end_effect": "0.8-1.2s：极干脆的闪切吐槽，打完笑点立刻回归剧情推进",
+          "high_end_effect": "1.8-2.2s：给足尴尬沉默空气（配合单颗汗滴慢滑或木鱼声）"
+        },
+        {
+          "knob_id": "background_strip_mode",
+          "name_zh": "崩坏时背景剥离方式",
+          "name_en": "Background Stripping Mode",
+          "value_type": "discrete_levels",
+          "range_or_options": "纯浅色平铺+竖冷线 / 单色放射冲击底 / 保留写实原背景制造荒诞对比",
+          "unit": "mode",
+          "default_baseline": "纯浅色平铺+竖冷线",
+          "low_end_effect": "纯色平铺：瞬间把所有注意力锁死在 Q 版小人身上，最清晰省算力",
+          "high_end_effect": "保留精致写实原背景：极精致宏大场景里站着一个粗糙豆豆眼小人，反差极具高级冷幽默"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "必须由清晰硬切（或 1 帧白闪/分格边）切入与切出，绝不存在慢速肉体融化变形过渡",
+        "即使坍缩为 2.5 头身豆豆眼，仍严格保留角色标志性发色、发饰或衣领色块作为 0.1 秒身份锚点",
+        "Q 版小人主体保持近乎石化静止，仅允许单颗汗滴慢滑、背景冷线缓落或入镜首 0.2 秒轻微弹跳"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏把 2.5 头身 Q 版小人置于画面正中略偏下，头顶留出 35% 干净色块放稀疏下坠冷线或巨幅气泡，切入 1.2 秒立刻弹回，笑点转化率极高。",
+        "horizontal_16_9": "横屏可以把极简 Q 版小人孤零零缩在画面偏左或正中一小块，四周留出巨大精致背景或大片纯白空旷感，利用空间荒凉感放大尴尬笑点。"
+      },
+      "when_to_use": [
+        "人物刚立完高冷人设或豪言壮语，下一秒被现实打脸的高反差喜剧瞬间",
+        "长篇热血、悬疑或校园连载剧集里，用来给观众松弛神经的 1.5 秒呼吸舒压节拍"
+      ],
+      "when_not_to_use": [
+        "悲剧核心死亡、严肃伦理冲突或恐怖惊悚高潮段落，强插 Q 版会瞬间毁掉整集情绪积累",
+        "没有先建立「正常帅气/严肃反差铺垫」就全程常驻 Q 版，笑点势能会迅速归零"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D7.2 极简拟音硬切（木鱼咚声/冷风吹过/乌鸦远啼）",
+          "relation": "synergy",
+          "combined_effect": "硬切入 Q 版首帧精准卡一声短促干脆的冷场拟音，把视觉坍缩直接焊死在听觉节拍上。"
+        },
+        {
+          "target_dimension_or_card": "D1.3 期待违背与反差喜剧力学",
+          "relation": "prerequisite",
+          "combined_effect": "前 2 秒必须把装帅预期铺满（拉高势能），L5 硬切才能靠落差炸出笑声。"
+        },
+        {
+          "target_dimension_or_card": "D8.2 静态首帧+后期轻动效替代重视频生成",
+          "relation": "synergy",
+          "combined_effect": "L5 极简豆豆眼镜往往只需生图出干净首帧，在剪辑软件加 0.15s 缩放弹跳和汗滴贴图平移动效，零废片且效果比硬跑视频更脆。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "先用 T2I 独立生成[2.5头身极简Q版/局部L4漫符]首帧（强保留2个服饰发饰锚点 + 豆豆眼与波浪嘴 + 剥离背景为纯色配冷线 + 严格限1-2漫符）→ 动态仅给入镜0.2s轻微弹跳随后彻底僵直，仅汗滴慢滑 → 硬切插入[1.2-1.8s]后硬切回正剧画风。",
+        "avoid_words": [
+          "慢慢变成Q版",
+          "搞笑表情包",
+          "很多特效符号",
+          "鬼畜搞笑",
+          "无厘头乱飞"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "明确锁死极简线条与识别锚点：flat 2D anime snap-chibi style, 2.5-head-tall simplified proportions, thick rounded clean ink lines, tiny blank dot eyes, stiff wavy mouth, single crisp blue-white sweatdrop, keeping signature red hairclip and navy collar, solid pale slate backdrop。",
+          "keyframe_control_video": "绝不做正常→Q版的首尾帧插值！只把 Q 版首帧送入轻量 I2V 写 minimal comedic motion: tiny pop-in bounce in first 0.2s then completely frozen still while only the single sweatdrop slides slowly down。",
+          "audio_synthesis": "在硬切第 0 帧压入一声极短干脆的木质敲击声或骤停的冷风白噪，切回正剧瞬间恢复原有环境底噪。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "模范班长夸口全科满分却翻出不及格实验单的豆豆眼崩坏",
+          "genre": "campus_slice",
+          "knob_settings": {
+            "proportion_collapse_ratio": "2.5头身极简豆豆眼",
+            "icon_symbol_density": "1个主导漫符（额角白蓝汗滴）",
+            "snap_back_latency_sec": "1.4s",
+            "background_strip_mode": "纯浅灰蓝平铺+竖冷线"
+          },
+          "director_ir": "9:16 竖屏硬切瞬态喜剧镜（紧接前镜 L1 高冷学霸单手推镜框翻开报告单）。背景瞬间抽空为浅灰蓝平铺色块配稀疏下坠淡灰竖线；留着黑长直发、左侧别枚鲜红发夹的模范班长坍缩为 2.5 头身粗圆线纯平色块 Q 版小人，双手僵直垂于身侧，脸部简化为两颗空白小圆点豆豆眼与一条凝固波浪短嘴，右额侧挂一颗白蓝大汗滴，脚边飘落一张写着醒目大红叉的纸页。0.0-0.2s 小人轻微上弹定格，0.2-1.4s 全身石化不动仅汗滴缓慢下滑，1.4s 硬切回正常画风。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "竖屏9:16瞬态2D喜剧Q版镜头，粗圆干净墨线与纯平明亮色块，背景剥离为极简浅灰蓝平色底与几道缓缓下坠的淡灰冷感竖线。保持黑长直发、左鬓鲜红发夹与深蓝水手领锚点的女生坍缩为2.5头身极简Q版小人，双手僵直贴在身侧站立中央，脸部仅有两颗小空白圆点豆豆眼与波浪短线嘴，右额角挂着一颗清晰的白蓝漫画汗滴。0.0-0.2秒入画轻微弹跳一下随即完全定格僵死，0.2-1.4秒全身静止不动，唯独汗滴缓慢向下滑落一点，背后淡灰冷线缓缓下移。纯平漫画风格，无写实立体阴影。",
+            "prompt_en": "Vertical 9:16 2D comedy anime snap-chibi shot, bold rounded ink outlines with flat bright cel colors, background stripped to a solid pale slate-blue color field with sparse downward-drifting gray gloom lines. Retaining her signature long black hair, red left hairclip, and navy sailor collar, the top student collapses into a simplified 2.5-head-tall chibi standing stiffly at center with arms rigid at her sides, face reduced to two tiny blank dot eyes, a frozen wavy mouth line, and one crisp blue-white anime sweatdrop at her right temple. 0.0-0.2s: quick tiny pop-in bounce into stone-still freeze. 0.2-1.4s: chibi body remains completely motionless while only the sweatdrop glides slowly downward and background gloom lines drift down. Flat graphic style, zero realistic shading."
+          },
+          "why_original": "用校园学霸翻车瞬间验证「强识别锚点 + 2.5 头身豆豆眼 + 1.4 秒硬切弹回」的竖屏零崩脸喜剧公式。"
+        },
+        {
+          "title": "异界药剂师错把辣椒油倒进圣水锅的局部漫符石化",
+          "genre": "comedy_parody",
+          "knob_settings": {
+            "proportion_collapse_ratio": "原比例+局部漫符(L4)",
+            "icon_symbol_density": "2个组合漫符（太阳穴十字青筋+额侧大汗滴）",
+            "snap_back_latency_sec": "1.8s",
+            "background_strip_mode": "保留精致工坊原背景制造荒诞对比"
+          },
+          "director_ir": "16:9 横屏中景，精致奇幻 2D 手绘线稿配高细节魔法药剂室暖色调背景。戴圆护目镜的白袍年轻药剂师左手还举着标有红椒图案的玻璃油瓶，右手木勺卡在冒出刺鼻紫黑浓烟的圣水银锅里。保留全屋精致写实光影的药架背景，唯独药剂师本人瞬间切入 L4 滑稽僵直：嘴角拉成一条长长的锯齿波浪尴尬微笑，左额角浮现一颗大号白蓝漫画汗滴，旁边老导师伸出半张黑影脸的太阳穴爆出一枚清晰赤红十字漫画青筋。0.0-1.8s 两人维持僵直静止，唯有锅中紫黑怪烟咕嘟冒出两颗大泡泡。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9横屏2D奇幻轻喜剧动漫中景首帧，干净墨线与精致赛璐珞平涂。光影细腻、摆满发光药瓶的古典炼金工坊背景完整保留；中央穿白袍戴圆护目镜的年轻药剂师举着小瓶红油僵在冒紫黑浓烟的银锅旁，脸部维持原比例却切入搞笑崩坏神态：双眼成空洞惊慌圆点、嘴角拉出尴尬锯齿线，额侧挂着一颗清晰漫画汗滴；画面右侧探入半张暗影笼罩的导师侧脸，太阳穴上爆出一枚醒目的红色漫画十字青筋。整幅画面严格仅用汗滴与十字青筋两枚漫符，与精致华丽背景形成荒诞反差。",
+            "prompt_en": "16:9 horizontal 2D fantasy-comedy anime medium shot keyframe, crisp ink outlines with detailed cel shading. A richly lit, ornate apothecary workshop stocked with glowing vials stays fully detailed in the background; at center, a young white-robed alchemist in round goggles freezes beside a silver cauldron belching thick purple-black smoke while still holding a chili-oil bottle, retaining normal proportions yet shifting into comedic panic with tiny blank dot eyes, a stiff jagged awkward smile, and one crisp anime sweatdrop at his temple; at right edge, his shadowed mentor leans in with one bold crimson cross-shaped anger vein popping on his temple. Strictly two clean manga symbols against a richly painted backdrop."
+          },
+          "why_original": "保留高度精致的奇幻工坊实景，仅对角色挂入严格限额的 2 枚漫符，示范不破坏正剧世界观的高级 L4 轻喜剧调剂法。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D6-09-hair_garment_emotional_lag",
+      "dimension": "D6",
+      "sub_axis": "D6.4",
+      "axioms": [
+        "AX1",
+        "AX3",
+        "AX6"
+      ],
+      "name_zh": "衣摆发丝惯性滞后与静电浮起",
+      "name_en": "Hair & Garment Inertial Lag as Emotional Telemetry",
+      "aliases_deconstructed": [
+        "无风自动",
+        "头发飘起",
+        "衣摆翻飞",
+        "氛围感加戏"
+      ],
+      "one_line_hook": "保持人脸高度静止不漂移，借发丝滞后甩落、无风微浮与厚重衣摆阻尼滑行，把角色内心波澜外包给物理动力学。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "storyboard",
+        "motion_i2v",
+        "acting_lipsync"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "柔软织物与发丝属于柔性低刚度介质，主体动作停止后必然沿原速度向量继续滑行再按材质阻尼缓慢回落（AX1 经典力学惯性滞后）。在视知觉中，「面孔完全冷定不动」与「周边发丝衣摆按心理节拍滑落或反重力轻浮」构成极强静动对比（AX3），同时大幅减少人脸重绘面积、成倍降低扩散模型变脸风险（AX6）。",
+        "why_it_works": "很多高冷或强威压角色不需要满脸写着生气；当他骤停转身、脸上毫无波澜，宽大衣袖与长发却滞后半秒扫过剑柄或无风轻浮，观众能凭物理势能直观感受到远超表情的压迫感。",
+        "failure_mode_if_misunderstood": "在提示词里泛写「长发随风狂舞」「衣袂剧烈翻飞」，扩散模型会把整头头发吹成糊脸乱草遮住眼睛和脸部锚点，导致身份彻底失控。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "secondary_lag_frames",
+          "name_zh": "衣发惯性滞后帧数",
+          "name_en": "Secondary Inertial Lag Frames",
+          "value_type": "frame_cadence",
+          "range_or_options": "4 帧（短促利落）至 14 帧（沉重拖尾威压）",
+          "unit": "frames@24fps",
+          "default_baseline": "8 帧（约 0.33 秒）",
+          "low_end_effect": "4-6 帧：干脆克制的骤停回眸，适合现代短发与利落短装",
+          "high_end_effect": "10-14 帧：大袖长袍或长发高武角色，止步后余势绵长、威压十足"
+        },
+        {
+          "knob_id": "strand_levitation_cm",
+          "name_zh": "无风发梢静电微浮振幅",
+          "name_en": "Still-Air Hair Strand Levitation",
+          "value_type": "continuous_range",
+          "range_or_options": "0cm（纯重力自然滞落）至 3.0cm（杀意蓄能反重力慢浮）",
+          "unit": "cm",
+          "default_baseline": "1.2cm 仅限耳畔碎发与发梢",
+          "low_end_effect": "0cm：严格现实重力，靠转身惯性摆动演情绪",
+          "high_end_effect": "1.5-3.0cm：超凡压迫、高武蓄势或精神崩溃临界的气压溢出感"
+        },
+        {
+          "knob_id": "fabric_damping_weight",
+          "name_zh": "织物阻尼与垂坠重量",
+          "name_en": "Fabric Damping & Weight Class",
+          "value_type": "discrete_levels",
+          "range_or_options": "轻薄纱绸（高频细颤）/ 粗布棉麻（中等滞回）/ 厚重披风大袖（沉缓惯性落定）",
+          "unit": "material",
+          "default_baseline": "粗布棉麻（中等滞回）",
+          "low_end_effect": "轻薄纱绸：脆弱、敏感、风声鹤唳的细微紧张感",
+          "high_end_effect": "厚重披风大袖：决绝止步、宗师级分量与不可撼动的气场"
+        },
+        {
+          "knob_id": "face_static_anchor",
+          "name_zh": "面部静稳锚定强度",
+          "name_en": "Facial Static Anchor Lock",
+          "value_type": "discrete_levels",
+          "range_or_options": "强锁（面部95%静止，专演衣发）/ 轻协（配合单次眨眼或微抬眸）",
+          "unit": "mode",
+          "default_baseline": "强锁（面部95%静止，专演衣发）",
+          "low_end_effect": "轻协：兼具细腻情绪转换与物理氛围",
+          "high_end_effect": "强锁：最大程度凸显「面如止水、暗流汹涌」的反差并把身份稳脸做到极致"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "主体躯干与头颅已完全停止移动，但衣摆、腰带或耳侧发丝在随后的 0.3 至 0.6 秒内继续惯性滑过再垂落",
+        "无明显风源时仅耳畔几缕细碎发梢轻微反重力浮起颤动，整块主发量保持稳定绝不遮挡双眼",
+        "人脸五官保持极高静态清晰度，情绪节奏全靠边缘发丝与织物摆动频率向外辐射"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏纵向修长，天然适配「长发垂落 + 长袖/衣摆滞后扫动」的垂向线条，中景构图能让观众同时看清静止的冷脸与下缘缓缓沉落的衣角。",
+        "horizontal_16_9": "横屏可让角色站在左或右三分线骤停回眸，借助大面积横向空间展示宽大披风或长马尾沿水平方向拉出的惯性弧线与缓慢沉降。"
+      },
+      "when_to_use": [
+        "塑造高冷强自控角色、战前静默压迫、诀别骤停回望等「脸上不能做大表情却要观众感到震撼」的镜头",
+        "连载主角在某镜面临高变脸风险时，用「稳脸 + 动衣发」替代大表情重绘"
+      ],
+      "when_not_to_use": [
+        "角色为板寸短发且身穿紧身硬壳防弹服，全身缺乏可产生滞后轨迹的柔性介质",
+        "场景正处于暴风雨或大爆炸强风环境，全场狂风会彻底掩盖情绪主导的细微发丝滞后与微浮"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D6-07 阴影覆眼与瞳孔震颤",
+          "relation": "synergy",
+          "combined_effect": "额影覆眼的静默瞬间叠加几缕无风反重力轻浮的碎发，压迫气场立刻由平面心理溢出为三维空间威压。"
+        },
+        {
+          "target_dimension_or_card": "D3.1 强边缘轮廓逆光（RULE-SYN-03）",
+          "relation": "synergy",
+          "combined_effect": "逆光轮廓光点亮半透明发梢与衣摆边缘，让微小的 1.5 厘米滞后轨迹和浮起振幅清晰锐利，同时大幅稳住扩散模型边缘不沸腾。"
+        },
+        {
+          "target_dimension_or_card": "D2.2 极高密度细碎花纹布料（RULE-CON-02）",
+          "relation": "conflict_avoid",
+          "combined_effect": "复杂满绣花纹的衣摆在大幅滞后甩动时极易触发视频模型纹理闪烁，优先使用纯色或简明暗纹织物。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "先锁死[主体躯干与冰冷平静面孔完全静止] → 仅驱动柔性次级部件：在主体骤停后[0.4s]内[厚重袖摆/衣角/耳畔碎发]沿惯性继续滑行再沉重垂落，或无风环境下仅[外侧几缕细发梢微浮1-2cm并轻微颤动]；明确禁止头发糊脸与狂风乱吹。",
+        "avoid_words": [
+          "长发狂舞",
+          "无风自动霸气侧漏",
+          "仙气飘飘",
+          "衣袂乱飞",
+          "氛围感拉满"
+        ],
+        "model_adaptations": {
+          "cinematic_physics_video": "物理力学模型极吃惯性与阻尼词：her body halts completely dead still, while the heavy dark robe sleeves and loose silver hair strands continue swinging forward by inertia for half a second before settling heavily under gravity; keep hair clear of eyes。",
+          "frame_precision_video": "按秒切分主停与次动：0.0-1.0s character stops walking and turns head calmly; 1.0-1.8s body and face freeze utterly still while only the wide hem and side strands glide past and settle smoothly。",
+          "keyframe_control_video": "首帧定在刚停步瞬间（衣发仍带斜向动势），尾帧定在衣发彻底自然垂顺状态，人脸两帧保持几乎完全一致，中间插值丝滑且零变脸。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "石阶尽头女剑客骤停转身衣袖与银发滞后扫过剑柄",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "secondary_lag_frames": "11 帧（约 0.45 秒沉重滞后）",
+            "strand_levitation_cm": "0cm（纯重力惯性滞落）",
+            "fabric_damping_weight": "厚重披风大袖（沉缓惯性落定）",
+            "face_static_anchor": "强锁（面部95%静止，专演衣发）"
+          },
+          "director_ir": "9:16 竖屏七分身中近景，冷硬干笔墨线配低饱和玄青与月白二阶赛璐珞平涂，清冷月光侧逆光勾出轮廓亮边。石阶尽头，背负旧布缠剑的银发女剑客在 0.8 秒处骤然停步并平静半转身回望，躯干与冷淡无表情的面孔瞬间彻底定格不动；0.8-2.0s 她的厚重玄青宽大衣袖、垂腰深灰布带与右侧长银发因惯性滞后继续向前划出沉稳弧线，轻扫过左手握着的漆黑剑柄后按厚重阻尼缓慢下坠归于死寂。整段人脸绝对平静清晰，发丝绝不遮脸。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "竖屏9:16固定中近景，凌厉新中式2D硬墨线与二阶低饱和玄青月白赛璐珞平涂，冷白月光侧逆光清晰勾出人物轮廓与发梢亮边。空寂石阶尽头，穿厚重玄青长袍的银发女剑客步伐骤然停死并平静侧转身，头颅与冷漠无波的面孔在转身瞬间彻底静止定格；随后半秒内，她宽大沉重的深色袖摆、腰间垂带与几缕垂肩银发顺着惯性滞后向前滑过一截，轻掠过腰侧漆黑剑柄后缓缓沉重垂落归于静止。发丝清晰不糊脸，机位绝对锁定，面孔全程零夸张变化。",
+            "prompt_en": "Vertical 9:16 locked medium shot, crisp 2D ink linework with 2-tone muted slate-indigo and moonlight-white cel shading; cold lunar rim light traces edges of hair and cloth at the top of stone steps. A silver-haired swordswoman in heavy dark-indigo robes halts abruptly and turns halfway with an utterly calm, motionless expression; the instant her torso and face lock dead still, her heavy wide sleeves, waist sash, and trailing silver hair continue gliding forward on delayed inertia for half a second, brushing past her dark sword hilt before settling heavily downward under gravity. Strands stay completely clear of her eyes, locked camera, static composed face."
+          },
+          "why_original": "靠「躯干脸庞死停 + 厚袍大袖 0.45 秒惯性滑落剑柄」在 9:16 竖屏演出修仙宗师的极致克制与山雨欲来。"
+        },
+        {
+          "title": "暴雨教堂廊柱下祭司握紧断杖耳畔湿发反重力微浮",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "secondary_lag_frames": "6 帧",
+            "strand_levitation_cm": "1.8cm 仅耳畔碎发反重力慢浮",
+            "fabric_damping_weight": "粗布棉麻（下摆微绷静止）",
+            "face_static_anchor": "轻协（配合单次极慢抬眸）"
+          },
+          "director_ir": "16:9 横屏偏右三分线近景，精细暗黑版画排线加低饱和灰蓝与微弱冷紫平涂，廊柱外暴雨倾斜但廊内完全无风。手握断成半截的漆黑木杖的瘦削男祭司立在冷石柱影里，面颊平静毫无狰狞表情。0.0-1.5s 他垂眼静立，全身如石雕般不动；1.5-3.8s 他极慢抬眸直视画外左侧，同一时刻本应垂落的耳畔与鬓角四五缕微湿黑发却违背重力缓缓向上浮起约 1.8 厘米并细微高频颤动，肩头粗麻披肩边角极微绷紧微颤，仿佛无形气压正从他脚下向外扩散。主发型保持整洁不乱，面容绝对稳定。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏固定近景，暗黑奇幻2D精细墨线排线与低饱和灰蓝暗调赛璐珞平涂，石柱廊外冷雨瓢泼但石廊内静止无风。立于画面右三分线的消瘦黑发男祭司身穿粗麻深灰长袍，手握半截漆黑断杖，面庞瘦削平静。0.0-1.5秒他垂眼静止不动如石雕；1.5-3.8秒他极慢抬起冰冷双眸望向左侧画外，面部肌肉全程纹丝不动，唯独耳畔与颈侧四五缕细碎黑发违背重力缓缓向上浮起约两厘米并极细微颤动，领口粗麻布边随之轻微紧颤。主发轮廓稳固不糊脸，摄影机绝对静止。",
+            "prompt_en": "16:9 horizontal locked close-up placed on the right third, intricate dark-fantasy 2D ink hatching with muted slate-blue cel shading; heavy rain falls outside stone colonnades while the interior corridor air stands dead still. A gaunt black-haired priest in coarse dark-gray linen robes grips a snapped black staff with a composed motionless face. 0.0-1.5s: he stands statue-still gazing downward. 1.5-3.8s: he slowly lifts his cold gaze toward left off-screen while keeping his facial muscles completely static; simultaneously, only four or five loose hair strands beside his ears and neck slowly levitate upward two centimeters against gravity with a subtle tense tremor as his coarse collar edge quivers faintly. Main hairstyle stays neat and clear of eyes, locked tripod camera."
+          },
+          "why_original": "用「石廊内无风 + 仅四五缕耳畔碎发反重力上浮 2cm」替代廉价发光特效，把暗黑奇幻角色的压抑异能演得毛骨悚然。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D6-10-prop_stress_fluid_telemetry",
+      "dimension": "D6",
+      "sub_axis": "D6.4",
+      "axioms": [
+        "AX1",
+        "AX3",
+        "AX5"
+      ],
+      "name_zh": "接触道具形变与液面涟漪情绪读数",
+      "name_en": "Prop Stress Deformation & Fluid Ripple Readout",
+      "aliases_deconstructed": [
+        "捏碎杯子",
+        "水面起波纹",
+        "纸被捏皱",
+        "借物传情"
+      ],
+      "one_line_hook": "把角色压抑的内心势能直接传导到纸边折痕、笔尖洇墨、瓷壁裂纹与杯水同心涟漪上，零露脸交付高级情绪读数。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "微小手部发力或高频生理震颤经由接触面传递给外部低刚度、脆性或液态介质时，会因材料屈服极限或液体表面张力被显著放大成肉眼清晰可见的物理读数（AX1 介质形变力学）。观众看见「静止的手 + 突然起同心颤纹的茶水」或「骤然晕开的钢笔墨渍」，大脑会自动反推出角色内心不可言说的剧烈震荡（AX3 完形推理 & AX5 潜台词冲突）。",
+        "why_it_works": "彻底解救「文戏全程切大头贴对脸」的视觉乏味，同时规避人脸重绘和口型翻车；一个 1.5 秒的道具读数特写，既能作为绝佳的剪辑过渡桥，又具有极强的美学记忆点。",
+        "failure_mode_if_misunderstood": "上来就不分轻重把木桌拍成粉末或徒手把铁杯捏成废铁团，把细微心理压迫演成了荒诞超人秀；必须根据题材真实物理量级精准控制屈服阶段（折痕、洇墨、微裂、涟漪）。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "material_yield_stage",
+          "name_zh": "道具材料屈服阶段",
+          "name_en": "Prop Material Yield Stage",
+          "value_type": "discrete_levels",
+          "range_or_options": "弹性微弯 / 局部深折痕或洇墨 / 表面爬开细裂纹 / 彻底崩碎折断",
+          "unit": "stage",
+          "default_baseline": "局部深折痕或表面爬开细裂纹",
+          "low_end_effect": "弹性微弯或洇墨：现实悬疑、职场权谋里极克制的心理波动",
+          "high_end_effect": "细裂纹或彻底崩断：玄幻高武、极度压怒与忍耐彻底到达极限"
+        },
+        {
+          "knob_id": "ripple_frequency_hz",
+          "name_zh": "液面震颤涟漪疏密",
+          "name_en": "Liquid Surface Ripple Frequency",
+          "value_type": "discrete_levels",
+          "range_or_options": "镜面静止 / 单圈缓慢扩散波 / 高频密集同心细颤纹",
+          "unit": "pattern",
+          "default_baseline": "高频密集同心细颤纹",
+          "low_end_effect": "单圈缓慢扩散波：听见关键信息一瞬间的轻微心悸",
+          "high_end_effect": "高频密集同心细颤纹：极度恐惧、强忍颤抖或杀意临界点"
+        },
+        {
+          "knob_id": "force_transfer_delay_ms",
+          "name_zh": "刺激到道具读数延迟",
+          "name_en": "Trigger-to-Prop-Telemetry Delay",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "200ms - 1000ms",
+          "unit": "ms",
+          "default_baseline": "450ms",
+          "low_end_effect": "200-300ms：近乎本能反射的瞬间受惊（如水面立刻震波）",
+          "high_end_effect": "700-1000ms：经过理智权衡后的蓄意压迫（如静默半秒后瓷碗无声崩裂）"
+        },
+        {
+          "knob_id": "camera_isolation_ratio",
+          "name_zh": "道具画幅特写占比",
+          "name_en": "Prop Frame Isolation Ratio",
+          "value_type": "continuous_range",
+          "range_or_options": "30%（带人物局部肢体）至 80%（纯粹器物微距特写）",
+          "unit": "%",
+          "default_baseline": "65%",
+          "low_end_effect": "30%-45%：保留清晰人物衣袖或下颌轮廓，无需额外镜交代归属",
+          "high_end_effect": "65%-80%：极致电影美学与零废片稳定性，连手机小屏也能一眼看清纸纹裂痕"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "主体手掌或物体外观看似保持静止，唯独接触界面发生不可逆物理痕迹（黑墨晕染扩散、白纸折皱、陶壁裂纹）",
+        "原本如镜的杯中液体突然泛起一圈或多圈清晰同心高光颤纹，随后迅速恢复或溢出单滴",
+        "画面彻底屏蔽人脸，强迫观众把上一镜角色平静的脸与本镜器物承受的压力拼成完整心理真相"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏极适合微距斜俯拍单只瓷杯、纸页一角或钢笔尖，把道具放在画幅中心 55%-75% 区域，留出顶部浅暗背景承接声画外台词字幕。",
+        "horizontal_16_9": "横屏可以把器物置于一侧三分线，利用桌面延展线或倒影展示墨水蔓延、纸屑滑落或茶水沿暗木纹滑行的高级视觉纵深。"
+      },
+      "when_to_use": [
+        "角色脸上必须维持淡定微笑或冷漠伪装，需要一个客观物理证据向观众披露其内心震荡时",
+        "与 D6-12 配合，用来承接长达 3-5 秒的关键对话画外音，免去正面硬对口型"
+      ],
+      "when_not_to_use": [
+        "前面镜头从未交代该道具在谁手里，凭空切出一个裂开的杯子会让观众不知所云",
+        "一集短剧里反复三次都用「捏碎杯子」表达愤怒，会迅速显得套路廉价，应按场景更换介质（笔墨、纸页、茶水、表带、筷子）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D6-02 反向面具（镜A淡笑 + 镜B道具裂纹）",
+          "relation": "synergy",
+          "combined_effect": "前镜人物脸上风平浪静，后镜硬切笔尖晕墨或杯水颤纹，信息落差瞬间引爆高级悬疑张力。"
+        },
+        {
+          "target_dimension_or_card": "D7.3 极近微距单点拟音（纸皱声/瓷裂轻响）",
+          "relation": "synergy",
+          "combined_effect": "在安静压抑的空气里给一声清脆细小的「咔」裂纹声或笔尖刮纸声，感官穿透力胜过十句呐喊。"
+        },
+        {
+          "target_dimension_or_card": "D4.1 长焦微距固定机位",
+          "relation": "prerequisite",
+          "combined_effect": "液面细纹和墨迹晕染需要绝对锁稳的微距焦平面，机位晃动会彻底毁掉细微材质读数。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "65%-80% 占比微距固定特写锁死[具体器物与单手局部锚点] → 0-[T1]s 器物与液面完全静止如镜 → [T1]-[T2]s 手部外形几乎不动，但接触面缓慢发生[笔尖深黑墨滴在纸面晕开 / 青瓷壁无声爬开一道锯齿细裂纹 / 茶面泛起三圈密集同心高光涟漪]；强调材质真实物理细节与绝对静止机位。",
+        "avoid_words": [
+          "捏得粉碎",
+          "借物抒情",
+          "充满张力",
+          "暴怒破坏",
+          "超级特写特效"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "精确写清物质形变进程：0-0.8s fountain pen nib pauses motionless on the signature line; 0.8-2.4s dark blue-black ink steadily bleeds outward from the nib into a growing jagged blot across the fibrous paper。",
+          "cinematic_physics_video": "物理模型极擅长液体与纸张模拟：locked macro shot of a celadon teacup held still in slender fingers; suddenly rapid fine concentric ripples shiver across the glossy green tea surface while the hand outline stays seemingly motionless。",
+          "audio_synthesis": "压低环境底噪至近乎寂静，仅在裂纹出现帧点入一声极干脆细微的瓷裂「咔」或纸张纤维挤压轻响。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "谈判桌律师保持淡笑而钢笔尖在合同签名栏晕开大团墨渍",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "material_yield_stage": "局部晕墨（不可逆物理污染）",
+            "ripple_frequency_hz": "不适用（纸纤维毛细扩散）",
+            "force_transfer_delay_ms": "500ms",
+            "camera_isolation_ratio": "75%"
+          },
+          "director_ir": "9:16 竖屏斜俯微距固定特写，精致写实 2D 闭合墨线与低饱和冷灰白三阶平涂，台灯冷白反光勾出金属笔尖锋芒。深灰袖口露出的右手稳稳握着一支漆黑银环钢笔，笔尖正悬停落定在米白合同签名横线末尾。0.0-0.8s 签完最后一笔的手瞬间卡死不动，画外响起对手戳破底牌的轻笑声；0.8-2.8s 手指纹丝不动，唯独金属笔尖抵住纸面的接触点渗出一滴浓黑蓝墨水，顺着纸面细微纤维缓慢晕染扩散成一团边缘毛糙的暗黑墨渍，将签名末尾彻底吞没。机位死锁，零多余晃动。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16斜俯微距固定特写，精致冷峻2D闭合细墨线与低饱和冷灰白三阶赛璐珞平涂，清晰纸张纤维肌理。深灰西装袖口边缘露出的修长右手握着一支黑身银环钢笔，金属笔尖正静止抵在米白色合同签名横线末尾。0.0-0.8秒笔尖刚写完最后一划骤然定格不动；0.8-2.8秒手指与笔身外表几乎纹丝不动，唯独笔尖接触纸面的那一点悄然渗出浓黑蓝墨水，沿着纸纤维缓慢向外晕染扩散成一团越涨越大的不规则墨渍，浸污了半个签名。绝对固定微距机位，干净冷冽。",
+            "prompt_en": "Vertical 9:16 locked angled macro close-up, clean refined 2D closed ink linework with muted cool-gray 3-tone cel shading and fine paper fiber texture. Extending from a charcoal suit cuff, a steady right hand holds a black fountain pen with a silver ring, its metal nib resting at the end of a signature line on cream contract paper. 0.0-0.8s: the nib halts dead still right after finishing the last stroke. 0.8-2.8s: the hand and pen stay outwardly motionless while dark blue-black ink steadily bleeds out from the pressed tip, spreading through the paper fibers into a widening ragged dark inkblot that swallows the signature end. Locked macro camera, crisp quiet tension."
+          },
+          "why_original": "用「笔尖静止洇墨吞掉签名」把谈判失守的心理暗流可视化，现实逻辑严丝合缝且完全规避人脸重复曝光。"
+        },
+        {
+          "title": "毒酒端在指间尚未入口青瓷盏水面先起高频同心颤纹",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "material_yield_stage": "弹性微震传递至液体",
+            "ripple_frequency_hz": "高频密集同心细颤纹",
+            "force_transfer_delay_ms": "350ms",
+            "camera_isolation_ratio": "70%"
+          },
+          "director_ir": "16:9 横屏斜俯微距特写，粗细有致的新中式干笔墨线与三阶低饱和青玉褐平涂，暗红烛光在浅青茶酒液面上落下一条清晰的暖橙高光反光带。画面左下方斜伸入三根修长骨节分明的手指稳稳托着一只淡青瓷盏，背景暗红木案虚化。0.0-0.9s 液面澄澈平静如镜，映出完整微晃的烛火倒影；0.9-2.8s 托杯手指轮廓肉眼几乎看不出抖动，但盏内澄澈酒面骤然泛起三圈密集细碎的高频同心涟漪，将原本完整的暖橙烛火倒影震碎成细密跳动的亮线，一滴酒珠悄然滑出杯沿挂在釉面上。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏微距固定特写，细腻新中式2D墨线与三阶低饱和青灰暖褐赛璐珞动画，昏暗木案背景深度虚化。三根修长手指平稳托着一只淡青釉瓷盏，暖橙烛火在澄澈酒面上映出平静完整的高光倒影。最初酒面如镜面般静止；片刻后手指外表仍克制稳住几乎不动，但酒液表面突然泛起数圈细密高频同心颤纹涟漪，将烛火暖橙倒影震碎成闪烁波纹，边缘渗出一小滴晶亮水珠贴壁挂住。绝对静止长焦微距，物理水波真实细腻。",
+            "prompt_en": "16:9 horizontal locked macro close-up, refined 2D ink linework with 3-tone muted celadon and warm-umber cel shading over a blurred dark wooden table. Three slender fingers hold a pale celadon wine cup steady, warm orange candlelight reflecting cleanly across the still mirror-like liquid. Initially the liquid stays dead calm; moments later, though the fingers outwardly appear restrained and steady, tight high-frequency concentric ripples abruptly shiver across the clear surface, fracturing the orange candle reflection into trembling shimmering rings as a single glistening drop beads along the porcelain rim. Locked telephoto macro, crisp water surface physics."
+          },
+          "why_original": "借烛火倒影被高频同心涟漪震碎的光学读数，零台词演活古风人物死撑不发抖却已被恐惧穿透骨髓的瞬间。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D6-11-pre_speech_breath_swallowed_line",
+      "dimension": "D6",
+      "sub_axis": "D6.5",
+      "axioms": [
+        "AX4",
+        "AX5",
+        "AX3"
+      ],
+      "name_zh": "开口气口、话咽回去与沉默留白",
+      "name_en": "Pre-Speech Breath, Swallowed Line & Dramatic Silence",
+      "aliases_deconstructed": [
+        "欲言又止",
+        "台词气口",
+        "沉默留白",
+        "话到嘴边咽回去"
+      ],
+      "one_line_hook": "在关键台词前留出 0.3 到 0.8 秒吸气停顿，或用「微张唇→视线顿→抿唇咽回」把未说出口的潜台词演得比台词重十倍。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "acting_lipsync",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "听觉感知服从相对对比度重置（AX4）：在密集对白流里突然插入 0.4 到 0.8 秒无声吸气或咽气留白，会瞬间拉长观众主观时间，迫使大脑全神贯注等待下一句话。而「已经启动发声准备却在最后半秒强行抿唇咽回」，直接向观众暴露了角色内心欲望与顾忌的激烈搏杀（AX5 潜台词），仅靠极简唇部开合动作便极具感染力（AX3）。",
+        "why_it_works": "解决 AI 漫剧台词像播音机连珠炮、镜头第 0 帧立刻突兀张嘴的机械病；而且「欲言又止」全程无需复杂连续唇形对齐，对 AI 视频模型极其友好，零口型穿帮风险。",
+        "failure_mode_if_misunderstood": "停顿时间拉得太长（在 9:16 竖屏里无动作发呆超过 2 秒）会让手机观众以为视频卡住而直接划走；气口内必须有明确微观生理信号（眼珠轻转、下唇微启 2mm、胸廓极微吸气、喉结吞咽）托住画面。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "pre_speech_inhale_ms",
+          "name_zh": "开口前吸气停顿窗",
+          "name_en": "Pre-Speech Inhale & Hold Window",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "250ms（快节奏短顿）至 900ms（沉重抉择前深停）",
+          "unit": "ms",
+          "default_baseline": "500ms",
+          "low_end_effect": "250-400ms：自然流畅的对话呼吸节奏，彻底消除切镜第 0 帧突兀张嘴",
+          "high_end_effect": "650-900ms：说出不可逆决定、残酷真相或告别前的窒息蓄力"
+        },
+        {
+          "knob_id": "abort_closure_type",
+          "name_zh": "话咽回去的收口方式",
+          "name_en": "Swallowed-Line Closure Type",
+          "value_type": "discrete_levels",
+          "range_or_options": "无（停顿后正常吐出短句）/ 抿唇吞咽咽回改口 / 轻叹低眼彻底沉默",
+          "unit": "mode",
+          "default_baseline": "抿唇吞咽咽回改口",
+          "low_end_effect": "正常吐出短句：把前段气口势能砸在随后 4-8 字金句上",
+          "high_end_effect": "抿唇咽回或彻底沉默：不战而胜的高阶虐点与克制留白，零长对口型压力"
+        },
+        {
+          "knob_id": "post_line_hold_ms",
+          "name_zh": "说完闭唇凝视保留窗",
+          "name_en": "Post-Utterance Closed-Lip Hold",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "300ms - 1000ms",
+          "unit": "ms",
+          "default_baseline": "550ms",
+          "low_end_effect": "300-400ms：干脆利落收口切反打，杜绝尾帧嘴巴乱抽",
+          "high_end_effect": "700-1000ms：说完冷硬短句后死盯对方等待反应，压迫感极强"
+        },
+        {
+          "knob_id": "audible_breath_gain_db",
+          "name_zh": "呼吸气口拟音相对电平",
+          "name_en": "Audible Breath Cue Relative Gain",
+          "value_type": "continuous_range",
+          "range_or_options": "-18dB（极轻贴耳气声）至 -8dB（清晰吸气/轻叹触发点）",
+          "unit": "dB_rel_dialogue",
+          "default_baseline": "-14dB",
+          "low_end_effect": "-18dB：若隐若现的真实活人感，不喧宾夺主",
+          "high_end_effect": "-10至-8dB：静默空间里极具存在感的听觉切换信号，适合情感高点"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "镜头起幅 0.3 至 0.8 秒人物嘴唇处于闭合状态，先给一次视线定格或轻微吸气胸肩起伏，随后才微启双唇",
+        "「话咽回去」段落清晰呈现三步连续物理状态：下唇微启 2-3mm → 凝滞 0.4 秒未发声 → 喉结轻咽并将嘴唇重新抿平",
+        "简短台词结束瞬间嘴唇干脆合拢并保持至少 0.4 秒静止凝视，绝不出现说完后嘴唇继续无声抽动"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏节奏快，开口气口控制在 300-550ms 之间，避免超过 1 秒纯静止引发划走；话咽回去动作必须用胸上近景，让唇部微启 2mm 与眼神微闪清晰可读。",
+        "horizontal_16_9": "横屏可大胆把「张唇犹豫 → 喉结咽回 → 移开视线」拉满 3.5-4.5 秒，利用周围空旷环境声与静默空气把未说出口的心事烘托到极致。"
+      },
+      "when_to_use": [
+        "表白未遂、诀别前夕、长官下达惨痛牺牲命令、发现挚友隐瞒真相却不忍揭穿等高张力文戏",
+        "想让 AI 漫剧对白摆脱「切镜就张嘴念稿」的机器人僵硬感，瞬间长出电影呼吸节奏时"
+      ],
+      "when_not_to_use": [
+        "激烈吵架对喷、快节奏喜剧吐槽或战场紧急倒计时呼喊（需要紧咬气口甚至叠词抢话）",
+        "已经处于中远景看不清嘴唇微启 2mm 的镜头里，应改用背影停步或转头动作代替唇部气口"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D6-04 喉结吞咽与肩胸泄压",
+          "relation": "synergy",
+          "combined_effect": "微启唇与喉结吞咽、肩线轻沉无缝咬合，让「把话咽回肚子里」拥有无懈可击的生理完整度。"
+        },
+        {
+          "target_dimension_or_card": "D7.4 独立 TTS 气口控制（ElevenLabs v3 / IndexTTS 2.5）",
+          "relation": "synergy",
+          "combined_effect": "在配音轨道前段刻意保留 0.5 秒轻吸气或短停顿干声，再精准对齐画面吸气微启帧，声画合一感飙升。"
+        },
+        {
+          "target_dimension_or_card": "D6-12 听者反打与二次元离散口型",
+          "relation": "synergy",
+          "combined_effect": "说完 2-6 字短句后立刻闭唇保 0.5 秒再硬切听者反打，把正面口型压缩在绝对安全短窗口内。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "0.0-[T1]s 双唇保持闭合，眼神微顿伴随极轻吸气 → [T1]-[T2]s 下唇微启 2-3mm 准备开口却凝滞停顿 → [T2]-[T3]s 走分支 A（抿唇轻咽把话压回、视线移开）或分支 B（以极简 2D 离散口型冷声吐出短句并立刻闭唇保持 0.5s）；配套独立干声气口轨。",
+        "avoid_words": [
+          "欲言又止",
+          "充满遗憾地沉默",
+          "深情停顿",
+          "自然说话",
+          "长篇大论"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "逐 0.5 秒写出唇部精确状态：0.0-0.6s lips closed, slight inhale; 0.6-1.2s lips barely part 3mm as if about to speak then hesitate silently; 1.2-2.2s throat swallows lightly and lips press firmly shut, eyes dropping away。",
+          "cinematic_physics_video": "用直观表演过程替代心理形容：starts to speak with slightly parted lips, catches himself mid-breath, quietly closes his mouth swallowing the words, and looks down instead。",
+          "audio_synthesis": "在 IndexTTS 2.5 或 ElevenLabs v3 干声生成中，用短促呼吸标签 `[inhales softly]` 或 `[pause 0.5s]` 预制真实气口，再让画面严格贴着干声毫秒切点剪辑。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "毕业天台栏杆边男生张唇欲告白又咽回只递出汽水",
+          "genre": "campus_slice",
+          "knob_settings": {
+            "pre_speech_inhale_ms": "500ms",
+            "abort_closure_type": "抿唇吞咽咽回改口（无声递物）",
+            "post_line_hold_ms": "600ms",
+            "audible_breath_gain_db": "-14dB"
+          },
+          "director_ir": "9:16 竖屏夕阳逆光侧近景，柔和暖橙 2D 细致色线与清爽三阶平涂，天台晚风仅轻拂碎发。黑发校服少年单手握着一罐凝着水珠的冰镇玻璃瓶汽水看向画外左侧女生。0.0-0.6s 他嘴唇闭合，胸肩极微起伏轻吸一口气，眼神认真定住；0.6-1.4s 他嘴唇微启 3mm 准备开口说心里话，却在晚风吹过发梢的瞬间顿住半秒；1.4-2.4s 他喉结轻动把话咽回，双唇重新轻轻抿平，嘴角扯起一丝克制释然的小弧度；2.4-3.8s 他错开目光低眼一瞬，平稳抬手将冰汽水向前递向左侧画外。全程无对白口型，极净极稳。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16固定侧近景，清透暖橙夕阳2D细色线与三阶柔和赛璐珞平涂，毕业季天台护栏暖光勾亮少年轮廓，晚风仅微动几缕额发。穿白衬衫的黑发少年侧身面向左侧画外。0.0-0.6秒双唇闭合，胸肩极轻吸气，眼神清亮专注；0.6-1.4秒他的嘴唇微微张开两三毫米欲言又止，停顿半秒未发声；1.4-2.4秒喉结轻轻吞咽一次，嘴唇重新抿紧合拢把话咽回，眼睑微垂随即挂起一丝克制淡笑；2.4-3.8秒他平稳抬起右手将一瓶凝满水珠的玻璃瓶汽水递向画面左侧。镜头绝对固定，零夸张表情，全程不露牙。",
+            "prompt_en": "Vertical 9:16 locked side close-up, warm golden-hour sunset 2D fine colored ink linework with soft 3-tone cel shading on a school rooftop railing, gentle breeze stirring only a few forehead strands. A black-haired schoolboy in a crisp white shirt faces left off-screen. 0.0-0.6s: lips closed, chest lifts faintly on a quiet inhale, clear gaze steady. 0.6-1.4s: his lips gently part 3mm as if about to confess, hesitating silently for half a second. 1.4-2.4s: a soft swallow moves his throat as he presses his lips neatly shut swallowing the words, eyelids dipping briefly before settling into a quiet restrained smile. 2.4-3.8s: he smoothly lifts his right hand to offer a condensation-beaded glass soda bottle toward left frame. Locked camera, clean restrained acting."
+          },
+          "why_original": "把青春告白未遂全部交给「0.6s 吸气→0.8s 微张唇停顿→喉结咽回递汽水」，零台词且 100% 避开 AI 长口型翻车。"
+        },
+        {
+          "title": "通讯舱指挥官面对失联雷达张口咽气后冷硬吐出撤离二字",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "pre_speech_inhale_ms": "800ms",
+            "abort_closure_type": "停顿吞咽后吐出二字极短令",
+            "post_line_hold_ms": "700ms",
+            "audible_breath_gain_db": "-10dB"
+          },
+          "director_ir": "16:9 横屏近景，冷硬工业 2D 黑线配冷青灰暗调二阶赛璐珞平涂，控制台熄灭的灰白信号光映在左眼带旧疤的中年女指挥官脸上。0.0-0.8s 她凝视熄灭的雷达波段，嘴唇紧闭、双肩沉重绷紧，慢闭双眼半秒深吸极轻一口气；0.8-1.5s 她睁眼时嘴唇微启似乎想再喊一次失联小队呼号，随即咬肌一紧将呼号生生咽回喉底；1.5-2.5s 她稳住下颌，以干净利落的 2D 动画三态离散口型干脆冷声吐出「撤离」二字；2.5-3.5s 嘴唇瞬间彻底合紧，保持 0.7 秒冷硬静默凝视。严格控制仅 2 个字的口型窗口，说完绝不乱动嘴。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏固定近景，硬朗科幻2D黑线与冷青暗调二阶赛璐珞动画，昏暗舰桥控制台冷白微光映在左眉有浅疤的中年女指挥官脸上。前0.8秒她闭唇凝视下方熄灭的雷达，慢闭双眼半秒并轻微吸气；接着睁眼瞬间嘴唇微启两毫米似要呼喊，又立刻下颌微紧把话咽回；随后她下巴沉稳微抬，用干净简洁的2D动画离散开合口型干脆说出短短两个字，说完立刻清晰合拢双唇，保持近一秒死寂冷峻的凝视。机位绝对静止，口型利落无写实肉感拉扯，说完绝不继续动嘴。",
+            "prompt_en": "16:9 horizontal locked close-up, sharp sci-fi 2D black ink linework with muted cold-cyan 2-tone cel shading inside a dim command bridge, pale dead-radar glow lighting a middle-aged female commander with a faint scar across her left brow. For the first 0.8s she holds lips sealed, closing her eyelids slowly for half a second on a quiet inhale; opening her eyes, her lips briefly part 2mm as if to call out, then her jaw tightens swallowing the plea. Steadying her chin, she delivers one crisp two-syllable order using clean minimal 2D anime discrete lip flaps, immediately snapping her lips shut to hold a cold motionless stare for the final second. Locked camera, zero fleshy lip distortion, zero stray mouth movement after speaking."
+          },
+          "why_original": "把「0.8s 悲痛咽回」与「极短 2 字冷令 + 0.7s 闭唇收口」串进 3.5 秒科幻指挥镜，精准示范气口留白如何托起极短台词的千钧重量。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D6-12-reaction_shot_async_lipsync",
+      "dimension": "D6",
+      "sub_axis": "D6.5",
+      "axioms": [
+        "AX3",
+        "AX4",
+        "AX6"
+      ],
+      "name_zh": "听者反打替代与二次元离散口型控制",
+      "name_en": "Reaction-Shot Bypass & Discrete 2D Lip-Sync Control",
+      "aliases_deconstructed": [
+        "AI对口型",
+        "嘴型僵硬修复",
+        "反打镜头",
+        "二次元口型自然度"
+      ],
+      "one_line_hook": "把正面全脸对口型镜头压到对话戏 30% 以下，用 J-cut 听者微表情反打与过肩遮嘴接管其余 70%，正面只用 2D 离散简口型。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "motion_i2v",
+        "acting_lipsync",
+        "editing_audio",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "在二次元简练线稿脸上强行驱动真人肌肉级连续唇齿形变，会立刻触发视知觉平面-立体冲突与恐怖谷僵硬感（AX3），且视频模型对超 3 秒连续中文对口型的注意力衰减极快（AX6）。与此同时，人类观看对话戏时真正关心的是「听见这句话的人脸色怎么变了」（AX4 声先画后 J-cut 与 AX5 势能落点）。",
+        "why_it_works": "一举两得：把 65%-75% 的台词音频交给「听者反应镜 / 侧后过肩遮嘴镜 / 手部道具特写 / 背影剪影」承接，仅把最重磅的 4-12 字金句留给正面干净 2D 三态离散口型（闭/半开/全开），不仅彻底消灭 AI 对口型翻车，还让剪辑信息密度与剧作张力直接迈进电影级门槛。",
+        "failure_mode_if_misunderstood": "每句台词都老实拍说话者的正面大脸对口型（正面占比超 80%），或者单镜塞进 20 个字以上长对白，结果既暴露机械怪腔与崩嘴穿帮，又把整场戏剪成了枯燥的语音播报。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "frontal_lipsync_quota_pct",
+          "name_zh": "正面全脸对口型镜头占比上限",
+          "name_en": "Frontal Lip-Sync Shot Quota Cap",
+          "value_type": "continuous_range",
+          "range_or_options": "15% - 35%（整场对话戏）",
+          "unit": "%",
+          "default_baseline": "28%",
+          "low_end_effect": "15%-20%：极致悬疑压迫或动作对话，全片几乎零口型穿帮",
+          "high_end_effect": "30%-35%：常规文戏对话安全上限，超出后机械木偶感与废片率急升"
+        },
+        {
+          "knob_id": "mouth_shape_discreteness",
+          "name_zh": "二次元口型离散层级",
+          "name_en": "2D Mouth Shape Discreteness",
+          "value_type": "discrete_levels",
+          "range_or_options": "纯2D三态离散开合(闭/半/全) / 轻量四态平滑动漫口型 / 避嘴遮挡（0口型）",
+          "unit": "mode",
+          "default_baseline": "纯2D三态离散开合(闭/半/全)",
+          "low_end_effect": "避嘴遮挡：过肩侧后3/4、举杯遮唇或听者反打，100%零口型失真",
+          "high_end_effect": "纯2D三态离散开合：忠实手绘番剧美学，踩准重音节拍、绝不引发真人肉感恐怖谷"
+        },
+        {
+          "knob_id": "j_cut_audio_lead_ms",
+          "name_zh": "声先画后 J-cut 提前量",
+          "name_en": "J-Cut Audio Lead Time",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "300ms - 800ms",
+          "unit": "ms",
+          "default_baseline": "500ms",
+          "low_end_effect": "300-400ms：紧凑快节奏竖屏对峙，无缝咬合上下镜头",
+          "high_end_effect": "600-800ms：深沉悬疑揭示，先用画外冷声刺穿听者心理防线再切回发声者"
+        },
+        {
+          "knob_id": "single_shot_syllable_cap",
+          "name_zh": "正面口型单镜字数硬上限",
+          "name_en": "Single Frontal Shot Syllable Cap",
+          "value_type": "continuous_range",
+          "range_or_options": "4 - 12 字（单镜 1.5s - 3.0s）",
+          "unit": "chars",
+          "default_baseline": "8 字（约 2.0 秒）",
+          "low_end_effect": "4-6 字：最高稳脸率、极锋利金句杀伤力",
+          "high_end_effect": "10-12 字：单镜不可逾越天花板；更长台词必须中段切听者反打拆断"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "关键台词声音比说话者正面画面提前 0.5 秒进场，此刻屏幕锁定的是听者微缩的瞳孔或僵住的手指",
+        "超过六成对话时间由听者微表情反打、说话者侧后 3/4 遮嘴轮廓或道具特写承接，对话节奏极其紧凑",
+        "正面说话镜绝不超过 3 秒且采用利落干净的 2D 动漫简练开合口型，吐字完毕立即闭唇不拖泥带水"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏单镜很难舒服容纳两人面对面侧身同框对话，天然要求采用「听者单人特写反打 + 说话者侧后过肩 + 极短 8 字正面金句」高频接力，反打替代策略收益最大。",
+        "horizontal_16_9": "横屏善用深度过肩镜（前景虚化说话者后脑与右耳遮住嘴巴，后景实焦锁定听者正脸微表情），一镜同时交代空间关系、声音来源与情绪落点。"
+      },
+      "when_to_use": [
+        "一切包含双人或多人台词交锋的 AI 漫剧对话戏（应当作为全剧默认分镜底层铁律）",
+        "原生视频模型中文咬字不准、唇形僵硬恐怖谷或长句念到后半段换脸崩坏时的根本解法"
+      ],
+      "when_not_to_use": [
+        "单人面对镜头的独白直播、新闻播报或必须核对唇语线索的特殊侦探桥段（需走专门低幅度精口型流程并严控每段 ≤ 10 字）",
+        "完全无台词的纯动作或默片式段落（无需对口型配额规划）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D7.1 声先画后切点（RULE-SYN-06 反打延迟揭示）",
+          "relation": "synergy",
+          "combined_effect": "台词提前 0.5s 落入听者失守微表情，1 秒后再切回说话者冷脸短收口，戏剧势能与对口型安全度双赢。"
+        },
+        {
+          "target_dimension_or_card": "D6-01 五阶段掩饰链 & D6-05 手部骤停",
+          "relation": "synergy",
+          "combined_effect": "用听者的微表情掩饰链与手部骤停填满被替代掉的 70% 视觉时长，对话戏信息密度不降反升。"
+        },
+        {
+          "target_dimension_or_card": "D8.2 独立情感 TTS + 剪映/DAW 声画精剪",
+          "relation": "prerequisite",
+          "combined_effect": "先用 IndexTTS 2.5、Fish Audio 或 ElevenLabs v3 出满情感干声并测准每句毫秒时长，再按 30% 正面配额拆镜排期，彻底掌握剪辑主动权。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "先拆对话镜配额：70% 分给[听者微表情反应镜(叠画外J-cut台词)/说话者侧后3/4遮嘴过肩镜/道具读数特写]；剩余 30% 正面说话镜严控[<=10字、0.4s气口→1.8s干净2D动漫离散开合口型→0.5s闭唇凝视]，严禁写实肉感嘴唇拉扯。",
+        "avoid_words": [
+          "完美真人对口型",
+          "口齿清晰逼真唇动",
+          "一边激烈说话一边做各种表情",
+          "滔滔不绝"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "正面短句镜显式写清起止秒与 2D 口型风格：0.0-0.4s lips closed; 0.4-2.1s delivers one brief seven-syllable calm line with clean minimal 2D anime lip flaps matching cadence, no fleshy realistic mouth distortion; 2.1-2.8s lips close cleanly and hold steady gaze。",
+          "keyframe_control_video": "对 70% 替代镜（听者反应与过肩遮嘴），直接用首尾帧或单图 I2V 静音生成高质量微演技画面，完全不开启对口型负担，后期在剪辑轨叠入精准干声。",
+          "audio_synthesis": "独立生成完整高情绪干声后，在剪辑轨把说话者台词前移 0.5 秒压进听者镜头（J-cut），并按标准后期响度规范统一对白响度至 -16 LUFS。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "审讯室冷声盘问提前进场镜头全程钉在黑客瞳孔与喉结",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "frontal_lipsync_quota_pct": "0%（本镜纯听者反应反打）",
+            "mouth_shape_discreteness": "避嘴遮挡（0口型）",
+            "j_cut_audio_lead_ms": "550ms",
+            "single_shot_syllable_cap": "0 字（全由画外音承载）"
+          },
+          "director_ir": "9:16 竖屏固定近景，高对比冷青与暗橘霓虹 2D 闭合锐利墨线赛璐珞平涂。审讯桌冷白顶灯下，带颈侧接口纹路的短发年轻黑客嘴唇全程紧闭。0.0-0.5s 画面极静，他靠在椅背保持漫不经心的平视；0.55s 画外审讯官冰冷声音提前切入念出他藏匿妹妹的真实街区编号（J-cut），镜头丝毫不切去拍审讯官嘴巴，而是死死钉在黑客脸上；0.6-2.2s 黑客上眼睑微颤、瞳孔骤然一缩、颈侧带金属接口的喉结缓慢紧咽一次，嘴唇向内抿薄成死线；2.2-3.6s 他强迫视线平静回落桌角，全程零张嘴，用纯听者反应把 15 字长质问台词演得寒气逼人。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16绝对固定近景，锐利深蓝黑闭合线与高对比冷青赛璐珞科幻动画，昏暗审讯室顶灯直打在短发年轻男黑客脸上，颈侧有细小银灰接口纹路。本镜全程作为听者反应镜，人物双唇始终紧闭绝不开口说话。0.0-0.6秒他靠椅背维持冷淡放松的平视；0.6-2.2秒随画外盘问声切入，他双眸骤然定格、瞳孔明显微缩、颈侧喉结在冷光下清晰缓慢地吞咽一次，唇线向内绷紧变薄；2.2-3.6秒他强装镇定缓慢轻眨一次眼，移回视线压住情绪。机位死锁，无任何嘴唇开合，五官高度稳定。",
+            "prompt_en": "Vertical 9:16 strictly locked close-up, crisp closed dark-indigo linework with high-contrast cold-cyan sci-fi cel shading under a harsh interrogation overhead lamp, featuring a short-haired young male hacker with sleek silver neck port markings. Pure silent listener reaction shot: lips stay firmly sealed throughout with zero talking. 0.0-0.6s: leaning back with a casual detached stare. 0.6-2.2s: reacting to off-screen interrogation audio, his eyes lock rigidly as pupils visibly contract, a tight slow swallow moves down his throat beside the metallic neck ports, and his lips press thinly inward. 2.2-3.6s: he forces one slow controlled blink and resets his gaze calmly toward the table corner. Locked camera, zero mouth opening, rock-solid identity."
+          },
+          "why_original": "把长达 15 字的审讯核心长台词 100% 交给画外音 J-cut 与黑客闭嘴微表情反打，零口型风险且张力远超拍审讯官念词。"
+        },
+        {
+          "title": "列车车厢过肩切正面 7 字冷短句配干净 2D 三态离散口型",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "frontal_lipsync_quota_pct": "25%（本镜为唯一短正面收口镜）",
+            "mouth_shape_discreteness": "纯2D三态离散开合(闭/半/全)",
+            "j_cut_audio_lead_ms": "400ms",
+            "single_shot_syllable_cap": "7 字（1.8 秒安全窗）"
+          },
+          "director_ir": "16:9 横屏稳定近景，干净写实系都市悬疑 2D 闭合细黑线与三阶低饱和冷夜蓝平涂，车窗外流动站台灯影缓慢划过穿深驼风衣的短发女侦探肩头。此前 4 秒对话已由过肩遮嘴镜与听者反打消化，本镜切到女侦探唯一一句 7 字摊牌短句正面特写。0.0-0.4s 她先保持双唇闭合，目光冷平直视画外对手；0.4-2.1s 她头与眉眼几乎不动，仅用干净利落的传统 2D 动漫三态离散口型（闭、半开、轻开，无写实肉感嘴唇变形与怪异露齿）平静说出七字短句；2.1-2.8s 吐字结束瞬间嘴唇干脆合拢，定格冷眸凝视 0.7 秒后硬切黑屏断章。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏固定近景，精致都市悬疑2D细闭合墨线与三阶冷夜蓝平涂，夜间行驶列车窗外暖黄微光缓慢滑过背景。穿驼色立领风衣的短发女侦探坐于画面偏右，目光平直冷静。0.0-0.4秒她双唇闭合静止凝视左前方；0.4-2.1秒头颅与眉弓几乎不晃动，仅采用干净简洁的传统2D动漫三态离散开合口型，节奏清晰平静地说出一句七字短台词，绝无写实肉感唇部扭曲或怪异大白牙；2.1-2.8秒最后一个字落下瞬间双唇干净合紧，保持冷峻平稳的眼神凝视直到镜尾。严守首帧五官稳定，机位锁死。",
+            "prompt_en": "16:9 horizontal locked close-up, crisp urban-suspense 2D fine closed black ink outlines with 3-tone muted night-blue cel shading inside a moving night train cabin as soft amber station lights glide past the window. A short-haired female detective in a camel trench coat sits on the right third with a level cold gaze. 0.0-0.4s: lips remain neatly closed in quiet stillness. 0.4-2.1s: keeping head and brows nearly motionless, she delivers one concise seven-syllable calm line using clean, minimal traditional 2D anime discrete lip flaps synced smoothly to speech cadence, strictly avoiding realistic fleshy lip distortion or uncanny teeth. 2.1-2.8s: the instant the final syllable ends, her lips close crisply into a calm unblinking stare until cut. Locked camera, strict facial consistency."
+          },
+          "why_original": "示范在严守 30% 正面口型配额前提下，唯一正面金句镜如何借「0.4s 闭唇气口 + 1.7s 2D 离散简口型 + 0.7s 闭唇定格」跑出零恐怖谷的电影感收口。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    }
+  ]
+}

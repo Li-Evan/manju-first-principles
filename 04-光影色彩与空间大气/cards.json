@@ -1,0 +1,2017 @@
+{
+  "module_id": "04-光影色彩与空间大气",
+  "dimension": "D3",
+  "schema_version": "1.0.0",
+  "cards": [
+    {
+      "id": "D3-01-light_angular_size_penumbra",
+      "dimension": "D3",
+      "sub_axis": "D3.1",
+      "axioms": [
+        "AX2",
+        "AX3"
+      ],
+      "name_zh": "光源张角面积与半影软硬控制",
+      "name_en": "Light Source Angular Size & Penumbra Hardness",
+      "aliases_deconstructed": [
+        "硬光",
+        "柔光",
+        "电影感布光",
+        "赛璐珞硬影",
+        "自然漫射光"
+      ],
+      "one_line_hook": "影调软硬由光源相对主体的视张角与二次元阴影量化阶数共同决定，精准控制锋利压迫感或温柔包裹感。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "光学几何中，阴影边缘半影区的宽度取决于光源对被摄体的视张角（直径除以距离）。小张角点光源（如裸灯泡、晴天直射太阳）产生接近零宽度的刀切硬影与针尖高光；大张角面光源（如近距磨砂窗、阴天穹顶）让光线多方向绕过边缘，形成宽缓柔影。二次元漫剧在此之上叠加着色量化阶数，可人为将半影压成干脆二值硬边或带 1-2px 高纯过渡彩边。",
+        "why_it_works": "锐利硬影能瞬间强化颧骨、刀刃与衣褶折面，向人眼传递危险、审讯与速度锐度；宽缓柔影消除几何攻击性，直接把情绪切进疲惫、克制哀伤或温和日常。",
+        "failure_mode_if_misunderstood": "在提示词里笼统写「硬光」或「柔光」却不交代发光面尺寸、距离与阴影量化边界，模型容易给出塑料感模糊渐变，或在需要干脆赛璐珞硬影的镜头里画出脏灰晕影。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "apparent_angular_size_deg",
+          "name_zh": "光源相对视张角",
+          "name_en": "Apparent Angular Size",
+          "value_type": "continuous_range",
+          "range_or_options": "0.5°（极小点光源）至 120°（贴脸大面积漫射面）",
+          "unit": "deg",
+          "default_baseline": "8°（利落硬边带极窄过渡）",
+          "low_end_effect": "0.5°-4°：鼻影、刘海影与兵器影如刀切般锐利，高光收成针尖亮斑，压迫感强",
+          "high_end_effect": "60°-120°：阴影边界几乎融解，面部过渡平滑柔和，削弱冲突锐度"
+        },
+        {
+          "knob_id": "penumbra_transition_width",
+          "name_zh": "半影过渡带宽度",
+          "name_en": "Penumbra Transition Width",
+          "value_type": "continuous_range",
+          "range_or_options": "0% 至 25% 角色头宽",
+          "unit": "%_head_width",
+          "default_baseline": "2%（干脆硬转折）",
+          "low_end_effect": "0%-2%：明暗交界线一步到位，手机小屏缩略图下依然醒目",
+          "high_end_effect": "15%-25%：灰阶细腻绵长，适合慢节奏阴郁心理文戏"
+        },
+        {
+          "knob_id": "cel_shadow_edge_quantization",
+          "name_zh": "二次元阴影边界量化模式",
+          "name_en": "Cel Shadow Edge Quantization",
+          "value_type": "discrete_levels",
+          "range_or_options": "刀切二值硬影 / 硬边带1-2px暖彩过渡线 / 投影硬+曲面微柔混合 / 连续厚涂渐变",
+          "unit": "mode",
+          "default_baseline": "投影硬+曲面微柔混合",
+          "low_end_effect": "刀切二值硬影：纯正赛璐珞质感，打戏与暗调对峙帧间最稳",
+          "high_end_effect": "连续厚涂渐变：偏半写实插画质感，适合静态氛围建立镜"
+        },
+        {
+          "knob_id": "specular_highlight_tightness",
+          "name_zh": "高光聚散锐度",
+          "name_en": "Specular Highlight Tightness",
+          "value_type": "continuous_range",
+          "range_or_options": "2% 极窄针尖高光 至 35% 宽漫反射光斑",
+          "unit": "%_surface_area",
+          "default_baseline": "6%（锐利清晰反光）",
+          "low_end_effect": "金属、瞳孔与湿发上弹出脆亮细白点，画面干爽凌厉",
+          "high_end_effect": "宽软反光漫开，呈现出旧布、雾玻璃与阴雨空气的潮湿沉闷"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "小张角硬光下，角色刘海在额头、鼻梁在侧颊投出边缘清晰的硬折阴影，无模糊灰晕",
+        "大张角柔光下，面部暗区以超过 15% 头宽的平滑灰带过渡，眼窝与鼻下几乎无硬切投影",
+        "硬边带彩边模式下，脸部亮暗交界处紧贴一条 1-2px 窄暖橘过渡带，肤色通透不发死灰"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏近景占比高，面部占画面面积大，小张角硬光切出的斜向鼻影与刘海影能立刻提升小屏可读性；大柔光需配合高对比衣领或背景明度差防画面发扁。",
+        "horizontal_16_9": "横屏环境交代空间广，可将小张角硬光投影拉长铺满地面或墙面形成几何构图线，增强空间压迫与叙事延伸。"
+      },
+      "when_to_use": [
+        "需要快速切换紧张审讯、冷峻打戏（缩张角拉硬影）与疲惫和解、阴郁独白（扩张角拉柔影）的情绪质感时",
+        "统一整部漫剧的赛璐珞阴影边界规则，防止同集内一镜硬边平涂、下一镜滑成油腻厚涂时"
+      ],
+      "when_not_to_use": [
+        "已启用大张角阴天散射环境却硬塞刀切黑投影，物理逻辑冲突会让观众瞬间出戏",
+        "高速复杂打戏中大面积使用无硬边的软绵厚涂渐变，容易诱发视频模型暗部色带闪烁"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D2.3 着色量化与物理媒介肌理",
+          "relation": "prerequisite",
+          "combined_effect": "阴影量化阶数必须与着色媒介锁死同步：2 阶硬边赛璐珞配小张角硬光最利落，水墨岩彩配软硬混合影更能保住笔触呼吸。"
+        },
+        {
+          "target_dimension_or_card": "D6.2 眼眉口耳肩手六部位微编码",
+          "relation": "synergy",
+          "combined_effect": "小张角侧硬光把脸部细微肌群起伏放大成清晰阴影位移，角色咬紧牙关或轻颤眼睑瞬间极具冲击力。"
+        },
+        {
+          "target_dimension_or_card": "D3-04-key_fill_ratio_negative_fill",
+          "relation": "synergy",
+          "combined_effect": "小张角硬影叠加暗侧负补光，能在不拉爆亮部的前提下切出雕塑级戏剧压迫感。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "由[具体尺寸与距离的物理光源]投射[小张角硬光/大张角漫射柔光]，在主体面部与衣褶上形成[刀切二值硬影/宽缓柔半影]，高光呈现[针尖锐点/宽面漫反光]。",
+        "avoid_words": [
+          "电影感打光",
+          "高级光影",
+          "质感拉满",
+          "光影绝美",
+          "大师级布光"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "明确写出光源尺寸与阴影边界，如 'single tiny bare overhead LED casting razor-sharp two-tone cel-shaded shadows with zero soft blur' 或 'wide overcast floor-to-ceiling window wrapping soft shadowless diffuse light'。",
+          "frame_precision_video": "首帧锁死阴影边界模式，动态段写明角色偏头或抬手时「硬投影沿着鼻梁与锁骨同步利落滑移」，防止模型把硬影糊成柔雾。",
+          "cinematic_physics_video": "用可观察物理灯具尺寸替代摄影术语，强调裸露小灯泡、狭缝日光与大面积阴天磨砂玻璃对地面和墙面投影锐度的真实影响。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "停电电梯应急小灯珠下的冷硬审视",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "apparent_angular_size_deg": "2°（极小裸露应急灯珠）",
+            "penumbra_transition_width": "1%（刀切无柔边）",
+            "cel_shadow_edge_quantization": "刀切二值硬影",
+            "specular_highlight_tightness": "3% 针尖锐高光"
+          },
+          "director_ir": "9:16 竖屏中近景。困在停电老旧电梯内的西装调查员面对穿雨衣的嫌疑人。头顶一粒直径 3 厘米的裸露冷白应急 LED 灯珠形成极小张角点光源，在嫌疑人帽檐下方、鼻翼与锁骨处切出刀削般锐利的二值硬阴影，潮湿雨衣折面与瞳孔弹出极窄针尖冷白高光；电梯不锈钢壁仅留微弱深灰反光，零柔光漫射。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16中近景，干净闭合黑线配二阶硬边赛璐珞平涂，停电封闭旧电梯内部。顶部仅一粒微小裸露冷白应急灯珠向下直射，极小光源张角在穿深灰雨衣的男子帽檐下、鼻梁侧和下颌切出如刀削般锐利的二值深青硬阴影，毫无模糊过渡带，潮湿雨衣折角与微眯眼瞳上跳出极窄针尖白高光，压迫冷峻。",
+            "prompt_en": "Vertical 9:16 medium close-up, crisp closed black ink outlines with hard two-tone cel shading inside a stalled dark elevator. Illuminated solely by a single tiny bare cool-white emergency LED bulb on the ceiling; its pinpoint angular size carves razor-sharp binary indigo-black shadows with zero penumbra blur beneath the suspect's raincoat hood, nose bridge, and jawline, throwing pinpoint white specular glints across wet vinyl folds and narrowed pupils."
+          },
+          "why_original": "用停电电梯里一粒 3 厘米应急灯珠作为真实物理小张角光源，把悬疑压迫完全落到半影宽度为零的几何光学上。"
+        },
+        {
+          "title": "阴雨落地窗天光包裹下的画室和解",
+          "genre": "campus_slice",
+          "knob_settings": {
+            "apparent_angular_size_deg": "95°（近距三米宽阴雨落地窗）",
+            "penumbra_transition_width": "22%（宽缓柔和过渡）",
+            "cel_shadow_edge_quantization": "投影硬+曲面微柔混合",
+            "specular_highlight_tightness": "28% 宽软漫反光"
+          },
+          "director_ir": "16:9 横屏双人中景。雨天傍晚空荡美术教室里，两名冷战许久的女生坐在三米宽磨砂玻璃落地窗旁收拾画板。窗外阴沉天光经整面湿玻璃充分漫射，形成 95 度超大张角柔和面光源，轻柔包裹两人侧脸与浅灰毛衣，面部暗区呈宽缓柔和淡蓝灰过渡，几乎无硬黑投影，桌面散落的颜料管仅泛出柔和宽面反光，气氛疲惫而克制回暖。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏双人中景，细腻彩线与柔和半透明赛璐珞动画质感，阴雨傍晚安静的美术教室。左侧三米宽沾满雨珠的磨砂落地窗透入超大面积漫射冷灰天光，柔和包裹窗边两名女生的脸颊与针织袖口，阴影过渡宽缓细腻、无锐利硬黑影。0.0-2.0秒左侧女生低头合上画夹，手腕轻顿；2.0-4.0秒右侧女生顺着柔和天光递过半块干毛巾，两人指尖轻触后微微抬头，雨滴在玻璃窗外缓慢滑落。",
+            "prompt_en": "16:9 horizontal medium two-shot, delicate colored ink lines with soft watercolor-cel shading inside a quiet art studio at rainy dusk. A three-meter rain-streaked frosted glass window on the left floods the room with wide 95-degree overcast diffuse daylight, wrapping gently across both girls' cheeks and knit sleeves with broad soft blue-grey shadow roll-off and no harsh cast lines. 0.0-2.0s: the left girl closes her portfolio slowly; 2.0-4.0s: the right girl slides a dry towel across the desk into the soft window glow as raindrops creep down the glass."
+          },
+          "why_original": "用三米宽雨雾落地窗作为真实大张角柔光面，验证视张角放大如何不靠滤镜就能把冷战情绪切进克制和解。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D3-02-inverse_square_pool_of_light",
+      "dimension": "D3",
+      "sub_axis": "D3.1",
+      "axioms": [
+        "AX2",
+        "AX3",
+        "AX5"
+      ],
+      "name_zh": "平方反比光衰与局部光池塑形",
+      "name_en": "Inverse-Square Falloff & Pool-of-Light Staging",
+      "aliases_deconstructed": [
+        "暗角效果",
+        "舞台聚光",
+        "孤岛光",
+        "暗化杂乱背景",
+        "聚焦布光"
+      ],
+      "one_line_hook": "把近距光源推到主体一米内，借照度平方反比陡峭衰减天然压黑杂乱背景，0.3 秒把视线钉进局部光池。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "点光源照度随距离平方反比衰减（E 正比于 1/d²）。光源距主体 0.5 米时，仅往后退 1.5 米的背景照度就会暴跌至主体的十六分之一（下降 4 档）；而光源在 10 米外时，同样退后 1.5 米照度仍剩 75%。控制光距即可用纯物理手段划出亮暗分明的舞台光池。",
+        "why_it_works": "无需后期假黑角，也不必费力清空复杂场景陈设，陡峭光衰自动把无关墙壁、人群与杂物压入 8%-18% 透气暗底，人眼与 AI 模型注意力同时被锁死在光池中央的角色与关键道具上。",
+        "failure_mode_if_misunderstood": "试图用「四周加黑角滤镜」代替真实近距光源，导致画面四角像脏污暗圈而中间背景依然过亮平淡；或把光池缩得过小且周边压成 0% 纯死黑，让空间像悬在虚空里的孤立贴图。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "source_to_subject_distance",
+          "name_zh": "光源至主体物理距离",
+          "name_en": "Source-to-Subject Distance",
+          "value_type": "continuous_range",
+          "range_or_options": "0.3m 贴近局部照明 至 15m 远距均匀平行照明",
+          "unit": "m",
+          "default_baseline": "0.8m（紧凑强光衰光池）",
+          "low_end_effect": "0.3-0.8m：极陡峭亮度跌落，两米外环境迅速沉入深影，强戏剧聚焦",
+          "high_end_effect": "8-15m：前后景亮度趋近一致，呈现客观写实或宏大平展环境"
+        },
+        {
+          "knob_id": "falloff_gradient_stops",
+          "name_zh": "单位距离光衰斜率",
+          "name_en": "Falloff Gradient Stops",
+          "value_type": "continuous_range",
+          "range_or_options": "0.5 档/米（缓慢平展） 至 4.0 档/米（急骤跌黑）",
+          "unit": "stops_per_meter",
+          "default_baseline": "2.5 档/米",
+          "low_end_effect": "光照均匀漫开，四周环境细节完整可见",
+          "high_end_effect": "光池边缘短距离内急剧变暗，隔离感与孤立压迫拉满"
+        },
+        {
+          "knob_id": "pool_diameter_frame_ratio",
+          "name_zh": "光池有效画幅占比",
+          "name_en": "Pool Diameter Frame Ratio",
+          "value_type": "continuous_range",
+          "range_or_options": "18% 极窄单物聚光 至 85% 宽敞室内照域",
+          "unit": "%_frame_width",
+          "default_baseline": "42%（刚好囊括人物上身与手部道具）",
+          "low_end_effect": "仅亮出一双手或一张桌面，极致悬疑聚焦",
+          "high_end_effect": "多人站位均在光内，保留轻度暗边收束视线"
+        },
+        {
+          "knob_id": "ambient_floor_luminance",
+          "name_zh": "光池外环境暗底明度",
+          "name_en": "Ambient Floor Luminance",
+          "value_type": "continuous_range",
+          "range_or_options": "5% 近死黑深渊 至 45% 透气暗灰空间",
+          "unit": "%_luminance",
+          "default_baseline": "14%（隐约见建筑体块轮廓但不抢戏）",
+          "low_end_effect": "周围空间彻底隐没，适合心理崩盘或极简暗战",
+          "high_end_effect": "背景陈设仍具呼吸感与空间尺度，避免廉价黑幕感"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "光源正下方一米半径内材质纹理与肤色清晰高亮，向外延伸两米亮度骤降 2-3 档",
+        "画面四周墙体与梁柱未加模糊滤镜却自然退入 10%-18% 深暗轮廓，空间深度不塌陷",
+        "人物向光池外退半步，面部与肩部亮度即产生肉眼可见的迅速跌落"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "光池中心定在纵向 30%-60% 区域，让陡峭光衰自然压暗底部 20% 字幕与进度条区及顶部深檐，一举两得。",
+        "horizontal_16_9": "可在横向左右分别布置两个小光池（中间隔以深暗过道），用「人从一个光池走进暗影再步入下一光池」制造强烈的时空移动张力。"
+      },
+      "when_to_use": [
+        "密室密谈、深夜工坊检修、破庙藏身、桌面证物特写等需要瞬间锁死注意力的戏份",
+        "背景陈设复杂、AI 容易在远处画出杂乱变形物体时，用陡峭近距光衰顺手藏掉背景噪音"
+      ],
+      "when_not_to_use": [
+        "正午露天广场、雪原远景或需要展示恢弘完整城市地貌的世界观建立镜头",
+        "多位角色分布在纵深十米内且需要同时看清后排角色微表情的群戏场面"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D1.1 3秒开局钩子与留存触发",
+          "relation": "synergy",
+          "combined_effect": "竖屏首镜把单一反常道具或伤痕压进 35% 紧凑光池，清除四周一切视觉干扰，0.3 秒完成信息投喂。"
+        },
+        {
+          "target_dimension_or_card": "D4.2 运镜动机与轨迹力学",
+          "relation": "synergy",
+          "combined_effect": "角色从光池外深暗处缓慢跨入光池中央，配合静止机位，不用剪辑就完成极强压迫感的出场亮相。"
+        },
+        {
+          "target_dimension_or_card": "D3-10-atmospheric_scattering_depth",
+          "relation": "contrast_tension",
+          "combined_effect": "近景局部陡峭光衰配远景散射抬黑雾，慎用于同一狭小室内以免暗底冲突；可在室内门洞通向室外远景时形成强烈内外层次。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "在主体[0.5-1.0米内]设置[具体近距孤灯]，形成占画面[35%-50%]的明亮局部光池，光线向外急剧按距离衰减，将四周背景建筑压入[10%-18%]透气深暗轮廓。",
+        "avoid_words": [
+          "电影暗角",
+          "黑色vignette",
+          "四周涂黑",
+          "聚光灯特效",
+          "高级暗调"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "不要写 'vignette'，改写物理距离与光衰结果：'single low-hanging bamboo lantern suspended 60cm above the table creating a tight warm pool of light with steep rapid falloff plunging the surrounding hall into deep 15% shadowed silhouettes'。",
+          "cinematic_physics_video": "设计角色跨出或步入光池的物理位移，如 'she leans forward into the tight pool of desk-lamp light as her face brightens sharply while the workshop shelves behind drop into near darkness'。",
+          "keyframe_control_video": "首帧把主角藏在光池边缘暗区，尾帧移入光池中心高亮区，提示词只管描述平滑缓步跨入光域时的亮度攀升。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "暴雨破庙悬垂竹灯笼下的密谋光池",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "source_to_subject_distance": "0.6m（低垂竹油灯）",
+            "falloff_gradient_stops": "3.2 档/米",
+            "pool_diameter_frame_ratio": "40%",
+            "ambient_floor_luminance": "12%（残破木柱与佛台暗轮廓）"
+          },
+          "director_ir": "9:16 竖屏俯仰平视中景。暴雨夜废弃古庙正殿，一盏破旧竹纸油灯用麻绳低悬在供桌上方仅 60 厘米处，切出占画面中央 40% 的暖黄局部光池，清晰照亮桌上一枚断玉佩与两名对坐侠客探出的双手与半张侧脸；光线向外两米急速衰减 3 档以上，背后剥落残柱与高大泥塑神像全部沉进 12% 隐约深靛暗影，屋顶漏下几道微弱雨丝。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16中景，粗粝墨线配低饱和三阶岩彩平涂，暴雨夜破败古庙。一盏旧竹油灯低吊在木桌上方仅半米，陡峭光衰在画面中上部切出占比40%的紧凑暖橘光池，清晰照亮桌上断玉与两名侠客紧绷的双手及半脸；两米外的残柱与巨大佛像随距离迅速跌入12%透气深青暗影，背景绝不发灰抢戏。",
+            "prompt_en": "Vertical 9:16 medium shot, bold dry-ink outlines with muted 3-tone mineral cel shading inside a rain-beaten ruined temple at night. A lone weathered bamboo oil lantern hangs only 60cm above a wooden table, casting a tight warm amber pool of light occupying 40% of the upper-middle frame across a snapped jade pendant and two warriors' tense hands; steep inverse-square falloff plunges the peeling pillars and towering broken statue two meters behind into quiet 12% deep slate-indigo darkness."
+          },
+          "why_original": "把低悬竹油灯物理距离压到 60 厘米，用自然光衰把破庙杂乱背景收进深影，竖屏底部顺势留出干净字幕底色。"
+        },
+        {
+          "title": "义体工坊单臂工作灯下的非法芯片拆解",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "source_to_subject_distance": "0.45m（下压金属折叠灯）",
+            "falloff_gradient_stops": "3.6 档/米",
+            "pool_diameter_frame_ratio": "32%",
+            "ambient_floor_luminance": "10%（杂乱机械货架暗影）"
+          },
+          "director_ir": "16:9 横屏过肩近景。地下维修车间里，一盏带铁罩的单臂冷白工作灯压低至距离金属操作台仅 45 厘米，在桌面划出仅占画面 32% 的高对比冷白光池，照亮技师带防静电手套的指尖、微型焊枪与一枚刻有编号的黑色神经芯片；工作灯罩阻挡向上溢光，紧邻一米外的工具墙与堆积旧义肢瞬间跌入 10% 深黑蓝阴影，仅在远角留一粒暗红电源指示点。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏过肩近景，高闭合细黑线与硬边赛璐珞暗调动漫质感，地下义体维修间。带金属罩的单臂冷白工作灯贴近台面仅半米，在桌面打出占画面三分之一的陡峭紧凑冷白光池，照亮技师手指用微焊枪挑起一枚带微小青光的芯片，细缕白烟在光池内升腾旋散，一米外的整面工具架与旧机械臂自然沉入深蓝黑阴影，镜头极缓前推半步锁定芯片。",
+            "prompt_en": "16:9 horizontal over-the-shoulder close-up, crisp closed black ink lines with hard dark cel shading inside an underground cybernetic repair shop. A hooded metal task lamp lowered 45cm over the steel bench forms a tight cold-white pool of light covering one-third of frame, illuminating gloved fingertips lifting a micro-chip with fine tweezers as a thin wisp of solder smoke curls inside the bright zone; steep physical falloff drops the cluttered tool racks and spare mechanical limbs one meter away into deep 10% blue-black shadow while the camera creeps slowly forward."
+          },
+          "why_original": "借带铁罩的低压工坊台灯实现 0.45 米极端光衰，既隐藏密集工具架防 AI 画崩，又把烟雾与微动作锁进单一亮岛。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D3-03-directional_psychology_practical_light",
+      "dimension": "D3",
+      "sub_axis": "D3.1",
+      "axioms": [
+        "AX2",
+        "AX3",
+        "AX5"
+      ],
+      "name_zh": "光位方向心理与实景自发光叙事",
+      "name_en": "Light Direction Psychology & Practical Self-Luminous Sources",
+      "aliases_deconstructed": [
+        "伦勃朗光",
+        "顶光黑化",
+        "底光鬼光",
+        "刀切侧光",
+        "屏幕光打脸",
+        "实景自发光"
+      ],
+      "one_line_hook": "借剧情道具自发光锁死顶、底、侧、逆等反常光位，不用台词即可靠人脑光照先验直接编码危险与分裂心理。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人脑长期适应「天光自上而下」的自然先验（Light-from-Above Prior），面部立体与善恶解读深度依赖投影方向。垂直顶光把眼窝压成黑洞，切断眼神交流制造孤绝与威压；90 度侧光将脸按鼻梁劈成明暗两半，触发分裂与隐瞒联想；自下而上的底光倒置全部鼻翼与眉骨投影，瞬间唤起本能警觉。将主光绑定进画面内的实景自发光物体（手机、灯笼、符阵、熔炉），可让戏剧光位在叙事和扩散潜空间里同时牢固成立。",
+        "why_it_works": "物理光源入画或位于明确道具上，一方面消除人工摆拍感，另一方面给视频模型提供强空间锚点，显著降低角色转身或抬头时光源方位突然漂移回正顺平光的概率。",
+        "failure_mode_if_misunderstood": "无剧情依据地硬写「恐怖底光」，画面显得廉价做作；或者在视频提示词只写角度数字却不交代发光源，模型常在第 2 秒后自行退化回默认正面平光。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "elevation_angle_deg",
+          "name_zh": "主光源俯仰角",
+          "name_en": "Key Light Elevation Angle",
+          "value_type": "directional_vector",
+          "range_or_options": "-60°（极低反常底光） 至 +85°（垂直孤绝顶光）",
+          "unit": "deg",
+          "default_baseline": "+35°（自然立体高侧光）",
+          "low_end_effect": "-60°至-20°：下颌与下眼睑亮、眉骨上投黑影，诡异威胁或数码沉迷感极强",
+          "high_end_effect": "+70°至+85°：眉骨黑影彻底盖住双眼，呈现冷酷、审讯、精疲力竭或黑化压迫"
+        },
+        {
+          "knob_id": "azimuth_angle_deg",
+          "name_zh": "主光源水平方位角",
+          "name_en": "Key Light Azimuth Angle",
+          "value_type": "directional_vector",
+          "range_or_options": "0° 正顺 / 45° 侧前三角面 / 90° 刀切半脸侧光 / 160° 侧逆",
+          "unit": "deg",
+          "default_baseline": "45°（经典立体塑形）",
+          "low_end_effect": "0°正顺：无影平展，仅用于轻喜剧或呆滞平铺直叙",
+          "high_end_effect": "90°半脸切分：精确一分为二，象征双面人设、背叛动摇或善恶临界"
+        },
+        {
+          "knob_id": "practical_source_visibility",
+          "name_zh": "实景自发光道具可见度",
+          "name_en": "Practical Source Visibility",
+          "value_type": "discrete_levels",
+          "range_or_options": "光源道具清晰入画 / 光源贴画外边缘投射 / 角色手持贴身发光物",
+          "unit": "mode",
+          "default_baseline": "光源道具清晰入画",
+          "low_end_effect": "画外借光更神秘克制，适合悬疑留白",
+          "high_end_effect": "发光物在手或入画，强锁定 AI 光向且可借道具开关完成镜头内转场"
+        },
+        {
+          "knob_id": "eye_socket_shadow_depth",
+          "name_zh": "眼窝阴影遮蔽度",
+          "name_en": "Eye Socket Shadow Depth",
+          "value_type": "continuous_range",
+          "range_or_options": "0% 眼神光明亮通透 至 100% 眉骨硬影完全覆眼",
+          "unit": "%_occlusion",
+          "default_baseline": "25%（保留清晰眼神光）",
+          "low_end_effect": "眼神清澈可信，利于观众共情微表情",
+          "high_end_effect": "双目隐入硬影成为未知黑洞，瞬间把角色压迫力推向峰值"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "角色受光面与入画发光道具（如发光符石、屏显、火炉）的相对几何朝向严格吻合",
+        "顶光模式下，眉骨阴影向下完整覆盖眼睑并拉长鼻下投影，嘴唇上方呈现明显亮边",
+        "底光模式下，鼻孔下方、下巴底面与眉毛下缘亮起反常高光，上方额头退入暗影"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏构图天然适合「下方道具发光 + 上方人物面孔」的上下纵深布局（如手机屏、罗盘、炉火在画面下三分之一，反打上方脸庞），信息一眼闭合。",
+        "horizontal_16_9": "横屏更适合 90 度水平侧光，把光源道具放在画面左/右三分线处，用长条光束横贯宽画幅劈开角色半张脸。"
+      },
+      "when_to_use": [
+        "角色隐瞒真相、陷入黑化抉择、审讯逼问或遭遇未知危机，需要光位本身替剧本开口时",
+        "需要单镜内凭「关灯/熄屏/掀帘/点燃道具」触发戏剧情绪骤变时"
+      ],
+      "when_not_to_use": [
+        "需要观众清晰读取细微泪光和瞳孔微震的情感特写中，禁用 100% 顶光全覆眼（除非刻意藏眼神）",
+        "无任何合理环境发光物支撑的日光场景下生硬套用绿/红恐怖底光"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D6.3 写实到二次元符号夸张光谱",
+          "relation": "synergy",
+          "combined_effect": "垂直顶光压深眉骨硬影直接衔接二次元经典「阴影覆眼」黑化符号，物理光学与漫画语言无缝咬合。"
+        },
+        {
+          "target_dimension_or_card": "D6.1 潜台词与情绪掩饰链",
+          "relation": "synergy",
+          "combined_effect": "90 度刀切侧光让角色微笑的半边嘴角留在亮面，把瞳孔微缩或紧抿的另一侧藏进暗影，双层潜台词一镜读透。"
+        },
+        {
+          "target_dimension_or_card": "D1.3 情绪势能与高频翻面",
+          "relation": "synergy",
+          "combined_effect": "让实景发光道具在 2 秒节点突然熄灭或换色，无需换机位就能在镜头内制造剧烈情绪翻面。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "由位于[具体空间位置]的[实景自发光道具]以[俯仰角+方位角]向角色投射主光，在[鼻梁/眉骨/下颌/眼窝]切出[具体投影方向]，其余空间无额外正面补光。",
+        "avoid_words": [
+          "恐怖片打光",
+          "黑化特效",
+          "神秘光线",
+          "主角光环",
+          "大师伦勃朗风格"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "同时写死光源物体位置和面部投影形态：'glowing pale-green rune crack on the stone floor casting eerie upward under-lighting onto the inquisitor's chin, underside of nose, and lower eyelids while his forehead sinks into hard shadow'。",
+          "frame_precision_video": "用实景光源状态变化写时间段：'0.0-1.8s 掌心青色符纸熄灭，脸部隐在暗灰；1.8-3.0s 符纸骤燃青光自下而上猛地打亮他紧咬的下颌与向上翻挑的冷眼'。",
+          "cinematic_physics_video": "强调发光物与角色面部之间的光线投射动作（casting harsh upward glow across / plunging eye sockets into deep overhead shadow），避免使用抽象几何角度术语。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "地下石缝幽绿底光反打审讯官下颌",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "elevation_angle_deg": "-48°（地面裂缝强底光）",
+            "azimuth_angle_deg": "20°（略偏正面底仰）",
+            "practical_source_visibility": "光源道具清晰入画",
+            "eye_socket_shadow_depth": "45%（下眼睑反亮、上眉骨压黑）"
+          },
+          "director_ir": "9:16 竖屏低机位微仰近景。潮湿地下石牢中，地面一道发烫裂开的矿脉缝隙位于画面下四分之一，渗出刺目幽绿萤光，以负 48 度反常底光自下而上硬射俯身审讯官的下颌、鼻翼下缘与尖削颧骨，将眉骨与额头阴影诡异地推向发际线，上方拱顶一片死暗，不用夸张呲牙便透出令人脊背发凉的疯狂压迫。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16低机位微仰近景，锐利黑线与硬边三阶赛璐珞暗黑奇幻画风。潮湿石牢地面一道裂隙位于画面底部，向外涌出幽绿矿石强光，以强烈自下而上的反常底光打亮俯身瘦削审讯官的下巴、鼻底、下眼睑与高领金属扣，将鼻影和眉骨硬影诡异倒投向上方额头，上方拱顶漆黑无补光，压迫阴森。",
+            "prompt_en": "Vertical 9:16 low-angle close-up, sharp black ink outlines with hard 3-tone dark fantasy cel shading in a damp stone dungeon. A glowing mineral fissure splitting the stone floor at the lower quarter of frame blasts eerie pale-green upward under-lighting onto a lean inquisitor leaning over it, harshly lighting the underside of his chin, nostrils, lower eyelids, and collar clasps while inverting sharp shadows upward across his brow and forehead into an unlit pitch-dark ceiling."
+          },
+          "why_original": "让地牢矿脉裂缝成为合理入画的实景底光源，用反常投影倒置人脑视觉先验，彻底告别廉价假鬼光。"
+        },
+        {
+          "title": "破屋天窗垂直顶光罩住枯坐剑修",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "elevation_angle_deg": "+82°（近垂直狭缝顶光）",
+            "azimuth_angle_deg": "0°（正上方直落）",
+            "practical_source_visibility": "光源在画外顶部狭缝投射",
+            "eye_socket_shadow_depth": "95%（眉骨硬黑影彻底遮蔽双目）"
+          },
+          "director_ir": "16:9 横屏正中静止中景。废弃木屋中央，断臂青衣剑修盘膝枯坐于木墩上。屋顶一道窄裂口透下近 82 度垂直冷白硬阳光柱，直劈其头顶发冠、双肩与横在膝上的旧铁剑；极陡顶光在其眉骨下方切出浓重硬黑影彻底盖住双眼，仅留鼻尖与紧抿下唇一线苍白受光，四周木壁沉入冷暗，呈现出孤绝无声的杀意与疲惫。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏正中静止中景，干涩硬墨线配低饱和赛璐珞国风动漫。破旧木屋顶缝倾泻一道近垂直冷白硬阳光柱，直落盘坐的青衣剑修头顶、肩头与膝上铁剑。极高顶光在眉骨下方切出浓黑二值硬阴影完全遮住双眼，只亮出鼻尖与发白下唇。0.0-2.5秒剑修纹丝不动，只有几粒细尘在光柱里缓降；2.5-4.0秒他微微抬起下巴两厘米，顶光恰好擦过紧缩的右眼瞳孔闪出一线冷芒，右手拇指轻顶出半寸剑格。",
+            "prompt_en": "16:9 horizontal centered static medium shot, dry crisp ink outlines with muted cel shading in a ruined timber house. A narrow near-vertical shaft of harsh cool-white sunlight plunges through a roof crack directly onto a seated swordsman's crown, shoulders, and lap-rested iron blade; steep top-down lighting carves solid black shadow across his brow completely obscuring both eyes while catching his nose tip and pale lower lip. 0.0-2.5s: he sits motionless as fine dust drifts down the beam; 2.5-4.0s: he tilts his chin up two centimeters, letting the overhead edge catch a cold glint in his right pupil as his thumb nudges the sword guard open half an inch."
+          },
+          "why_original": "利用垂直顶光在 2.5 秒微抬头瞬间从「阴影全覆眼」切换到「单瞳反光」的毫米级几何变化，零台词演透剑修出鞘前压迫感。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D3-04-key_fill_ratio_negative_fill",
+      "dimension": "D3",
+      "sub_axis": "D3.2",
+      "axioms": [
+        "AX2",
+        "AX3"
+      ],
+      "name_zh": "主辅光比与负补光塑形",
+      "name_en": "Key-to-Fill Ratio & Negative Fill Sculpting",
+      "aliases_deconstructed": [
+        "高反差暗调",
+        "黑旗吸光",
+        "压暗部",
+        "阴影带色",
+        "去塑料平光"
+      ],
+      "one_line_hook": "不用拼命拉爆主光，靠暗侧吸光（负补光）精准拉出 2:1 到 16:1 情绪光比，并给二次元阴影注入环境色相偏转。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "画面反差情绪由受光面（主光）与背光面（辅光/环境回弹）的照度比值决定。降低暗侧反射率（负补光，移除环境回弹光）比盲目提高主光更能安全拉开高光比，避免亮部过曝死白。在二次元平涂里，暗部并非固有色直接混黑，而须承接周围冷天光或环境次级漫反射，呈现 15°-35° 的色相偏移，从而保住暗面清透度。",
+        "why_it_works": "2:1 低光比天然传达安全与日常轻松，8:1 以上高光比瞬间压缩视觉安全感；带环境色相偏移的赛璐珞暗影既深沉又干净，避免人物皮肤发灰显脏。",
+        "failure_mode_if_misunderstood": "在全白墙面或强漫反射环境下盲目要求「极强暗调高反差」，结果亮面过曝发白而暗面依旧被白墙反光冲成泥灰；或者把阴影色直接压成纯黑加灰，导致角色像印坏的黑白复印件。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "key_to_fill_ratio",
+          "name_zh": "主光与辅光亮度比",
+          "name_en": "Key-to-Fill Ratio",
+          "value_type": "ratio",
+          "range_or_options": "1.5:1（平展安全低反差） 至 16:1（极端硬派暗调）",
+          "unit": "ratio",
+          "default_baseline": "4:1（标准立体叙事调）",
+          "low_end_effect": "1.5:1-2:1：暗部细节全显，画面明亮轻快无威胁，适合喜剧与温馨日常",
+          "high_end_effect": "8:1-16:1：暗侧深度退影，立体切分极狠，强悬疑与高危压迫"
+        },
+        {
+          "knob_id": "negative_fill_absorption",
+          "name_zh": "暗侧负补光吸光强度",
+          "name_en": "Negative Fill Absorption",
+          "value_type": "continuous_range",
+          "range_or_options": "0% 强环境白墙回弹 至 90% 暗侧深吸光屏蔽",
+          "unit": "%_absorption",
+          "default_baseline": "55%（扎实有分量的暗面）",
+          "low_end_effect": "暗面被周围亮物大量补亮，柔和但容易流于平淡",
+          "high_end_effect": "暗侧紧贴黑石、重木或深空吸光，阴影干脆沉重绝不发灰"
+        },
+        {
+          "knob_id": "shadow_ambient_tint_shift",
+          "name_zh": "二次元阴影环境色相偏移",
+          "name_en": "Cel Shadow Ambient Tint Shift",
+          "value_type": "continuous_range",
+          "range_or_options": "0° 中性死灰 至 35° 冷靛蓝/灰紫/暗赭色相偏移",
+          "unit": "deg_hue_shift",
+          "default_baseline": "22°（暖主光配冷靛紫影）",
+          "low_end_effect": "纯灰混黑阴影，皮肤容易显脏发旧，仅限极简黑白或末世荒芜风格",
+          "high_end_effect": "阴影自带空气反光色彩，人物肤色清透生动、赛璐珞层次感大增"
+        },
+        {
+          "knob_id": "cel_shadow_area_coverage",
+          "name_zh": "主体阴影覆盖面积比",
+          "name_en": "Subject Shadow Area Coverage",
+          "value_type": "continuous_range",
+          "range_or_options": "15% 亮面主导 至 75% 暗影覆盖四分之三主体",
+          "unit": "%_subject_area",
+          "default_baseline": "40%（明暗均衡立体）",
+          "low_end_effect": "高调清爽开朗，角色情绪外放透明",
+          "high_end_effect": "低调压抑隐忍，只留窄带亮边刻画关键眼神或嘴唇"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "高光比加负补光镜头中，主体亮侧不过曝保留皮肤细节，暗侧紧贴深色吸光墙体骤降 3 档以上",
+        "放大检查二次元面部阴影色块，暗影呈干净的冷蓝紫或暗靛青而非暗沉死灰",
+        "低光比轻喜剧镜头中，地面与桌面明亮回弹光把下巴和颈部阴影柔柔托亮，全脸清晰明快"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏近景里 8:1 高光比加暗侧负补光能把半张脸切进深靛暗影，极具滑屏停顿冲击力；需确保关键一只眼睛落在亮侧或留有一粒清晰高光。",
+        "horizontal_16_9": "横屏可通过「左方明亮窗户回弹 + 右方深色木柜负补光吸光」在同一空间内让对峙双方分处不同光比阵营。"
+      },
+      "when_to_use": [
+        "觉得 AI 生成画面发灰、发平、像塑料均匀打光时，立刻拉高光比并加入暗侧负补光吸光环境",
+        "统一高调喜剧（2:1）与暗调悬疑/复仇（10:1）两类题材的影调情绪底盘时"
+      ],
+      "when_not_to_use": [
+        "明快校园搞笑、美食治愈或甜宠日常硬套 12:1 负补光暗调，会显得阴森压抑与剧情错位",
+        "主体肤色本身深色且背景漆黑时，不加轮廓光直接上 16:1 光比会导致角色彻底消失在暗部"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D3-06-dark_action_rim_silhouette",
+          "relation": "synergy",
+          "combined_effect": "10:1 高光比叠加负补光压沉暗侧后，在暗侧边缘补上一道 2px 细轮廓逆光，立体雕刻感与剪影清晰度双双拉满。"
+        },
+        {
+          "target_dimension_or_card": "D3-07-color_temp_kelvin_collision",
+          "relation": "synergy",
+          "combined_effect": "暖主光压出 6:1 光比的同时，给暗侧阴影带入冷青环境偏移，冷暖对比与明暗对比双引擎叠加。"
+        },
+        {
+          "target_dimension_or_card": "D3-01-light_angular_size_penumbra",
+          "relation": "prerequisite",
+          "combined_effect": "光比决定亮暗落差有多狠，视张角决定亮暗交界切得多硬，两者正交配合才能精确控出「柔而深」或「硬而浅」的高阶影调。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "主辅光比设定为[X:1]，主体暗侧紧邻[深色吸光环境物]实现[强/弱]负补光，主体暗面占约[Y%]，阴影色块朝[冷靛青/暖赭]偏移不发死灰。",
+        "avoid_words": [
+          "高对比度滤镜",
+          "暗黑风",
+          "调黑一点",
+          "HDR大片",
+          "高级质感"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "用具体吸光环境和阴影色相描述代替数字比率：'strong 8:1 high-contrast side key lighting with deep negative fill from an adjacent dark wet concrete pillar absorbing bounce light, clean slate-indigo tinted cel shadows covering 60% of the face without muddy grey'。",
+          "frame_precision_video": "在首帧固定阴影色偏与暗侧吸光后，视频提示词注明「保持暗面深靛干净不泛灰闪烁，随人物微侧头让暗影面积从 50% 扩至 70%」。",
+          "node_graph_pipeline": "在 ComfyUI 中可用调色参考图（IPAdapter Color）锁死阴影冷靛色相，避免采样器在暗部产生脏灰噪点。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "地下车库潮湿黑柱旁的高光比对峙",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "key_to_fill_ratio": "10:1（强悬疑高反差）",
+            "negative_fill_absorption": "85%（右侧深炭湿柱彻底吸光）",
+            "shadow_ambient_tint_shift": "28°（暗部偏冷靛青，拒绝脏灰）",
+            "cel_shadow_area_coverage": "65%"
+          },
+          "director_ir": "9:16 竖屏特写。深夜地下车库，左侧高处一根钠灯暖黄灯管以 75 度侧光切亮卧底青年左半边面颊，右侧紧贴一根深炭色潮湿混凝土方柱吸收全部环境反光实现强负补光，主辅光比达 10:1；青年右脸与脖颈沉入占 65% 面积的干净深靛青二值硬阴影，唯独右眼睑边缘漏出半粒微弱冷反光，左脸受光肤色清晰不过曝。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16特写，精细闭合黑线与硬边赛璐珞悬疑动漫质感，深夜空旷地下车库。左侧远方暖黄车库灯斜切照亮青年左半边脸颊与鼻梁，紧靠右侧的深炭黑潮湿水泥方柱吸收全部反光形成强烈负补光，主辅光比极高；他右半张脸与衣领沉入占三分之二面积的干净深靛青硬阴影，暗部绝不发灰发脏，亮侧肤色保持通透不过曝。",
+            "prompt_en": "Vertical 9:16 close-up, crisp closed black ink outlines with hard-edged suspense cel shading in an empty underground parking garage at night. A distant warm amber garage lamp on the left slices across a young undercover agent's left cheek and nose bridge, while a dark damp charcoal concrete pillar directly beside his right side absorbs all ambient bounce as strong negative fill; clean deep slate-indigo cel shadows cover two-thirds of his face and collar with zero muddy grey, keeping the lit cheek crisp and unclipped."
+          },
+          "why_original": "把车库湿黑混凝土柱转化为物理负补光吸光体，并用深靛青色相偏移替代死灰黑影，实现 10:1 高压悬疑而不脏脸。"
+        },
+        {
+          "title": "清晨烘焙坊奶白桌回弹光的轻快乌龙",
+          "genre": "comedy_parody",
+          "knob_settings": {
+            "key_to_fill_ratio": "1.8:1（明快极低光比）",
+            "negative_fill_absorption": "5%（浅奶白台面强漫反射补光）",
+            "shadow_ambient_tint_shift": "18°（极浅淡暖桃粉/淡天蓝影）",
+            "cel_shadow_area_coverage": "20%"
+          },
+          "director_ir": "16:9 横屏双人中景。清晨阳光洒满浅木与奶白瓷砖装潢的小烘焙坊，学徒把整袋面粉失手倒在店长头顶。室内大面积奶白台面与浅黄墙面将阳光充分二次漫反射回弹，把两人下巴、鼻下与围裙暗部温柔填亮，全画幅光比压在 1.8:1；仅留占主体 20% 的极浅暖灰蓝柔影，夸张崩溃表情与飞扬面粉纤毫毕现，清爽通透零压抑感。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏中景，明快彩线与高调清透赛璐珞喜剧动画，阳光通透的清晨小烘焙坊。晨光经奶白桌面与浅木墙面充分漫反射回弹，全画面呈现极低反差1.8比1明快柔亮布光，暗部极浅且泛淡蓝暖灰，无任何浓黑重影。学徒手滑打翻纸袋，一团细白面粉兜头落满店长头发和眼镜，店长僵在原地慢半拍眨眼，细腻面粉在明亮晨光里轻盈四散。",
+            "prompt_en": "16:9 horizontal medium shot, bright colored ink outlines with high-key airy cel comedy animation inside a sunlit morning bakery. Morning daylight bounces richly off cream-white counters and pale wood walls, producing an ultra-low 1.8:1 key-to-fill ratio with minimal pale pastel-blue shadows and zero heavy dark areas; an apprentice fumbles a paper sack dumping a cloud of white flour straight onto the shopkeeper's head and glasses as the shopkeeper freezes and blinks slowly through floating sunlit flour dust."
+          },
+          "why_original": "用低光比强漫反射回弹反向印证光比旋钮的喜剧语义，展示轻喜剧必须靠浅影通透度托住五官夸张表情。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D3-05-three_tier_value_separation",
+      "dimension": "D3",
+      "sub_axis": "D3.2",
+      "axioms": [
+        "AX2",
+        "AX3",
+        "AX6"
+      ],
+      "name_zh": "前中后景三阶明度计划",
+      "name_en": "Three-Tier Value Plane Separation",
+      "aliases_deconstructed": [
+        "黑白灰层次",
+        "防画面糊成一团",
+        "拇指缩略图清晰度",
+        "图底分离",
+        "空间景深感"
+      ],
+      "one_line_hook": "给前景、中景主体与背景划定互不重叠的三段明度区间，缩成手机小缩略图依然 0.3 秒读出谁在干什么。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "visual_dev",
+        "storyboard",
+        "keyframe_t2i",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人眼视觉系统先走低空间频率的明度通道（Luminance Channel）做图形与背景剥离，再处理色相通道。若把整帧转为纯黑白灰度后，前景、主体与背景的明度重叠在 45%-55% 同一段中灰带，即使色相差很远也会立刻糊成一团。按前景（FG）、中景主体（MG）、背景（BG）规划三段至少间隔 30% 明度差的阶梯（如暗前-亮中-灰后，或暗前-暗中-亮后），可瞬间锁死视觉主体并显著提升扩散视频模型边缘跟踪精度。",
+        "why_it_works": "明度对比直接接管视网膜第一扫视权重；同时对 3D VAE 与 DiT 注意力而言，清晰的层间明度跳变充当了强空间掩码，大幅减少角色肢体与背景建筑粘连变形。",
+        "failure_mode_if_misunderstood": "只关心配色表好不好看却从不做灰度明度检查，把浅灰衣主角放进同样浅灰的雾中街道，或者把穿黑西装的角色塞进黑漆漆的墙角，一缩到手机竖屏立刻变成一团灰糊。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "value_arrangement_pattern",
+          "name_zh": "三阶明度棋盘排布模式",
+          "name_en": "Three-Tier Value Arrangement Pattern",
+          "value_type": "discrete_levels",
+          "range_or_options": "V1暗前-亮中-灰后 / V2暗前-暗中剪影-爆亮后 / V3灰前-亮中-极暗后 / V4极暗前-中暗中-亮雾后",
+          "unit": "pattern",
+          "default_baseline": "V1暗前-亮中-灰后（竖屏首镜最强收束）",
+          "low_end_effect": "V1与V3以亮主体为核心，适合展现表情细节与精致服饰",
+          "high_end_effect": "V2与V4用亮背景衬深剪影，适合宏大出场、压迫对峙与远景史诗感"
+        },
+        {
+          "knob_id": "subject_to_bg_value_delta",
+          "name_zh": "主体与紧邻背景明度差",
+          "name_en": "Subject-to-Background Value Delta",
+          "value_type": "continuous_range",
+          "range_or_options": "15%（低对比雾感隐匿） 至 70%（刀切级强跳脱分离）",
+          "unit": "%_value_delta",
+          "default_baseline": "40%（缩成小图依然一眼清晰）",
+          "low_end_effect": "人物半融入迷雾或阴影，用于潜行、迷失或压抑氛围",
+          "high_end_effect": "主体像浮雕般从背景里直接弹出，0.2 秒可读，竖屏钩子最稳"
+        },
+        {
+          "knob_id": "foreground_frame_darkness",
+          "name_zh": "前景遮挡框暗度",
+          "name_en": "Foreground Frame Darkness",
+          "value_type": "continuous_range",
+          "range_or_options": "5% 极黑实剪影遮挡 至 50% 半透轻灰前景",
+          "unit": "%_luminance",
+          "default_baseline": "12%（沉稳收边不抢焦）",
+          "low_end_effect": "极暗门框、树枝、肩背剪影强烈压缩边框，立刻拉出镜头窥视纵深",
+          "high_end_effect": "前景半透烟纱或浅色物体柔和留白，压迫感降低"
+        },
+        {
+          "knob_id": "midtone_compression_budget",
+          "name_zh": "中间灰阶压缩程度",
+          "name_en": "Midtone Compression Budget",
+          "value_type": "continuous_range",
+          "range_or_options": "低压缩丰富灰阶 至 高压缩向黑白两极清晰归队",
+          "unit": "%_compression",
+          "default_baseline": "60%（避免所有物体挤在 50% 中灰）",
+          "low_end_effect": "层次细腻丰富，但手机小屏下容易显得松散平淡",
+          "high_end_effect": "画面瞬间归拢为三大清爽黑白灰体块，设计感与阅读速度飙升"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "把成品帧一键去色转成纯黑白缩略图后，前、中、后三层依然呈现互不粘连的三档清晰灰度块",
+        "主体头肩与背景交界处不存在明度接近的模糊融合区，外轮廓边界差值一眼超过 30%",
+        "画面四角的极暗前景遮挡或顶部暗梁不抢占中景焦点，反而把视线直接推向中央主体"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏应做纵向三阶分层：把最暗前景压在画面上下边缘（兼顾底部字幕清晰度），将明度差最大的主体与背景交界死锁在纵向 25%-62% 的视觉黄金窗内。",
+        "horizontal_16_9": "横屏可沿左右轴线布置斜向三阶纵深（例如左前景暗门柱 10%、中右亮主体 82%、远处宽阔灰雾走廊 45%），充分舒展环境叙事。"
+      },
+      "when_to_use": [
+        "每一场戏的首帧定调与关键分镜构图，尤其是 9:16 竖屏开场 3 秒留存钩子镜",
+        "角色造型细节复杂或背景建筑密集，担心生成视频后人物与环境粘连糊成一团时"
+      ],
+      "when_not_to_use": [
+        "刻意追求「角色彻底隐身于人群或迷雾中难以辨认」的极少数潜行藏匿镜头",
+        "单一纯白或纯黑极简抽象符号冲击帧（此时仅需二阶明度而非三阶空间分层）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D4.3 构图几何与视线牵引",
+          "relation": "synergy",
+          "combined_effect": "前景暗框收边叠加几何引导线，把观众视线同时按明度梯度与几何方向双轨推向主体。"
+        },
+        {
+          "target_dimension_or_card": "D3-10-atmospheric_scattering_depth",
+          "relation": "synergy",
+          "combined_effect": "空气散射天然抬高远景黑位，直接充当 V4 明度排布的物理引擎，拉出零违和感的远近层次。"
+        },
+        {
+          "target_dimension_or_card": "D8.4 全链路翻车故障树与精准修复",
+          "relation": "prerequisite",
+          "combined_effect": "首帧阶段就用灰度三阶明度拉开主体与背景，能从上游消灭一大半视频生成里的边缘融化与人物吞没事故。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "采用[V1/V2/V3/V4]三阶明度排布：前景[具体遮挡物]压至[10%-15%]极暗剪影，中景主体置于[75%-85%明亮/15%-22%深暗]并与紧邻背景拉开至少 35% 明度差，背景维持[45%-55%中灰雾/80%-90%高亮口]。",
+        "avoid_words": [
+          "画面很有层次感",
+          "清晰分明",
+          "构图高级",
+          "电影景深",
+          "不糊"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "用明确的明暗归属写死三层：'clear three-tier value separation: pitch-dark 10% silhouetted pine branches framing the foreground edges, brightly sunlit 82% pale-robed swordsman crisp in midground, muted 48% mid-grey misty mountain bridge receding in background'。",
+          "keyframe_control_video": "首帧与尾帧必须维持同一套三阶明度拓扑，提示词强调「主体在明亮中景层横向移动，始终与深暗前景枝干和浅灰雾远景保持清晰明暗边界」。",
+          "node_graph_pipeline": "可在生图阶段后置一张灰度缩略图自检步骤，或通过 Depth ControlNet 配合分层蒙版精准锁定前中后三档亮度区间。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "雾霭吊桥枯枝暗框里的白衣刺客",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "value_arrangement_pattern": "V1暗前-亮中-灰后",
+            "subject_to_bg_value_delta": "38%（主体 82% 对 雾谷 44%）",
+            "foreground_frame_darkness": "10%（贴镜焦黑松枝与铁索剪影）",
+            "midtone_compression_budget": "65%"
+          },
+          "director_ir": "9:16 竖屏中远景。清晨山谷吊桥，画面上下左右四角由贴镜的 10% 极黑枯松枝与粗铁链自然压成暗前景框；吊桥中段一道破云晨光恰好打亮穿素白窄袖麻衣的持刃少女（明度 82%）；她身后绵延山谷与残雾木桥统一压在均匀低对比的 44% 中冷灰雾层，无杂乱高光抢镜，缩成拇指图白衣剪影仍瞬间跳出。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16中远景，硬朗墨线配低饱和三阶岩彩平涂，清晨迷雾山谷吊桥。严格前中后三阶明度分离：画面底部与顶部边缘由极黑10%明度的焦枯松枝和铁索构成暗前景剪影框；吊桥中央被一缕破云晨光照亮的素白短打女刺客处于82%高亮清晰层；背后幽深山谷与雾中木桥整体退入均匀44%中冷灰雾，主体与背景明度差极清晰，零灰糊粘连。",
+            "prompt_en": "Vertical 9:16 medium wide shot, crisp dry-ink outlines with muted 3-tone mineral cel shading on a misty canyon suspension bridge at dawn. Strict three-tier value separation: pitch-dark 10% silhouette pine boughs and iron chains frame the top and bottom foreground borders; a white-robed young assassin poised mid-bridge sits crisply lit at 82% high value by a break in the clouds; the gorge and receding bridge planks behind flatten evenly into a quiet 44% mid-cool-grey mist with clean graphic separation."
+          },
+          "why_original": "用 V1 暗前-亮中-灰后棋盘解决古风山雾场景最容易出现的全屏发灰通病，竖屏上下暗框同时服务手机端视觉收束。"
+        },
+        {
+          "title": "极暗机库钢梁衬出雪幕闸门前的逆光机甲",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "value_arrangement_pattern": "V2暗前-暗中剪影-爆亮后",
+            "subject_to_bg_value_delta": "66%（深灰机甲 22% 对 雪幕闸口 88%）",
+            "foreground_frame_darkness": "8%（近景维修栈道深黑钢梁）",
+            "midtone_compression_budget": "75%"
+          },
+          "director_ir": "16:9 横屏低机位广角。极地基地地下机库开启巨型闸门，画面最前端左侧压入一条 8% 极黑工业钢梁与垂落电缆作前景；中景十二米高棱角重型侦察机甲背对闸门单膝起身，整体装甲压成 22% 沉重深灰铁剪影仅留肩甲细微金属折光；机甲正后方巨型闸口外暴风雪反射出 88% 炽亮冰白背景光幕，巨大 66% 明度落差令机甲机械轮廓 0.1 秒震撼可读。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏低角度广角，硬核闭合机械线稿与高反差赛璐珞机甲动画。极地地下机库巨型闸门轰然上滑开启：前景最左侧是一根8%极暗黑钢梁与微晃电缆；中景厚重深炭灰机甲在22%低明度剪影中沉重起身，肩关节喷出两股短促白汽；正后方洞开闸门外是被暴雪映得88%爆亮的冰白天光幕，极强明暗反差把庞大机甲轮廓刀切般推在亮幕前，镜头贴地缓慢仰推。",
+            "prompt_en": "16:9 horizontal low-angle wide shot, sharp closed mechanical linework with high-contrast cel mecha animation inside an arctic hangar as massive blast doors rumble upward. Pitch-dark 8% foreground steel girder and swaying cables frame the far left; in midground a heavy angular reconnaissance mech rises from one knee in bold 22% deep charcoal silhouette venting short bursts of steam from its shoulders; directly behind it, the open hangar gate blazes at 88% blinding snow-white daylight, peeling the giant silhouette cleanly off the bright backdrop as the camera slowly pushes low."
+          },
+          "why_original": "用 V2 暗前-暗中-爆亮后三阶逆光结构展现巨型机甲压迫感，避免给机甲表面堆砌杂乱高光细节导致金属糊成一片。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D3-06-dark_action_rim_silhouette",
+      "dimension": "D3",
+      "sub_axis": "D3.2",
+      "axioms": [
+        "AX2",
+        "AX3",
+        "AX6"
+      ],
+      "name_zh": "暗景轮廓逆光与剪影剥离术",
+      "name_en": "Dark-Scene Rim Lighting & Silhouette Peeling",
+      "aliases_deconstructed": [
+        "轮廓光",
+        "勾边光",
+        "发丝光",
+        "暗夜打戏清晰术",
+        "逆光剪影"
+      ],
+      "one_line_hook": "利用菲涅尔掠射反射在黑夜主体外缘切出 1-6px 高亮光刃，既保暗夜压迫又把高速动作从黑背景里剥出来，顺手稳住视频模型帧间边缘。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "依据光学菲涅尔反射规律，当背后偏侧光源以 145°-175° 极小掠射角擦过发丝、织物肩线、兵器锋面与护甲折角时，表面反射率急剧飙升，在深暗主体边缘切出极窄高亮度轮廓光带。该高亮细边在暗主体（12%-22%）与暗背景（8%-18%）之间竖起一道超高梯度边缘屏障。",
+        "why_it_works": "既不用把黑夜打成假白天，又让观众在高速打斗中 0.1 秒看懂招式走势；更重要的是符合 RULE-SYN-03 稳帧红利，锐利的高梯度边缘直接帮助扩散视频模型的 3D 时空自注意力牢牢锁定主体轮廓，大幅降低黑衣夜战里的肢体融化与背景纹理沸腾。",
+        "failure_mode_if_misunderstood": "把轮廓光写得过宽过亮溢出半张脸，破坏了黑夜深邃感；或者在双人黑衣夜战中只给单色冷白勾边，高速贴身缠斗时观众依然分不清哪条胳膊属于谁。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "rim_azimuth_wrap",
+          "name_zh": "轮廓光包边弧度",
+          "name_en": "Rim Light Azimuth Wrap",
+          "value_type": "continuous_range",
+          "range_or_options": "单侧 30° 局部锐利勾边 至 双侧 270° 完整轮廓包边",
+          "unit": "deg_wrap",
+          "default_baseline": "110°（头肩与挥刃主侧清晰勾出）",
+          "low_end_effect": "克制隐秘，仅亮出半条肩线与兵器刃口，悬疑暗杀感极强",
+          "high_end_effect": "整个人物像被电光或月华完整剥离出黑暗，适合主角高燃爆发登场"
+        },
+        {
+          "knob_id": "rim_line_thickness_px",
+          "name_zh": "轮廓光刃像素宽度",
+          "name_en": "Rim Edge Thickness",
+          "value_type": "continuous_range",
+          "range_or_options": "1-2px 极细锐利光刃 至 8-15px 宽溢光柔边",
+          "unit": "px_at_1080p",
+          "default_baseline": "3px（干脆利落的赛璐珞光边）",
+          "low_end_effect": "冷峻硬派如刀锋划开黑夜，保留最大暗面面积与硬核作画感",
+          "high_end_effect": "带轻度胶片晕光或湿雾散射感，柔美梦幻但高速打戏易糊边"
+        },
+        {
+          "knob_id": "rim_to_body_luminance_ratio",
+          "name_zh": "轮廓边与暗体亮度比",
+          "name_en": "Rim-to-Body Luminance Ratio",
+          "value_type": "ratio",
+          "range_or_options": "3:1（克制微亮边） 至 12:1（深黑剪影配炽白轮廓）",
+          "unit": "ratio",
+          "default_baseline": "7:1（一眼剥离且不刺眼）",
+          "low_end_effect": "含蓄写实，适用于慢节奏暗巷对话",
+          "high_end_effect": "漫画级极致黑白对比，动作轮廓在任何手机亮度下都刀切般锐利"
+        },
+        {
+          "knob_id": "rim_hue_separation",
+          "name_zh": "轮廓光色相阵营分工",
+          "name_en": "Rim Light Hue Separation",
+          "value_type": "discrete_levels",
+          "range_or_options": "单色冷银月光边 / 单色炽橙火光边 / 左右冷暖双色敌我分边",
+          "unit": "mode",
+          "default_baseline": "左右冷暖双色敌我分边（多人夜战首选）",
+          "low_end_effect": "单色勾边气质统一冷峻，适合单人潜行与孤胆出场",
+          "high_end_effect": "左冷青右炽橙双色逆光让双人暗夜贴身格斗 0.1 秒分清敌我肢体朝向"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "主体躯干与夜空背景均处于 10%-22% 深暗区，唯独头发外缘、肩袖折角与兵器背脊紧贴一条 2-4px 炽亮连续细光带",
+        "双人贴身夜战时，双方外缘分别挂上冷青与暗橙两道截然不同的细光边，肢体交叉瞬间依然毫不混杂",
+        "动态视频播放时，人物黑色服饰与漆黑背景边界无明显蠕动闪烁或融边现象"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏近中景打斗人物贴边频繁，强轮廓逆光能防止角色深色衣袍与手机黑边及深色背景融为一体，把动态曲线牢牢钉在竖向中轴上。",
+        "horizontal_16_9": "横屏最适合左右双侧布设对立实景远光（如左侧车灯冷白、右侧火堆暗橙），横穿画幅的双色轮廓光瞬间拉开敌我阵营空间张力。"
+      },
+      "when_to_use": [
+        "雨夜巷战、地下宫殿、隧道追逐、雷暴高空等穿深色服饰角色的暗景高速动作戏",
+        "发现 AI 视频模型在暗景镜头里频繁出现黑衣融进黑墙、肢体边界闪烁模糊时"
+      ],
+      "when_not_to_use": [
+        "正午强直射光露天外景中强行加一圈无物理来源的荧光白边（会显得像劣质抠图贴纸）",
+        "想刻意营造「完全消失在黑暗里无法看清身影」的纯恐怖未知氛围时"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D2.2 线条语法与笔触力学",
+          "relation": "synergy",
+          "combined_effect": "落实 RULE-SYN-03：闭合清晰外轮廓线加 3px 高亮逆光勾边，双保险把视频扩散模型的帧间纹理沸腾压到最低。"
+        },
+        {
+          "target_dimension_or_card": "D5.2 蓄力、顿帧与反冲能量链",
+          "relation": "synergy",
+          "combined_effect": "落实 RULE-SYN-01：高反差暗景剪影勾边叠加挥刃顿帧，兵器轨迹与身体发力弧度获得数倍清晰的视觉冲击力。"
+        },
+        {
+          "target_dimension_or_card": "D3-12-anti_light_pollution_fx_budget",
+          "relation": "synergy",
+          "combined_effect": "用极窄 2-4px 锐利轮廓光替代满屏炫光雾，在零光污染前提下把暗夜格斗的帅气度推向天花板。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "暗景主体与背景压入[10%-20%]低明度，由位于背后[150°-175°]的[具体远光源]投射极窄[2-4px][冷银/炽橙/双色]菲涅尔轮廓逆光，沿发丝、肩线与兵器外缘精准剥离完整剪影。",
+        "avoid_words": [
+          "全身发光",
+          "炫酷描边特效",
+          "夜如白昼",
+          "强光普照",
+          "赛博光晕糊脸"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "精确写明细边宽度与无正面补光：'pitch-dark underground duel, both dark-clad fighters kept in deep 15% shadow bodies peeled cleanly from the black background by razor-thin 3px dual-color rim lighting: crisp icy silver-cyan rim on the left fighter, hot ember-orange rim on the right fighter'。",
+          "frame_precision_video": "写明高速动作中轮廓光随衣摆与剑锋实时流动：'as both swordsmen clash in total darkness, razor-thin cyan and ember rim highlights strictly trace every sweeping sleeve edge, hair strand, and spinning blade silhouette without washing out the dark night'。",
+          "cinematic_physics_video": "把轮廓光绑定到具体物理光源（distant headlights behind wet spray / flickering brazier behind the pillar），让模型顺物理掠射自动算准高光边缘。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "漆黑地宫双色细轮廓逆光剑战",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "rim_azimuth_wrap": "140°（全身外缘与剑锋利落勾边）",
+            "rim_line_thickness_px": "2.5px 极细光刃",
+            "rim_to_body_luminance_ratio": "10:1",
+            "rim_hue_separation": "左右冷暖双色敌我分边"
+          },
+          "director_ir": "16:9 横屏中景高速交锋。无灯地下玄石古宫内，两名穿深玄黑长袍的剑客凌空对斩，两人衣袍躯干与身后漆黑石柱全部压沉至 14% 极暗调；地宫左侧裂缝透出幽冷月银微光，右侧远角燃着一座暗红炭盆，两道 165 度远距侧逆光在左方女剑客的飞发、广袖与长剑背脊切出 2.5px 锐利冷银细边，在右方黑衣敌手肩甲与断刀上切出 2.5px 炽红细边，交错瞬间剪影纤毫毕现。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏中景，锐利闭合黑线与硬边暗调赛璐珞武侠动漫，漆黑无灯的地下石宫。两名身着深黑长袍的剑客在14%深暗背景中高速贴身交锋，主体躯干压成深黑剪影绝不打亮成假白天。左侧石缝冷月逆光与右侧远角火盆红光分别在两人外轮廓切出仅2-3像素宽的锐利双色细轮廓光：左方飞扬长发与剑刃挂冰银细边，右方宽肩袖袍挂暗红细边。0.0-1.2秒双剑交错滑行迸出几点细小火星；1.2-2.5秒两人借力疾退，双色轮廓剪影在黑暗中刀切般清晰分离，零融边模糊。",
+            "prompt_en": "16:9 horizontal medium action shot, crisp closed black outlines with hard dark cel shading inside an unlit pitch-black subterranean stone hall. Two black-robed sword fighters clash rapidly in deep 14% darkness without brightening the night; distant moonlight from a left fissure and a far right ember brazier carve razor-thin 2-3px dual-color Fresnel rim highlights along their silhouettes, cold silver-blue tracing the left fighter's flying hair and blade edge while hot crimson-orange traces the right fighter's shoulders and sleeves. 0.0-1.2s: blades lock and scrape sending crisp minimal sparks; 1.2-2.5s: both spring apart cleanly with razor-sharp silhouetted edges never bleeding into the dark stone."
+          },
+          "why_original": "用左右双色 2.5px 细轮廓光一举解决黑衣夜战「分不清敌我」与「视频模型暗景融边」双重痛点。"
+        },
+        {
+          "title": "暴雨高架桥下车灯强逆光剥离黑衣骑手",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "rim_azimuth_wrap": "210°（头盔、双肩与车身全圈锐利包边）",
+            "rim_line_thickness_px": "4px（微带湿雨冷白散射）",
+            "rim_to_body_luminance_ratio": "11:1",
+            "rim_hue_separation": "单色冷白月光/车灯边"
+          },
+          "director_ir": "9:16 竖屏低机位跟拍近中景。暴雨深夜高架桥底，穿哑光黑机车服的女骑手伏低身姿疾驰甩尾；背后五十米追击重卡的两束冷白远光灯穿透雨幕形成 170 度强逆光，沿着她头盔弧线、湿透皮夹克肩背、紧握车把的指套与后轮溅起的弧形水帘切出一圈 4px 炽亮冷白轮廓光，机身与躯干维持 16% 沉黑质感，整个人像发光刀刻般从深蓝雨夜里跳脱而出。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "竖屏9:16低机位高速跟拍，硬朗闭合线条与潮湿暗调赛璐珞科幻动漫，暴雨深夜高架桥下。穿哑光黑皮夹克的女骑手俯身压弯高速冲刺，车身与衣物主体保持深黑暗调，身后远处追击卡车的刺目冷白远光灯穿透斜落雨幕，以极强逆光沿着她的头盔弧线、湿滑肩背、翻飞围巾与后轮炸起的弧形水花切出一圈4像素锐利冷白轮廓光，湿沥青地面倒映冷白光带，轮廓在暴雨高速位移中干脆清晰。",
+            "prompt_en": "Vertical 9:16 low tracking action shot, sharp closed outlines with wet dark cel sci-fi animation under a rain-drenched highway overpass at night. A rider in matte-black armored leather leans hard into a drift while keeping her torso and bike chassis in deep 16% charcoal shadow; intense cold-white high-beam headlights from a pursuing truck far behind blast through heavy slanting rain, carving a crisp 4px white-silver rim light completely around her helmet curve, wet shoulders, whipping scarf, and the roaring arc of wheel spray while reflecting streaks across wet black asphalt."
+          },
+          "why_original": "借追击车远光灯作物理强逆光源，把高速暴雨夜追车拍成高清晰冷白剪影剥离，兼保速度感与暗夜冷酷。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D3-07-color_temp_kelvin_collision",
+      "dimension": "D3",
+      "sub_axis": "D3.3",
+      "axioms": [
+        "AX2",
+        "AX3",
+        "AX5"
+      ],
+      "name_zh": "双光源色温对抗与冷暖切分",
+      "name_en": "Dual-Source Color Temperature Collision",
+      "aliases_deconstructed": [
+        "青橙色调",
+        "冷暖对比",
+        "双色光影",
+        "电影撞色",
+        "互补色照明"
+      ],
+      "one_line_hook": "用 75:25 到 80:20 的物理色温霸权替代廉价五五开青橙，同时保住二次元洁净肤色，直接用温差讲清内外与阵营对立。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "visual_dev",
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "黑体辐射色温在 2000K（烛火/老钨丝/钠灯暖橙）至 9000K（深冬蓝影/冷月/雪夜青蓝）之间跨越整个可见感知轴。由于人眼色差聚焦与演化直觉，暖长波视觉上向前凸出并关联庇护、体温或暴烈，冷短波向后退缩并关联孤立、理智或危险。在同一镜头内置入两个物理动机明确的对立色温光源，按非对称比例（75:25 或 80:20）主导与撕裂，可在中低光比下依然切出强烈立体感与戏剧对立。",
+        "why_it_works": "相比单色滤镜，双物理色温对抗让空间前景与后景、室内与室外、安全区与危机区形成天然边界；非对称面积占比彻底消灭五五开撞色的视觉拉扯疲劳。",
+        "failure_mode_if_misunderstood": "在画面里把青色与橙色平分 50:50，或把高纯度冷青强光直接糊满角色正脸，导致画面喧闹俗气、人物脸色惨绿发青破坏观感。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "kelvin_delta_spread",
+          "name_zh": "双光源开尔文温差",
+          "name_en": "Dual-Source Kelvin Delta Spread",
+          "value_type": "continuous_range",
+          "range_or_options": "1500K（柔和生活微差） 至 6500K（极烈冷暖撕裂）",
+          "unit": "K",
+          "default_baseline": "4200K（如 2800K 暖室光 对 7000K 冷夜光）",
+          "low_end_effect": "自然温润、毫无摆拍痕迹，适合现代生活情感戏",
+          "high_end_effect": "极强阵营与生死隔绝感，一窗之隔仿佛两个世界"
+        },
+        {
+          "knob_id": "warm_cool_area_balance",
+          "name_zh": "冷暖画面占比霸权",
+          "name_en": "Warm-to-Cool Area Dominance Ratio",
+          "value_type": "ratio",
+          "range_or_options": "85:15 冷压暖 至 15:85 暖压冷（严禁 50:50 均分）",
+          "unit": "ratio",
+          "default_baseline": "80:20（大面积冷调中切开一小块暖光口）",
+          "low_end_effect": "大面积冷青主导压抑孤立，一小块暖橙成为脆弱希望或危险诱饵",
+          "high_end_effect": "大面积暖黄营造安稳庇护，角落一小缕冷青透出潜伏威胁"
+        },
+        {
+          "knob_id": "spatial_collision_axis",
+          "name_zh": "冷暖空间碰撞轴向",
+          "name_en": "Spatial Collision Axis",
+          "value_type": "discrete_levels",
+          "range_or_options": "室内暖-窗外冷框架对撞 / 前景暖-背景冷纵深对撞 / 左右面颊双侧切分",
+          "unit": "axis_mode",
+          "default_baseline": "室内暖-窗外冷框架对撞",
+          "low_end_effect": "框架或纵深对撞最自然耐看，空间层次立竿见影",
+          "high_end_effect": "左右面颊双侧冷暖硬切戏剧张力最强，多用于背叛抉择特写"
+        },
+        {
+          "knob_id": "skin_tone_neutral_protection",
+          "name_zh": "二次元肤色中性保护度",
+          "name_en": "Anime Skin-Tone Neutral Protection",
+          "value_type": "continuous_range",
+          "range_or_options": "0% 完全随环境强染色 至 80% 脸颊保留洁净中性肤色",
+          "unit": "%_protection",
+          "default_baseline": "60%（色温集中落在阴影与边缘，脸部干净透气）",
+          "low_end_effect": "强风格化情绪氛围，适合极端诡异或末世压抑镜头",
+          "high_end_effect": "角色颜值与表情细节清透耐看，同时保留强烈环境冷暖张力"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "画面约 75%-85% 面积由一种色温主导统领，对立色温被严格约束在门洞、窗格、灯池或一侧发丝边缘",
+        "两种色温各自能追到明确的物理发光源（灯箱、炉火、雪夜、月光），不存在悬空乱飘的彩色迷雾",
+        "角色正面脸颊保留干净自然的二次元肤色，冷暖对抗主要发生在鼻影暗侧、衣褶与背景纵深上"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏适合上下或前后纵深冷暖切割（例如上方深冷青夜空占 70%，下方半截推开的暖橙灯火门框占 30%），一眼读出「冷世界与暖孤岛」情绪反差。",
+        "horizontal_16_9": "横屏天然适合左右三分线玻璃窗或门框内外对撞，把两名心态对立的角色分别安置在冷区与暖区两侧。"
+      },
+      "when_to_use": [
+        "表现角色身处孤立危局与短暂庇护之间的拉扯（寒夜驿站、深夜便利店、雨夜车内与窗外）",
+        "人物之间存在阵营对立、秘密隔阂或理智与情感冲撞的对话戏"
+      ],
+      "when_not_to_use": [
+        "试图用单一纯色压迫情绪的极简悬疑或单色梦境段落",
+        "强行往本无第二光源的密闭纯白室内塞进无来由的廉价青橙双色灯"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D3-08-60_30_10_chroma_sting",
+          "relation": "synergy",
+          "combined_effect": "把 80% 主导色温压到 25% 低饱和，把 20% 对抗色温里的核心发光物提纯，画面瞬间摆脱廉价霓虹味、直达影院质感。"
+        },
+        {
+          "target_dimension_or_card": "D4.3 构图几何与视线牵引",
+          "relation": "synergy",
+          "combined_effect": "借门框、车窗或屏风作为物理分界线隔开冷暖两区，构图边框与色温边界叠合，叙事象征性翻倍。"
+        },
+        {
+          "target_dimension_or_card": "D1.3 情绪势能与高频翻面",
+          "relation": "synergy",
+          "combined_effect": "人物从暖区跨出门槛踏入冷区（或熄灭暖灯），仅凭冷暖占比由 20:80 反转即可完成无声剧情转折。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "构建[80:20]非对称双光源色温对抗：由[大面积冷/暖物理环境光]主导 80% 画面，仅由[具体对立色温局部光源]切入 20% 区域形成[4000K+]温差撕裂，角色正脸保留自然洁净肤色不惨绿发脏。",
+        "avoid_words": [
+          "青橙滤镜",
+          "赛博霓虹配色",
+          "蓝红五五分",
+          "调色高级",
+          "炫彩碰撞"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "写清占比比例与具体光源：'asymmetric 80:20 color temperature split: 80% muted cold 7500K snowy indigo night outside versus a narrow 20% spill of warm 2600K tungsten light pouring from an open wooden inn doorway, keeping the traveler's face skin clean while warm gold rims one cheek and cold blue tints the shadows'。",
+          "frame_precision_video": "设计开门或转头触发冷暖比例变化：'0.0-1.5s 门紧闭，全身浸在 7500K 冰蓝风雪暗调里；1.5-3.0s 木门推开一条缝，2400K 炽暖炭火斜光猛地泼出切亮他半边冻红的侧脸与雪肩'。",
+          "cinematic_physics_video": "聚焦真实的物理界面折射与地面反光（warm amber light spilling across cold wet blue snow），模型最易稳定执行物理色温传播。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "雪夜便利店落地玻璃内外的 80:20 冷暖对望",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "kelvin_delta_spread": "4300K（室内 3200K 暖黄 对 室外 7500K 冷青雪夜）",
+            "warm_cool_area_balance": "80:20（大面积冷雪夜压迫小块暖灯箱）",
+            "spatial_collision_axis": "室内暖-窗外冷框架对撞",
+            "skin_tone_neutral_protection": "65%"
+          },
+          "director_ir": "16:9 横屏隔窗中景。凌晨三点漫天冷青飘雪的空街占据画面 80% 面积（7500K 低饱和冷蓝灰），左侧仅占 20% 的便利店玻璃门透出 3200K 克制暖黄室内灯箱光；站在冷雪里的黑大衣线人侧脸右侧边缘沾上一缕暖黄窗光，背朝街道的一侧挂着冷蓝阴影，隔着凝霜玻璃与暖光里低头结账的目标四目交错，两张脸均保持干净可读肤色。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9横屏中景，精致细黑线与三阶低饱和赛璐珞现代悬疑动漫。凌晨三点大雪冷寂街道，严格80比20冷暖色温对抗：画面八成浸在7500K清冷灰蓝雪夜空气中，左侧仅占二成的便利店落地玻璃透出3200K克制暖黄灯光。雪中黑大衣男子站在窗外冷暗处，只有朝向玻璃的一侧鼻梁与颧骨被暖黄窗光柔和擦亮，另一侧保持干净冷靛影，肤色通透不发绿，隔窗望向暖光内的目标。",
+            "prompt_en": "16:9 horizontal medium shot, clean fine black outlines with muted 3-tone modern suspense cel animation on a snowy empty street at 3 AM. Strict asymmetric 80:20 color temperature clash: 80% of the frame sits in quiet cold 7500K slate-blue winter night while only the left 20% glows with warm 3200K tungsten light spilling from a convenience store glass window. An informant in a dark overcoat stands outside in the cold snow, warm window light catching only the near edge of his cheekbone and nose bridge while his far side rests in crisp indigo shadow with clean natural anime skin tone."
+          },
+          "why_original": "打破廉价对半青橙，用 80% 冷雪夜压住 20% 便利店暖窗，把「局外追踪者与局内安稳者」的叙事隔阂直接写进色温占比。"
+        },
+        {
+          "title": "风雪驿站推门刹那的炭火斜光泼洒",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "kelvin_delta_spread": "5600K（屋内 2400K 炭火橙 对 门外 8000K 冰蓝风雪）",
+            "warm_cool_area_balance": "75:25（推门前全冷，推门后 25% 暖光斜带撕开雪地）",
+            "spatial_collision_axis": "前景暖-背景冷纵深对撞",
+            "skin_tone_neutral_protection": "55%"
+          },
+          "director_ir": "9:16 竖屏门内侧低机位过门框中景。画面主体 75% 为门外 8000K 冰蓝呼啸风雪夜，一名背负木匣的披雪少年立在门阶前。0.0-1.5s 门缝未开，少年几乎隐没于深冷蓝雪幕；1.5-3.5s 客栈厚重木门向内拉开的瞬间，屋内 2400K 炽暖炉火橙光顺着门缝猛地斜泼出去，在门外青白雪地上切出一道占画面 25% 的耀眼金橙光带，顺势打亮少年满是雪屑的左肩与冷峻半脸。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16低角度隔门框中景，干涩粗墨线配三阶岩彩平涂古风武侠动画。75比25冷暖动态撕裂：门外是占画面主体的8000K深冰蓝暴雪寒夜，背负旧木匣的少年浑身落雪立于阶前。0.0-1.5秒木门仅留微缝，少年笼罩在深蓝冷雪影中；1.5-3.5秒厚木门向内拉开，屋内2400K炽暖炭火橙光骤然顺门缝斜泼而出，在青白雪地上划出一道凌厉金橙光带，猛地照亮少年左半边洁净面颊、飘动发丝与肩头化开的雪粒，冷暖边界刀切般分明。",
+            "prompt_en": "Vertical 9:16 low-angle doorway shot, bold dry-ink lines with 3-tone mineral cel shading in an ancient wuxia blizzard night. Dynamic 75:25 temperature split: an icy 8000K deep blue snowstorm fills three-quarters of the frame outside where a snow-covered youth carrying a wooden case stands on the steps. 0.0-1.5s: the heavy wooden door is nearly shut, leaving him steeped in frigid blue shadow; 1.5-3.5s: the door swings inward, unleashing a sharp diagonal wedge of 2400K warm charcoal hearth orange across the pale blue snow and snapping clean warm light across the left side of his face, flying hair, and melting snow specks."
+          },
+          "why_original": "把冷暖色温对抗做成随推门动作实时撕开的动态事件，完美结合物理光源变化与剧情入场节奏。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D3-08-60_30_10_chroma_sting",
+      "dimension": "D3",
+      "sub_axis": "D3.3",
+      "axioms": [
+        "AX2",
+        "AX3",
+        "AX5"
+      ],
+      "name_zh": "60-30-10 配色权重与单一高纯情绪刺点",
+      "name_en": "60-30-10 Chromatic Weighting & Single High-Chroma Sting",
+      "aliases_deconstructed": [
+        "高级灰",
+        "克制配色",
+        "万绿丛中一点红",
+        "去廉价糖果色",
+        "视觉焦点色"
+      ],
+      "one_line_hook": "把九成画面的饱和度死死按在 15%-45% 低纯区间，只把唯一叙事靶心拉到 85%-98% 高纯，0.15 秒像磁铁般吸死人眼。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人类色彩视觉遵循同时对比律（Simultaneous Contrast）：同样一块 90% 高饱和朱红，埋在满屏 85% 荧光绿与宝蓝中间时毫无存在感且令人视觉疲劳；放进 90% 面积仅 15%-35% 饱和度的灰调空间里，它会在视网膜上瞬间炸出极强显著性。强制分配 60% 低纯主基调 + 30% 克制次级色 + 1%-10% 单一高纯情绪刺点，直接驯服 AI 生图模型默认全屏过饱和的廉价糖果癖。",
+        "why_it_works": "全片情绪立刻显出克制与电影级秩序感，同时不需要靠大箭头或夸张运镜，观众视线在 0.15 秒内便自动锁定那唯一一小块高纯色彩承载的致命线索（血痕、封印、红围巾、告警灯、异色瞳）。",
+        "failure_mode_if_misunderstood": "在画面里同时塞进三四个 90% 高纯色点（红血、蓝剑、绿火、紫披风），导致刺点互相抵消重新滑回廉价网游感；或者把全片饱和度压得太低却忘了留高纯刺点，画面失去视觉兴奋点变得死气沉沉。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "base_chroma_ceiling",
+          "name_zh": "90% 基底画面饱和度上限",
+          "name_en": "Base 90% Palette Chroma Ceiling",
+          "value_type": "continuous_range",
+          "range_or_options": "10% 极淡近无彩灰调 至 45% 克制矿石色彩",
+          "unit": "%_saturation",
+          "default_baseline": "28%（克制耐看的高级底盘）",
+          "low_end_effect": "10%-18%：肃杀冷峻、近黑白版画压迫感，刺点冲击力最大",
+          "high_end_effect": "35%-45%：保留自然世界色彩温润度，兼顾二次元明快感与克制秩序"
+        },
+        {
+          "knob_id": "accent_sting_area_pct",
+          "name_zh": "单一高纯刺点画面占比",
+          "name_en": "Single High-Chroma Sting Area",
+          "value_type": "continuous_range",
+          "range_or_options": "1% 极微致命线索点 至 10% 强聚焦色块",
+          "unit": "%_frame_area",
+          "default_baseline": "4%（小而狠，绝不泛滥）",
+          "low_end_effect": "1%-3%：如雪地一滴血、黑屋一粒红灯，极高悬疑克制张力",
+          "high_end_effect": "7%-10%：如翻飞赤红披风或发光大符印，强爆发与主角辨识锚点"
+        },
+        {
+          "knob_id": "accent_saturation_boost",
+          "name_zh": "情绪刺点纯度拉升值",
+          "name_en": "Accent Sting Saturation Boost",
+          "value_type": "continuous_range",
+          "range_or_options": "70% 清晰跳脱 至 98% 极纯视觉针刺",
+          "unit": "%_saturation",
+          "default_baseline": "88%（一眼抓牢又不溢出脏色晕）",
+          "low_end_effect": "温润克制，适合文艺向与生活悬疑题材",
+          "high_end_effect": "强烈危险警报或决绝杀意，手机信息流滑屏 0.2 秒就能截停观众"
+        },
+        {
+          "knob_id": "secondary_hue_harmony",
+          "name_zh": "30% 次级色与主基调关系",
+          "name_en": "Secondary 30% Hue Harmony",
+          "value_type": "discrete_levels",
+          "range_or_options": "邻近色安静过渡 / 极低纯互补色托底 / 无彩炭黑灰白托底",
+          "unit": "mode",
+          "default_baseline": "邻近色安静过渡",
+          "low_end_effect": "邻近低纯色最稳重统一，把全部冲突预算留给 10% 刺点",
+          "high_end_effect": "无彩炭黑灰白托底最具漫画版画视觉冲击，刺点像燃火般烫眼"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "占画面九成的背景、服饰与空气饱和度明显克制在灰青、赭褐、淡石色区间，绝无刺眼荧光底色",
+        "整镜中只有一个明确物体或小面积元素跳出 85% 以上高饱和纯色，视线第一落点 100% 吻合该物体",
+        "其余次要道具与配角配色自动退让，绝不出现与主刺点纯度打架的第二高饱和色块"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏信息流刷屏极快，把占比 3%-6% 的单一高纯刺点放在首帧画面中心偏上（纵向 30%-55%），搭配 90% 低饱和冷灰底盘，是极低成本的 3 秒留存核武器。",
+        "horizontal_16_9": "横屏可让那 3% 高纯刺点落在三分线远端（例如宽阔灰雪荒原右上角一抹鲜红布带），引导人眼跨越大片低纯负空间完成扫描。"
+      },
+      "when_to_use": [
+        "AI 生图或视频一不小心弹出全屏花哨高饱和廉价糖果色，需要瞬间拉回克制电影级质感时",
+        "悬疑破案线索揭示、生死封印启动、微距异色瞳孔、雪原/废墟孤胆对决等需要秒锁焦点的镜头"
+      ],
+      "when_not_to_use": [
+        "刻意追求嘉年华迷幻过载、狂欢失控喜剧或糖果波普恶搞风的主题段落",
+        "画面里没有明确叙事焦点道具，却为了凑刺点硬在无关背景角落涂一块突兀高纯色"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D2.4 去版权原创画风拼装",
+          "relation": "synergy",
+          "combined_effect": "把「饱和度上限 35% + 唯一品牌高纯刺点色」固化进全剧六旋钮样式表，零版权名即可建立高辨识度账号视觉签名。"
+        },
+        {
+          "target_dimension_or_card": "D1.1 3秒开局钩子与留存触发",
+          "relation": "synergy",
+          "combined_effect": "高纯刺点直接涂在开场 0-2 秒的异常线索物上，观众还没来得及听第一句台词就已经把视觉悬念吃进脑子。"
+        },
+        {
+          "target_dimension_or_card": "D3-12-anti_light_pollution_fx_budget",
+          "relation": "prerequisite",
+          "combined_effect": "严守 10% 高纯面积上限本身就是防光污染的第一道闸门，能彻底防止大招色块泛滥污染整帧。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "执行严格 60-30-10 配色权重：60% 环境基调与 30% 服饰结构全压在[15%-35%]低饱和[冷灰/褪色矿石]调，全画幅仅允许占[2%-6%]的[具体单一焦点道具]爆发[90%]高纯[朱砂红/琥珀黄/品红]刺点，禁止其余任何高饱和杂色。",
+        "avoid_words": [
+          "色彩丰富",
+          "绚丽多彩",
+          "高饱和大片",
+          "五彩斑斓",
+          "高级莫兰迪滤镜"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "显式写入克制上限与负向抑制：'strict 60-30-10 muted color palette: 60% desaturated 18% pale slate snow mist, 30% matte dark iron-brown armor and weathered stone, and one single 4% high-chroma 92% vermilion cinnabar seal glowing sharply on the fractured altar; no other saturated colors anywhere'。",
+          "frame_precision_video": "在首帧固定低饱和底盘后，写明高纯刺点随动作或触发瞬间点亮：'0.0-1.5s 整个旧档案室保持 20% 极低饱和灰绿调；1.5-3.0s 桌角老式报警灯骤然亮起占画面仅 3% 的 95% 刺目琥珀黄，在灰暗桌面投出窄小亮斑'。",
+          "node_graph_pipeline": "可在 ComfyUI 中先用低饱和全局提示词出图，再配合轻量色彩锁或后期微调压低非刺点色相饱和度，比纯靠文本控纯度更机械稳定。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "灰白雪原审判场里的一道朱砂封印裂痕",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "base_chroma_ceiling": "16%（灰白雪雾与冷铁褐）",
+            "accent_sting_area_pct": "4%（石台正中朱砂封印裂纹）",
+            "accent_saturation_boost": "92%（极纯朱砂赤红）",
+            "secondary_hue_harmony": "无彩炭黑灰白托底"
+          },
+          "director_ir": "9:16 竖屏高角度微俯远景。漫天风雪的荒凉石台审判场：60% 画面为 15% 低饱和冷灰白雪地与铅灰云雾，30% 为黑铁护甲武士与风化深炭石柱；全场唯一跳出高纯度的只有画面中下三分之一、占比仅 4% 的 92% 炽纯朱砂红封印裂纹正从石台中心渗开，整幅画面冷肃压抑却一眼戳心。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16微俯远景，干涩版画感硬墨线配低饱和平涂暗黑奇幻画风。严格60-30-10克制配色：60%画面为低饱和灰白风雪荒原与铅灰低空，30%为围立四周的哑光炭黑铁甲武士与深褐残柱，饱和度全压在20%以下；唯有石台中央占比仅4%的一道细长封印裂痕亮出92%极纯朱砂赤红，整张画面无任何其他鲜艳杂色，视线瞬间被那道红痕死锁。",
+            "prompt_en": "Vertical 9:16 slightly high-angle wide shot, dry woodcut-inspired black ink outlines with muted flat dark fantasy cel shading. Strict 60-30-10 palette restraint: 60% low-chroma 15% pale ash-white snowfield and leaden mist, 30% matte charcoal-iron armored guards and weathered slate pillars all capped under 20% saturation; the single sole chromatic sting is a slender 4% crack of 92% pure vermilion cinnabar spreading across the center altar stone, zero other bright colors anywhere in frame."
+          },
+          "why_original": "用 96% 高度克制的灰白铁黑去托举 4% 朱砂红裂痕，示范同时对比如何在不堆任何繁杂特效下制造极高视觉威慑。"
+        },
+        {
+          "title": "低饱和灰绿旧档案室里骤亮的琥珀黄告警灯",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "base_chroma_ceiling": "24%（褪色灰绿墙与旧牛皮纸褐）",
+            "accent_sting_area_pct": "3%（门框上方单一琥珀告警灯）",
+            "accent_saturation_boost": "95%（刺目高纯琥珀黄）",
+            "secondary_hue_harmony": "邻近色安静过渡"
+          },
+          "director_ir": "16:9 横屏固定中景。密闭地下老档案室，60% 面积是褪色 22% 饱和度的灰绿铁皮柜与水泥墙，30% 为低纯旧褐档案盒与身穿灰蓝风衣的失眠女审计员。0.0-1.6s 满室死寂克制低纯，她正停手翻看一份缺页账本；1.6-3.2s 画面右上方铁门顶一盏仅占 3% 面积的圆壳告警灯猛然点亮 95% 极纯琥珀黄，在灰绿铁柜顶沿刮出一道刺目黄边，她指尖骤停却未立刻回头。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏静止中景，细腻闭合黑线与克制低饱和赛璐珞悬疑动漫，陈旧地下铁柜档案室。全室维持60-30-10低纯压抑色调：60%褪色灰绿铁皮柜与暗墙、30%低纯旧褐纸盒与灰蓝风衣女审计员，无任何鲜艳杂色。0.0-1.6秒室内沉静灰暗，她低头捏着一页残缺票据陷入停顿；1.6-3.2秒右上方铁门顶一盏仅占画面3%的旧圆警报灯骤然亮起95%极纯刺目琥珀黄，一缕锐利黄光扫过铁柜棱角，她握纸的手指骤然收紧僵住。",
+            "prompt_en": "16:9 horizontal locked static medium shot, crisp closed black ink outlines with restrained desaturated cel suspense animation in an aging underground archive room. Strict muted 60-30-10 base: 60% faded 22%-chroma sage-grey metal filing cabinets and concrete walls, 30% dull tan cardboard boxes and a slate-blue trenchcoat auditor. 0.0-1.6s: everything remains hushed and desaturated as she pauses holding a torn ledger page; 1.6-3.2s: a small dome warning lamp above the top-right steel door occupying only 3% of frame snaps on in 95% piercing amber-yellow, throwing a sharp yellow glint along the cabinet tops as her fingers lock tightly on the paper."
+          },
+          "why_original": "把 3% 极纯情绪刺点做成时间轴上的突变触发器，靠纯度从 22% 骤跳到 95% 的瞬间反差制造悬疑心跳。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D3-09-episode_color_script_arc",
+      "dimension": "D3",
+      "sub_axis": "D3.3",
+      "axioms": [
+        "AX2",
+        "AX5",
+        "AX6"
+      ],
+      "name_zh": "单集与整季情绪色彩剧本",
+      "name_en": "Episode & Season Color Script Architecture",
+      "aliases_deconstructed": [
+        "色彩剧本",
+        "全集色调统一",
+        "情绪转折变色",
+        "回忆滤镜",
+        "剧集色弧"
+      ],
+      "one_line_hook": "按时间轴把主色相、明度均值与饱和上限绑定到剧情翻面点，打破 20 秒色适应疲劳，让颜色直接替剪辑和剧本推高潮。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "concept_script",
+        "visual_dev",
+        "storyboard",
+        "keyframe_t2i",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人类视觉系统存在色适应（Chromatic Adaptation）：持续观看同一种色调超过 20-30 秒，大脑会自动将该主色标定为中性常态，最初的情绪压迫或热烈感迅速钝化。在每 15-30 秒安排一次情绪翻面的短平快漫剧里，预先绘制单集与整季色彩剧本（Color Script），沿幕段系统调控主色相、平均明度、光比与饱和上限，并用固定四色锚条锁定同幕各镜一致性，才能在翻面瞬间引发剧烈感官重置。",
+        "why_it_works": "色弧把色彩从孤立的「单镜好看」升级为跨镜头的势能蓄水池：前 40 秒刻意压冷压低饱和蓄势，翻面瞬间借破云暖金、警报赤红或单镜二值化释放，情绪落差成倍放大；同时靠固定色温区分回忆与当下，省去生硬字幕说明。",
+        "failure_mode_if_misunderstood": "要么整集从第一秒到最后一秒死守一成不变的色调，导致高潮显得平淡乏力；要么每换一个镜头就随意变换滤镜颜色，破坏空间连续性，让观众觉得像拼凑的廉价混剪。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "act_palette_anchor_sequence",
+          "name_zh": "多幕色彩弧线演进模型",
+          "name_en": "Multi-Act Palette Arc Sequence",
+          "value_type": "discrete_levels",
+          "range_or_options": "冷抑→暗紫逼近→炽金翻盘 / 暖稳→抽色冷缩→极简二值崩盘 / 阶梯逐幕降明度",
+          "unit": "arc_pattern",
+          "default_baseline": "冷抑→暗紫逼近→炽金翻盘（高爽感反杀标配）",
+          "low_end_effect": "阶梯逐幕降明度：不动声色拉紧压迫感，适合悬疑探案与心理崩塌",
+          "high_end_effect": "冷抑骤切炽金翻盘：情绪势能释放最痛快，契合逆袭与破局高潮"
+        },
+        {
+          "knob_id": "transition_shift_rate",
+          "name_zh": "色弧切换触发速率",
+          "name_en": "Color Arc Shift Rate",
+          "value_type": "discrete_levels",
+          "range_or_options": "实景光源开关瞬切 / 4-6镜阶梯渐进推移 / 媒介越界单镜硬切",
+          "unit": "shift_mode",
+          "default_baseline": "实景光源开关瞬切",
+          "low_end_effect": "4-6镜渐进推移润物无声，观众在不知不觉中被压进窒息情绪",
+          "high_end_effect": "实景灯灭、破云或单镜二值硬切，1 帧内完成剧烈情绪翻转"
+        },
+        {
+          "knob_id": "episode_chroma_curve",
+          "name_zh": "单集饱和度蓄势释放曲线",
+          "name_en": "Episode Chroma Reserve & Release Curve",
+          "value_type": "continuous_range",
+          "range_or_options": "蓄势段压至 20%-35% → 翻面高潮段释放至 65%-85%",
+          "unit": "%_saturation_curve",
+          "default_baseline": "前段 28% → 峰值 75% → 尾韵回落 30%",
+          "low_end_effect": "全程收敛在 35% 以下，冷峻克制、偏成人硬派悬疑质感",
+          "high_end_effect": "高潮瞬时放出 80% 高纯主光色，与前段形成强烈视觉泄压快感"
+        },
+        {
+          "knob_id": "memory_vs_present_hue_lock",
+          "name_zh": "双时间线色彩区隔锁",
+          "name_en": "Dual-Timeline Hue Lock",
+          "value_type": "discrete_levels",
+          "range_or_options": "暖琥珀抬黑回忆 vs 冷青锐利当下 / 去色高反差过去 vs 正常彩当下 / 单纯统一时间线",
+          "unit": "timeline_mode",
+          "default_baseline": "暖琥珀抬黑回忆 vs 冷青锐利当下",
+          "low_end_effect": "单纯统一时间线减少视觉跳跃，专注单一冲突推进",
+          "high_end_effect": "切入回忆 0.2 秒零字幕自动解码，且可借冷暖反差衬托物是人非"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "把整集 25-40 个镜头的缩略图按时间顺序排成色带墙（Color Script Strip），一眼能看出清晰的冷暖推进与明度波峰波谷",
+        "同一幕（Act）内相邻 5-8 个镜头的阴影色偏、黑位深度与主光色温高度锁定，绝不出现莫名跳绿或跳黄",
+        "情绪反转或时间线闪回的切点上，主色相与平均明度同步跨出清晰一档，并与实景物理变化吻合"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "90 秒竖屏漫剧单集节奏紧凑，整集色弧建议控制在 3 个清晰幕段（铺垫抑色 → 逼近压暗 → 反杀破色），幕段超过 4 次会显得细碎凌乱。",
+        "horizontal_16_9": "横屏 3-10 分钟连载或整季制作可把色弧拉长至整集起承转合，甚至让主角从第 1 集到第 20 集随心态黑化呈现全季平均明度阶梯下沉。"
+      },
+      "when_to_use": [
+        "正式批产一部 90 秒单集或 30-50 集连载漫剧前，统筹全剧视觉情绪节奏与跨镜防色漂标准",
+        "同一场戏包含明显情绪翻面（惨败反杀、误会解开、背叛揭穿）或回忆闪回穿插时"
+      ],
+      "when_not_to_use": [
+        "只有 3-5 秒孤立展示型单镜宣传片，无需硬拆多幕色彩弧线",
+        "每 2 秒无理由频繁剧烈变色，会导致视觉过载并彻底毁掉空间真实感"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D1.3 情绪势能与高频翻面",
+          "relation": "prerequisite",
+          "combined_effect": "色彩剧本必须直接骑在 D1.3 的情绪反转节点上，保证每一次剧情翻盘都有同步的色相、明度或纯度翻转接力。"
+        },
+        {
+          "target_dimension_or_card": "D8.1 跨镜一致性四层锁定体系",
+          "relation": "synergy",
+          "combined_effect": "把每幕的四色锚卡（基调/次色/影色/刺点）编码进 D8.1 光色锚点传递规范，彻底根治 AI 批产时的相邻镜头漂色顽疾。"
+        },
+        {
+          "target_dimension_or_card": "D2.3 着色量化与物理媒介肌理",
+          "relation": "synergy",
+          "combined_effect": "落实 RULE-SYN-05：高潮翻面单镜同步切换媒介与极简色弧（二值黑影配高纯单色底），感官震慑成倍上升。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "本镜隶属色弧第[N]幕（[具体四色锚与饱和上限]），与上一幕形成[阶梯降明/光源触发转色/双时间线切色]推进，锁死[主色相+黑位+阴影色偏]确保同幕相邻镜头零色漂。",
+        "avoid_words": [
+          "电影色调",
+          "高级调色盘",
+          "氛围感拉满",
+          "梦幻变色",
+          "随心情换滤镜"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "同一幕所有首帧共享一段逐字一致的色弧前缀（Color Anchor Prefix），仅在进入下一幕时整体替换前缀，如 Act 1 锁死 'Act1 palette anchor: 26% desaturated slate-grey rain overcast, 18% dark indigo shadows, 4:1 ratio'。",
+          "keyframe_control_video": "用「上一幕尾帧（冷灰抑色）」加「下一幕首帧（破云金橙）」做首尾帧夹逼插值，让实景破云或开关灯自然带动全画幅色弧在 2 秒内平滑过渡。",
+          "node_graph_pipeline": "在 ComfyUI 中为每幕准备一张 512x128 的四色纯色条参考图挂载 IPAdapter 轻量颜色权重（0.25-0.4），机械级锁定整幕色温不偏移。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "宗门石台 90 秒三幕反杀色彩剧本（幕段二转幕段三关键镜）",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "act_palette_anchor_sequence": "冷抑→暗紫逼近→炽金翻盘",
+            "transition_shift_rate": "实景光源开关瞬切（破云斜日撕裂雷云）",
+            "episode_chroma_curve": "前 60 秒压在 28% 冷灰暗紫 → 翻盘刻释放至 76% 炽金",
+            "memory_vs_present_hue_lock": "单纯统一时间线"
+          },
+          "director_ir": "9:16 竖屏中远景，90 秒单集第 62 秒翻面锚点镜。前 60 秒全集色弧严格锁死在 28% 低纯铅灰阴云与 8:1 暗紫压迫光比下；本镜 0.0-1.5s 伤痕累累的少年立于冷灰湿石台中央，头顶铅云压顶；1.5-3.5s 他长剑直指苍穹震散低层云隙，一道 4200K 炽金斜阳瞬间劈穿厚重暗紫云层直落石台，全画幅色弧随实景破云由冷暗紫硬翻为 76% 高亮暖金与深靛影强对抗，情绪势能彻底引爆。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "竖屏9:16中远景首尾帧过渡，锋利墨线配三阶赛璐珞国风动漫。首帧锁定第2幕暗紫铅云冷抑色调（饱和度28%，阴冷暗蓝石台）；尾帧锁定第3幕破云炽金反杀色调（4200K高纯暖金斜阳劈落石台，深靛硬影）。中间过渡控制：0.0-1.5秒少年持剑稳立冷灰雨石台，风卷衣摆；1.5-3.5秒他剑锋上指震开厚重铅云裂口，一道刺目暖金日光自右上斜倾泻而下迅速照透全身与石面水洼，周围残云仍维持深紫蓝托底，完成全集色弧由冷抑向炽金的物理翻面。",
+            "prompt_en": "Vertical 9:16 medium wide start-to-end keyframe transition, crisp ink outlines with 3-tone wuxia cel animation. Start frame locked to Act-2 desaturated 28% leaden storm-purple overcast palette on a wet stone arena; end frame locked to Act-3 sunlit 4200K golden-amber breakthrough palette with deep indigo shadows. Motion transition: 0.0-1.5s the battered young swordsman plants his stance under oppressive grey-purple storm clouds as his robe whips in wind; 1.5-3.5s he raises his blade skyward as clouds split cleanly overhead, sending a piercing diagonal shaft of warm golden sunlight flooding over his body and wet puddles while dark storm clouds recede around the edges."
+          },
+          "why_original": "把整集色弧转折绑定到首尾帧夹逼与物理破云动作上，彻底避免靠后期生硬拉滤镜变色的塑料感。"
+        },
+        {
+          "title": "旧车站无字幕双时间线冷暖切镜（三年前回忆 vs 当下重逢）",
+          "genre": "campus_slice",
+          "knob_settings": {
+            "act_palette_anchor_sequence": "暖稳→抽色冷缩",
+            "transition_shift_rate": "媒介越界单镜硬切（两镜直接对切）",
+            "episode_chroma_curve": "回忆 48% 暖琥珀柔雾 对 当下 22% 冷青锐利硬影",
+            "memory_vs_present_hue_lock": "暖琥珀抬黑回忆 vs 冷青锐利当下"
+          },
+          "director_ir": "16:9 横屏同机位空间匹配双镜对照。镜 A（三年前回忆）：同一座老站台铁椅，锁死 3400K 暖琥珀暮色、黑位抬高至 22% 带微薄暖金尘雾与 2.5:1 柔光比，两名高中生并肩分喝一盒果汁；硬切至镜 B（当下）：相同铁椅机位，立刻切入 7200K 低饱和 22% 清冷冬晨灰青、黑位压实至 8% 伴锐利 6:1 硬影，空荡铁椅上只剩长大的主角独自捏着旧车票，零字幕 0.2 秒传递岁月流逝。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9横屏左右对比定调设定图，清透细彩线与赛璐珞现代青春动漫，同一座老旧火车站露天铁长椅。左帧（过去回忆色锚）：3400K暖琥珀夕阳薄雾，黑位柔和抬升至22%无死黑，2.5比1低反差柔影，两名少年并肩笑着坐在长椅上；右帧（当下现实色锚）：同机位冬晨7200K冷青低饱和22%色调，黑位压实至8%配6比1清晰硬影，长椅另一侧空荡积着霜白，成年主角独自垂首握紧旧车票，仅凭色弧与黑位落差零字幕区分双时间线。",
+            "prompt_en": "16:9 horizontal dual-timeline color-script concept frame, crisp fine colored outlines with modern anime cel shading showing the exact same weathered open-air train platform bench. Past timeline anchor: 3400K warm amber late-afternoon haze with lifted 22% soft dusty blacks and gentle 2.5:1 ratio as two students share drinks side by side; Present timeline anchor: same framing snapped into cold 7200K winter dawn desaturated slate-cyan (22% chroma) with grounded 8% deep blacks and crisp 6:1 hard shadows as the grown protagonist sits alone holding a faded ticket beside an empty frosted seat."
+          },
+          "why_original": "用「暖琥珀抬黑柔光 vs 冷青压黑硬影」两套完整物理色锚实现无字幕时空瞬切，兼作全集回忆段落的跨镜锁定母卡。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D3-10-atmospheric_scattering_depth",
+      "dimension": "D3",
+      "sub_axis": "D3.4",
+      "axioms": [
+        "AX2",
+        "AX3"
+      ],
+      "name_zh": "瑞利与米氏散射空气透视衰减",
+      "name_en": "Rayleigh & Mie Atmospheric Depth Attenuation",
+      "aliases_deconstructed": [
+        "空气感",
+        "远景发蓝发灰",
+        "山雾层次",
+        "二次元景深替代虚化",
+        "宏大空间感"
+      ],
+      "one_line_hook": "按距离逐层抬高远景黑位、压低饱和并去掉远处纯黑轮廓线，不靠廉价高斯模糊也能撑出十公里级宏大纵深。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "远处景物反射光穿过厚重空气抵达镜头时，受气体分子瑞利散射（偏短波天蓝青）与水汽/沙尘米氏散射（非选择性灰白或暖赭雾）共同衰减，画面对比度随距离 z 呈指数下降（C(z)=C0·e^-βz）。在 2D 漫剧里，直接对精细线稿背景施加重度镜头散景虚化易显廉价拼贴感；改用「随景深逐层抬亮黑位 + 压低饱和 + 远景彻底移除黑轮廓线」，既完全符合物理规律，又能稳住二次元作画质感。",
+        "why_it_works": "大脑把低对比、高黑位、无硬线的物体自动解码为「极为遥远且体积庞大」，只需三到四层剪影雾色就能建立震撼的世界观尺度；同时剥离远景高频黑线能显著降低 AI 视频生成时的远处建筑闪烁抖动。",
+        "failure_mode_if_misunderstood": "给五公里外的远山和远城画上与前景人物同样粗黑的轮廓线和 5% 深黑暗部，导致远景猛然贴到主角脸后变成一堵紧贴的平面壁纸墙。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "extinction_coefficient_density",
+          "name_zh": "空气消光散射浓度",
+          "name_en": "Atmospheric Extinction Density",
+          "value_type": "continuous_range",
+          "range_or_options": "0.05（高原极清澈通透） 至 0.85（浓湿大雾或漫天沙尘）",
+          "unit": "density_index",
+          "default_baseline": "0.32（自然清晰的逐层空气隔断）",
+          "low_end_effect": "十公里外建筑依然微显结构，空间凛冽清脆",
+          "high_end_effect": "三十米外便快速化入浓雾或黄沙，强悬疑封闭与末世压迫"
+        },
+        {
+          "knob_id": "black_level_lift_per_plane",
+          "name_zh": "逐层远景黑位抬升梯度",
+          "name_en": "Black-Level Lift Per Depth Plane",
+          "value_type": "continuous_range",
+          "range_or_options": "前景黑位 5% → 中景 18% → 远景抬升至 45%-68%",
+          "unit": "%_black_floor",
+          "default_baseline": "前景 8% / 中景 20% / 远景 54%",
+          "low_end_effect": "抬升幅度小（远景 30%），景深紧凑适合中近距离城巷",
+          "high_end_effect": "远景黑位抬至 60% 以上近乎融入天色，拉出史诗级公里跨度"
+        },
+        {
+          "knob_id": "scattering_spectral_bias",
+          "name_zh": "散射光谱偏向（瑞利 vs 米氏）",
+          "name_en": "Scattering Spectral Bias",
+          "value_type": "discrete_levels",
+          "range_or_options": "清透瑞利冷青蓝 / 潮湿米氏灰白雾 / 沙尘暮霭暖赭金",
+          "unit": "spectral_mode",
+          "default_baseline": "清透瑞利冷青蓝",
+          "low_end_effect": "冷青蓝瑞利散射清爽开阔，自带高空云海与宏大城邦气质",
+          "high_end_effect": "米氏湿雾或暖赭沙尘沉重黏稠，极适合末世机甲与战火废土"
+        },
+        {
+          "knob_id": "far_plane_line_suppression",
+          "name_zh": "远景黑轮廓线剥离策略",
+          "name_en": "Far-Plane Linework Suppression",
+          "value_type": "discrete_levels",
+          "range_or_options": "远景保留极细淡彩边 / 远景彻底去线改纯雾化剪影块",
+          "unit": "line_mode",
+          "default_baseline": "远景彻底去线改纯雾化剪影块",
+          "low_end_effect": "保留淡彩细线适合中距离精致建筑描绘",
+          "high_end_effect": "完全去黑线后远近分离最干脆，且大幅降低视频模型远景噪点闪烁"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "近景暗部沉实达 5%-10% 深黑且线稿锐利，越往远处建筑与山脊的暗部越发白发雾、不再存在纯黑色块",
+        "远处背景层完全消失纯黑描边，退化为带细腻层次递进的青灰或暖赭平涂色块",
+        "即使全画面未开启相机背景虚化，眼睛仍能瞬间判断前景、中景与远景相距数百米至数公里"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏利用高耸构图最适合纵向叠层（下近黑石阶 → 中实阁楼 → 上方逐层退成浅青雾的悬崖与云顶），无需横向宽幅照样做出压倒性世界观尺度。",
+        "horizontal_16_9": "横屏可铺开四到五层交错山脉或巨城剪影，每后退一层黑位抬升 12%，呈现电影开篇建立镜的极致纵深。"
+      },
+      "when_to_use": [
+        "仙侠山岳、巨型科幻城邦、末世机甲战场、古风栈道等需要 1 秒建立庞大世界观尺度的外景建立镜",
+        "希望保住二次元清晰线稿美学、拒绝用生硬高斯模糊糊掉精美背景时"
+      ],
+      "when_not_to_use": [
+        "不足五米宽的狭小密闭房间内部（物理上不存在能产生明显空气散射衰减的距离，强加会像屋里着火冒烟）",
+        "需要清晰看清远处小物件细节线索的望远镜侦察主观镜头"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D3-05-three_tier_value_separation",
+          "relation": "synergy",
+          "combined_effect": "空气散射逐层抬黑直接构筑出物理可信的 V4 暗前-中实-亮雾远景三阶明度阶梯。"
+        },
+        {
+          "target_dimension_or_card": "D2.2 线条语法与笔触力学",
+          "relation": "prerequisite",
+          "combined_effect": "线条粗细与浓度必须随景深同步递减并在远景彻底隐退，否则粗黑远景线会瞬间摧毁所有散射纵深感。"
+        },
+        {
+          "target_dimension_or_card": "D4.1 焦段心理与透视畸变",
+          "relation": "synergy",
+          "combined_effect": "长焦镜头压缩前后景空间距离时，强空气散射抬黑能把被压缩贴近的巨塔与山峦重新拉开清晰的层间空气墙。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "按[瑞利冷蓝/米氏暖赭沙雾]空气散射衰减构建四层纵深：前景黑位[8%]粗实线稿 → 中景黑位[20%]清晰主体 → 远景黑位逐层抬升至[50%-65%]、饱和度压低并彻底去除纯黑轮廓线融入天雾。",
+        "avoid_words": [
+          "背景高斯模糊",
+          "空气感绝绝子",
+          "大光圈奶油虚化",
+          "仙气飘飘",
+          "意境唯美"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "用具体深度黑位与去线指令写法：'strong Rayleigh atmospheric perspective without artificial bokeh blur: crisp 8% deep-black ink foreground pine and cliff, sharp 20% shadowed midground pavilion, distant mountain ridges completely lineless with lifted 55% pale cyan-blue haze fading softly into sky'。",
+          "cinematic_physics_video": "结合镜头缓慢横移或航拍推镜，写明近中远三层雾化景物的视差错动与远景低对比沙尘/山岚流动，避免要求远景保持高锐度复杂细节。",
+          "node_graph_pipeline": "在 ComfyUI 中配合 Depth Map 深度图叠加极轻雾化分层控制，能把每层景深的黑位抬升比例锁得纹丝不差。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "瑞利青岚叠峰间的悬崖古栈道远眺",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "extinction_coefficient_density": "0.35（清透晨雾瑞利散射）",
+            "black_level_lift_per_plane": "前景 6% → 中景 22% → 远峰 58%",
+            "scattering_spectral_bias": "清透瑞利冷青蓝",
+            "far_plane_line_suppression": "远景彻底去线改纯雾化剪影块"
+          },
+          "director_ir": "16:9 横屏宏大建立远景。清晨峻岭悬崖古栈道，绝不使用相机镜头虚化：最前景贴镜悬崖黑松与石栏黑位沉实至 6%、干涩粗墨线锐利；中景百米外木质悬空栈道与独行斗笠客黑位 22%、线条清瘦分明；后方层叠五重青峰随公里数递增受瑞利冷青蓝散射衰减，黑位依次抬升至 38%、50%、62%，彻底去除任何黑描边，融成几层轻盈清透的青白雾影，瞬间撑出千里山河尺度。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9横屏宏大建立远景，干涩硬墨线配低饱和岩彩平涂古风武侠动画，拒绝人工镜头虚化。严格按瑞利冷青蓝空气散射逐层衰减：最前景悬崖岩壁与松枝黑位沉实至6%、墨线粗锐；中景悬空古栈道与独行斗笠旅人黑位22%、结构清晰；后方五重连绵峻峰随距离逐层抬高黑位至40%-62%、纯度压低并彻底去掉所有纯黑轮廓线，化作清透冷青灰雾化色块融进晨空，拉出震撼公里级纵深。",
+            "prompt_en": "16:9 horizontal grand establishing wide shot, crisp dry-ink outlines with muted mineral cel wuxia art and zero artificial camera blur. Strict layered Rayleigh blue-cyan atmospheric scattering: foreground cliff rock and gnarled pine grounded in 6% deep black with bold ink lines; midground suspended timber walkway and lone straw-hatted traveler crisp at 22% dark value; five receding mountain ranges behind lift progressively in black level from 40% to 62%, fully stripping away all black outlines into clean pale slate-cyan misty silhouettes fading into dawn sky."
+          },
+          "why_original": "用纯光学瑞利散射黑位抬升与远景去黑线法则做出高质感东方山河纵深，彻底摆脱廉价虚化与版权工作室依赖。"
+        },
+        {
+          "title": "米氏黄沙暮霭里的废弃巨型反应塔",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "extinction_coefficient_density": "0.62（浓厚米氏扬沙雾）",
+            "black_level_lift_per_plane": "前景 8% → 中景机甲 18% → 远塔 55%",
+            "scattering_spectral_bias": "沙尘暮霭暖赭金",
+            "far_plane_line_suppression": "远景彻底去线改纯雾化剪影块"
+          },
+          "director_ir": "9:16 竖屏低机位仰拍建立镜。荒漠废土傍晚强风扬沙，暖赭金色米氏散射气柱弥漫天地：画面底部前景破损履带残骸压在 8% 深炭黑且锐利粗线；中景二十米处停驻一台深铁灰侦察机甲（黑位 18%、硬核机械闭合线清楚）；背后三公里外直插云霄的百米断裂巨型反应塔被浓厚暖赭沙尘抹去全部细碎线条，黑位抬高至 55% 淡赭灰平涂巨影，仅靠体量剪影便传递出窒息级末世宏大感。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "竖屏9:16低角度仰拍建立镜头，硬朗机械线稿配硬边赛璐珞末世科幻机甲动画。傍晚废土强风卷起厚重暖赭金色米氏扬沙空气雾：画面最下沿断裂装甲残骸沉实8%深炭黑且线条粗锐；中景荒地上半蹲待命的铁灰侦察机甲轮廓清晰、黑位18%，沙粒斜刮过装甲表面；远处数公里外直插铅云的巨型残破反应塔完全剥离黑色描边，对比度衰减六成、黑位抬高成55%淡赭灰雾化巨影，风沙横贯画幅流动，镜头缓慢仰摇展现巨塔压迫感。",
+            "prompt_en": "Vertical 9:16 low-angle establishing shot, crisp mechanical linework with hard cel shading in a dusty post-apocalyptic desert at dusk. Thick warm ochre-gold Mie sand-dust scattering attenuates depth cleanly: torn tread wreckage at bottom foreground sits in crisp 8% deep charcoal ink; a dark iron-grey scout mech crouching twenty meters away stays sharp at 18% black level as windblown sand streaks past its hull; three kilometers behind, a colossal shattered reactor tower loses all black outlines and micro-contrast, lifting to a quiet 55% muted ochre-grey misty silhouette towering into overcast sky as the camera tilts slowly upward."
+          },
+          "why_original": "把米氏非选择性沙尘散射与 9:16 竖屏巨物仰拍结合，让三公里外的巨塔退成无轮廓淡赭巨影，兼得宏大比例与画面清爽。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D3-11-volumetric_godrays_particle_ruler",
+      "dimension": "D3",
+      "sub_axis": "D3.4",
+      "axioms": [
+        "AX2",
+        "AX3",
+        "AX1"
+      ],
+      "name_zh": "丁达尔体积光柱与粒子景深标尺",
+      "name_en": "Tyndall Volumetric Shafts & Particle Depth Rulers",
+      "aliases_deconstructed": [
+        "耶稣光",
+        "丁达尔效应",
+        "空气尘埃感",
+        "雨雪层次",
+        "火星漂浮"
+      ],
+      "one_line_hook": "用「准直狭缝+悬浮介质」让看不见的光柱实体化，再用贴镜大虚、中景物理交互、远景细密的三层粒子给 2D 画面安上 Z 轴标尺。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "纯真空中光束完全不可见；丁达尔体积光（Tyndall Shafts）的物理成立必须同时满足「实体遮挡狭缝（屋瓦缺口、百叶窗、树冠、闸门）」与「悬浮气溶胶颗粒（尘埃、水汽、烟雾）」两条件。同时，将雨丝、雪片、浮尘或火星按距镜头远近分成三档尺度、清晰度与视差位移速度（4:2:1），并让中景层粒子与主体产生真实撞击反弹，即可在平面 2D 画幅里建立精确可感的 Z 轴景深标尺。",
+        "why_it_works": "光柱本身变成可见的空间几何斜线，直接引导视线落向主体；而三层不同尺度与速比的粒子视差让大脑瞬间解算立体纵深，中景粒子的物理碰撞（雨滴砸肩溅水花）更把角色彻底锚进环境里，根除 2D 贴纸感。",
+        "failure_mode_if_misunderstood": "在毫无遮挡物的空旷天空硬贴几道假三角形白光；或者把所有雨滴/浮尘画成大小一致、速度相同的平面贴图覆在屏幕最表层，既挡脸又让画面彻底扁平化。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "aperture_collimation_sharpness",
+          "name_zh": "狭缝准直光柱边缘锐度",
+          "name_en": "Aperture Collimation Sharpness",
+          "value_type": "continuous_range",
+          "range_or_options": "宽散软光幕 至 刀切平行窄光柱阵列",
+          "unit": "sharpness_level",
+          "default_baseline": "清晰可辨的窄斜光柱（保留柔和散射外沿）",
+          "low_end_effect": "大窗柔光漫洒，温暖抒情且不抢主体轮廓",
+          "high_end_effect": "百叶窗或破瓦切出锐利斜向光栅，强烈几何秩序与宿命压迫"
+        },
+        {
+          "knob_id": "beam_scattering_opacity",
+          "name_zh": "光柱散射可见浓度",
+          "name_en": "Volumetric Beam Opacity",
+          "value_type": "continuous_range",
+          "range_or_options": "10% 极克制隐约空气光 至 60% 浓雾实心光柱",
+          "unit": "%_opacity",
+          "default_baseline": "24%（清晰可见却绝不洗白暗部对比度）",
+          "low_end_effect": "含蓄通透，高阶动画电影的克制空气呼吸感",
+          "high_end_effect": "厚重潮湿烟尘笼罩，适合火灾余烬、地牢焚香或神殿祭坛"
+        },
+        {
+          "knob_id": "particle_depth_tiers",
+          "name_zh": "粒子景深标尺分层数",
+          "name_en": "Particle Depth Ruler Tiers",
+          "value_type": "discrete_levels",
+          "range_or_options": "单层微尘 / 二层中景+远景 / 三层贴镜大虚+中景实交互+远景细密",
+          "unit": "tiers",
+          "default_baseline": "三层贴镜大虚+中景实交互+远景细密",
+          "low_end_effect": "单层微尘安静克制，适合静态室内沉思文戏",
+          "high_end_effect": "三层完整 Z 轴标尺立体纵深拉满，雨夜对峙与战火余烬首选"
+        },
+        {
+          "knob_id": "particle_motion_parallax_ratio",
+          "name_zh": "前中远三层粒子速比视差",
+          "name_en": "Particle Motion Parallax Ratio",
+          "value_type": "ratio",
+          "range_or_options": "前景:中景:远景位移速比 2:1.5:1（平缓） 至 5:2:1（极速立体感）",
+          "unit": "speed_ratio",
+          "default_baseline": "4:2:1（自然强三维视差）",
+          "low_end_effect": "微风缓雪或静室浮尘，宁静凝滞",
+          "high_end_effect": "贴镜粗雨/火星飞速掠过而远雾缓落，空间冲势与临场感爆棚"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "每道丁达尔体积光都能在画面上方或侧面追溯到明确狭缝（破瓦、窗棂、枝隙），光束内清晰漂浮受照亮微尘",
+        "前景极少数粗大微虚粒子沿画幅边缘快速划过且严格避让主角双眼区域",
+        "中景雨滴或火星与主角斗笠、肩甲、刀背产生肉眼可见的溅射白点或气流绕行，远景化为缓慢细密颗粒幕"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏上下拉长，45°-65° 陡斜体积光柱能优雅贯通整张画面充当视线滑梯，将视线从顶部破口一路送进下方主体；前景大虚粒子必须严控数量在 5-8 颗以内，避免窄屏糊脸。",
+        "horizontal_16_9": "横屏适合 25°-40° 宽斜光柱阵列横切整座大厅或巷道，配合镜头横向缓移展现三层粒子显著的 4:2:1 视差错动。"
+      },
+      "when_to_use": [
+        "废墟神殿、老图书馆、潮湿地下室、雨夜竹林、余烬战场等需要赋予空气真实份量与三维尺度的场景",
+        "静态对话镜头显得单调呆板时，用缓慢漂浮在光柱里的尘埃或窗外三层斜雨赋予画面呼吸感"
+      ],
+      "when_not_to_use": [
+        "高度洁净的无尘实验室、纯简几何喜剧或需要清脆极简空白背景的镜头（无故乱飘尘埃显脏）",
+        "把高不透明度白光柱直接罩在角色正脸上，导致面部暗影被洗灰发白"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D4.2 运镜动机与轨迹力学",
+          "relation": "synergy",
+          "combined_effect": "镜头缓慢侧移或前推时，三层粒子按 4:2:1 速率掠过光柱，平面 2D 动画瞬间获得电影级真实空间视差。"
+        },
+        {
+          "target_dimension_or_card": "D3-04-key_fill_ratio_negative_fill",
+          "relation": "prerequisite",
+          "combined_effect": "暗部背景压得够深（黑位 10%-18%），20%-25% 克制透明度的丁达尔光柱才能清澈透亮而绝不发雾发灰。"
+        },
+        {
+          "target_dimension_or_card": "D6.4 衣发道具延迟情绪放大",
+          "relation": "synergy",
+          "combined_effect": "中景雨滴砸在紧绷的斗笠沿滑落、火星随挥袖气流打旋，粒子运动直接成为角色气场与情绪的外部读数。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "经由[具体物理狭缝]射入[N]道透明度约[20%-30%]的斜向丁达尔体积光柱，光束切过暗调空间并按三层纵深布设[浮尘/雨丝/火星]标尺：贴镜少数大虚快掠、中景清晰并与主体[肩/帽/刃]物理交互、远景细密缓行。",
+        "avoid_words": [
+          "满满的耶稣光",
+          "唯美光斑特效",
+          "漫天粒子炫酷",
+          "全屏大雾",
+          "氛围感碎光"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "同时锁定遮挡狭缝与中景粒子交互：'three sharp diagonal volumetric Tyndall shafts piercing broken gothic stained-glass mullions at 25% opacity through a dark dusty nave, layered dust depth ruler: sparse large soft foreground motes near edges, crisp tiny lit specks floating inside the beams around the knight, faint misty air far behind'。",
+          "cinematic_physics_video": "写清三层速度视差与物理撞击：'three-tier rain parallax: a few thick slightly out-of-focus foreground rain streaks whipping fast past camera edges, sharp midground raindrops splashing visibly off her bamboo hat brim and sword spine, fine slow misty rain curtain in the dark bamboo grove behind'。",
+          "frame_precision_video": "严令粒子数量克制且避开眼部焦点区（keep foreground rain streaks sparse along left/right frame borders, never obscuring the character's eyes），防止帧间噪点干扰面部稳定。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "坍塌古教堂破窗斜切的三道尘埃体积光柱",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "aperture_collimation_sharpness": "刀切平行窄光柱阵列（破损石窗棂）",
+            "beam_scattering_opacity": "26%（清晰透亮不洗灰暗部）",
+            "particle_depth_tiers": "三层贴镜大虚+中景实交互+远景细密",
+            "particle_motion_parallax_ratio": "4:2:1"
+          },
+          "director_ir": "16:9 横屏缓推中远景。深蓝暗调坍塌石教堂正殿，左侧高位残破窄尖窗棂将午后暖白日光切成三道清晰的 38 度平行斜射丁达尔体积光柱（不透明度 26%），依次切过十五米暗殿纵深，第二道光柱精准落在断剑祭坛旁单膝跪地的银甲骑士肩背；空气里分三层浮尘：近镜边缘五六颗大而微虚的缓飘灰粒、光柱内清晰闪烁绕骑士缓升的细密亮尘、远殿暗柱间极微淡雾，镜头缓推半米展现完整三层视差。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏缓慢前推中远景，精致硬墨线配低饱和硬边赛璐珞暗黑奇幻动画，幽暗深蓝坍塌古教堂内部。左侧高处残破石窗格把斜阳准直切成三道透明度约26%的锐利暖白丁达尔体积光柱，依次穿透暗殿纵深，正中光柱精准落于跪在石阶前的伤残骑士肩头。空气浮尘严分三层标尺：画面近边数粒大而微虚的尘埃缓慢掠过镜头、中景光柱内无数细小亮尘随呼吸气流轻旋、远景石柱间仅留极淡灰雾，暗部沉稳通透绝不发白。",
+            "prompt_en": "16:9 horizontal slow dolly-in medium wide shot, crisp dark ink outlines with muted hard cel dark fantasy animation inside a shadowy slate-blue ruined cathedral. Fractured high lancet window mullions on the left collimate afternoon sunlight into three distinct 26%-opacity warm-white Tyndall shafts slicing across fifteen meters of dark nave, the middle shaft striking the shoulder of a kneeling wounded knight. Three-tier dust depth ruler: sparse large soft foreground motes drifting past lens edges, crisp luminous specks swirling subtly inside the mid-beam around the knight, and faint receding air haze among distant dark arches."
+          },
+          "why_original": "用残破窗棂准直三道克制透明度光柱配合三层浮尘视差，在暗调空间里零糊脸地量出十五米立体深度。"
+        },
+        {
+          "title": "黑夜竹林三层急雨标尺下的斗笠对峙",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "aperture_collimation_sharpness": "林冠缝隙微弱冷青天光束",
+            "beam_scattering_opacity": "16%（潮湿雨雾冷青空气感）",
+            "particle_depth_tiers": "三层贴镜大虚+中景实交互+远景细密",
+            "particle_motion_parallax_ratio": "5:2:1（暴雨极速立体冲势）"
+          },
+          "director_ir": "9:16 竖屏中近景静止对峙。深夜暴雨幽暗竹林，林冠缝隙透下微弱冷青月色空气雾（16% 散射感）。画面严格布设三层雨丝 Z 轴标尺：贴镜左右边缘极少数粗大斜落微虚雨痕以 5 倍速急掠（严格避开面部中心）；中景清晰锐利的冷白斜雨狠狠砸在主角竹编斗笠沿与手背护腕上，迸出一圈圈细碎真实白水花与顺笠檐垂落的水线；远方深暗竹影间则是以 1 倍速密布倾斜的灰蓝细雨幕，令纯 2D 画面涌出逼真立体雨夜压迫。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16静止中近景，硬朗粗墨线与三阶暗调赛璐珞武侠动漫，深夜暴雨幽暗竹林。林梢冷青月雾微透16%空气散射感，严格构建三层暴雨纵深标尺：贴近镜头左右两侧零星粗大微虚斜雨痕疾速划过且绝不遮挡眼睛；中景清晰锐利的斜雨密集砸在武者斗笠檐与裸露握刀手背上，持续溅起细密真实白水花并沿笠沿连珠滴落；远景深青竹林深处是细密缓落的灰蓝雨幕。0.0-2.0秒武者纹丝不动任由暴雨冲刷；2.0-3.5秒他缓缓抬高笠檐半寸露出一双冷眼，一滴雨水恰好从帽沿坠断。",
+            "prompt_en": "Vertical 9:16 static medium close-up, bold crisp ink outlines with dark 3-tone wuxia cel animation inside a nocturnal rainstorm bamboo forest with subtle 16% cold-cyan canopy mist. Strict three-tier rain depth ruler: sparse thick motion-blurred foreground streaks whipping rapidly along far left and right frame borders without crossing the face; sharp crisp midground raindrops slamming visibly onto the swordsman's woven bamboo hat brim and sword-gripping knuckles with tiny white splashes and running droplets; fine dense slow misty rain curtains receding among dark bamboo stalks behind. 0.0-2.0s: he stands motionless under the downpour; 2.0-3.5s: he lifts his hat brim half an inch revealing cold eyes as a single water bead snaps from the rim."
+          },
+          "why_original": "把暴雨拆成 5:2:1 三层纵深标尺加斗笠物理溅水交互，彻底消灭平面贴纸雨效，为静止对峙注入强烈临场压迫。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D3-12-anti_light_pollution_fx_budget",
+      "dimension": "D3",
+      "sub_axis": "D3.4",
+      "axioms": [
+        "AX2",
+        "AX3",
+        "AX6"
+      ],
+      "name_zh": "特效防全屏光污染与局部曝光预算",
+      "name_en": "Anti-Light-Pollution FX Luminance Budget",
+      "aliases_deconstructed": [
+        "防光污染",
+        "特效糊脸",
+        "去廉价页游发光",
+        "高燃大招清晰度",
+        "白核窄晕特效"
+      ],
+      "one_line_hook": "把发光总面积锁死在画面 25% 以内，用「近白炽核+窄高纯色晕+触发瞬间同步压暗环境 2-3 档」，靠局部亮度比打出剧场级刺眼震撼而不糊轮廓。",
+      "difficulty": "advanced",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "屏幕物理动态范围被锁死在 0%-100% 有限区间内，人眼感知的「刺眼强光」完全取决于发光核心与周边暗区的局部亮度比，与总发光面积无关（对应跨维冲突铁律 RULE-CON-03）。当高能特效泛滥占据画面 60% 以上时，全屏过曝白化导致局部对比度归零，线条与角色肢体彻底溶解。真实高能光学要求发光核呈 98% 明度低饱和近纯白、外裹 10%-20% 窄高纯色晕，并在燃起瞬间触发类摄影机自动曝光压缩，将背景同步压暗 1.5-3.5 档。",
+        "why_it_works": "保住 75% 以上深暗负空间托举 15% 高能光核，既让手机小屏瞬间感到耀眼夺目，又完整保护主角挥刃姿势、面部朝向与线条锐度，同时防止扩散模型在满屏发光噪点下发白发脏。",
+        "failure_mode_if_misunderstood": "提示词里狂堆「blinding full-screen explosion, glowing aura everywhere, dazzling neon sparkles」，导致整个镜头糊成一团白紫光雾，完全看不清角色打到了哪、怎么打的。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "emissive_frame_area_budget",
+          "name_zh": "高能发光体画幅面积预算",
+          "name_en": "Emissive FX Frame Area Budget",
+          "value_type": "continuous_range",
+          "range_or_options": "5% 极克制刃光/电弧 至 25% 上限大招爆发（硬顶严禁超 35%）",
+          "unit": "%_frame_area",
+          "default_baseline": "14%（高浓缩刺眼又绝不吞噬主体）",
+          "low_end_effect": "5%-10%：冷峻锋利、高级克制，刃光如手术刀划破黑幕",
+          "high_end_effect": "18%-25%：顶级必杀技或轨道炮发威极限，留足 75% 深暗负空间衬托"
+        },
+        {
+          "knob_id": "core_to_halo_desaturation_curve",
+          "name_zh": "发光核心与窄色晕光学配比",
+          "name_en": "Core-to-Halo Optical Desaturation Curve",
+          "value_type": "discrete_levels",
+          "range_or_options": "近纯白炽核+窄高纯电青/赤橙晕 / 淡黄白核+深红硬边 / 无光晕纯色赛璐珞锐角切割",
+          "unit": "optical_curve",
+          "default_baseline": "近纯白炽核+窄高纯电青/赤橙晕",
+          "low_end_effect": "无光晕纯色锐角切割最具硬派手绘漫画刀切张力，零浑浊雾气",
+          "high_end_effect": "近纯白炽核配窄高纯边最符合真实高能高温物理，刺眼感极强"
+        },
+        {
+          "knob_id": "ambient_auto_exposure_drop",
+          "name_zh": "特效触发环境自动压暗档数",
+          "name_en": "Ambient Auto-Exposure Drop",
+          "value_type": "continuous_range",
+          "range_or_options": "1.0 档（微压背景） 至 3.5 档（背景骤沉深黑托举高光）",
+          "unit": "stops",
+          "default_baseline": "2.5 档（刺眼反差瞬间立住）",
+          "low_end_effect": "白天外景里温和显现能量光效，不破坏晴日空间",
+          "high_end_effect": "触发帧瞬间连天空与山石同步压成深靛黑，爆发瞬间的眩目感成倍飙升"
+        },
+        {
+          "knob_id": "subject_silhouette_protection_zone",
+          "name_zh": "主体动作剪影保护策略",
+          "name_en": "Subject Silhouette Protection Mode",
+          "value_type": "discrete_levels",
+          "range_or_options": "特效仅照亮朝向一侧+背侧保暗 / 强逆光压黑主体成锐利剪影",
+          "unit": "protection_mode",
+          "default_baseline": "特效仅照亮朝向一侧+背侧保暗",
+          "low_end_effect": "单侧锐利受光兼顾面部微表情清晰与立体力量感",
+          "high_end_effect": "纯黑主体剪影横跨爆心，最适合毁天灭地级能量宣泄的瞬间定格"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "大招爆发极值帧里，所有高能光弧、炮核与火花合计占用画幅严守在 25% 以下，其余 75% 为清晰沉稳的深暗环境",
+        "发光核心明度高达 98% 近纯白，仅沿边缘紧贴一层极窄饱和色晕，绝无漫散半屏的糊白雾团",
+        "特效点亮刹那，天空、墙体与角色背光侧肉眼可见地骤然压暗 2 档以上，角色双臂、刀柄与站姿剪影纤毫毕现"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏宽度狭小，一旦横向铺开光晕瞬间就会把整块屏幕撑爆成惨白。竖屏特效必须收成细长竖向或 60 度陡斜锐利光弧，面积死卡在 18% 以内，确保角色头肩永不被光雾吞没。",
+        "horizontal_16_9": "横屏可把高能核心偏置在左/右三分线处，用另一侧 70% 的压暗长景负空间承接极少数放射状细电弧与高对比反光。"
+      },
+      "when_to_use": [
+        "雷电斩击、轨道炮开火、火焰觉醒、魔法阵炸裂等任何带自发光高能特效的动作漫剧高潮镜",
+        "发现 AI 模型一遇到能量招式就把画面画成惨白糊片、角色脸部与武器线稿彻底溶解时"
+      ],
+      "when_not_to_use": [
+        "剧情明确要求用 1-2 帧「纯白闪断致盲（Flashout）」充当转场或视网膜休克冲击帧（该技法归属 D5.4，严格限定仅 1-3 帧而非持续数秒）",
+        "温柔平和的萤火虫夜景或柔和烛光文戏（不需 3 档激进环境自动曝光压暗）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D5.5 四大物理媒介特效衍生法",
+          "relation": "conflict_avoid",
+          "combined_effect": "强制执行 RULE-CON-03：调用 D5.5 光能电离与流体燃烧特效时，必须接入本卡 25% 面积上限与环境压暗机制，防止特效吞噬动作剪影。"
+        },
+        {
+          "target_dimension_or_card": "D3-06-dark_action_rim_silhouette",
+          "relation": "synergy",
+          "combined_effect": "压黑大背景后，让高能核心只替主角朝向面切出 3px 高对比受光边，既零光污染又把主体雕刻得刀削般立挺。"
+        },
+        {
+          "target_dimension_or_card": "D5.4 冲击帧与视网膜对比度闪断",
+          "relation": "synergy",
+          "combined_effect": "克制收束的 15% 高能光弧在命中瞬间切入 2 帧黑白反色冲击帧，随后立刻退回压暗负空间，爆发力远超满屏廉价光污染。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "将[雷弧/炮核/焰刃]发光总面积严格控制在画幅[10%-20%]内，采用[98%纯白核心+窄高纯色晕]无满屏弥散雾，触发瞬间将背景环境自动曝光压暗[2-3档]至深靛黑，仅在角色朝向特效一侧切出锐利反光边以完整保护动作剪影。",
+        "avoid_words": [
+          "全屏爆炸强光",
+          "炫酷漫天光效",
+          "刺眼满屏光晕",
+          "绚丽粒子风暴",
+          "闪瞎眼特效"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "用精确占比与负向光污染禁令写死：'tightly budgeted energy FX occupying under 15% of frame: razor-sharp lightning arc with pure-white incandescent core and tight electric-cyan rim, zero screen-filling bloom fog, surrounding night sky and cliffs dropped 2.5 stops into deep indigo-black so the swordsman's silhouette and crisp black ink linework stay 100% readable'。",
+          "frame_precision_video": "写明触发帧前后环境的自动曝光压暗同步变化：'0.0-1.2s 阴暗峡谷保持 25% 暗蓝调；1.2-2.8s 刀锋骤然扯出一道仅占画面 14% 的锐利白核电青雷弧，同一瞬周围悬崖与夜空骤然压暗成深黑蓝，仅主角面向刀锋的侧脸与衣褶亮起刀切电青反光，零满屏发白模糊'。",
+          "cinematic_physics_video": "用相机曝光物理词驱动模型：'auto-exposure darkening the entire hangar into deep charcoal-blue the instant the compact white-hot railgun muzzle ignites, tight orange-red plasma halo, crisp specular edge reflection on nearby armor without washing out the frame'。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "雷电蓄刃斩击的 14% 窄弧防光污染控制",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "emissive_frame_area_budget": "14%（窄锐斜斩雷弧）",
+            "core_to_halo_desaturation_curve": "近纯白炽核+窄高纯电青晕",
+            "ambient_auto_exposure_drop": "2.8 档（悬崖与夜空骤压深黑蓝）",
+            "subject_silhouette_protection_zone": "特效仅照亮朝向一侧+背侧保暗"
+          },
+          "director_ir": "9:16 竖屏动态斜拍中景。峭壁夜战，穿青灰窄袖短打的刀客凌空下劈。长刀拉出的雷电弧被死锁在仅占画面 14% 的陡斜锋利窄带内：电弧骨架呈 98% 近纯白炽核，外沿紧贴极窄电青高纯边，绝无满屏弥散光雾；雷弧炸亮瞬间，周围悬崖石壁与夜云自动曝光骤暗 2.8 档跌入 8% 深靛黑，仅刀客面向刀锋的半边面颊、紧绷前臂与扬起衣领亮起刀切级锐利电青高光，背光侧维持扎实黑影，整套挥砍动作轮廓毫无融糊。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16斜构图动态中景，锐利闭合黑线与硬边赛璐珞国风玄幻动画，悬崖暗夜挥刀斩击。严控防全屏光污染：0.0-1.0秒刀客踏岩跃起蓄势，夜空与岩壁维持22%冷灰暗调；1.0-2.6秒他双手竖劈拉出一道仅占画面14%面积的陡斜窄锐雷弧，雷核呈98%近纯白、外沿紧裹极窄高纯电青边，绝无满屏发白雾气；雷弧亮起同一瞬周围山崖与夜幕自动曝光骤暗近3档沉入深靛黑，唯独刀客面向雷弧的侧脸、握柄双拳与翻飞衣边切出锋利电青反光，全身姿态与墨线清晰到底。",
+            "prompt_en": "Vertical 9:16 tilted action medium shot, crisp closed black outlines with hard cel xuanhuan animation on a dark night cliffside. Strict anti-light-pollution FX budget: 0.0-1.0s the swordsman leaps off dark rock under a 22% slate night sky; 1.0-2.6s he drives a steep diagonal lightning slash confined strictly within 14% of frame area, featuring a 98% pure-white incandescent bolt core wrapped in a tight high-chroma electric-cyan edge with zero screen-filling bloom fog; the exact instant the arc ignites, ambient cliffs and sky auto-expose down nearly 3 stops into deep indigo-black while razor-sharp cyan specular light hits only the facing side of his cheek, fists, and whipping hem, keeping his entire pose and ink lines 100% legible."
+          },
+          "why_original": "把高燃雷电大招压进 14% 白核窄晕并用 2.8 档环境同步压暗托举，根治国漫玄幻 AI 视频最泛滥的光污染糊脸通病。"
+        },
+        {
+          "title": "深暗机库轨道炮充能开火的局部曝光压暗",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "emissive_frame_area_budget": "12%（炮口炽白能量核与细长膛光）",
+            "core_to_halo_desaturation_curve": "近纯白炽核+窄高纯赤橙晕",
+            "ambient_auto_exposure_drop": "3.2 档（整座机库压暗成深炭蓝）",
+            "subject_silhouette_protection_zone": "强逆光压黑主体成锐利剪影"
+          },
+          "director_ir": "16:9 横屏低机位宽景。大型地下轨道发射坪，重装甲机甲架稳六米长电磁轨道炮蓄能开火。炮口与导轨缝隙发光面积严格压缩在画幅左侧偏中的 12% 区域：核心为刺目 99% 纯白高温等离子核，紧裹极窄炽橙赤红边缘；开火瞬间整座发射坪钢架、地面与后方高墙同步触发 3.2 档曝光压暗沉入 6% 深炭蓝黑，机甲庞大机身被反压成冷硬深黑剪影，仅朝向炮口的胸甲棱线、液压杆与脚边弹起的碎屑挂上极窄灼热橘红镜面反光，高能压迫力震穿屏幕却一尘不脏。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏低角度宽景，精准闭合机械线稿与硬派高反差赛璐珞机甲动画，地下发射坪重型轨道炮开火。严守防光污染局部曝光预算：炮口炽白高温等离子核心与窄导轨辉光合计严控在画幅12%以内，白核边缘仅带一层极窄高纯炽橙红光晕，绝无漫天白雾。发射刹那，整座发射坪钢构与穹顶像镜头收紧光圈般同步骤暗3档沉进深炭蓝黑，庞大机甲机身压为锋利深黑剪影，唯有朝向炮口的装甲折角、液压管与地面飞溅碎屑亮起刀切炽橙反光，镜头随炮口后坐短促微震后稳住。",
+            "prompt_en": "16:9 horizontal low-angle wide shot, sharp closed mechanical linework with hard high-contrast cel mecha animation inside an underground launch bay as a heavy railgun fires. Strict localized luminance budget: the incandescent 99% pure-white muzzle plasma core and narrow rail-slot glow remain tightly confined under 12% of frame with only a thin high-chroma fiery orange-red halo and zero screen-washing bloom. At ignition, camera-like auto-exposure drops the entire steel bay and ceiling 3 stops into deep charcoal-blue darkness, casting the giant mech into a razor-sharp dark silhouette traced only along forward-facing armor bevels, pistons, and rebounding floor sparks by fierce orange specular highlights, with a crisp recoil camera jolt."
+          },
+          "why_original": "借真实相机自动曝光骤暗 3.2 档的光学机制拍轨道炮开火，证明 12% 面积的压缩白核比 80% 满屏瞎炸更具摧毁威慑。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    }
+  ]
+}

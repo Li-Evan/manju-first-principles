@@ -1,0 +1,2055 @@
+{
+  "module_id": "09-AI工业化管线与模型适配",
+  "dimension": "D8",
+  "schema_version": "1.0.0",
+  "cards": [
+    {
+      "id": "D8-01-master_asset_backtracking_l1",
+      "dimension": "D8",
+      "sub_axis": "D8.1",
+      "axioms": [
+        "AX6",
+        "AX3"
+      ],
+      "name_zh": "主资产回溯与四视图身份锁",
+      "name_en": "Master Asset Backtracking & Turnaround Identity Lock",
+      "aliases_deconstructed": [
+        "角色一致性",
+        "防换脸",
+        "三视图锁人",
+        "抽卡不漂移"
+      ],
+      "one_line_hook": "每一镜的身份来源必须回溯到唯一的主资产母图，绝不用上一镜尾帧链式传递长相，再用三个几何标志物守住跨视角拓扑。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX6，扩散视频模型每次去噪都会引入 2% 到 5% 的潜空间细节偏移；按 AX3，人眼识别二次元角色优先锁定发际线轮廓、头身比与醒目不对称装饰物，而不是细微五官皮肤。若采用第 1 镜尾帧生第 2 镜、第 2 镜尾帧生第 3 镜的链式递归，误差会按指数滚雪球，到第 8 镜时脸型与服装扣位已彻底漂成陌生人。",
+        "why_it_works": "把角色身份固定为只读主资产（中性平光正/四分之三/侧/背四视图 + 六张表情差分），上一镜尾帧仅用来对齐构图和光色，身份永远直接从主资产注入；再在提示词中点名 2 到 3 个形状独特的固定标志物，就把身份误差压在单跳上限以内。",
+        "failure_mode_if_misunderstood": "只用一张正面精修立绘充当全部角度参考，到了侧脸、仰拍或背面镜头模型只能自由补全，立刻出现发型对称翻转、耳饰消失或头身比失调。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "identity_carrier_tier",
+          "name_zh": "身份载体强度档",
+          "name_en": "Identity Carrier Strength Tier",
+          "value_type": "discrete_levels",
+          "range_or_options": "T1单张正脸图 / T2四视图+表情差分多参考 / T3角色LoRA(0.75-0.85) / T4角色LoRA+多参考+首尾帧",
+          "unit": "tier",
+          "default_baseline": "T2四视图+表情差分多参考",
+          "low_end_effect": "T1 准备最快但侧脸和夸张表情必漂，仅适合一次性配角",
+          "high_end_effect": "T3/T4 在连载超过 20 集或 150 个镜头时可扛住任意角度与高速转身"
+        },
+        {
+          "knob_id": "invariant_marker_count",
+          "name_zh": "跨视角不变量标志物数",
+          "name_en": "Invariant Visual Marker Count",
+          "value_type": "discrete_levels",
+          "range_or_options": "1 / 2 / 3 个高辨识度不对称小物件",
+          "unit": "items",
+          "default_baseline": "3 个",
+          "low_end_effect": "仅 1 个标志物时，一旦被遮挡就失去快速检错锚点",
+          "high_end_effect": "固定 2 到 3 个（如左耳缺口铜环、右袖补丁、腰间断穗），任何视角都能秒判是否跑偏"
+        },
+        {
+          "knob_id": "lora_weight_balance",
+          "name_zh": "角色 LoRA 权重平衡",
+          "name_en": "Character LoRA Weight Balance",
+          "value_type": "continuous_range",
+          "range_or_options": "0.60 - 0.95",
+          "unit": "weight",
+          "default_baseline": "0.78",
+          "low_end_effect": "低于 0.65 时在强侧光或大表情下五官容易滑回基础模型通用脸",
+          "high_end_effect": "高于 0.95 会把表情肌和动态姿态一并锁僵，出现贴图式木偶脸"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "同场戏首尾帧接触表并排检视时，刘海分缝方向、发际线锯齿与耳饰位置零翻转",
+        "角色转身或俯仰角切换后，服装领型、扣位数量与不对称肩带保持拓扑一致",
+        "标志物在每段视频开头与结尾均稳定在场，无中途凭空消失或材质变异"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏近景占比大，面部与肩颈细节被放大，必须把至少 2 个标志物布置在锁骨以上区域（发饰、耳环、领扣），确保特写时锚点仍在画面内。",
+        "horizontal_16_9": "横屏中远景多、同框角色多，标志物需要具备远距剪影辨识度（如不对称短披风、醒目腰带结或异色护腕），避免纯靠微小耳钉锁身份。"
+      },
+      "when_to_use": [
+        "主角和常驻配角需要跨越 30 个以上镜头、多场景和多视角连续出场时",
+        "动作戏或正反打对话中需要频繁切换正脸、四分之三侧脸与背影镜头时"
+      ],
+      "when_not_to_use": [
+        "仅出场 1 个镜头的远景虚焦路人或一次性剪影群演，没必要走四视图建库",
+        "刻意表现精神崩解或幻觉融脸的超现实变体镜头，过度锁定会削弱变异张力"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D2.5 世界观符号与资产设定规范",
+          "relation": "prerequisite",
+          "combined_effect": "先在 D2 阶段产出中性平光四视图与六表情表，D8.1 才能在每镜生图与多参考槽位里做主资产回溯。"
+        },
+        {
+          "target_dimension_or_card": "D8-10-single_assignment_multiref_compile",
+          "relation": "synergy",
+          "combined_effect": "主资产回溯负责把长相硬注入图像槽位，单一赋值编译把文本里的五官复述清空，彻底消除图文条件打架。"
+        },
+        {
+          "target_dimension_or_card": "D8-04-light_color_relay_value_lock_l4",
+          "relation": "synergy",
+          "combined_effect": "主资产扛身份，上一镜尾帧只扛光色直方图接力，身份不滚雪球衰减且跨镜影调无缝衔接。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "绑定唯一主资产 ID（[CHAR_ID] 对应四视图中与本镜机位最接近的视角图）→ 设定上一镜尾帧仅作光色参考不作人脸来源 → 在文本首尾仅点名 [2-3 个不对称标志物] 与本镜物理动作，严禁手写五官发色散文。",
+        "avoid_words": [
+          "保持角色一致",
+          "和上一张一模一样",
+          "绝不换脸",
+          "高度还原人物"
+        ],
+        "model_adaptations": {
+          "keyframe_control_video": "多参考模式下把四视图中对应角度图挂进 @CHAR_ID 槽位，文本只写 @CHAR_ID 的动作与标志物点名，完全删除五官发色描述。",
+          "stylized_image_t2i": "用 Flux 2 或 Seedream 4.5 挂主资产母图生成单镜首帧，明确声明镜头角度匹配四视图中的哪一面，先在静态首帧用三点比对法过关再进视频。",
+          "node_graph_pipeline": "在 ComfyUI 加载角色 LoRA（权重 0.75-0.82），把 IPAdapter 权重限制在脸部与服饰区域并与风格 LoRA 通道分离，避免风格数据污染脸型。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "钟表修补匠在阁楼暴雨中转头接住坠落齿轮",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "identity_carrier_tier": "T2四视图+表情差分多参考",
+            "invariant_marker_count": "3 个",
+            "lora_weight_balance": "0.78"
+          },
+          "director_ir": "9:16 竖屏中近景。挂接主资产 CHAR_CLOCK（四分之三侧脸图与背面图），不以任何旧尾帧作脸源。锁定三个标志物：左眼单边黄铜目镜、右颊斜切创可贴、深褐背带左肩银扣。0.0-1.5s 他背对阁楼天窗修表，冷雨敲击玻璃；1.5-3.5s 听到头顶卡扣松动，迅速向左回身抬右手接住下坠的黄铜齿轮，衣摆滞后甩起，三个标志物在转身前后位置与形状不变。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "参考绑定：主体 @CHAR_CLOCK（挂接主资产四分之三侧视图与背面图），场景 @SCENE_ATTIC，画风 @LOOK_INK。竖屏 9:16 中近景。0.0 到 1.5 秒：@CHAR_CLOCK 背朝斜雨天窗俯身拨动台面表盘，右肩背带与左肩银扣清晰可见。1.5 到 3.5 秒：头顶梁柱一响，他干脆向左转回四分之三侧脸，右手果断上探抓稳坠落的黄铜大齿轮，肘部随冲击下沉两厘米，左眼单边黄铜目镜与右颊斜贴创可贴全程清晰保持不变。",
+            "prompt_en": "Reference bindings: subject @CHAR_CLOCK (loaded from master three-quarter and back turnaround sheets), environment @SCENE_ATTIC, style @LOOK_INK. Vertical 9:16 medium close-up. 0.0-1.5s: @CHAR_CLOCK hunches over a workbench facing away from a rain-lashed skylight, the silver buckle on his left suspender strap clearly visible. 1.5-3.5s: at a sharp snap overhead, he pivots smoothly to a three-quarter front angle and snatches a falling brass gear with his right hand, elbow dipping slightly under the weight; his left-eye brass monocle, right-cheek diagonal bandage, and left-shoulder silver buckle remain intact throughout."
+          },
+          "why_original": "以阁楼钟表匠半转身接物测试跨角度身份保持，把三个标志物分布于眼、颊、肩满足竖屏近景检错。"
+        },
+        {
+          "title": "轨道拖船领航员跨越失重气闸走廊巡检",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "identity_carrier_tier": "T4角色LoRA+多参考+首尾帧",
+            "invariant_marker_count": "3 个",
+            "lora_weight_balance": "0.75"
+          },
+          "director_ir": "16:9 横屏跟拍中景。角色 CHAR_PILOT 加载连载角色 LoRA（权重 0.75）并回溯主资产母图生成首尾两帧，锁死左臂橙黑警戒袖章、颈侧条码项圈与右靴磁吸红灯三处标志物。0.0-2.5s 领航员在幽暗失重气闸走廊蹬壁滑行，身体侧倾穿过两道窄门；2.5-4.5s 单手抓住前方铁栏刹停，短发惯性前飘后落定。",
+          "compiled_prompt_sample": {
+            "target_family": "node_graph_pipeline",
+            "prompt_zh": "节点配置：加载角色 LoRA CHAR_PILOT 权重 0.75，风格 LoRA LOOK_ORBITAL 权重 0.55，首尾帧由主资产母图分别生成并通过 VACE FLF2V 接入，深度图锁走廊透视。极简运动文本：横屏 16:9，领航员蹬离左侧舱壁在失重走廊匀速滑行，穿过两道气闸门后右手扣紧前方铁栏刹停，短发因惯性前飘，左臂橙黑警戒袖章、颈侧项圈与右靴红灯全程清晰稳定。",
+            "prompt_en": "Node payload: character LoRA CHAR_PILOT weight 0.75, style LoRA LOOK_ORBITAL weight 0.55, start and end keyframes generated directly from master asset sheet via VACE FLF2V with corridor depth map. Minimal motion text: 16:9 horizontal tracking shot, the tug pilot pushes off the left bulkhead and glides smoothly down the zero-G airlock corridor through two narrow frames, grabbing the forward handrail with her right hand to brake while short hair drifts forward; her left-arm orange hazard armband, neck collar, and right-boot red mag-light stay locked throughout."
+          },
+          "why_original": "针对长篇科幻连载高频主角，示范 LoRA 低权重叠加主资产首尾帧在失重位移下的稳定身份传递。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D8-02-look_token_medium_freeze_l2",
+      "dimension": "D8",
+      "sub_axis": "D8.1",
+      "axioms": [
+        "AX6",
+        "AX2"
+      ],
+      "name_zh": "Look-Token 画风表与首帧定妆锁",
+      "name_en": "Look-Token Style Sheet & Keyframe Medium Lock",
+      "aliases_deconstructed": [
+        "画风统一",
+        "防3D油腻",
+        "防滑回通用动漫脸",
+        "风格锚定"
+      ],
+      "one_line_hook": "把画风拆成全季唯一的六旋钮样式表，把媒介不确定性全部消化在静态首帧里，视频段只留三词锚点防滑坡。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX2，画风的光学本质是线条闭合度、色阶量化层数、阴影边界硬度、纸墨肌理、饱和上限与高光规则六项参数的组合；按 AX6，视频模型在去噪时天然存在向训练集均值（光滑 3D 或通用高饱和番剧脸）回归的引力，如果每镜重新手写画风形容词，微小用词差异就会让整部片逐镜飘散。",
+        "why_it_works": "建立全季只读的 Look-Token 表（如常态 LOOK_MAIN、回忆 LOOK_PAST、崩坏 LOOK_BREAK），在生图阶段用完整六旋钮压出鲜明极端画风定妆，进入视频阶段删掉长段画风散文，改用首帧画面本身叠加 1 到 2 张极端风格锚图或独立风格 LoRA，把画风漂移率压到最低。",
+        "failure_mode_if_misunderstood": "首帧本身画风太温和折中，又在视频提示词里堆叠相互矛盾的渲染词（同时写平涂与体积写实光），视频第 2 秒起就会滑向廉价塑料光泽。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "style_token_mode",
+          "name_zh": "全季样式 Token 档位",
+          "name_en": "Season Look-Token Preset",
+          "value_type": "discrete_levels",
+          "range_or_options": "LOOK_MAIN(常态主基调) / LOOK_FLASHBACK(回忆降饱和纸纹) / LOOK_BREAKDOWN(情绪过载粗墨二值)",
+          "unit": "token",
+          "default_baseline": "LOOK_MAIN",
+          "low_end_effect": "全剧锁死单一 LOOK_MAIN，工业化批量一致性最高",
+          "high_end_effect": "在回忆或心理爆裂镜头主动切换 Token，用媒介越界直接传递时空或情绪跳转"
+        },
+        {
+          "knob_id": "keyframe_extremity_bias",
+          "name_zh": "首帧画风鲜明度偏置",
+          "name_en": "Keyframe Stylization Extremity Bias",
+          "value_type": "continuous_range",
+          "range_or_options": "1.0x(标准) - 1.4x(略强化15%-40%对抗视频均值回归)",
+          "unit": "multiplier",
+          "default_baseline": "1.2x",
+          "low_end_effect": "1.0x 以下的温和首帧进视频模型后，3 秒内极易被拉回通用塑料平涂",
+          "high_end_effect": "1.2x 到 1.4x 略强化线宽与阴影硬度，经视频模型轻微平滑后恰好落在目标审美区"
+        },
+        {
+          "knob_id": "video_style_anchor_ratio",
+          "name_zh": "视频侧风格锚图与文本配比",
+          "name_en": "Video Style Anchor vs Text Ratio",
+          "value_type": "discrete_levels",
+          "range_or_options": "仅首帧+3词锚点 / 首帧+1张风格锚图 / 首帧+独立风格LoRA(0.5-0.7)",
+          "unit": "mode",
+          "default_baseline": "首帧+1张风格锚图",
+          "low_end_effect": "仅靠首帧时，长镜后段暗部肌理与阴影锐度可能轻微软化",
+          "high_end_effect": "叠加风格锚图或 0.5-0.7 独立风格 LoRA，全段线条粗细与色阶阶跃零滑坡"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "角色从静态首帧开始运动后，暗部阴影边界依然保持刀切硬边，没有浮出油亮 3D 鼻头高光",
+        "同场戏不同机位的纸纹颗粒、线条闭合度与饱和度上限完全统一，无跳画风断层",
+        "回忆或心理失控镜头切换 Look-Token 时，媒介肌理变化干净利落，无渐进融糊感"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "手机竖屏下细碎纸纹与过密排线易被平台压缩成噪点，Look-Token 应优先采用闭合外轮廓配 2 到 3 阶硬边色块，把纸面肌理压轻。",
+        "horizontal_16_9": "横屏大画幅能承接更丰富的干笔飞白、矿彩颗粒与三阶以上明度层次，可把风格锚图重点放在背景笔触与边缘材质示范。"
+      },
+      "when_to_use": [
+        "整部漫剧立项定调时，需要把原创去版权画风固化成全团队共享的编译配置文件",
+        "发现视频模型把原本硬朗的二维首帧洗成光滑 3D 或通用高饱和番剧脸时"
+      ],
+      "when_not_to_use": [
+        "在单条视频提示词里直接手写一百字渲染形容词去硬扭已经定型的首帧画风",
+        "把风格 LoRA 权重拉到 0.9 以上，导致背景与角色五官被强行套进僵硬版画壳子"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D2.4 去版权原创画风拼装",
+          "relation": "prerequisite",
+          "combined_effect": "D2.4 决定六个光学与笔触旋钮的数值，D8.2 将这组数值固化为全季 Look-Token 并路由到生图与视频双层。"
+        },
+        {
+          "target_dimension_or_card": "D8-13-boiling_limb_contact_surgery",
+          "relation": "synergy",
+          "combined_effect": "Look-Token 锁定高闭合线与少阶平涂（RULE-SYN-03），从源头切断高速运镜下的线条沸腾闪烁。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "在 IR 第 2 槽仅引用 [LOOK_TOKEN_ID] → 编译到生图模型时全量展开为 6 个去版权光学与笔触旋钮，并按 [1.2x] 强化线影边界 → 编译到视频模型时外移画风给首帧与风格锚图，文本开头仅保留 3 个媒介锚词。",
+        "avoid_words": [
+          "高质量动漫风",
+          "大师级渲染",
+          "电影级质感",
+          "绝美二次元画风"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "在 Niji 7、Flux 2 或 Seedream 4.5 中完整展开 Look-Token 六项参数（闭合线宽、色阶数、硬影、纸纹、饱和上限、窄条高光），先定死画风母版再批量产首帧。",
+          "frame_precision_video": "开头只保留「以上传首帧为第 0 帧，2D 手绘粗墨线、两阶硬阴影、轻宣纸纹」短句，不再堆砌冗余风格词，把注意力留给动作帧窗。",
+          "node_graph_pipeline": "风格 LoRA 权重设在 0.5 到 0.7 并配合 IPAdapter 纯风格模式，与角色 LoRA 完全解耦加载，改季风时只替换风格节点。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "盐田巡查员翻开浸水账本触发回忆画风切换",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "style_token_mode": "LOOK_FLASHBACK(回忆降饱和纸纹)",
+            "keyframe_extremity_bias": "1.25x",
+            "video_style_anchor_ratio": "首帧+1张风格锚图"
+          },
+          "director_ir": "16:9 横屏近景。从常态 LOOK_MAIN 切入回忆段 LOOK_FLASHBACK（断续干墨线、二阶赭石与靛灰平涂、粗麻纸颗粒、饱和上限 25%、无高光）。首帧按 1.25x 强化干笔边缘并外挂 1 张同 Token 风格锚图。0.0-2.0s 盐田巡查员手指揭开泛黄湿账本，纸页水渍晕开；2.0-4.0s 镜头缓推向账本朱砂印泥，纸角在咸风中轻卷。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "横屏 16:9 构图，2D 手绘插画定妆首帧，略强化干墨笔触边界。断续枯笔黑墨线，线宽顿挫分明；二阶低饱和赭石与青灰平涂，饱和度压在 25% 以内，刀切硬边阴影，明显粗麻宣纸纤维颗粒，取消一切塑料光泽与高光。近景俯拍一双指节粗糙的手正掀开半浸盐水的泛黄账本，页脚一处暗红朱砂残印是全画唯一暖点，冷灰阴天顶光从左上斜切桌面。",
+            "prompt_en": "16:9 horizontal 2D hand-drawn keyframe illustration with heightened dry-ink contrast. Broken dry-brush black ink outlines with crisp stroke taper, 2-tone muted ochre and slate-grey flat cel shading capped under 25% saturation, razor-hard cast shadows, visible coarse hemp paper fiber grain, zero glossy highlights. Close-up high-angle shot of calloused fingers lifting a brine-soaked yellowed ledger page, a lone dull vermilion wax seal near the bottom corner as the only warm accent, overcast cold grey top light slicing from upper left."
+          },
+          "why_original": "用古风盐田查账这一非主流场景演示通过切换 Look-Token 建立回忆画风，全靠六项物理笔触参数零版权借壳。"
+        },
+        {
+          "title": "深潜打捞舱内失压瞬间的强平涂抗滑坡",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "style_token_mode": "LOOK_MAIN",
+            "keyframe_extremity_bias": "1.3x",
+            "video_style_anchor_ratio": "仅首帧+3词锚点"
+          },
+          "director_ir": "9:16 竖屏特写。LOOK_MAIN（高闭合均细黑线、两阶工业蓝灰平涂、硬边阴影、金属窄条白高光）。首帧已完成 1.3x 硬边定妆，视频编译删光长段画风词，仅保留三词锚点。0.0-1.8s 舱壁铆钉迸出三道高压水柱斜切镜头；1.8-3.5s 机甲驾驶员猛拉头顶黄色手闸，应急橙灯骤亮切出头盔硬边轮廓。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "以上传首帧为第 0 帧，竖屏 9:16。2D 闭合细黑线、两阶硬阴影、工业平涂动画。0.0 到 1.8 秒：深蓝机械驾驶舱内左侧钢壁铆钉松脱，三道细急高压白水柱斜射掠过屏幕前景，水花保持硬边色块质感不泛 3D 光泽。1.8 到 3.5 秒：机甲师右手猛力拉下头顶黄色拉闸，顶灯骤切橙红硬光，头盔边缘亮起窄条橘红轮廓边，肩甲随发力下沉后锁住。",
+            "prompt_en": "Start from uploaded frame 0, vertical 9:16. 2D closed fine black outlines, 2-tone hard shadows, flat industrial cel animation. 0.0-1.8s: inside a dark slate mecha cockpit, rivets pop along the left steel bulkhead as three sharp high-pressure white water jets slash across the foreground with crisp flat-shaded edges and no 3D sheen. 1.8-3.5s: the pilot yanks the overhead yellow lever downward; emergency orange light snaps on, carving a razor-thin orange rim along the helmet edge as armored shoulders drop and lock."
+          },
+          "why_original": "在极易触发 3D 反光滑坡的金属机甲水花戏中，用首帧 1.3x 硬边定妆加极简三词锚点锁死纯二维工业质感。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D8-03-scene_topology_axis_anchor_l3",
+      "dimension": "D8",
+      "sub_axis": "D8.1",
+      "axioms": [
+        "AX6",
+        "AX3"
+      ],
+      "name_zh": "俯视平面图与场景拓扑空间锁",
+      "name_en": "Top-Down Floorplan & Scene Topology Lock",
+      "aliases_deconstructed": [
+        "防跳轴",
+        "场景一致性",
+        "正反打不串门",
+        "3D灰模预演"
+      ],
+      "one_line_hook": "先画一张标死站位、机位编号和 180 度轴线的俯视平面图，再备齐场景三件套与深度兜底，治住模型空间失忆。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "visual_dev",
+        "storyboard",
+        "keyframe_t2i"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX6，二维与视频扩散模型没有内置欧几里得三维场景图，每镜独立生图时都会按构图美观度随机重排门窗与人物左右；按 AX3，观众大脑在切镜后会瞬间比对空间方位与视线方向，一旦角色站位左右互换或背后门窗位移，观众立刻跳出剧情陷入方向迷惑。",
+        "why_it_works": "在动笔生成任何首帧前，先固定俯视平面图（标清主轴线、角色 A/B 朝向、1/2/3 号机位）并产出大远景定位图、正反打双侧背景板与关键道具尺度卡；多人遮挡或复杂运镜时，用简陋 3D 灰模或深度图把透视几何锁死再上色，直接堵住空间逻辑漏洞。",
+        "failure_mode_if_misunderstood": "只写「两人在木屋里对话」而不写明每镜机位编号、人物在画左还是画右以及身后对应哪面墙，正反打切三镜后两人像瞬移一样互换座位。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "spatial_anchor_depth",
+          "name_zh": "空间锚定载体深度",
+          "name_en": "Spatial Anchor Carrier Depth",
+          "value_type": "discrete_levels",
+          "range_or_options": "L1文字方位声明 / L2俯视图+正反打背景板 / L3简模3D灰模+深度图序列",
+          "unit": "level",
+          "default_baseline": "L2俯视图+正反打背景板",
+          "low_end_effect": "L1 仅能应付单人特写，双人对话切到第 3 镜就容易穿帮换边",
+          "high_end_effect": "L3 在环绕运镜、长廊追逐或三人以上复杂遮挡场景中实现毫米级几何稳定"
+        },
+        {
+          "knob_id": "camera_station_locking",
+          "name_zh": "机位编号与轴线严格度",
+          "name_en": "Camera Station & 180-Axis Strictness",
+          "value_type": "discrete_levels",
+          "range_or_options": "同侧严格锁轴 / 过轴过渡镜显式声明 / 刻意破轴制造混乱",
+          "unit": "mode",
+          "default_baseline": "同侧严格锁轴",
+          "low_end_effect": "同侧锁轴保证 A 始终在左向右看、B 始终在右向左看，剪辑零阻力",
+          "high_end_effect": "仅在背叛揭晓或精神眩晕时有意破轴，且必须前后给足空间定位线索"
+        },
+        {
+          "knob_id": "prop_scale_reference",
+          "name_zh": "道具与角色尺度锁",
+          "name_en": "Prop-to-Character Scale Lock",
+          "value_type": "ratio",
+          "range_or_options": "道具长宽高与角色头身比固定换算（如刀长=0.85身高 / 桌面=腰际线）",
+          "unit": "height_ratio",
+          "default_baseline": "关键道具附独立尺度卡",
+          "low_end_effect": "不声明比例时，长兵器在近景会缩水成匕首、桌面忽高忽低",
+          "high_end_effect": "首帧阶段按尺度卡固定相对高度，跨景别切镜道具比例零缩水"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "正反打切镜时，A 始终保持面朝右、身后永远是木窗，B 始终面朝左、身后永远是书架",
+        "从大远景切入近景特写时，桌角茶杯、门框位置与人物身高比例严格对齐",
+        "角色跨过房间走动时，空间纵深与家具遮挡关系符合俯视图物理排布"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏横向太窄难以同时塞下对峙双方，更依赖严密的正反打单人机位与前景虚焦过肩参照，用过肩轮廓锁死左右方位感。",
+        "horizontal_16_9": "横屏可长期维持双人同框关系镜，轴线漏洞暴露更直观，俯视图必须把两人间距与中景背景参照物一次定死。"
+      },
+      "when_to_use": [
+        "多轮正反打对话戏、密室推理搜证或需要清晰交代敌我空间站位的战术冲突",
+        "同一主场景（茶馆、舰桥、教室、神殿）将在全季反复出现 10 个以上镜头时"
+      ],
+      "when_not_to_use": [
+        "背景完全纯色虚化或抽离成情绪色块的极限大特写，强行锁场景背景纯属浪费精力",
+        "刻意追求梦境迷宫般无重力的超现实抽象转场"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D4.5 轴线连续性与分镜脚本规范",
+          "relation": "prerequisite",
+          "combined_effect": "D4.5 定下 180 度轴线与视线匹配语法，D8.3 把机位编号和背景板变成生图与节点流的硬约束资产。"
+        },
+        {
+          "target_dimension_or_card": "D8-06-multi_ref_asset_routing_w3",
+          "relation": "synergy",
+          "combined_effect": "把正反打双侧背景板直接挂入多参考环境槽位，批量文戏几乎不用担心门窗乱跑。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "从俯视平面图读取 [机位编号 CAM_02] → 明确写出 [角色在画幅左/右与面朝方向] + [对应背景板资产 SCENE_REV_A] + [道具相对人体高度比例] → 复杂遮挡改由 3D 灰模或深度图接管空间，文本不再口述家具坐标。",
+        "avoid_words": [
+          "背景保持一致",
+          "合理的空间关系",
+          "自然对话镜头",
+          "同一个房间里"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "生成正反打首帧时，先挂对应侧背景板（reverse_A / reverse_B），再写死「人物位于画面左三分之一、面朝右、前景右侧露出对方虚焦左肩」，绝不省略朝向。",
+          "keyframe_control_video": "多参考模式下固定绑定 @SCENE_REV_A 与角色槽位，提示词写明机位编号对应的固定焦段和零横移限制，防止模型自作主张绕到轴线另一侧。",
+          "node_graph_pipeline": "用 Blender 或白模库导出简模深度序列（Depth）喂给 ControlNet / VACE，让模型在锁定三维几何边界内完成二次元上色与动态补全。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "旧书店窄廊的谍报正反打交接",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "spatial_anchor_depth": "L2俯视图+正反打背景板",
+            "camera_station_locking": "同侧严格锁轴",
+            "prop_scale_reference": "旧铁盒宽约手掌1.5倍，齐胸高度"
+          },
+          "director_ir": "9:16 竖屏过肩正反打（机位 CAM_02B）。俯视图规定女书商恒在轴线左侧面朝右（背景为雨夜临街玻璃窗），男访客恒在右侧面朝左（背景为顶天木书架）。本镜拍男访客反应：绑定反打背景板 SCENE_BOOK_REVB，前景左侧占 18% 画宽露出女书商虚焦右肩，男访客位于中右面朝左，双手把齐胸高度、宽约手掌 1.5 倍的旧铁盒推向画面左侧，视线始终压向画面左中不偏离。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "参考绑定：主体 @CHAR_GUEST，背景板 @SCENE_BOOK_REVB（顶天旧木书架），画风 @LOOK_NOIR。竖屏 9:16 过肩固定机位，禁止绕移。画面最左侧前景保留虚焦暗色女装右肩轮廓，@CHAR_GUEST 站在画面中右侧、严格面朝左侧，背后是密集旧书架。0.0 到 2.5 秒：他低眼看了一眼手中宽约手掌 1.5 倍的生锈铁盒，双手平稳将其在胸前高度向画面左侧推近半臂，目光抬起直视画左对方，身位与书架透视全程锁定。",
+            "prompt_en": "Reference bindings: subject @CHAR_GUEST, background plate @SCENE_BOOK_REVB (floor-to-ceiling wooden bookshelves), style @LOOK_NOIR. Vertical 9:16 locked over-the-shoulder shot, zero camera orbit. Out-of-focus dark coat shoulder occupies the far left foreground edge; @CHAR_GUEST stands right-of-center facing strictly screen-left against packed bookshelves. 0.0-2.5s: he glances down at a rusted tin box roughly 1.5 hand-widths wide at chest height, slides it steadily half an arm's length toward screen-left, and raises his gaze directly screen-left while camera and shelf geometry stay locked."
+          },
+          "why_original": "用狭窄书店过肩正反打展示竖屏如何借前景虚焦肩部与双侧背景板杜绝 180 度跳轴。"
+        },
+        {
+          "title": "机关水车房三人追逐的灰模深度锁",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "spatial_anchor_depth": "L3简模3D灰模+深度图序列",
+            "camera_station_locking": "过轴过渡镜显式声明",
+            "prop_scale_reference": "木水车直径为角色身高3倍"
+          },
+          "director_ir": "16:9 横屏跟拍大中景。场景为木构水车房，水车直径三倍于身高，三名角色沿窄栈道前后追逐并发生柱体遮挡。直接导入简模 3D 渲染的 4 秒深度序列喂入节点流锁死水车旋转轴、立柱遮挡顺序与三人前后距离，文本只描述湿衣飞水与步伐冲刺节奏。",
+          "compiled_prompt_sample": {
+            "target_family": "node_graph_pipeline",
+            "prompt_zh": "节点配置：输入 4 秒水车房简模深度图序列（Depth 权重 0.85）锁死三倍身高巨型水车轴心、前景两根木柱遮挡与三人栈道间距；角色 LoRA 与风格 LoRA LOOK_WUXIA 分开挂接。极简运动文本：横屏 16:9，三人沿湿滑木栈道从右向左全速冲刺，前排青衣客贴身跃过旋转水车边缘，草鞋踩飞积水，木柱从镜头前匀速掠过产生短暂遮挡，三人相对间距与水车尺度严格跟随深度序列不变形。",
+            "prompt_en": "Node payload: feed 4-second greybox depth sequence (Depth weight 0.85) locking the 3x-height wooden waterwheel axle, two foreground timber pillars, and runner spacing; decoupled character and LOOK_WUXIA style LoRAs. Minimal motion text: 16:9 horizontal tracking medium-wide shot, three figures sprint right-to-left along a slick wooden catwalk as the lead runner vaults past the turning waterwheel rim, sandals kicking up flat-shaded spray while foreground pillars wipe cleanly across frame without altering wheel scale or runner positions."
+          },
+          "why_original": "把高难度的多人立柱遮挡追逐场景外包给 3D 简模深度序列，验证复杂空间拓扑不靠文本硬扛的工程法则。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D8-04-light_color_relay_value_lock_l4",
+      "dimension": "D8",
+      "sub_axis": "D8.1",
+      "axioms": [
+        "AX6",
+        "AX2"
+      ],
+      "name_zh": "场景光色卡与镜间直方图接力锁",
+      "name_en": "Scene Light Card & Cross-Shot Histogram Relay",
+      "aliases_deconstructed": [
+        "调色统一",
+        "防色温乱跳",
+        "防亮度呼吸",
+        "光影连戏"
+      ],
+      "one_line_hook": "同场景共用一张写死时钟光位和色温对的光色卡，相邻两镜用尾帧直方图对齐首帧，再由后期统一 LUT 兜底。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "visual_dev",
+        "keyframe_t2i",
+        "editing_audio",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX2，人眼对相邻镜头的整体色温偏移与明度突变极为敏感，哪怕角色脸完全没变，只要第 4 镜突然从冷青暗调跳成暖黄亮调，大脑也会立刻判定画面出戏；按 AX6，扩散模型在不同时间、不同提示词长度或出现局部强光源（如火花）时，会自动重算全帧曝光与白平衡，导致镜间跳色和镜内亮度呼吸。",
+        "why_it_works": "把光色控制拆成三段接力：上游用场景光色卡锁定主光时钟位、冷暖色温对与前中后景三阶明度；生图环节用上一镜尾帧做颜色参考或直方图匹配把新首帧拉回同一亮度区间（峰值偏差压在 10% 以内）；全片出镜后再用同场景统一 LUT 与曝光平滑封口，彻底避免靠重抽视频去修色偏。",
+        "failure_mode_if_misunderstood": "在视频发现色温偏暖后反复修改视频提示词重抽，结果越抽越花，既烧预算又破坏了原本已经合格的动作。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "key_light_clock_angle",
+          "name_zh": "主光时钟位锚点",
+          "name_en": "Key Light Clock-Face Direction",
+          "value_type": "directional_vector",
+          "range_or_options": "1点到12点时钟方位 + 俯仰角（如10点钟斜上45度）",
+          "unit": "clock_angle",
+          "default_baseline": "10点钟斜上45度",
+          "low_end_effect": "不写时钟位时，反打镜头光源方向常与上一镜左右颠倒",
+          "high_end_effect": "按机位旋转换算主光时钟位，正反打切镜时明暗面永远符合同一盏物理光源"
+        },
+        {
+          "knob_id": "histogram_drift_tolerance",
+          "name_zh": "相邻镜亮度直方图容差",
+          "name_en": "Adjacent-Shot Histogram Peak Tolerance",
+          "value_type": "continuous_range",
+          "range_or_options": "3% - 15% 亮度直方图峰值偏差",
+          "unit": "%_luma_shift",
+          "default_baseline": "<= 10%",
+          "low_end_effect": "压在 5% 以内可实现隐形无缝连戏，适合长对话与安静悬疑场",
+          "high_end_effect": "超过 10% 在剪辑切点会出现明显闪跳，必须进入首帧调色匹配或后期 LUT 修正"
+        },
+        {
+          "knob_id": "exposure_lock_during_fx",
+          "name_zh": "强光变期间基底曝光锁",
+          "name_en": "Base Exposure Lock During Transient Light FX",
+          "value_type": "discrete_levels",
+          "range_or_options": "静态恒光 / 仅瞬态局部亮边(基底不漂) / 显式转场换色卡",
+          "unit": "mode",
+          "default_baseline": "仅瞬态局部亮边(基底不漂)",
+          "low_end_effect": "静态恒光最稳，绝无自动曝光呼吸效应",
+          "high_end_effect": "写明闪电或火光只切出边缘高光、环境基底暗度不变，防止模型把整帧自动拉亮又拉暗"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "同场戏接触表缩成小图时，整排画面呈现连贯一致的冷暖比例与三阶明度台阶",
+        "正反打切镜中，两人的受光侧与投影方向精准指向同一物理窗口或灯源",
+        "火花、闪电等短促光效闪过之后，画面背景迅速落回同一暗度基线，无缓慢呼吸漂移"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏画面垂直分层强，三阶明度常按上中下或前景暗框加主体中亮切分，接力比对时重点看人物面部明度直方图而非大片天空。",
+        "horizontal_16_9": "横屏左右景深展开宽，冷暖色温对撞更容易分居画面两侧，切镜时必须同步保持冷源在左或暖源在右的空间方向。"
+      },
+      "when_to_use": [
+        "同一场戏混用 W1、W2、W3 甚至不同模型生成的镜头需要无缝剪在同一条时间线上时",
+        "发现相邻镜头一冷一暖或单镜内亮度忽明忽暗出现呼吸效应时"
+      ],
+      "when_not_to_use": [
+        "剧情主动跨越时空、进入回忆或发生情绪大翻面，按全集色彩剧本本就该切换新色卡时",
+        "画面轻微偏色本可用后期 LUT 三分钟拉平，却退回视频模型重抽浪费预算"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D3.3 色温对抗与全集色彩弧线",
+          "relation": "prerequisite",
+          "combined_effect": "D3.3 规划整集不同场次的色温弧线，D8.4 确保同一场次内所有镜头严格死守当前色卡不漂移。"
+        },
+        {
+          "target_dimension_or_card": "D8-12-four_root_cause_fault_triage",
+          "relation": "synergy",
+          "combined_effect": "把纯色温偏差划入 R0 后期可修层，直接走统一 LUT 与调色匹配节点，省去昂贵的视频重抽。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "从场景光色卡读取 [主光时钟位 + 冷暖色温对 + 三阶明度] → 用上一镜尾帧做颜色参考或直方图匹配生成新首帧（峰值偏差<=10%）→ 视频提示词不再重复写静态光色，仅写明 [瞬态光变事件且环境基底曝光锁死]。",
+        "avoid_words": [
+          "完美光影",
+          "电影级调色",
+          "光影连贯",
+          "自动曝光均衡"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "生图阶段在提示词写清主光时钟方位与三阶明度，同时挂接上一镜尾帧作为色彩参考图（Color Ref），直接把新首帧的色温拉进同一池子。",
+          "node_graph_pipeline": "在 ComfyUI 首帧生成或视频导出后接 Color Match 节点，以场景母卡或上镜尾帧为基准对齐亮度直方图，确保切点偏差不超 10%。",
+          "cinematic_physics_video": "涉及打火机、闪电等光变时，明确写出 'exposure stays locked on the dark room as a brief localized rim flash illuminates only the cheek edge'，抑制模型自动曝光呼吸。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "雪夜信号塔接班的跨机位冷暖接力",
+          "genre": "campus_slice",
+          "knob_settings": {
+            "key_light_clock_angle": "2点钟暖钨丝顶灯 + 8点钟冷蓝雪光窗",
+            "histogram_drift_tolerance": "<= 8%",
+            "exposure_lock_during_fx": "静态恒光"
+          },
+          "director_ir": "16:9 横屏反打中景。复用气象站值班室光色卡：室内 2 点钟方向暖黄老式台灯照亮桌面与右颊，8 点钟方向雪夜玻璃窗透入冷蓝侧逆光勾出左肩轮廓，背景设备柜压暗成深蓝灰。用上一镜尾帧做直方图匹配生成本镜首帧，亮度峰值偏差控制在 6%。0.0-3.0s 实习生推开温热搪瓷杯给前辈，杯口白汽在暖灯光束里缓慢升起，冷蓝窗光恒定不变。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "横屏 16:9 构图，挂接上镜尾帧为颜色参考对齐直方图。2D 闭合细线与三阶平涂。气象站值班室内，暖黄老式台灯位于 2 点钟方向照亮桌面与实习生右侧脸颊，冷蓝雪夜窗光从 8 点钟方向斜入在左肩与发梢勾出锐利冷蓝轮廓边，后景铁皮仪器柜压暗至深蓝灰三阶分明。实习生双手将一只白色搪瓷杯推向桌对侧，杯口升起半透明暖白水汽，整体曝光与上镜色温严格一致。",
+            "prompt_en": "16:9 horizontal composition color-matched to the prior shot's tail-frame histogram. 2D closed fine outlines with 3-tone flat cel shading. Inside a snowy weather station watchroom, a warm yellow desk lamp at 2 o'clock lights the wooden desk and the trainee's right cheek, while cold blue snowlight from a window at 8 o'clock carves a crisp cool rim along the left shoulder and hair tips; background steel cabinets sit deep dark slate-blue for clear 3-tier value separation. The trainee slides a white enamel mug forward across the table as pale steam curls through the warm lamp beam."
+          },
+          "why_original": "用雪夜值班室双色温固定时钟方位展示校园/职场日常戏里的无缝光色接力。"
+        },
+        {
+          "title": "地下熔盐窑炉检漏时的锁曝光火花闪断",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "key_light_clock_angle": "6点钟地缝暗红底光 + 11点钟冷灰顶灯",
+            "histogram_drift_tolerance": "<= 10%",
+            "exposure_lock_during_fx": "仅瞬态局部亮边(基底不漂)"
+          },
+          "director_ir": "9:16 竖屏近景。炼金窑炉通道光色卡锁死冷灰顶灯（11点）与暗红地缝底光（6点）。0.0-2.0s 守炉人俯身用铁钳夹紧渗漏阀门；2.0-2.4s 阀缝窜出一小簇炽白火星，要求基底曝光死锁，仅在面罩下沿与手背短暂扫出窄条白橙高光；2.4-4.0s 火星熄灭，画面暗度原位不动无亮度呼吸回弹。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "竖屏 9:16 近景，2D 粗墨线与硬边阴影，地下炼金窑炉通道。基底曝光全程锁定在深灰暗调：11 点钟冷灰微光打在肩头，6 点钟暗红地缝底光勾勒下巴。守炉人俯身用厚铁钳拧紧渗漏铜阀，阀门突然迸出一簇短促炽白火星，仅在金属面罩下沿与手套边缘瞬间切出极窄白橙高光，周围石壁暗度完全不变也不发生曝光呼吸，火星熄灭后画面稳稳维持原暗调。",
+            "prompt_en": "Vertical 9:16 close-up, 2D bold ink outlines and hard shadows in an underground alchemical furnace tunnel. Base exposure stays strictly locked in deep low-key slate: dim cold grey top light at 11 o'clock grazes the shoulders and dull crimson floor-crack underlight outlines the chin. The furnace keeper wrenches a leaking brass valve shut with heavy iron tongs; a brief burst of white-hot sparks jets from the seam, flashing a razor-thin orange-white rim strictly along the mask lower edge and gloves while stone wall darkness never shifts or pumps exposure, settling instantly back to the locked baseline once sparks die."
+          },
+          "why_original": "针对最易引发自动曝光呼吸的暗景火星镜头，示范在宏观物理视频模型里显式锁定基底曝光的编译写法。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D8-05-start_end_keyframe_bracketing_w2",
+      "dimension": "D8",
+      "sub_axis": "D8.2",
+      "axioms": [
+        "AX6",
+        "AX1"
+      ],
+      "name_zh": "首尾帧夹逼与决定性姿态终点锁",
+      "name_en": "Start-End Frame Bracketing & Endpoint Trajectory Control",
+      "aliases_deconstructed": [
+        "首尾帧",
+        "尾帧控制",
+        "精准落点",
+        "防动作跑偏"
+      ],
+      "one_line_hook": "只要这一镜的结束姿态、落位或接戏构图不能出错，就用同源首尾两帧把路径夹死，文本只写中间速度曲线与滞后。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX6，纯首帧驱动（W1）只给定了初态条件，随时间推移扩散路径呈扇形发散，平均抽卡 3 到 5 次仍难保证结束构图恰好接上下一镜；引入尾帧（W2 首尾帧夹逼）相当于在时空潜空间两端同时钉下边界条件，把开环预测变成有界插值，显著收束发散方差。",
+        "why_it_works": "静态造型、服装拓扑、收招姿态和构图落点全部交由生图阶段低成本敲定，视频模型把全部算力集中在「从 A 态到 B 态怎么发力、哪里加速、衣发怎么滞后」，平均抽卡次数直接压到 1 到 2 次。",
+        "failure_mode_if_misunderstood": "首帧和尾帧在光色、画风、背景透视上有差异，或两帧姿态跨越幅度过大（如背对站立直接到倒立劈叉），模型无法找到连续物理路径，中段立刻像融化的蜡一样撕裂。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "pose_delta_span",
+          "name_zh": "首尾帧姿态跨度上限",
+          "name_en": "Start-to-End Pose Delta Span",
+          "value_type": "continuous_range",
+          "range_or_options": "15度 - 90度单段身体旋转或单步位移（超限加中间关键帧）",
+          "unit": "deg_or_step",
+          "default_baseline": "<= 60度单阶段动作",
+          "low_end_effect": "跨度小（微抬头、举杯、拔剑出鞘）时插值丝滑，几乎 1 次通过",
+          "high_end_effect": "超过 90 度大转身或复合翻滚不加中间帧时，中段极易触发肢体穿模或融化"
+        },
+        {
+          "knob_id": "transition_velocity_curve",
+          "name_zh": "中间过渡速度曲线",
+          "name_en": "Mid-Transition Velocity Curve",
+          "value_type": "discrete_levels",
+          "range_or_options": "先慢后快骤刹 / 均匀推进 / 蓄力压缩-爆发弹射-缓收",
+          "unit": "curve",
+          "default_baseline": "先慢后快骤刹",
+          "low_end_effect": "不写速度曲线时，模型默认匀速线性插值，动作显得呆板失重",
+          "high_end_effect": "明确写出起步慢、中段加速、落位急刹与发丝滞后，插值立刻长出重量感"
+        },
+        {
+          "knob_id": "intermediate_anchor_count",
+          "name_zh": "中继关键帧数量",
+          "name_en": "Intermediate Keyframe Count",
+          "value_type": "discrete_levels",
+          "range_or_options": "0帧(纯首尾) / 1帧(三点锁弧线，如Kling 4.0中间关键帧或分段拆镜)",
+          "unit": "frames",
+          "default_baseline": "0帧(单动作) / 1帧(变向动作)",
+          "low_end_effect": "纯首尾帧成本低，适合单一方向的推拉或出招",
+          "high_end_effect": "加入 1 张顶点中继帧可把圆弧斩击、变身或折返跳跃拆稳，杜绝中段走歪"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "镜头结尾最后一帧与下一镜接戏首帧在人物落位、视线与道具握法上严丝合缝",
+        "中间过渡沿着合理的力学弧线加速并带出布料滞后，而非机械匀速直线平移",
+        "首尾全程背景透视、色温直方图与画风线宽保持同一基准，无中段跳色"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏适合上下起落或纵深突进的首尾夹逼（如低蹲首帧到跃起劈落尾帧），把重心起落放在垂直中轴，避免大跨度横向出画。",
+        "horizontal_16_9": "横屏擅长左右空间位移与对峙收招夹逼（如左侧蓄势首帧到右侧收刀定格尾帧），首尾两帧严格维持同一地平线高度。"
+      },
+      "when_to_use": [
+        "变身、拔刀收刀、递交关键证物、精准撞击接触或需要无缝接下一镜图形匹配的转场",
+        "纯首帧驱动（W1）连续抽了 3 次仍控制不住结束姿态或人物走位时"
+      ],
+      "when_not_to_use": [
+        "环境空镜、纯氛围飘雪摇曳或希望模型自由发挥随机灵感的单人慢动作（用 W1 更省准备时间）",
+        "首帧和尾帧本身背景透视不一致、色温相差悬殊，硬塞进首尾帧只会加速中段融化"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D8-01-master_asset_backtracking_l1",
+          "relation": "prerequisite",
+          "combined_effect": "首帧和尾帧必须从同一角色主资产图分别生成，确保两端身份与标志物完全一致。"
+        },
+        {
+          "target_dimension_or_card": "D5.2 蓄力、顿帧与反冲能量链",
+          "relation": "synergy",
+          "combined_effect": "用首尾帧锁死蓄力末态与反冲落定态，再于接触极值帧补 3 帧后期滞留，兼得精度与打击重量。"
+        },
+        {
+          "target_dimension_or_card": "D8-10-single_assignment_multiref_compile",
+          "relation": "synergy",
+          "combined_effect": "尾帧接管了终点姿态后，文本严格删掉终点描述且绝不与尾帧道具左右手矛盾，防止首尾撕裂。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "核验首帧与尾帧满足四同（同角色、同画风、同背景、同光色）且姿态跨度<=60度 → 文本清空静态外貌与终点构图 → 仅写 [A到B运动路径] + [速度曲线] + [次级衣发滞后]，并反向核对道具左右手零矛盾。",
+        "avoid_words": [
+          "自然过渡到尾帧",
+          "丝滑变身",
+          "保持首尾一致",
+          "完美衔接"
+        ],
+        "model_adaptations": {
+          "keyframe_control_video": "在 Kling 4.0（支持中间关键帧）、Veo 3.1 首尾帧或 Runway Gen-4.5 中上传同源首尾两帧，提示词压缩到 40 到 80 字，专写速度变化（起步慢蓄、中段突快、收尾急停）。",
+          "node_graph_pipeline": "在 ComfyUI 用 VACE FLF2V、AniSora 任意帧掩码或 ToonCrafter（二维原画插帧可叠线稿引导）接管首尾帧，确保线宽与平涂色块在中间帧零散架。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "修械师单手扣合过热机械义臂的精准落锁",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "pose_delta_span": "约45度前臂合拢",
+            "transition_velocity_curve": "蓄力压缩-爆发弹射-缓收",
+            "intermediate_anchor_count": "0帧(纯首尾)"
+          },
+          "director_ir": "9:16 竖屏特写，W2 首尾帧夹逼。首帧：修械师左臂外甲敞开冒出白汽，右手悬在上方 15 厘米蓄势。尾帧：同背景同光色下右手掌心已严丝合缝拍合外甲锁扣，白汽转为两股细白余烟从缝隙横向喷出，指节发白压实。文本只写下拍速度曲线、金属锁舌咔哒咬合震颤与袖口布料滞后下坠。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "首尾帧夹逼生成（竖屏 9:16，同源首尾帧已锁角色、金属暗调与画风）。中间过程：右手先在上方短暂停顿蓄力 0.4 秒，随后以极高加速度竖直猛拍合拢左臂敞开的装甲盖板，接触瞬间前臂轻微震颤并压实锁扣，原本向上散逸的白汽被挤压成两股细急蒸汽从装甲接缝横向喷射，袖口帆布滞后半拍落定，速度曲线为先滞后骤快再急刹。",
+            "prompt_en": "Start-end keyframe interpolation (vertical 9:16, identity, lighting, and cel style locked in frames). Mid-transition: the raised right hand pauses 0.4s in coiled anticipation, then slams vertically downward at sharp acceleration to snap the open left forearm armor plate shut; on contact the forearm trembles slightly as latches lock, compressing rising steam into two crisp horizontal jets from the side seams while the canvas cuff settles half a beat late. Velocity curve: slow coil, violent snap, dead stop."
+          },
+          "why_original": "把首尾帧精准落锁应用到科幻机械臂闭合特写，用蒸汽方向切换与急刹曲线打破插值匀速塑料感。"
+        },
+        {
+          "title": "纸扎师甩开折扇借扇面遮挡完成身份变装转场",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "pose_delta_span": "约75度挥臂画弧(三点夹逼)",
+            "transition_velocity_curve": "先慢后快骤刹",
+            "intermediate_anchor_count": "1帧(扇面全遮脸中继帧)"
+          },
+          "director_ir": "16:9 横屏近景，W2 三点关键帧夹逼。首帧：青衣纸扎师持合拢竹骨纸扇低垂于胸前，冷月逆光。中继帧（第 1.5 秒）：素白大折扇猛然横扫展开恰好遮满下半张脸与双眼。尾帧（第 3.0 秒）：折扇下压收于腰侧，画风与背景不变，眼罩已化作暗金符纹面具，衣领纹样稳固。文本只写开扇加速弧线与长发滞后扫过。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "三点关键帧夹逼生成（横屏 16:9，首帧持合扇、中继帧折扇展开全遮面部、尾帧收扇露出符纹面具，背景青砖廊与月光全程锁死）。中间过程：右手手腕先缓抬起势，随即加速向右横甩展开大折扇划出清脆扇风弧线，长发发梢随气流滞后飘起，扇面掠过面部后顺势下压收至腰侧急停定格，衣袖与扇穗保持惯性轻摆收尾。",
+            "prompt_en": "Three-keyframe bracketed generation (16:9 horizontal: folded fan start, open fan masking face mid-keyframe, lowered fan revealing gilded talisman mask end-keyframe, brick corridor and moonlight strictly identical). Mid-transition: the right wrist lifts slowly then whips swiftly across right to snap the large paper fan wide open in a crisp arc, loose hair trailing behind the gust; the fan sweeps downward to halt abruptly at the waist while sleeve fabric and tassel settle with delayed inertia."
+          },
+          "why_original": "利用扇面全遮挡中继帧化解变装跨度过大的融脸风险，展示 W2 中继关键帧解决魔幻变身转场的工程妙招。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D8-06-multi_ref_asset_routing_w3",
+      "dimension": "D8",
+      "sub_axis": "D8.2",
+      "axioms": [
+        "AX6",
+        "AX3"
+      ],
+      "name_zh": "多参考资产槽位绑定与文戏量产流",
+      "name_en": "Multi-Reference Slot Binding & Dialogue Batch Workflow",
+      "aliases_deconstructed": [
+        "多图参考",
+        "角色绑定",
+        "文戏批量出片",
+        "降抽卡成本"
+      ],
+      "one_line_hook": "同框超过两个角色或整季高频文戏直接走多参考槽位绑定，一次建库全季复用，再配草稿筛动态与原字升级省成本。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "motion_i2v",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX6，当画面同时出现 2 个以上核心角色且需要连载多集对话时，单靠首帧或纯文本极易出现「脸部特征互相串染」（A 长出 B 的发型或衣服）；多参考槽位模式（W3，如 Seedance 2.5 的 @ 资产引用、Vidu Q3 多主体槽、MiniMax H3 或开源 Phantom/SkyReels）把每个角色、场景与画风分别投射到独立的交叉注意力槽位，实现主体隔离与资产复用。",
+        "why_it_works": "一集漫剧 40% 到 50% 是对话文戏，走 W3 只需季前建好一次角色/场景库即可跨集批量调用；再叠加整集混合管线配比（文戏 W3、打戏 W2/W4、空镜 W1、UI 弹窗改走代码渲染）与低清草稿筛选后零改动升级高清，能把单集有效抽卡成本压下一半以上。",
+        "failure_mode_if_misunderstood": "上传 3 张人物参考图却不在文本里指明哪张图对应哪个动作，模型立刻把角色张冠李戴；或在草稿满意后顺手多改了两个形容词去升级 1080p，直接触发一次全新随机抽卡，前面的筛选彻底作废。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "ref_slot_allocation",
+          "name_zh": "多参考槽位配额分配",
+          "name_en": "Multi-Reference Slot Allocation",
+          "value_type": "discrete_levels",
+          "range_or_options": "1角+1景+1风(3槽) / 2角+1景+1风(4槽) / 2角+1道具+1景(4槽)",
+          "unit": "slots",
+          "default_baseline": "2角+1景+1风(4槽)",
+          "low_end_effect": "仅放角色不放场景槽时，每镜背景建筑样式仍会飘动",
+          "high_end_effect": "角色、反打背景板、核心道具与风格锚图各有专属槽位，但单镜主体总数不超过 3 个"
+        },
+        {
+          "knob_id": "episode_workflow_mix",
+          "name_zh": "单集混合管线配比",
+          "name_en": "Episode Hybrid Pipeline Mix",
+          "value_type": "ratio",
+          "range_or_options": "文戏W3(40-50%) / 打戏W2+W4(20-25%) / 空镜W1(10-15%) / UI代码渲染(5-10%) / 主角特写W5(10%)",
+          "unit": "percentage_mix",
+          "default_baseline": "W3:45% / W2+W4:25% / W1:15% / Code:5% / W5:10%",
+          "low_end_effect": "全片一刀切只用 W1 会导致抽卡次数暴涨、文戏疯狂换脸",
+          "high_end_effect": "按镜头物理难度分流到最便宜稳妥的通道（如系统弹窗走代码渲染零畸变），总预算最省"
+        },
+        {
+          "knob_id": "draft_upscale_discipline",
+          "name_zh": "草稿筛动态与原字升级纪律",
+          "name_en": "Draft-Screen & Verbatim-Upscale Discipline",
+          "value_type": "discrete_levels",
+          "range_or_options": "直出高分(高耗) / 480p草稿筛动态-满意后零字改动升1080p",
+          "unit": "mode",
+          "default_baseline": "480p草稿筛动态-满意后零字改动升1080p",
+          "low_end_effect": "每镜直接跑 1080p 高清试错，单集算力消耗翻 3 到 4 倍",
+          "high_end_effect": "草稿只验运镜、站位与节奏，通过后锁定提示词和种子原字升高清，废片率大幅下降"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "双人或三人同框对话镜头中，各角色服装颜色、发饰与体型完全隔离无特征串染",
+        "系统属性面板、弹幕或几何文字转场锐利如矢量图层，绝无 AI 乱码鬼画符",
+        "从低分草稿升级到 1080p 成片后，人物走位、切镜节点与镜头弧度完全保留"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏双人同框采用前后纵深错位（前景一人占左下、中景一人占右上），绑定槽位时在文本显式声明前后景层级，避免两人挤在窄边发生肢体交叠。",
+        "horizontal_16_9": "横屏可让两名角色稳居左右三分线展开完整关系调度，三槽以上同框空间游刃有余。"
+      },
+      "when_to_use": [
+        "画面里有 2 到 3 个必须锁定身份的常驻角色同框对话、交接物件或对峙",
+        "连载剧进入量产期，需要把单集 60 到 90 个镜头按成本最优规则拆分派单时"
+      ],
+      "when_not_to_use": [
+        "画面中出现 4 个以上激烈交手缠斗的角色（触犯 RULE-CON-05，多参考槽位也会串脸错手）",
+        "纯系统弹窗、聊天界面或数据仪表盘镜头，直接用代码或剪辑模板渲染比进视频模型稳百倍"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D8-03-scene_topology_axis_anchor_l3",
+          "relation": "synergy",
+          "combined_effect": "把俯视图产出的正反打背景板直接分配给 W3 的场景参考槽，站位与背景同步锁死。"
+        },
+        {
+          "target_dimension_or_card": "D8-10-single_assignment_multiref_compile",
+          "relation": "prerequisite",
+          "combined_effect": "W3 绑定资产后，必须执行单一赋值编译清除文本中的五官复述，否则多槽位立刻相互打架。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "按槽位声明显式映射（主体1=@CHAR_A，主体2=@CHAR_B，背景=@SCENE_X，画风=@LOOK_Y）→ 标明各主体在画幅的左右或前后落位 → 仅写动作时序与交互关系，零外貌复述 → 先跑草稿验调度，通过后原字升级。",
+        "avoid_words": [
+          "两个主角互动",
+          "不要串脸",
+          "保持各自服装",
+          "高清精修再微调"
+        ],
+        "model_adaptations": {
+          "keyframe_control_video": "Seedance 2.5 使用 @ 资产标签逐一绑定角色与场景；Vidu Q3 必须在句首逐个写清「图1人物位于画左、图2人物位于画右」防止主体互换。",
+          "cinematic_physics_video": "在 Kling 4.5 等支持 480p 草稿模式的平台先跑低清验证运镜与节奏，选定后不改一个字符直接触发高清重渲。",
+          "node_graph_pipeline": "开源侧用 Phantom 或 SkyReels-A2/V3 的多主体参考管线，将各参考图的身份嵌入按空间掩码分区注入，减少双人特征串色。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "深海科考站舱口双人核对遗物清单",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "ref_slot_allocation": "2角+1景+1风(4槽)",
+            "episode_workflow_mix": "W3文戏占比45%",
+            "draft_upscale_discipline": "480p草稿筛动态-满意后零字改动升1080p"
+          },
+          "director_ir": "16:9 横屏双人中景，W3 四槽位绑定（@CHAR_DIVER 居画左，@CHAR_DOC 居画右，背景 @SCENE_HATCH，画风 @LOOK_DEEP）。文本零五官复述，只写调度与反应。0.0-2.0s @CHAR_DIVER 把一只密封玻璃样本罐放在中间金属台面并推向右侧；2.0-4.5s @CHAR_DOC 俯身凑近半步，右手指尖轻叩罐壁，抬头望向画左的 @CHAR_DIVER，眉头微微压紧。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "参考绑定：画左人物为 @CHAR_DIVER，画右人物为 @CHAR_DOC，背景为 @SCENE_HATCH，画风锁定 @LOOK_DEEP。横屏 16:9 固定双人中景。0.0 到 2.0 秒：位于画面左侧的 @CHAR_DIVER 双手将密封玻璃样本罐稳稳放到中间钢台并滑向右侧。2.0 到 4.5 秒：画面右侧的 @CHAR_DOC 上身前倾半步，右手食指轻敲罐壁两下，随后抬眼望向画左的 @CHAR_DIVER，双眉微压、嘴唇抿紧；两人各自标志物与站位全程隔离不互换。",
+            "prompt_en": "Reference bindings: screen-left subject @CHAR_DIVER, screen-right subject @CHAR_DOC, environment @SCENE_HATCH, style locked to @LOOK_DEEP. 16:9 horizontal locked medium two-shot. 0.0-2.0s: @CHAR_DIVER on the left places a sealed glass specimen jar onto the central steel table and slides it right. 2.0-4.5s: @CHAR_DOC on the right leans half a step forward, taps the glass twice with his right index finger, then lifts his gaze toward @CHAR_DIVER on the left with brows slightly compressed and lips pressed shut; both identities and positions remain cleanly separated."
+          },
+          "why_original": "双人同框静态核对戏示范四槽位清晰分工与空间左右锁位，完全跳过重复外貌描述。"
+        },
+        {
+          "title": "高校社团旧货摊前前后纵深讨价还价",
+          "genre": "campus_slice",
+          "knob_settings": {
+            "ref_slot_allocation": "2角+1道具+1景(4槽)",
+            "episode_workflow_mix": "W3文戏+后续UI价格牌走代码渲染",
+            "draft_upscale_discipline": "480p草稿筛动态-满意后零字改动升1080p"
+          },
+          "director_ir": "9:16 竖屏前后纵深中近景，W3 四槽位绑定（前景左下侧背 @CHAR_BUYER，中景右上正对 @CHAR_VENDOR，道具 @PROP_RADIO 老旧绿色收音机，背景 @SCENE_STALL）。0.0-1.8s 前景的 @CHAR_BUYER 抬起右手比出三根手指晃了两下；1.8-4.0s 中景的 @CHAR_VENDOR 一把把台面上的 @PROP_RADIO 往怀里护住半寸，撇嘴摇头。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "参考绑定：前景左下角背侧人物为 @CHAR_BUYER，中景右上方面朝镜头人物为 @CHAR_VENDOR，台面道具为 @PROP_RADIO，背景为 @SCENE_STALL。竖屏 9:16 固定机位。0.0 到 1.8 秒：前景左下的 @CHAR_BUYER 抬起右手竖起三根手指轻轻前晃两下。1.8 到 4.0 秒：中景右上的 @CHAR_VENDOR 立刻双手把桌上的 @PROP_RADIO 往自己胸口拉近十厘米护住，下巴微抬同时快速摇头两次，前后景深清晰且两人不发生遮挡交错。",
+            "prompt_en": "Reference bindings: foreground lower-left rear-angle subject @CHAR_BUYER, midground upper-right facing subject @CHAR_VENDOR, tabletop prop @PROP_RADIO, environment @SCENE_STALL. Vertical 9:16 locked camera. 0.0-1.8s: @CHAR_BUYER in the lower-left foreground raises a right hand holding up three fingers and waves them twice. 1.8-4.0s: @CHAR_VENDOR in the upper-right midground immediately pulls @PROP_RADIO ten centimeters closer to his chest with both hands, lifting his chin while shaking his head briskly twice; clean foreground-midground separation with zero limb overlap."
+          },
+          "why_original": "演示竖屏 9:16 如何用左下前景加右上中景的纵深布位跑通双人加核心道具的四槽位 W3 文戏。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D8-07-v2v_motion_transfer_hybrid_w4_w5",
+      "dimension": "D8",
+      "sub_axis": "D8.2",
+      "axioms": [
+        "AX6",
+        "AX1"
+      ],
+      "name_zh": "V2V 动作迁移与开源节点混合调度",
+      "name_en": "V2V Motion Transfer & Open-Source Node Pipeline Routing",
+      "aliases_deconstructed": [
+        "动作迁移",
+        "真人实拍转漫剧",
+        "ComfyUI量产",
+        "批量准入检查"
+      ],
+      "one_line_hook": "文字描述不清的武打舞蹈改用驱动视频硬搬动作（W4），超 20 集高频主角或私密资产转进 ComfyUI 节点流（W5）并执行三档准入拦截。",
+      "difficulty": "advanced",
+      "production_stages": [
+        "storyboard",
+        "motion_i2v",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX1 与 AX6，多关节连续扭转（回旋踢、双持兵刃变招、现代舞顿点）包含极高的时空角动量自由度，文本与首尾帧都不足以唯一指定每一帧骨骼坐标；V2V 动作迁移（W4）直接把真人实拍或 3D 动捕视频作为逐帧时空强条件注入，从根源消灭软绵与穿模。而在连载超 20 集或资产不可上云时，开源节点流（W5）用本地角色 LoRA + 风格 LoRA + 条件图把边际成本与合规风险压到最低。",
+        "why_it_works": "先用五问路由决策树把最难啃的 15% 高难武打交给 W4、把最高频主角近景交给 W5，再在批量开跑前仿照 ArcReel 建立「放行 / 待确认 / 受阻」三档准入评估，资产不全、槽位漏填或含禁用词的镜头直接挡在算力门外。",
+        "failure_mode_if_misunderstood": "用光线杂乱、机位大晃的手机随手拍当 W4 驱动视频，导致骨骼提取抖动连带二次元成片疯狂抽搐；或在赶 3 天短工期且无工程人手时强上 W5 搭复杂 ComfyUI 节点，调试时间反超拍片时间。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "driver_signal_fidelity",
+          "name_zh": "W4 驱动源信号洁净度",
+          "name_en": "W4 Driver Footage Signal Cleanliness",
+          "value_type": "discrete_levels",
+          "range_or_options": "干净单色背景实拍 / 3D白模绑定动画 / 骨骼+深度双通道预处理",
+          "unit": "source_type",
+          "default_baseline": "骨骼+深度双通道预处理",
+          "low_end_effect": "复杂杂乱背景的随手拍会干扰姿态与手部关键点提取，造成手指闪断",
+          "high_end_effect": "白模动画或预处理过的骨骼+深度双通道能把复杂连续招式零偏差迁移到二次元角色身上"
+        },
+        {
+          "knob_id": "w5_lora_switch_threshold",
+          "name_zh": "切换 W5 开源节点流的集数阈值",
+          "name_en": "W5 Open-Source Pipeline Entry Threshold",
+          "value_type": "continuous_range",
+          "range_or_options": "单角色累计 80 - 200 镜头（约 15 - 25 集）或资产要求绝对本地私有",
+          "unit": "shots",
+          "default_baseline": ">= 150 镜头(约 20 集)",
+          "low_end_effect": "短片或 3 集试水剧强训 LoRA 搭节点流，工程筹备成本高于商用 API 抽卡",
+          "high_end_effect": "超过 150 镜头后，1 到 3 小时的 LoRA 训练与节点固化即可在整季把单镜抽卡压回 1 到 2 次"
+        },
+        {
+          "knob_id": "preflight_gate_strictness",
+          "name_zh": "批量前准入评估拦截级别",
+          "name_en": "Batch Preflight Gate Strictness",
+          "value_type": "discrete_levels",
+          "range_or_options": "放行(全齐) / 待确认(缺可选光色参考) / 受阻(缺主资产、空IR槽或含禁用词)",
+          "unit": "gate_tier",
+          "default_baseline": "三档硬拦截(受阻镜禁止进队)",
+          "low_end_effect": "不做准入检查直接批量提交 80 镜，常因漏填画幅或错绑资产批量出废片",
+          "high_end_effect": "跑算力前 5 分钟自动筛掉所有受阻镜头，有效成片率直接翻倍"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "高难度连续招式、急停转体或手指结印的关节重心与步伐落地扎实自然，无失重滑步",
+        "人物面部与衣饰严格贴合目标二次元设定图，没有残留驱动视频真人长相或现代服饰轮廓",
+        "批量生成队列里的每个镜头均有完整资产挂载与准入绿灯，返工记录大幅减少"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "拍 W4 真人驱动视频时必须直接用 9:16 竖屏三脚架固定机位录制，留出头顶与脚底安全边距，严禁拿横屏视频强裁导致挥臂出画。",
+        "horizontal_16_9": "横屏武打驱动视频可将机位拉远拍全全身重心转移与大范围横移步法，迁移后画面舒展不局促。"
+      },
+      "when_to_use": [
+        "包含多段连招、兵器舞花、滑板特技、双人舞或手势结印等文字写不清的高自由度动作（W4）",
+        "长篇连载主角超过 20 集、需要本地私有化批量生产且具备基础 ComfyUI 维护能力时（W5）"
+      ],
+      "when_not_to_use": [
+        "找不到合适真人或 3D 驱动素材的非人形生物、巨兽变形或纯能量爆炸镜头（改走 W2 或 W1）",
+        "紧急交付的短周期单集 Demo 且团队没有现成 ComfyUI 节点模板与显卡资源"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D8-11-comfyui_node_channel_separation",
+          "relation": "synergy",
+          "combined_effect": "W5 决策落地后，直接按 D8-11 拆分条件图、双 LoRA 权重、极简运动文本与采样参数四份清单。"
+        },
+        {
+          "target_dimension_or_card": "D5.1 动作时间学与抽帧阶跃",
+          "relation": "synergy",
+          "combined_effect": "真人实拍驱动视频偏写实匀速，迁移成二次元后在剪辑阶段配合 2s 抽帧或接触顿帧，立刻消除真人转绘的油腻滑溜感。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "先过三档准入检查（资产全齐、画幅匹配、零禁用词）→ W4 管线导入同画幅洁净驱动视频或骨骼深度序列并挂接角色主设定图，文本清空具体肢体轨迹仅写媒介与环境反作用 → W5 管线固化角色 LoRA + 风格 LoRA + 条件节点批量出片。",
+        "avoid_words": [
+          "完美动作捕捉",
+          "炫酷连招",
+          "电影级武术指导",
+          "一键转二次元"
+        ],
+        "model_adaptations": {
+          "keyframe_control_video": "在 Seedance 视频参考或云端 Wan 2.2 Animate 中上传同画幅驱动视频与角色定妆首帧，文本只写材质反作用（扬尘、衣摆滞后、武器破风）与画风锚词。",
+          "node_graph_pipeline": "在 ComfyUI 搭建 Wan2.2-Animate-14B / UniAnimate / VACE Move 节点，前端接 comfyui_controlnet_aux 抽干净骨骼与深度图，叠加角色 LoRA（0.75）与风格 LoRA（0.6）实现本地批量迁移。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "杂耍木偶师窄巷回旋抛接三枚铜铃的 W4 迁移",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "driver_signal_fidelity": "骨骼+深度双通道预处理",
+            "w5_lora_switch_threshold": "单场高难特技直接走W4",
+            "preflight_gate_strictness": "三档硬拦截(受阻镜禁止进队)"
+          },
+          "director_ir": "9:16 竖屏全身中景，W4 动作迁移。预先在空室内用竖屏固定机位拍摄 4 秒实拍驱动视频（单脚旋身、左手背接、右手顺势前甩），经骨骼与深度预处理后绑定古风木偶师主资产图与雨夜青石巷首帧。文本清空关节轨迹，只写湿麻衣下摆离心甩开、铜铃反光弧线与脚下青石溅水。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "W4 动作迁移绑定：输入 9:16 固定机位驱动视频（已预处理骨骼与深度）+ 角色主资产首帧 @CHAR_PUPPET。2D 粗墨线与三阶低饱和平涂，雨夜湿滑青石窄巷。完全遵循驱动视频的旋身重心与双臂抛接轨迹，重点补足物理环境反作用：湿透的灰麻长袍下摆随急转离心撑开并滞后甩出水珠，三枚黄铜铃在冷青雨光中划出干脆窄亮弧线，布鞋落地刹停时踩溅起一圈低矮白水花。",
+            "prompt_en": "W4 motion transfer binding: 9:16 locked-camera preprocessed pose-and-depth driver clip + master character keyframe @CHAR_PUPPET. 2D bold ink outlines and 3-tone muted cel shading in a rain-slick stone alley. Strictly follow the driver clip's spin weight transfer and juggling arm trajectories; focus generation on secondary physics: soaked grey linen hem flares outward by centrifugal force flinging crisp droplets, three brass bells trace thin glints under cold cyan rainlight, and cloth boots kick up a sharp low ring of flat-shaded splash on the braking step."
+          },
+          "why_original": "用高难度旋身抛接展示文字完全写不清的复合轨迹如何借 W4 驱动视频落地，并把文本预算全押给二次元布料与水花反作用。"
+        },
+        {
+          "title": "连载第 24 集机甲维修长常驻驾驶台批量 W5 生产",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "driver_signal_fidelity": "3D白模绑定动画",
+            "w5_lora_switch_threshold": "累计210镜头已启用角色LoRA",
+            "preflight_gate_strictness": "三档硬拦截(受阻镜禁止进队)"
+          },
+          "director_ir": "16:9 横屏半身中景，W5 本地 ComfyUI 批量节点流。主角累计出场已超 200 镜头，经三档准入检查全部绿灯放行：角色 LoRA 0.78、工业手绘风格 LoRA 0.58、驾驶台简模深度图锁定双手操作台空间。极简文本只控动作节奏：检修长敲击三下左侧机械键，猛推红色推进杆，仪表绿光切琥珀橙。",
+          "compiled_prompt_sample": {
+            "target_family": "node_graph_pipeline",
+            "prompt_zh": "W5 本地批处理节点清单（三档准入已放行）：角色 LoRA CHAR_CHIEF 权重 0.78，风格 LoRA LOOK_MECHA 权重 0.58，驾驶台 3D 白模深度序列锁死台面与双臂空间位置。极简运动文本：横屏 16:9，检修长左手果断连敲左侧三颗机械方键，右手握紧红色拉杆向前推到底锁死，仪表指示光从冷绿骤切琥珀橙，肩头反光条随发力小幅前倾后稳住。",
+            "prompt_en": "W5 local batch node payload (preflight gate passed): character LoRA CHAR_CHIEF weight 0.78, style LoRA LOOK_MECHA weight 0.58, cockpit 3D greybox depth sequence locking console and arm geometry. Minimal motion text: 16:9 horizontal medium shot, the chief mechanic taps three square left-side switches briskly with his left hand, then shoves the red throttle lever forward to full lock with his right; dashboard glow snaps from cold green to amber-orange as his shoulder reflective stripes lean forward with the push and steady."
+          },
+          "why_original": "展示连载破 20 集后切换到 W5 本地批处理配准入检查如何把高频常驻镜头变成确定性流水线。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D8-08-frame_window_temporal_compile",
+      "dimension": "D8",
+      "sub_axis": "D8.3",
+      "axioms": [
+        "AX6",
+        "AX4"
+      ],
+      "name_zh": "精确帧窗分段与笔触微控编译",
+      "name_en": "Frame-Window Segmentation & Brushwork Micro-Compilation",
+      "aliases_deconstructed": [
+        "按秒写提示词",
+        "Muse分秒脚本",
+        "长镜续接不漂",
+        "逐秒控节奏"
+      ],
+      "one_line_hook": "面对吃精确帧窗与作画语义的模型，把动作切成 0.5 到 1.5 秒段并写死先动滞后、百分比落位与首尾标志物，长镜喂整段成片续接。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "storyboard",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX6 与 AX4，精确帧窗与二次元作画响应型视频模型（如 Muse Video 2）在时空注意力分配上更像一位严格服从时间轴指令的清稿师：不给清晰时间分段与局部顺序时，它按平庸均值匀速过渡；一旦把第 0 帧钉死到首帧、把 10 秒内拆成精确秒窗并交代主动部位与滞后物体，它就能还原出极高密度的作画节奏与瞬态细节。",
+        "why_it_works": "把第 5、6 槽完整保留并按 0.5 到 1.5 秒分段、开头一句锁死第 0 帧与三词媒介锚点、首尾两次点名标志物防止中后段失忆，单段稳控在 8 到 10 秒以内，需要更长镜头时把上一段整段成片连同主资产图一起喂入续接，既保惯性又防换脸。",
+        "failure_mode_if_misunderstood": "一口气把 15 秒内四五个打斗动作全写在一整段无时间戳散文里，模型立刻跳过中间受击帧、缩短停顿窗，后半段脸部彻底跑偏。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "time_window_granularity",
+          "name_zh": "时间窗切分粒度",
+          "name_en": "Temporal Window Slice Granularity",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "500ms - 1500ms 每段（单段总长 <= 10 秒）",
+          "unit": "ms",
+          "default_baseline": "1000ms - 1500ms（约 3 到 4 段）",
+          "low_end_effect": "200-500ms 细窗适合刻画顿帧、眨眼、指尖停顿等关键爆发瞬间",
+          "high_end_effect": "单段超 3 秒不切窗或整条超 10 秒，后段动作节奏变散且脸部开始渐变漂移"
+        },
+        {
+          "knob_id": "action_phase_budget",
+          "name_zh": "单条独立动作阶段上限",
+          "name_en": "Action Phase Budget Per Clip",
+          "value_type": "discrete_levels",
+          "range_or_options": "1阶段(极稳) / 2阶段(标准上限，遵守RULE-CON-05)",
+          "unit": "phases",
+          "default_baseline": "2阶段",
+          "low_end_effect": "单阶段只做一件事（如蓄力出刀），细节精度与线条完整度最高",
+          "high_end_effect": "超过 2 个独立阶段会摊薄文本交叉注意力，直接诱发跳过关键帧与融手"
+        },
+        {
+          "knob_id": "continuation_feed_mode",
+          "name_zh": "长镜多段续接喂入模式",
+          "name_en": "Multi-Segment Continuation Feed Mode",
+          "value_type": "discrete_levels",
+          "range_or_options": "仅截尾帧(易断惯性) / 上段整段成片+角色主资产图(稳惯性且防漂)",
+          "unit": "mode",
+          "default_baseline": "上段整段成片+角色主资产图",
+          "low_end_effect": "只截单张尾帧续接会丢失运动速度向量，接缝处明显卡顿或速度突变",
+          "high_end_effect": "喂整段成片保住动量连续性，叠主资产图把脸拉回母本，接缝平滑"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "每个时间戳内「谁先动、谁滞后半拍、停顿几百毫秒」的节奏严格落点，无糊成一团的均速滑动",
+        "第 0 帧与上传首帧像素级对齐，没有开头前 0.3 秒突然跳画风或换构图的闪切",
+        "首尾两次点名的标志物在第 8 秒末尾依然清晰留在原解剖部位，无中途蒸发"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏利用画面垂直百分比（如「手部停在下三分之一，眼睛居上 30%」）给精确帧窗型模型做空间定位，微动作和上摇运镜落点最准。",
+        "horizontal_16_9": "横屏可写出左右空间方位与声像流向（如「破风声从画右扫向画左，衣角停在左 25%」），让视听轨迹精确对齐。"
+      },
+      "when_to_use": [
+        "微表演按秒推进（如指尖停顿 0.4 秒、喉结吞咽、视线偏移）或需要精细顿帧与衣发滞后的作画重头戏",
+        "使用 Muse Video 2 等对时间戳、空间坐标与笔触变化高度敏感的视频模型时"
+      ],
+      "when_not_to_use": [
+        "把同一套冗长逐秒脚本原样丢给偏宏观物理运镜的模型，会绑死其运动权重反而显得拘束",
+        "试图在一条 10 秒提示词里靠写满 8 个时间戳硬塞完整场多人混战"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D6.1 潜台词与情绪掩饰链",
+          "relation": "synergy",
+          "combined_effect": "D6.1 按秒拆出的「触发→藏住→漏出→收回」部位位移，可直接无损编译成 D8-08 的 0.5-1.5s 帧窗脚本。"
+        },
+        {
+          "target_dimension_or_card": "D5.2 蓄力、顿帧与反冲能量链",
+          "relation": "synergy",
+          "combined_effect": "把蓄力、接触 0.2 秒滞留与弹射泄放写成三段显式秒窗，精准还原二维作画时间差。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "首句锁死「以上传首帧为第 0 帧 + 画幅 + 3词媒介锚点」→ 将 IR 第 5、6 槽切为 3 到 4 个 [0.5-1.5s] 秒窗，每窗写清主动部位、空间百分比与次级滞后 → 首尾各点名一次 [2个标志物] → 末尾补空间音效方位与顺序。",
+        "avoid_words": [
+          "慢慢变得愤怒",
+          "行云流水一整套动作",
+          "气氛越来越紧张",
+          "全程保持细节"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "严格按 0.0-1.5s / 1.5-2.0s / 2.0-5.0s 分段，显式写出滞后物体（衣袖、发梢、水面涟漪）与标志物结尾复核，单条控在 10 秒内。",
+          "cinematic_physics_video": "若同一 IR 改跑宏观物理模型，须把细碎秒窗合并成一条流畅物理因果链，只保留速度骤变点，不要生搬逐 0.3 秒细切格式。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "修塔钟匠人在发条崩断前 0.3 秒按住逃逸轮",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "time_window_granularity": "300ms-1500ms四段切窗",
+            "action_phase_budget": "2阶段",
+            "continuation_feed_mode": "单段6秒内完结"
+          },
+          "director_ir": "9:16 竖屏特写，6 秒。锁上传首帧（断续细墨线、三阶低饱和平涂、硬边阴影）。标志物：右手拇指黑皮指套、左手铜质卡尺。0.0-2.0s 画面下部 35% 处锈黄铜齿轮开始高频微震，细小铁屑从齿缝震落；2.0-2.3s 一根细发条骤然绷直欲弹，右手拇指黑皮指套猛然垂直下压死锁齿牙，所有位移骤停 0.3 秒仅指节微抖；2.3-4.5s 齿轮停止空转，发条卸力轻微回缩；4.5-6.0s 镜头缓上摇至上 30% 处他的眼部，下眼睑轻抽一下后迅速收回，黑皮指套与铜卡尺清晰在场。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "以上传首帧为第 0 帧，竖屏 9:16。2D 断续细墨线、三阶低饱和平涂、硬边阴影。0.0 到 2.0 秒：画面下部 35% 的大型黄铜齿轮出现急促高频微震，细碎锈末沿齿槽向下抖落，左手铜质卡尺稳抵边缘。2.0 到 2.3 秒：右侧钢发条猛然绷紧欲弹，戴着黑皮指套的右手拇指垂直狠压按死齿牙，动作骤停 0.3 秒，仅指腹与钢片高频微抖。2.3 到 4.5 秒：齿轮阻力吃住后缓缓停转，钢发条卸力回缩两毫米。4.5 到 6.0 秒：镜头缓慢上摇至画面上部 30% 处匠人双眼，左眼下睑极轻抽动一下随即恢复平静，黑皮指套与铜卡尺全程稳固不变。音效：高频金属嗡鸣在 2.0 秒骤断，短促钢片咔哒声居中偏下，随后安静钟室底噪。",
+            "prompt_en": "Start from uploaded frame 0, vertical 9:16. 2D broken fine ink outlines, 3-tone muted flat cel shading, hard shadows. 0.0-2.0s: in the lower 35% of frame, a large brass gear shudders with rapid micro-vibrations shedding tiny rust flecks while a brass caliper held in the left hand braces the rim. 2.0-2.3s: a steel spring snaps taut on the right; a right thumb wearing a black leather finger-cot jams straight down to arrest the teeth, freezing motion for 0.3s while only the fingertip and spring vibrate tightly. 2.3-4.5s: gear rotation stalls under pressure and the spring eases back two millimeters. 4.5-6.0s: camera tilts slowly up to the clockmaker's eyes at upper 30% of frame; his left lower eyelid twitches once and settles still, leather finger-cot and brass caliper intact throughout. Audio: high metallic whine cuts dead at 2.0s, sharp center-low steel click, then quiet tower ambience."
+          },
+          "why_original": "把 0.3 秒瞬时按停与随后眼睑微抽编进精确秒窗和空间百分比，展现帧窗编译在悬疑微表演中的极高精度。"
+        },
+        {
+          "title": "冻土邮差长镜巡检的两段无缝续接",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "time_window_granularity": "1500ms-2000ms稳拍切窗",
+            "action_phase_budget": "2阶段",
+            "continuation_feed_mode": "上段整段成片+角色主资产图"
+          },
+          "director_ir": "16:9 横屏跟拍中景，第 2 续接段（8 秒）。续接输入为第 1 段 8 秒雪原行走成片加角色主资产图 CHAR_COURIER，标志物为左胸黄铜邮徽与背上漆红木箱。0.0-2.5s 承接上段向右匀速前行步态，呼出白雾向画左斜飘；2.5-4.5s 脚下冰壳突然发出细裂，他右脚急刹停在画右 65%，红木箱因惯性前倾压肩；4.5-8.0s 他弯腰单膝触雪用木杖探击裂纹，雪粉贴地向画左吹散，黄铜邮徽与红木箱形状色彩不变。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "承接输入的上一段 8 秒行走成片并锁定主资产 @CHAR_COURIER，横屏 16:9。2D 粗墨线、三阶冷蓝岩彩平涂、轻纸纹。0.0 到 2.5 秒：延续上段向右前行的步速与身体起伏，冻土邮差顶风迈步，口鼻呼出短促白雾向画左斜飘，背上漆红木箱随步伐轻微起伏。2.5 到 4.5 秒：脚底冰面骤然裂开两道白纹，他右脚在画面横坐标 65% 处猛然踩实急刹，漆红木箱因惯性向前轻撞背脊，斗篷下摆滞后前甩。4.5 到 8.0 秒：他收低重心单膝点雪，右手木杖轻敲裂纹试探硬度，细雪贴地向画左吹散；左胸黄铜邮徽与漆红木箱全程清晰稳固。音效：踩雪咯吱声由左向右推进，2.5 秒脚下清脆冰裂，随后干燥风雪声铺底。",
+            "prompt_en": "Continue smoothly from the prior 8s walking clip while locking identity to master asset @CHAR_COURIER, 16:9 horizontal. 2D bold ink outlines, 3-tone cold mineral cel shading, subtle paper grain. 0.0-2.5s: preserving prior pace and stride momentum moving left-to-right, the frost courier presses into headwind as short white breath plumes drift left and the lacquered red mail-box bobs slightly on his back. 2.5-4.5s: two crisp white cracks spider across the ice underfoot; his right boot stamps down to brake hard at 65% frame width, the red box jolting forward against his shoulder blades while cloak hem swings ahead on delayed inertia. 4.5-8.0s: he drops to one knee and taps the fissure with his wooden staff as dry snow skims screen-left; left-chest brass post badge and red mail-box remain exact throughout. Audio: rhythmic snow crunch left-to-right, sharp ice crack at 2.5s, steady dry wind bed."
+          },
+          "why_original": "示范超过 10 秒的长镜如何用「整段前片 + 主资产母图」承接步态惯性同时消除后半段身份衰减。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D8-09-macro_physics_camera_compile",
+      "dimension": "D8",
+      "sub_axis": "D8.3",
+      "axioms": [
+        "AX6",
+        "AX1"
+      ],
+      "name_zh": "宏观运镜轨迹与物理因果链编译",
+      "name_en": "Macro Camera Trajectory & Physical Causal-Chain Compilation",
+      "aliases_deconstructed": [
+        "电影感运镜提示词",
+        "Kling和Veo写法",
+        "防提示词绑死动态",
+        "物理连锁反应"
+      ],
+      "one_line_hook": "写给宏观物理与电影运镜型模型时，把机位轨迹放最前面，把细碎节拍压成一条「受力-形变-环境反作用-镜震」的物理因果链。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "storyboard",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX6 与 AX1，宏观物理运镜型视频模型（Kling 4.5、Sora 2、Veo 3.1 文本模式、Runway Gen-4.5、Wan 2.5/2.6）在训练中强绑定了摄影机三维轨迹、刚柔体动量与连续物理反作用。文本前 20% 享有最高交叉注意力权重：如果开头塞满细碎的静止装饰词或强硬的 0.2 秒机械切窗，反而会把模型的运动权重锁死，生成呆板漂浮的画面。",
+        "why_it_works": "编译时把 IR 第 4 槽（起止机位、焦段感、运动速度反差）直接顶到句首，把第 5、6 槽合并为一条单主线物理因果链（施力方向 -> 接触吃力变形 -> 泥水碎屑/布料反作用 -> 摄影机受震回弹），并按模型方言微调（如 Veo 拆字段、Runway 删声音、Sora 延长因果级数、Kling 草稿原字升级），彻底释放动态爆发力。",
+        "failure_mode_if_misunderstood": "在宏观物理模型里只写 'freeze frame' 企图造顿帧，结果模型把整条视频锁死成静态 PPT；或者忘记写环境反作用与速度反差，导致高速冲锋像气球滑冰。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "camera_trajectory_frontload",
+          "name_zh": "机位轨迹前置权重",
+          "name_en": "Camera Trajectory Front-Loading",
+          "value_type": "discrete_levels",
+          "range_or_options": "锁死三脚架零移动 / 明确起止单轴轨迹(低跟推/急拉) / 受击瞬时微震回弹",
+          "unit": "mode",
+          "default_baseline": "明确起止单轴轨迹+受击微震",
+          "low_end_effect": "不写机位约束时，这类模型常自作主张加入大幅环绕或手持晃动打乱分镜",
+          "high_end_effect": "开头一句锁死等效焦段、起始机位与终止落位，既稳空间又给足电影纵深感"
+        },
+        {
+          "knob_id": "causal_chain_depth",
+          "name_zh": "物理因果连锁级数",
+          "name_en": "Physical Causal-Chain Depth",
+          "value_type": "discrete_levels",
+          "range_or_options": "2级(受力->结果) / 3级(受力->形变->环境反作用) / 4级(加镜震与次级残余)",
+          "unit": "links",
+          "default_baseline": "3-4级",
+          "low_end_effect": "仅写 2 级时，受击体匀速退开且周围一尘不染，缺乏真实重量",
+          "high_end_effect": "3 到 4 级把地面溅水、墙体裂尘、衣发滞后与摄影机下沉串成完整力学回路（Sora 2 可吃至 4-5 级）"
+        },
+        {
+          "knob_id": "model_dialect_adapter",
+          "name_zh": "同家族模型方言适配档",
+          "name_en": "Intra-Family Model Dialect Mode",
+          "value_type": "discrete_levels",
+          "range_or_options": "Kling连贯因果+草稿原字升 / Veo字段清单(Shot-Action-Lighting-Audio) / Runway无音频+MotionBrush / Sora长因果链",
+          "unit": "dialect",
+          "default_baseline": "Kling连贯因果 / Veo字段清单",
+          "low_end_effect": "在无原生音频模型里塞大段声景描述纯属浪费文本注意力预算",
+          "high_end_effect": "按目标模型实测方言裁剪字段，同一份 IR 在不同平台都能一次打出高遵循率"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "摄影机速度曲线存在干脆的快慢反差（例如由慢跟骤切急停），而非全程平淡匀速滑行",
+        "主体施力后立刻触发可信的连锁环境反作用（积水环溅、沙土扬起、吊灯摇晃、布料后扯）",
+        "接触重击点用「吃住重量的短促阻力停顿」替代生硬死机停帧，随后猛然泄放"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏避免大角度水平甩镜或 360 度环绕（极易撕裂窄边透视），改用低机位纵深推进、垂直升降或沿 45 度对角线的因果传递。",
+        "horizontal_16_9": "横屏可充分发挥长焦横向跟拍或广角侧向冲击链的优势，让反作用碎屑与气流沿水平轴线贯通画面。"
+      },
+      "when_to_use": [
+        "需要强动量冲击、大范围天气物理联动、广角镜头压迫感与扎实重力反馈的动作及转场戏",
+        "调用 Kling 4.5、Veo 3.1（文本/首帧模式）、Sora 2、Runway Gen-4.5、Wan 2.5/2.6 等模型时"
+      ],
+      "when_not_to_use": [
+        "需要严格按每 0.2 秒卡死四五个精细眼眉微表情的静态心理戏（改走帧窗型模型或拆短镜）",
+        "不写运镜约束却指望模型乖乖静止不动（宏观物理模型默认偏向主动加镜动）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D4.2 运镜动机与轨迹力学",
+          "relation": "prerequisite",
+          "combined_effect": "D4.2 定下机位起止与焦段动机，D8-09 把它顶置到提示词前 20% 抢占最高注意力权重。"
+        },
+        {
+          "target_dimension_or_card": "D5.6 镜头力学反馈与极限透视压缩",
+          "relation": "synergy",
+          "combined_effect": "把撞击瞬间的镜头下沉回弹直接编进因果链尾端，与主体反冲形成连贯的力学联动共振。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "前 20% 顶置 [画幅 + 媒介前3词 + 起始机位/焦段/运镜起止与速度反差] → 中段压缩为一条 3-4 级物理因果链（[施力] -> [吃力阻力形变] -> [环境介质连锁反作用] -> [镜头震动与峰值表情]）→ 按模型方言裁剪音频字段或拆成结构化标签。",
+        "avoid_words": [
+          "freeze frame",
+          "超强电影运镜",
+          "丝滑史诗大战",
+          "震撼全场"
+        ],
+        "model_adaptations": {
+          "cinematic_physics_video": "绝不用 'freeze frame'，改写为 'momentary heavy resistance hold on impact before snapping back'；Kling 4.5 走草稿定运镜后零字改升级；Veo 3.1 拆成 Shot / Style / Action / Lighting / Audio Cue 五栏；Runway Gen-4.5 彻底删光音频描述。",
+          "frame_precision_video": "反向切回帧窗模型时，需把整条连续因果链拆回带明确秒数的 3 到 4 段短句，补全空间百分比落位。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "沙海货运缆车急刹时铁钩砸穿木桩的因果链",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "camera_trajectory_frontload": "明确起止单轴轨迹+受击微震",
+            "causal_chain_depth": "4级(施力-吃力-溅沙-镜震)",
+            "model_dialect_adapter": "Kling连贯因果+草稿原字升"
+          },
+          "director_ir": "16:9 横屏低机位广角（等效 24mm）。起于右侧沙坡贴地低速横移跟拍，急刹瞬间镜头骤停并下沉震颤后回稳。重型锈铁货运缆车滑索过冲，乘务员猛抛锚钩砸入沙地粗木桩：木桩瞬间劈开吃住巨大拉力，铁链绷如直弦剧烈抖动，缆车车头因惯性猛烈低倾扬起扇形干沙浪，他脚底滑出两道深沟后死死撑住。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "横屏 16:9 2D 粗墨线硬阴影赛璐珞动画。低机位 24mm 广角镜头先贴着荒漠沙地匀速横移跟拍，在抓钩咬死瞬间猛然急刹并向下震颤回弹。失控滑行的锈铁货运缆车旁，乘务员由慢蓄力骤切极快甩出沉重铁锚钩，铁钩狠砸进沙丘粗木桩瞬间产生短暂沉重吃力滞留，木桩裂开深缝、粗铁链瞬间绷成笔直钢弦高频颤抖；随后缆车车头猛烈前倾砸停，卷起大片硬边干沙浪横扫画面右侧，乘务员双靴在沙面犁出两道深辙后勉强撑稳，斗篷在余风中剧烈后扯。声音：拉索刺耳摩擦骤断，木桩劈裂闷响与铁链崩紧颤音。",
+            "prompt_en": "16:9 horizontal 2D bold-ink hard-shadow cel animation. Low 24mm wide-angle camera tracks smoothly along a desert dune then brakes hard with a sharp vertical jolt and rebound on anchor lock. Beside an overshooting rusted cargo cable car, the brakeman shifts from coiled preparation to a sudden violent throw, driving a heavy iron anchor hook deep into a thick timber post; on bite, motion holds briefly under immense tension as the post splits and the thick steel chain snaps ruler-straight, vibrating intensely; then the heavy car nose dips abruptly to a halt, blasting a hard-edged fan of dry sand across the right frame while his boots carve two deep trenches before steadying and his cloak whips back. Sound: screeching cable cuts into a cracking timber thud and ringing chain tension."
+          },
+          "why_original": "用荒漠缆车抛锚急刹串联四级物理因果链，示范广角跟拍骤刹与吃力滞留如何在宏观物理模型里榨出千钧重量感。"
+        },
+        {
+          "title": "梅雨天台晾衣绳崩断的 Veo 字段化编译",
+          "genre": "comedy_parody",
+          "knob_settings": {
+            "camera_trajectory_frontload": "锁死三脚架零移动",
+            "causal_chain_depth": "3级(受力-形变-环境反作用)",
+            "model_dialect_adapter": "Veo字段清单(Shot-Action-Lighting-Audio)"
+          },
+          "director_ir": "9:16 竖屏固定机位中景（等效 50mm，三脚架完全锁定不推拉）。阴沉梅雨天台，冷灰散射光下两根高饱和亮黄夹子成为视觉刺点。少年踮脚挂最后一件吸饱水的厚棉大衣，晾衣铁丝骤然向下弯出夸张弧度并短暂绷住，下一瞬右侧挂钩崩飞，整排湿透衣物像多米诺骨牌哗啦滑向画面中央把他兜头埋住，大片冷水花向四周飞溅。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "Shot：竖屏 9:16，等效 50mm，三脚架完全固定机位零移动零晃动。\nStyle：2D 闭合细黑线、两阶清爽赛璐珞平涂、湿润地面窄条反光。\nAction：梅雨天台中央，少年踮脚把沉重湿透的大衣挂上铁丝，铁丝瞬间弯出深弧度吃住重量微微颤抖半拍，突然右侧锈钩崩脱弹飞，整排湿衣服沿倾斜铁丝极速向中间滑坠，一瞬间把他整个人劈头盖脸埋成一团，大团硬边水珠向四周飞溅落地，只剩一只手从湿衣服堆里慢半拍伸出来举着亮黄衣夹。\nLighting：阴天冷灰均匀顶光，湿漉漉水泥地泛冷白反光，亮黄衣夹做全画高饱和刺点。\nAudio Cue：铁丝紧绷吱呀声骤断，金属崩响，紧接厚重湿布拍打落水声，最后一声干脆塑料夹轻响。",
+            "prompt_en": "Shot: Vertical 9:16, 50mm equivalent, strictly locked tripod camera with zero pan, push, or shake.\nStyle: 2D closed crisp black outlines, clean 2-tone cel shading, crisp wet-surface reflections.\nAction: On a misty concrete rooftop, a boy stands on tiptoe to clip a waterlogged heavy coat onto a wire clothesline; the wire sags into a deep quivering arc holding the weight for a split second before the right rusty hook snaps loose, launching the whole row of soaked clothes sliding rapidly to the center to bury him completely in one slapstick pile as hard-edged water splashes outward; half a beat later one limp hand pokes out of the wet heap holding a bright yellow clothespin.\nLighting: Soft overcast cold grey skylight, wet concrete reflections, bright yellow clothespins as the sole vivid accent.\nAudio Cue: Strained wire creak cuts into a sharp metallic ping, heavy wet cloth slap and splash, followed by one tiny plastic clip snap."
+          },
+          "why_original": "用日常喜剧题材演示 Veo 字段化清单语法与锁死三脚架固定机位如何防止物理模型画蛇添足乱运镜。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D8-10-single_assignment_multiref_compile",
+      "dimension": "D8",
+      "sub_axis": "D8.3",
+      "axioms": [
+        "AX6",
+        "AX3"
+      ],
+      "name_zh": "多参考单一赋值与禁复述五官编译",
+      "name_en": "Single-Assignment Channel Routing & Zero-Redundancy Multi-Ref",
+      "aliases_deconstructed": [
+        "图文冲突排查",
+        "多图参考写法",
+        "去冗余提示词",
+        "声画分轨编译"
+      ],
+      "one_line_hook": "同一条属性全链路只能由最强通道赋值一次：传了参考图就删光文本五官，生图抓决定性瞬间，声音独立转时间码事件表。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "keyframe_t2i",
+        "motion_i2v",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX6，扩散模型同时接收图像参考嵌入（Visual Cross-Attention）与文本嵌入（Text Cross-Attention）时，若两路通道都对同一个属性（例如发色、脸型、衣服扣子或尾帧姿势）给出数值，哪怕语义仅差 5%，潜空间向量就会在两路梯度间来回撕扯，直接诱发换脸、首尾帧融化与画风闪烁。",
+        "why_it_works": "编译器严格执行「信道路由 + 单一赋值 + 四种操作（保留/合并/外移/删除）」：能外移给参考图、首尾帧或音色参考的静态属性一律从文本清零；生图稿只抽时间线里的决定性瞬间（多为蓄力末态或接触前一刻）并删除声效槽；声音稿则把第 5、6、7 槽独立编译为精确到 0.01 秒的时间码事件表，各走最强通道互不干扰。",
+        "failure_mode_if_misunderstood": "把给生图模型写的 250 字精细外貌与服装长文，一字不删直接复制进挂了多参考图或首尾帧的视频框里，结果画面比纯文生视频还要崩。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "channel_assignment_purity",
+          "name_zh": "单一赋值通道纯度",
+          "name_en": "Single-Assignment Channel Purity",
+          "value_type": "discrete_levels",
+          "range_or_options": "严格零复述(全外移给图槽，仅留1个标志物名词) / 轻度点名(留2个防丢失小物件)",
+          "unit": "level",
+          "default_baseline": "严格零复述(仅留1个标志物名词)",
+          "low_end_effect": "在文本里重写黑长直、琥珀瞳、立领外套，立刻和参考图打架换脸",
+          "high_end_effect": "文本压缩至原来的三分之一，只写动作调度、光变与部位微演，遵循率直线飙升"
+        },
+        {
+          "knob_id": "t2i_decisive_moment_pick",
+          "name_zh": "生图首帧决定性瞬间取点",
+          "name_en": "T2I Keyframe Decisive-Moment Selection",
+          "value_type": "discrete_levels",
+          "range_or_options": "蓄力末态 / 接触前0.2秒 / 静止停顿瞬间（避开正撞击模糊帧）",
+          "unit": "moment",
+          "default_baseline": "接触前0.2秒或蓄力末态",
+          "low_end_effect": "拿已经撞飞的乱糟糟瞬间做首帧，视频模型根本不知道力道从哪来",
+          "high_end_effect": "取接触前一刻做首帧，动作势能一眼可见，后续 I2V 爆发最顺畅"
+        },
+        {
+          "knob_id": "audio_cue_decoupling",
+          "name_zh": "声音时间码事件表解耦度",
+          "name_en": "Audio Cue-Sheet Decoupling",
+          "value_type": "discrete_levels",
+          "range_or_options": "仅保留空间拟音参考 / 全解耦CueSheet(精确到0.01秒四轨分写)",
+          "unit": "mode",
+          "default_baseline": "全解耦CueSheet(对白/拟音/环境/配乐四轨)",
+          "low_end_effect": "把声音描述硬塞进生图或无音频视频框纯属浪费注意力预算",
+          "high_end_effect": "与画面共享 0.01 秒时间码但不共享修饰词，对白走 IndexTTS 2.5 或 ElevenLabs v3，配乐在 Flow Music 本地浏览器工作台生成"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "同一份 IR 编译给生图模型约 200 字，编译给多参考视频模型缩至 70 字以内，二者长度差超过两倍",
+        "挂多参考图后角色眉眼、发型和服装纹样丝毫不晃动，文本聚焦的动作与眼神变化执行精准",
+        "独立声音事件表标清了撞击前 80ms 静音衰减、频段与声像左右，与视频切点毫秒级咬合"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏单镜信息容量小，更需严守单一赋值删光赘词，把宝贵的文本前 20% 预算全部留给主体动作与上下空间落位。",
+        "horizontal_16_9": "横屏多角色和多道具同时在场，每个资产槽的映射名（@CHAR_A / @PROP_B）必须在句首显式配对，并对应到声音事件表的左右声像方位。"
+      },
+      "when_to_use": [
+        "每一次把 7 槽 Director IR 编译成多参考视频、首尾帧插值、定妆生图或后期声音事件表之前",
+        "发现传了高质量参考图后角色反而换脸、画风摇摆或首尾帧中段撕裂（R1 条件冲突）时"
+      ],
+      "when_not_to_use": [
+        "纯文生图（T2I 无任何参考图）阶段，此时文本是唯一通道，必须全量展开 Look-Token 与外貌结构，不可误删",
+        "把声音事件表里的高频低频术语写进纯画面视频模型提示词里"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D8-06-multi_ref_asset_routing_w3",
+          "relation": "synergy",
+          "combined_effect": "W3 负责多槽位资产分组，D8-10 确保每槽属性绝不在文本里重复赋值，把多角色文戏抽卡降到 1-2 次。"
+        },
+        {
+          "target_dimension_or_card": "D7.3 打击感声学构造（静音×瞬态×低频）",
+          "relation": "synergy",
+          "combined_effect": "D7.3 给出静音窗口与频段参数，D8-10 把它们独立编译成 0.01 秒精度的四轨 Cue Sheet 移交声音层。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "逐槽扫过 7 槽 IR 执行四操作：参考槽/首尾帧已承载的外观、画风、静态光色一律[外移并从文本删除] → 文本只[保留]资产映射名、动作调度、瞬态光变与微表演 → 生图分支抽单一决定性瞬间并[删除]声音槽 → 声音分支将第 5/6/7 槽转为 0.01s 四轨事件表。",
+        "avoid_words": [
+          "身穿与参考图相同的红色斗篷",
+          "保持原图黑发绿眼",
+          "画面配震撼背景音乐",
+          "精致的五官细节"
+        ],
+        "model_adaptations": {
+          "keyframe_control_video": "多参考或首尾帧调用下，删光五官、发色、服饰颜色词，句首绑定 @资产名，正文只写位移路径、速度曲线和 1 个抗漂移标志物名。",
+          "stylized_image_t2i": "从时间线截取蓄力末态或接触前 0.2 秒单一瞬间，全量展开 Look-Token 六旋钮与外貌结构，彻底删除时间动词与剪辑音频信息。",
+          "audio_synthesis": "独立输出「时间码 / 轨道 / 事件 / 参数」四列事件表；中文连载对白配音用 IndexTTS 2.5 控情感与时长，情绪外语戏用 ElevenLabs v3 内联标签，配乐通过本地浏览器工作台在 Flow Music 生成。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "审讯室撕碎假证词的多参考零复述编译",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "channel_assignment_purity": "严格零复述(仅留1个标志物名词)",
+            "t2i_decisive_moment_pick": "蓄力末态",
+            "audio_cue_decoupling": "全解耦CueSheet(四轨分写)"
+          },
+          "director_ir": "9:16 竖屏近景，5 秒。角色长相、西装材质、审讯室冷绿顶光与粗线平涂画风全部外移给 @CHAR_LAWYER、@SCENE_ROOM、@LOOK_NOIR 三个参考槽。文本彻底不写头发瞳色西装颜色，仅留标志物「左腕断带旧表」和纯动作：0.0-1.5s 双手捏紧桌前纸页两角停住；1.5-2.8s 慢而稳地居中撕成两半；2.8-5.0s 松手让碎纸飘落，抬头直视镜头微抬左眉。声音独立编译为 0.01s 事件表。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "参考绑定：主体 @CHAR_LAWYER，环境 @SCENE_ROOM，画风 @LOOK_NOIR。竖屏 9:16 固定近景。0.0 到 1.5 秒：@CHAR_LAWYER 双手拇指与食指稳稳捏紧纸页顶缘两侧停顿半拍，左腕断带旧表露出袖口。1.5 到 2.8 秒：他手腕匀速向两侧发力，将整张纸笔直撕裂成两半，纸边微卷。2.8 到 5.0 秒：手指干脆松开，两半纸页缓慢飘出画面下缘，他抬眼直视镜头，仅左眉轻抬两毫米随即静止，光色与机位全程锁死。",
+            "prompt_en": "Reference bindings: subject @CHAR_LAWYER, environment @SCENE_ROOM, style @LOOK_NOIR. Vertical 9:16 locked close-up. 0.0-1.5s: @CHAR_LAWYER pinches the top edges of a sheet of paper tightly with both hands and holds still, his broken-strap vintage watch visible at the left cuff. 1.5-2.8s: pulling steadily apart, he rips the sheet straight down the center into two curling halves. 2.8-5.0s: he releases both halves to flutter out the bottom edge, lifts his gaze straight into the lens, and raises only his left eyebrow two millimeters before holding still; lighting and camera stay strictly locked."
+          },
+          "why_original": "把同一审讯镜头中的外貌、服装与画风 100% 外移出文本，示范极瘦身零冲突多参考编译稿的标准形态。"
+        },
+        {
+          "title": "雪夜古刹敲响冰钟的独立声音事件表编译",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "channel_assignment_purity": "严格零复述(声音层零画面修辞)",
+            "t2i_decisive_moment_pick": "接触前0.2秒",
+            "audio_cue_decoupling": "全解耦CueSheet(精确到0.01秒四轨分写)"
+          },
+          "director_ir": "16:9 横屏撞钟镜头（4 秒），画面轨与声音轨彻底解耦编译。视频侧按接触前 0.2 秒定首帧；声音侧抛弃一切画面形容词，直接按 0.01 秒精度拆出环境、拟音、对白气口与配乐四轨：0.00-1.32s 风雪铺底 -26 LUFS；1.32-1.40s 硬衰减 -18dB 抽空 80ms 制造预真空；1.40s 砸入高频冰壳裂响加 42Hz 沉厚钟鸣；1.90s 远处山谷延迟残响；3.40s 僧人短促呼气停顿收尾。",
+          "compiled_prompt_sample": {
+            "target_family": "audio_synthesis",
+            "prompt_zh": "声音时间码事件表（对应 16:9 撞钟镜 4.00 秒，对白总基准 -16 LUFS，配乐在 Flow Music 本地浏览器工作台生成并做频段避让）：\n0.00-1.32s | 环境轨 | 高山干雪风声宽立体声铺底 | -26 LUFS\n1.32-1.40s | 环境轨 | 撞击前预真空抽空 | 硬衰减 -18dB，持续 80ms\n1.40-1.42s | 拟音轨 | 厚冰壳脆裂高频瞬态 | 4-8kHz 尖峰，声像居中\n1.40-3.80s | 拟音轨 | 古铜大钟低频主鸣 | 42Hz 亚低频体感冲击叠加中频嗡鸣自然衰减\n1.90-3.60s | 环境轨 | 群山冷硬残响尾音 | 延迟 500ms，声像左右展开\n3.40-3.85s | 对白轨 | 僧人短促呼气气口（无词，IndexTTS 2.5 低气息声） | 居中微近景",
+            "prompt_en": "Audio Timecode Cue Sheet (synced to 4.00s 16:9 bell-strike shot, target dialogue loudness -16 LUFS, score stems generated via Flow Music local browser workbench with frequency ducking):\n0.00-1.32s | Ambience | Dry mountain snow wind bed, wide stereo | -26 LUFS\n1.32-1.40s | Ambience | Pre-impact psychoacoustic vacuum cut | Hard -18dB dip, 80ms window\n1.40-1.42s | Foley | Thick ice-crust brittle fracture transient | 4-8kHz crisp spike, center pan\n1.40-3.80s | Foley | Bronze bell sub-bass impact and body ring | 42Hz sub weight + resonant mid decay\n1.90-3.60s | Ambience | Distant valley cold tail reverb | 500ms slapback delay, wide stereo\n3.40-3.85s | Voice | Monk short cold exhale breath cue (non-verbal, IndexTTS 2.5 soft breath) | Center close"
+          },
+          "why_original": "完整示范 IR 第 5/6/7 槽如何剥离视觉修饰、编译为工程可执行的时间码四轨声音表，实现声画彻底分轨。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D8-11-comfyui_node_channel_separation",
+      "dimension": "D8",
+      "sub_axis": "D8.3",
+      "axioms": [
+        "AX6",
+        "AX2"
+      ],
+      "name_zh": "开源节点流显式条件分离编译",
+      "name_en": "Open-Source Node-Graph Explicit Channel Separation",
+      "aliases_deconstructed": [
+        "ComfyUI工作流参数",
+        "双LoRA防打架",
+        "ControlNet控漫剧",
+        "开源视频参数编译"
+      ],
+      "one_line_hook": "在 ComfyUI 节点流里文本是最后才用的手段：把 IR 拆成条件图、双 LoRA 解耦权重、一两句极简运动文本与采样参数四份清单。",
+      "difficulty": "advanced",
+      "production_stages": [
+        "keyframe_t2i",
+        "motion_i2v",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX6 与 AX2，开源视频与图像节点管线（ComfyUI + WanVideoWrapper / VACE / FramePack / ToonCrafter / ControlNet）允许把原本混在一团自然语言里的空间几何、角色拓扑、画风笔触与运动轨迹，分别路由到彼此正交的显式张量条件节点；文本只负责给去噪过程下达剩余的力学方向，避免长提示词与强控制图互相拉扯。",
+        "why_it_works": "先将 IR 按四份清单拆分（条件图负责构图/深度/骨骼/首尾帧掩码、角色 LoRA 与风格 LoRA 分轨设权防串味、文本压成 1 到 2 句纯运动路径、步数与 CFG 按官方基准单变量微调），不仅跨镜一致性最高，而且出问题时能精准定位到单个节点权重修复，不再盲目重抽。",
+        "failure_mode_if_misunderstood": "在挂载了高权重深度图、线稿图和双 LoRA 后，又把 300 字长描述和过高 CFG 一起灌进采样器，导致过约束过饱和、边缘锯齿崩裂、画面动弹不得。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "dual_lora_decoupling",
+          "name_zh": "角色与风格双 LoRA 解耦配比",
+          "name_en": "Decoupled Character vs Style LoRA Weights",
+          "value_type": "ratio",
+          "range_or_options": "角色LoRA 0.70-0.85 : 风格LoRA 0.50-0.70（总和不超1.55）",
+          "unit": "weight_pair",
+          "default_baseline": "角色 0.78 : 风格 0.60",
+          "low_end_effect": "风格 LoRA 低于 0.45 时画面易退回基础模型默认写实感",
+          "high_end_effect": "双 LoRA 权重相加超过 1.6 或把风格训进角色权重，会直接炸坏边缘噪点并锁死表情"
+        },
+        {
+          "knob_id": "explicit_condition_routing",
+          "name_zh": "显式条件图节点分工",
+          "name_en": "Explicit Condition Map Node Routing",
+          "value_type": "discrete_levels",
+          "range_or_options": "Depth锁空间 / Lineart锁二次元线稿 / Pose或驱动视频锁复杂动作 / VACE-FLF2V或AniSora锁首尾与任意帧",
+          "unit": "node_set",
+          "default_baseline": "Depth(空间) + 首帧或VACE首尾帧",
+          "low_end_effect": "只挂单张首帧不给空间条件时，大幅镜头运动容易拉伸变形背景透视",
+          "high_end_effect": "各维度由专属预处理节点（如 comfyui_controlnet_aux）接管，但同时叠加条件图不超过 2 种以免过约束"
+        },
+        {
+          "knob_id": "node_text_minimalism",
+          "name_zh": "节点侧文本精简上限",
+          "name_en": "Node-Side Minimal Motion Text Cap",
+          "value_type": "continuous_range",
+          "range_or_options": "15 - 60 中文字（1 到 2 句纯物理运动路径）",
+          "unit": "chars",
+          "default_baseline": "25 - 45 字",
+          "low_end_effect": "精简到只写核心运动方向与滞后物体，完全不与条件图和 LoRA 冲突",
+          "high_end_effect": "塞进超过 150 字静态外貌与风格描写，反而稀释去噪时的运动条件响应"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "角色脸型、线宽和色彩阶数在几十个本地批处理镜头中呈现高度统一的工业级稳定度",
+        "人物运动在深度或线稿约束范围内舒展流畅，没有因过约束产生的僵硬拉扯或色彩烧焦",
+        "出现轻微闪烁时，只降运动幅度或微调 0.5 档 CFG 即可原地修正，复现率极高"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏本地生成必须把预处理条件图与底模分辨率对齐到目标 9:16 桶（如 720x1280 桶），防止非标准裁切导致深度图错位。",
+        "horizontal_16_9": "横屏宽画幅长镜延展可接 FramePack 或 SkyReels-V2 续写节点，按 16:9 标准分桶稳定显存占用与边缘线条。"
+      },
+      "when_to_use": [
+        "需要本地化批量生产连载剧集、严控单镜边际成本或保护不可上云的核心 IP 资产时",
+        "需要对二维原画首尾插帧（ToonCrafter）、局部遮罩修复（VACE MV2V）或长镜续写（FramePack）做确定性精细控制时"
+      ],
+      "when_not_to_use": [
+        "同时挂载 4 个高权重 ControlNet 叠加双高权重 LoRA 和高 CFG，把扩散去噪彻底锁成僵硬噪点",
+        "团队不熟悉基础节点排错却要在极端紧迫工期内从零拼装实验性新插件"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D8-07-v2v_motion_transfer_hybrid_w4_w5",
+          "relation": "prerequisite",
+          "combined_effect": "W5 路由触发后，直接按本卡的四份节点清单拆解 IR 投入批量执行。"
+        },
+        {
+          "target_dimension_or_card": "D8-04-light_color_relay_value_lock_l4",
+          "relation": "synergy",
+          "combined_effect": "在节点流末尾直接挂载 Color Match 节点对齐上镜尾帧直方图，出片即完成 L4 光色统一。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "输出四张分离配置表：[1.条件图节点(Depth/Lineart/FLF2V/Pose，<=2种)] + [2.双LoRA权重(角色0.75-0.85，风格0.5-0.7，IPAdapter纯风格)] + [3.极简1-2句纯运动文本] + [4.官方基准步数与CFG，仅单变量调优]。",
+        "avoid_words": [
+          "把CFG拉满更听话",
+          "全部ControlNet一起开",
+          "长篇大论写外貌",
+          "把角色和画风混训一个LoRA"
+        ],
+        "model_adaptations": {
+          "node_graph_pipeline": "按具体任务选主引擎：首尾原画插帧用 ToonCrafter + 线稿引导；首尾/遮罩多控用 Wan 2.2 + VACE 或 AniSora；低显存长镜续写用 FramePack；文本槽严格压到 1-2 句纯运动路径。",
+          "stylized_image_t2i": "用节点流上游的 Flux 2 / Kontext 批量出首帧时，同样把角色 LoRA 与风格 LoRA 分离加载，并直接导出首帧配对深度图传给下游视频节点。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "二维古风剑客反手斜斩的 ToonCrafter 线稿插帧编译",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "dual_lora_decoupling": "角色 0.76 : 风格 0.62",
+            "explicit_condition_routing": "首尾原画 + 关键中帧Lineart线稿引导",
+            "node_text_minimalism": "32字纯运动路径"
+          },
+          "director_ir": "16:9 横屏动作镜，采用 ComfyUI + ToonCrafter 原画插帧管线。首帧为伏低握鞘蓄势原画，尾帧为跃向右上方收剑定格原画，中段配 1 张简笔斩击弧线线稿图锁刀光路径；双 LoRA 解耦加载（角色 0.76、古风墨线风格 0.62）。文本极度精简到 32 字只描述出招加速与布料滞后。",
+          "compiled_prompt_sample": {
+            "target_family": "node_graph_pipeline",
+            "prompt_zh": "节点分离编译清单（16:9 标准分桶）：\n1. 条件节点：ToonCrafter 接入伏低蓄势首原画 + 右上收剑尾原画，叠加 1 张中段斩击弧线 Lineart 线稿引导（权重 0.75）。\n2. 权重节点：角色 LoRA CHAR_BLADE 0.76 + 风格 LoRA LOOK_INK_CEL 0.62（双轨解耦）。\n3. 极简运动文本：剑客由伏低骤然向右上方反手斜斩，衣摆与长发滞后甩出弧线，地面干叶随风卷起。\n4. 采样基线：按官方默认步数与 CFG 起步，末尾接 Color Match 对齐场景母卡。",
+            "prompt_en": "Node-graph decoupled payload (16:9 native bucket):\n1. Condition nodes: ToonCrafter bracketed by crouched-start and upper-right end cel keyframes, guided by 1 mid-arc Lineart sketch map (weight 0.75).\n2. Weight nodes: character LoRA CHAR_BLADE 0.76 + style LoRA LOOK_INK_CEL 0.62 (decoupled).\n3. Minimal motion text: Swordsman snaps from low crouch into a sharp upward-right backhand slash, coat hem and hair trailing in an arc as dry leaves kick upward.\n4. Sampler baseline: official default steps and CFG, followed by scene-card Color Match node."
+          },
+          "why_original": "针对二维剑戟高速挥斩极易崩线的问题，展示首尾原画加中段线稿加极简运动句的开源节点分离范式。"
+        },
+        {
+          "title": "地下植物舱巡逻长镜的 FramePack 显存友好续写编译",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "dual_lora_decoupling": "角色 0.80 : 风格 0.55",
+            "explicit_condition_routing": "首帧 + Depth锁走道透视 + FramePack分段续写",
+            "node_text_minimalism": "38字纯运动与光变"
+          },
+          "director_ir": "9:16 竖屏跟拍长镜（12 秒分段续写）。采用 ComfyUI + WanVideoWrapper 配合 FramePack 节点在有限显存内完成平稳延展：首帧与走道深度图锁玻璃培育柱间距，角色 LoRA 0.80 与赛博低饱和手绘风格 LoRA 0.55 解耦加载。极简文本只写人物步态前进、手电光束扫过培育玻璃与顶灯闪烁。",
+          "compiled_prompt_sample": {
+            "target_family": "node_graph_pipeline",
+            "prompt_zh": "节点分离编译清单（9:16 竖屏分桶，12 秒分段延展）：\n1. 条件节点：主资产首帧 + 走道 Depth 深度图（权重 0.70）锁玻璃培育柱透视，接入 FramePack 分段续写保显存与时序连贯。\n2. 权重节点：角色 LoRA CHAR_BOTANIST 0.80 + 风格 LoRA LOOK_BIO_2D 0.55 + IPAdapter 纯风格通道 0.45。\n3. 极简运动文本：巡检员沿玻璃培育舱走道缓慢向前迈步，右手冷白手电光束从左向右扫过雾面玻璃，顶部指示灯规律闪烁。\n4. 采样基线：官方推荐步数与默认 CFG，若远景栅格轻闪则先降运动幅度 15% 不动种子。",
+            "prompt_en": "Node-graph decoupled payload (9:16 vertical bucket, 12s staged extension):\n1. Condition nodes: master-backed keyframe + corridor Depth map (weight 0.70) locking glass incubator column perspective, routed through FramePack staged extension.\n2. Weight nodes: character LoRA CHAR_BOTANIST 0.80 + style LoRA LOOK_BIO_2D 0.55 + IPAdapter style-only 0.45.\n3. Minimal motion text: Inspector walks steadily forward down the glass bay walkway, right-hand cold white flashlight sweeping left-to-right across fogged glass as overhead status lights pulse evenly.\n4. Sampler baseline: official default steps and CFG; if distant grates shimmer, reduce motion amplitude by 15% before changing seed."
+          },
+          "why_original": "演示消费级显存下用 FramePack 配合深度锁与双 LoRA 解耦稳跑 9:16 竖屏长走道镜头的实操配置。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D8-12-four_root_cause_fault_triage",
+      "dimension": "D8",
+      "sub_axis": "D8.4",
+      "axioms": [
+        "AX6",
+        "AX5"
+      ],
+      "name_zh": "四层根因归因与返工成本阶梯分诊",
+      "name_en": "Four-Layer Root-Cause Triage & Rework Cost Ladder",
+      "aliases_deconstructed": [
+        "废片排错",
+        "不要盲目换种子",
+        "单变量排障",
+        "返工成本控制"
+      ],
+      "one_line_hook": "废片先按 R0 与 R1-R4 归因，严守从上游往下游的单变量排错顺序，从最低成本一级试起，同错超三次直接修资产。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "motion_i2v",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX6 与 AX5，视频生成的随机性受条件信号约束：如果根因出在条件冲突（R1）、信息超载（R2）、锚点缺失（R3）或物理时序违背（R4），只换随机种子重抽本质上是在错误分布里赌极小概率事件，既烧算力又拖垮创作节奏。把纯后期可修的色彩响度偏差分离为 R0，再按固定阶梯分诊，才能把修复成本压低到原来的三分之一以下。",
+        "why_it_works": "执行四原则（单变量改动、从上游往下游排查、能剪不抽、能局部不整体）配合 6 级返工成本阶梯（1 剪辑救场 -> 2 后期合成调色 -> 3 局部重绘 -> 4 改首帧重生成 -> 5 改 IR 重编译 -> 6 改资产或重训 LoRA），每次修复登记进 fault_log.md 并回填到模型适配档案的 known_failures，越拍废片率越低。",
+        "failure_mode_if_misunderstood": "看见崩坏就同时改提示词、换参考图、调 CFG 又换种子，哪怕碰巧蒙对一次也不知道哪个改动生效，下一镜踩进同一个坑。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "root_cause_layer",
+          "name_zh": "故障根因分层归类",
+          "name_en": "Failure Root-Cause Layer Classification",
+          "value_type": "discrete_levels",
+          "range_or_options": "R0后期可修 / R1条件冲突 / R2信息超载 / R3锚点缺失 / R4物理时序违背",
+          "unit": "layer",
+          "default_baseline": "先判R0，再按R1->R2->R3->R4顺序排查",
+          "low_end_effect": "R0 属于色温响度帧率偏差，绝不退回视频模型重抽",
+          "high_end_effect": "R1 到 R4 各自对应明确改法，排在最后一步才是换种子"
+        },
+        {
+          "knob_id": "rework_cost_tier",
+          "name_zh": "返工成本阶梯起跳级",
+          "name_en": "Rework Cost Ladder Entry Tier",
+          "value_type": "discrete_levels",
+          "range_or_options": "L1剪辑(1x) / L2后期(2x) / L3局部重绘(4x) / L4改首帧(8x) / L5改IR重编(12x) / L6改资产LoRA(30x+)",
+          "unit": "tier",
+          "default_baseline": "优先选能解决问题的最低级别",
+          "low_end_effect": "从 L1 到 L3 起跳成本极低，几分钟救活绝大多数局部瑕疵",
+          "high_end_effect": "当同一类翻车在一集内反复出现 3 次以上时，直接跳到 L6 一次性修资产反而最省总账"
+        },
+        {
+          "knob_id": "single_variable_verification",
+          "name_zh": "单变量低成本小样验证模式",
+          "name_en": "Single-Variable Low-Cost Probe Mode",
+          "value_type": "discrete_levels",
+          "range_or_options": "一次仅改1个变量+480p草稿或3秒短时长验证 / 直接全分辨率重跑",
+          "unit": "mode",
+          "default_baseline": "一次仅改1个变量+草稿小样验证",
+          "low_end_effect": "直接全高清盲跑，试错三次就超单镜预算",
+          "high_end_effect": "草稿小样 30 秒验明因果后升级定稿，同步把结论回填进适配档案"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "废片先被精确标出发生帧段（开头 / 中段 / 结尾 / 接缝），而不是笼统标注「画崩了」",
+        "每条返工记录只变更 1 个明确变量，验证小样与原废片的前后对比因果清晰",
+        "单集汇总故障表后，同类高频翻车在下一集通过上游资产或适配档案直接清零"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏画面边缘容错宽、中心特写容错窄：边缘小穿帮优先走 L1 局部放大裁切（1x 成本），中心面部漂移则优先查 R1 图文冲突与 R3 主资产回溯。",
+        "horizontal_16_9": "横屏多主体场景复杂，更常触发 R2 信息超载与 R3 跳轴，发现问题先查俯视平面图与动作阶段数，不要在 16:9 高清下反复盲换种子。"
+      },
+      "when_to_use": [
+        "任意镜号生成出废片、准备开返工单或准备按动重抽按钮之前",
+        "单集杀青后复盘高频翻车原因、更新团队模型适配档案时"
+      ],
+      "when_not_to_use": [
+        "一集里只剩最后 1 个纯随机偶发残影且整镜 IR 与资产均无隐患时，可直接单次换种子复测不必大动干戈",
+        "已经连续在同一角色身上出现 4 次发饰漂移，却还在 L3 局部重绘死磕不肯升级到 L6 修资产"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D8-13-boiling_limb_contact_surgery",
+          "relation": "synergy",
+          "combined_effect": "本卡完成 R0-R4 分诊与返工级别定档后，视觉硬伤直接交由 D8-13 执行针对性外科修复。"
+        },
+        {
+          "target_dimension_or_card": "D8-14-editorial_rescue_lipsync_audio_fix",
+          "relation": "synergy",
+          "combined_effect": "凡判定落在 L1 剪辑救场、L2 后期调色响度或口型问题，直接路由给 D8-14 低成本兜底。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "填写故障诊断单：[镜号 + 发生帧段] -> 排除 R0 与 L1 剪辑救场 -> 按 [R1条件冲突 -> R2负载 -> R3锚点 -> R4物理] 定位唯一根因 -> 只改动 1 个变量并走草稿小样验证 -> 写入 fault_log.md 并按需升级至 L6。",
+        "avoid_words": [
+          "再多抽几次试试",
+          "加一句绝不崩坏",
+          "把提示词全推翻重写",
+          "同时把所有参数调高"
+        ],
+        "model_adaptations": {
+          "keyframe_control_video": "多参考或首尾帧翻车（F01/F10）优先查 R1：把文本里重复赋值五官或与尾帧矛盾的动词删掉这一单一变量，先跑 1 次小样验证。",
+          "cinematic_physics_video": "在 Kling 4.5 等带草稿模式的平台，把单变量修复验证全部压在 480p 草稿层，确认根因消除后再原字升 1080p。",
+          "node_graph_pipeline": "开源节点流排查严格按「资产与条件图 -> 文本 -> 双 LoRA 权重 -> 采样步数与 CFG -> 最后换种子」五步单变量推进，每次保留工作流 JSON 快照。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "修道院密探单镜翻车从 R1 冲突一刀止损的诊断流",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "root_cause_layer": "R1条件冲突",
+            "rework_cost_tier": "L5改IR重编(仅删冲突词)",
+            "single_variable_verification": "一次仅改1个变量+草稿小样验证"
+          },
+          "director_ir": "9:16 竖屏多参考镜头 EP04-S022 翻车：第 1.5 秒角色突然换脸且风帽变色。先排查非 R0 后期、无法用剪辑遮盖，进入第 1 步 R1 条件冲突检查，发现编译稿里在挂接 @CHAR_SPY 参考槽的同时仍残留「黑短发、墨绿兜帽」旧生图描述，与母图灰棕兜帽直接冲突。唯一改动变量：删掉文本里全部外貌与衣色词，仅留标志物「左袖银扣」和递信动作，草稿验证一次过关并记录进 fault_log.md。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "【单变量修复编译稿 | 仅解除 R1 图文冲突，不动资产与运镜】参考绑定：主体 @CHAR_SPY，环境 @SCENE_CLOISTER，画风 @LOOK_MAIN。竖屏 9:16 固定近景。0.0 到 1.8 秒：@CHAR_SPY 低头快步停在石柱阴影边缘，右手从内袋抽出一封蜡封信件，左袖银扣清晰可见。1.8 到 3.5 秒：他手腕轻抖将信塞进石缝，目光迅速扫过画右空廊后收回，其余姿态与衣饰完全遵从参考资产不作文本重写。",
+            "prompt_en": "[Single-variable surgical fix | cleared R1 text-ref conflict only] Reference bindings: subject @CHAR_SPY, environment @SCENE_CLOISTER, style @LOOK_MAIN. Vertical 9:16 locked close-up. 0.0-1.8s: @CHAR_SPY halts at the shadow edge of a stone pillar and slips a wax-sealed letter from an inner pocket, left-cuff silver button visible. 1.8-3.5s: he slides the letter neatly into a mortar crack, flicks his gaze across the empty right corridor and withdraws; all facial and garment traits strictly follow the image reference with zero redundant text."
+          },
+          "why_original": "演示不盲目重抽、按固定排错顺序第一步命中 R1 图文冲突并仅改单个变量一次修好的标准工单。"
+        },
+        {
+          "title": "校园机器人大赛连续三镜道具变形触发 L6 资产升级",
+          "genre": "campus_slice",
+          "knob_settings": {
+            "root_cause_layer": "R3锚点缺失",
+            "rework_cost_tier": "L6改资产(30x+一次性止血)",
+            "single_variable_verification": "补道具三视图后回跑草稿小样"
+          },
+          "director_ir": "16:9 横屏连拍场次 EP02-S011 至 S014，小型履带竞赛机器人在三个相邻镜头里天线数量与履带造型接连变异（F12 道具变形）。因单集内同类故障已达 3 次阈值，停止在每镜做 L3 局部重绘打补丁，直接跳升 L6 返工阶梯：补建 PROP_BOT 独立三视图与尺度卡，在编译稿首尾点名「双橙色弹簧天线与三角黑履带」，后续 9 个同场镜头一次全部通过。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "【L6 资产层止血：补建道具三视图母卡】横屏 16:9 资产设定图，中性平光浅灰纯色背景，2D 闭合细黑线与两阶工业平涂（严格匹配全季 LOOK_CAMPUS 线宽）。同一台小型校园竞赛履带机器人的正面、四分之三侧面与背面三视图并排排列，右侧附身高比例标尺（机身高 35 厘米，宽约两只手掌）：哑光白方形机身、顶部对称两根亮橙色弹簧天线、两侧黑色三角形橡胶履带、前脸一块暗灰矩形传感窗。无阴影遮挡、无夸张透视。",
+            "prompt_en": "[L6 asset-level fix: master prop turnaround sheet] 16:9 horizontal model sheet on flat neutral light-grey background, 2D closed crisp black outlines and 2-tone industrial cel shading matching season LOOK_CAMPUS line weight. Front, three-quarter side, and rear orthographic views of a compact school robotics crawler aligned side by side with a scale bar (35cm tall, roughly two hand-spans wide): matte white boxy chassis, twin bright orange coiled spring antennas on top, matte black triangular rubber treads on both sides, dark grey rectangular front sensor visor. Even neutral light, zero dramatic shadows or perspective warp."
+          },
+          "why_original": "展现单集同类翻车达三次阈值时果断跃升 L6 补资产母卡、终结低效局部打补丁的工程止损纪律。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D8-13-boiling_limb_contact_surgery",
+      "dimension": "D8",
+      "sub_axis": "D8.4",
+      "axioms": [
+        "AX6",
+        "AX1",
+        "AX2"
+      ],
+      "name_zh": "纹理沸腾、融手穿模与动作软绵外科修复",
+      "name_en": "Texture Boiling, Limb Fusion & Floaty-Motion Surgical Repair",
+      "aliases_deconstructed": [
+        "修融手多指",
+        "去线条闪烁",
+        "治动作软绵发飘",
+        "修首尾帧融化穿模"
+      ],
+      "one_line_hook": "融手靠砍阶段加局部遮罩重绘，沸腾靠降运镜简花纹，软绵靠补环境反作用加后期 3 帧抖动顿帧，绝不整镜盲重来。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "motion_i2v",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX6、AX1 与 AX2，四大高频视觉崩坏各有清晰物理机制：纹理沸腾（F04）源自高频碎花纹叠加大跨度像素位移超出 3D VAE 时空带宽（RULE-CON-02）；融手多指与穿模（F03/F06）源自单镜塞入多阶段手部动作或双人肢体近距交叠稀释交叉注意力（RULE-CON-05）；动作软绵（F05）源自提示词缺乏阻力停滞与环境反作用，模型落回训练集平滑均值；首尾帧中段撕裂（F10）源自文本与首尾姿态矛盾或跨度过大。",
+        "why_it_works": "针对每一种病症动外科手术刀：F03 只用 VACE MV2V 遮罩或首帧改图修手部局部并削减手部阶段到 1 个；F04 降运镜弧度、简化服化细碎格纹并强化高闭合外轮廓；F05 把 IR 改成五段能量链补环境反作用，接触极值帧在后期复制 3 到 5 帧叠加 1.5% 抖动；F06 与复杂肉搏直接用漫画三段省略拆镜（RULE-SYN-04）跳开中段缠斗。",
+        "failure_mode_if_misunderstood": "融手只发生在第 2.3 秒的右手局部，却把整段表情、光影和运镜都极佳的 5 秒镜头整条删掉重抽，白白丢掉原本完美的主镜头。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "surgical_repair_target",
+          "name_zh": "病症定点外科手术选型",
+          "name_en": "Targeted Surgical Repair Mode",
+          "value_type": "discrete_levels",
+          "range_or_options": "F03融手(单阶段+手部遮罩重绘) / F04沸腾(降镜速+高闭合平涂) / F05软绵(环境反作用+后期3-5帧抖动滞留) / F06穿模(首尾锁接触或硬切省略中段)",
+          "unit": "surgery",
+          "default_baseline": "按症下刀，严控单变量",
+          "low_end_effect": "能用局部遮罩或剪辑复制 4 帧解决的，绝不重编整条视频",
+          "high_end_effect": "根源属于超载（多阶段交叠或密集碎纹大甩镜）时，一刀减负后立刻稳帧"
+        },
+        {
+          "knob_id": "spatial_frequency_cap",
+          "name_zh": "高速运动下的纹理密度上限",
+          "name_en": "High-Motion Texture Frequency Cap",
+          "value_type": "discrete_levels",
+          "range_or_options": "大色块纯平涂(抗高速甩镜) / 中等线条衣褶(抗中速跟拍) / 密集细排线与繁纹(仅限锁机位静镜)",
+          "unit": "density",
+          "default_baseline": "大色块纯平涂+强闭合外轮廓",
+          "low_end_effect": "高速打斗或跟拍时把碎格纹压成大块色面，彻底根除开水式闪烁沸腾",
+          "high_end_effect": "密集细排线叠加大幅横摇几乎必然沸腾，必须把镜头收束为锁定或慢推"
+        },
+        {
+          "knob_id": "post_hitstop_synthesis",
+          "name_zh": "接触极值帧后期滞留补强",
+          "name_en": "Post-Production Impact Hold Injection",
+          "value_type": "frame_cadence",
+          "range_or_options": "接触极值帧复制 3 - 5 帧 + 叠加 1.5% 高频画面抖动 + 后期叠加冲击帧与速度线",
+          "unit": "frames",
+          "default_baseline": "复制4帧 + 1.5%抖动",
+          "low_end_effect": "硬逼视频模型自己算精准顿帧和闪白冲击帧极易抽废或死机",
+          "high_end_effect": "视频只管出流畅撞击与弹飞，顿帧、闪白与速度线交剪辑合成，一次稳出炸裂打击感"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "修复后的手部五指数量与握持接触面清晰贴合道具，无多指增生或虚空悬握",
+        "人物高速位移时衣领线条与背景砖纹稳如磐石，彻底消除帧间蠕动噪点",
+        "重击触碰瞬间既有脚下尘水炸开的物理反作用，又借 4 帧微震顿帧砸出沉重痛感"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏近景里手部与服饰纹理被拉大到占满半屏，F03 融手和 F04 沸腾最显眼，必须严控单镜只做一个清晰手部动作并把碎花纹压成大色块。",
+        "horizontal_16_9": "横屏双人近战交锋更容易触发 F06 武器穿身，优先把双人缠斗拆成「镜一单人蓄力出招 + 硬切跳过交错中段 + 镜二单人受击弹飞」彻底绕过穿模区。"
+      },
+      "when_to_use": [
+        "出现 F03 融手多指、F04 线条纹理沸腾闪烁、F05 打击发飘无重量、F06 穿模接触错位或 F10 首尾中段融化时",
+        "打戏视频动感合格但缺卡肉重量感，准备在后期补足打击感而不重抽视频时"
+      ],
+      "when_not_to_use": [
+        "画面已经因为 R1 条件冲突整镜换脸或彻底跳轴，此时局部修手毫无意义，应先退回上游改首帧或 IR",
+        "在静止缓慢推镜的特写里为了防沸腾把所有材质细节都抹成塑料光板"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D5.4 冲击帧与视网膜对比度闪断",
+          "relation": "synergy",
+          "combined_effect": "修 F05 软绵时把冲击帧、速度线与闪白剥离到后期叠加在 4 帧滞留前端，比视频模型直出稳定数倍。"
+        },
+        {
+          "target_dimension_or_card": "D4.4 漫画格间留白转译",
+          "relation": "synergy",
+          "combined_effect": "用漫画省略硬切直接越过 F03/F06 最容易崩坏的贴身缠斗中段，靠观众完形脑补把速度感拉满（RULE-SYN-04）。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "按病症定向改写单变量：[F03融手]砍掉第二手部动作并写死五指接触点或走 VACE MV2V 局部遮罩重绘；[F04沸腾]降运镜速度至锁定或慢移并声明闭合线少阶大色块；[F05软绵]补全扬尘震颤衣摆反作用并将顿帧冲击帧移交后期合成；[F06穿模]拆镜省略缠斗或用首尾帧锁死接触姿态。",
+        "avoid_words": [
+          "五根完美的手指",
+          "绝对不要穿模",
+          "线条绝不闪烁",
+          "自带酷炫漫画速度线和闪白"
+        ],
+        "model_adaptations": {
+          "node_graph_pipeline": "F03 融手与局部道具错位首选 ComfyUI + VACE 遮罩局部重生成（MV2V），仅涂抹手腕以下区域重算，完整保留其余 90% 合格画面；脸部微瑕用 Impact-Pack 局部检测重绘。",
+          "cinematic_physics_video": "修 F05 软绵时，删光空洞词，补写具体环境反作用（地面压裂、水花环溅、碎屑飞散）与受击方向，切勿在提示词硬要模型画闪白速度线，留给后期合成。",
+          "keyframe_control_video": "修 F10 首尾帧撕裂时，先核对首尾帧是否四同，删掉文本中任何与尾帧左右手或道具状态冲突的字句，跨度仍大则插入 1 张中继帧。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "铁道扳道工握柄融手的 VACE 局部遮罩外科修复",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "surgical_repair_target": "F03融手(单阶段+手部遮罩重绘)",
+            "spatial_frequency_cap": "中等线条衣褶",
+            "post_hitstop_synthesis": "无需顿帧，保留流畅推力"
+          },
+          "director_ir": "9:16 竖屏近景废片修复（EP06-S031）：原片前 1.8 秒脸部表演与雨景光影完美，仅第 1.9 到 2.7 秒双手抓握铁道手扳柄时出现六指融手（原提示词塞了抓柄、换手、拉动三个手部阶段导致 R2 超载）。不重抽整镜，走 L3 外科手术：仅对手部与拉柄画矩形遮罩进 VACE MV2V 局部重生成，且把动作砍成单一阶段「右手五指握死圆铁柄向后稳拉 30 度」。",
+          "compiled_prompt_sample": {
+            "target_family": "node_graph_pipeline",
+            "prompt_zh": "VACE 遮罩局部重生成（MV2V，仅覆盖 1.8 到 3.0 秒右手与铁柄局部区域，画面其余脸部、肩部与雨景像素 100% 锁定不动）：\n单阶段精确接触文本：竖屏 9:16，粗糙帆布手套包裹的右手五指严密扣紧漆红圆形铸铁扳柄，拇指压在柄顶，食指至小指并拢环扣柄身，稳稳向机身方向后拉 30 度并触发底部铁栓沉重咔哒落槽，手套褶皱随发力绷紧，无换手或额外手势。",
+            "prompt_en": "VACE masked local regeneration (MV2V, masking strictly the right hand and lever handle zone from 1.8s to 3.0s while freezing face, shoulders, and rain pixels 100% intact):\nSingle-phase contact text: Vertical 9:16, a right hand in a coarse canvas work glove wraps cleanly with five distinct fingers around a red-painted round cast-iron switch handle, thumb braced over the top and four fingers curled firmly around the shaft, pulling steadily backward 30 degrees until the lower iron latch seats cleanly; glove creases tighten under load with zero grip change or extra hand motion."
+          },
+          "why_original": "演示如何把多阶段手部超载降维成单一接触阶段，并用局部遮罩手术保住 90% 已合格表演画面。"
+        },
+        {
+          "title": "修仙废墟石碑碎裂的 F04 去沸腾与 F05 后期补强联动",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "surgical_repair_target": "F04沸腾+F05软绵双症同步外科修正",
+            "spatial_frequency_cap": "大色块纯平涂(抗高速冲击)",
+            "post_hitstop_synthesis": "接触极值帧复制4帧 + 1.5%画面抖动 + 后期叠1帧二值闪断"
+          },
+          "director_ir": "16:9 横屏打戏修复（EP05-S044）：原片因为石碑刻满密集碎篆文叠加高速环绕运镜，导致碑面疯狂沸腾闪烁（F04），且掌击碎碑毫无重量（F05）。外科修复分两步：视频侧固定机位取消环绕、把碑面碎篆简化为三道大裂缝高闭合色块，并补写掌击后碎石斜飞、沙尘扑面与道袍剧烈后掀的物理反作用；剪辑后期在掌心贴碑极值帧复制 4 帧叠加 1.5% 竖向抖动并切入 1 帧黑白闪断。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "【F04+F05 外科重编】横屏 16:9，机位锁定在低角度侧前方不环绕不横摇，高闭合粗黑线配两阶硬边赛璐珞大色块，石碑仅保留三条粗大刻痕无细碎花纹。黑袍修士右掌由慢骤快贴地前冲印向石碑正中，掌心触碑瞬间吃住沉重阻力、双脚在碎砾地面下陷半寸，随即三道粗缝猛然迸裂，大块尖锐青石块带着硬边灰白尘浪向画面右侧轰飞，修士宽大衣摆与束发被气浪剧烈向后掀飞，镜头随碎裂瞬间垂直轻震后稳住。（注：接触 4 帧滞留、1.5% 抖动与 1 帧黑白闪断交后期剪辑合成，不在视频提示词硬算。）",
+            "prompt_en": "[F04+F05 surgical recompile] 16:9 horizontal, locked low-angle front-three-quarter camera with zero orbit or fast pan, bold closed black outlines and clean 2-tone hard cel blocks, stone stele simplified to three broad carved cracks with no fine noisy inscriptions. A dark-robed cultivator drives his right palm from coiled stance into a sudden rapid lunge against the stele center; on contact motion holds briefly under heavy stone resistance as both boots sink slightly into gravel, then the three cracks split wide, blasting chunky sharp slate blocks and hard-edged dust clouds violently across the right frame while wide sleeves and tied hair whip backward from the shockwave; camera jolts vertically once and settles. (Note: 4-frame contact hold with 1.5% shake and 1-frame monochrome flash added in post-editing.)"
+          },
+          "why_original": "把去沸腾（取消环绕与细碎铭文）、补物理反作用与后期合成顿帧拆开分工，一举治愈两大漫剧动作戏顽疾。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D8-14-editorial_rescue_lipsync_audio_fix",
+      "dimension": "D8",
+      "sub_axis": "D8.4",
+      "axioms": [
+        "AX6",
+        "AX4",
+        "AX3"
+      ],
+      "name_zh": "剪辑五招救场与口型原生音频外科修补",
+      "name_en": "Five Editorial Rescues & Lip-Sync/Audio Surgical Fix",
+      "aliases_deconstructed": [
+        "剪辑救废片",
+        "去口型恐怖谷",
+        "修原生音频怪腔",
+        "多段接缝防跳变"
+      ],
+      "one_line_hook": "能剪就不抽：用剪辑五招低成本遮住镜内后段漂移与接缝，单镜台词压进 10 字以内切反应镜，剥离失控原生音统一响度。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "acting_lipsync",
+        "editing_audio",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX6、AX4 与 AX3，单镜第 6 秒后因时空记忆衰减脸部开始渐变（F02）、多段续接处速度断层（F13）、真人训练数据驱动的细碎肌肉口型贴在二次元脸上触发恐怖谷（F09）、跨镜原生音频响度跳变超 10 LU 或中文怪腔（F15）以及模型自作主张乱动镜头（F14），绝大多数属于能在返工阶梯第 1 到 2 级（剪辑与音轨层）零重抽解决的问题。观众大脑在听者反应镜、道具空镜和 100ms 音频交叉淡化间会自动完成完形缝合，根本察觉不到被剪掉的瑕疵段。",
+        "why_it_works": "先执行剪辑救场五招（切听者反应镜、跳过崩坏中段、清晰帧定格 6-10 帧加速度线、边缘局部放大裁切、插空镜/特写重置视觉记忆）；对白戏把正面开口控制在单镜 10 字以内并用 J-cut 声先画后让听者接管 70% 画面，口型只保留三到四档简化开合；原生音频只留作拟音参考或直接剥离，对白交独立 TTS 重配并统一至 -16 LUFS。",
+        "failure_mode_if_misunderstood": "对着一段长达 25 字的独白硬用全脸正面口型驱动模型连跑 8 秒，结果嘴皮像橡皮泥细碎蠕动、音画逐渐错位，还不断花钱重抽整段正面镜头。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "editorial_rescue_move",
+          "name_zh": "剪辑救场五招选型",
+          "name_en": "Five Editorial Rescue Moves",
+          "value_type": "discrete_levels",
+          "range_or_options": "1切反应镜 / 2跳过崩坏中段硬切 / 3清晰帧定格6-10帧叠速度线 / 4边缘局部放大裁切 / 5插道具空镜重置记忆",
+          "unit": "move",
+          "default_baseline": "1切反应镜 或 2跳过中段硬切",
+          "low_end_effect": "改动成本仅 1x，五分钟直接把半废片救成凌厉成片，不回生成队列",
+          "high_end_effect": "若崩坏贯穿全段正中心且无可用反应镜可切，才升级到重绘或改首帧"
+        },
+        {
+          "knob_id": "lipsync_dialogue_strategy",
+          "name_zh": "二次元对白与口型规避策略",
+          "name_en": "Anime Dialogue & Lip-Sync Strategy",
+          "value_type": "discrete_levels",
+          "range_or_options": "单镜<=10字简3档口型 / 声先画后切听者反应镜(J-cut) / 过肩遮嘴或背影说长台词",
+          "unit": "strategy",
+          "default_baseline": "正面<=10字 + 70%切反应镜或过肩遮嘴",
+          "low_end_effect": "强跑 20 字以上正面真人级口型驱动，二次元脸立刻滑入恐怖谷",
+          "high_end_effect": "正面只给极短关键词配三档简口型（闭口/半张/大张），长句交给听者微表情反打，质感与演技同步飙升"
+        },
+        {
+          "knob_id": "native_audio_handling",
+          "name_zh": "原生音频剥离与响度拉齐规范",
+          "name_en": "Native Audio Stripping & Loudness Normalization",
+          "value_type": "discrete_levels",
+          "range_or_options": "全剥离重配(对白TTS+统一环境铺底) / 仅保留原生拟音作参考层+主环境重铺",
+          "unit": "mode",
+          "default_baseline": "对白全剥离重配，全片拉齐至-16 LUFS，接缝100ms淡化",
+          "low_end_effect": "直接拼接各镜头原生音轨，切镜处响度乱跳 10 LU 以上且底噪断崖切换",
+          "high_end_effect": "独立 TTS（IndexTTS 2.5 / ElevenLabs v3 / Fish Audio）配音叠加后期统一响度与 100ms 接缝淡化，成片彻底脱掉 AI 拼凑感"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "对话戏在说话人刚吐完前三个字后顺滑切入听者眼神微震的反打，观众完全沉浸情绪而零口型出戏",
+        "后段原本发生渐变漂移的镜头被提前剪断并插入 0.8 秒握杯特写，衔接凌厉毫无拖泥带水",
+        "跨镜环境底噪连续平滑无断层，中文对白咬字清晰自然且全片响度稳定在 -16 LUFS"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏近景嘴部在手机屏幕上放大显著，真人级口型微抽极易吓到观众；超过 8 字的台词应更坚决地切给听者眼部特写或过肩遮嘴，并控制局部裁切放大不超过 120% 以保清晰度。",
+        "horizontal_16_9": "横屏可广泛利用双人过肩与中远景侧面走位消化长对白，并配合 2 到 4 帧短交叉溶解及 100ms 音频淡化磨平多段续接接缝。"
+      },
+      "when_to_use": [
+        "镜头前段精彩但第 5 秒以后脸部缓慢漂移（F02）、边缘穿帮、中段几帧撕裂（F10）或两段接缝跳变（F13）时",
+        "处理中文长台词防恐怖谷口型（F09）、修复镜头微晃（F14）或治理多镜原生音频响度乱跳与怪腔（F15）时"
+      ],
+      "when_not_to_use": [
+        "关键台词情绪爆发点需要观众死盯说话人张口怒吼，此时应拆成 5 字短句配简化大张口关键帧，不可敷衍地全程躲镜头",
+        "原生视频画面中心整段严重糊脸或动作完全做错，靠剪辑硬切只会破坏叙事连贯"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D7.1 六大剪辑切点与优先级法则",
+          "relation": "synergy",
+          "combined_effect": "剪辑救场不是乱切，而是踩在情绪切、视线切或声先画后切（RULE-SYN-06）上，把遮瑕变成高级节奏设计。"
+        },
+        {
+          "target_dimension_or_card": "D6.5 对白气口、沉默与唇形异步",
+          "relation": "synergy",
+          "combined_effect": "正面短台词前置 0.3 秒吸气停顿并压在 10 字以内，大幅降低对口型错位风险且增强真人呼吸感。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "先在剪辑层做减法：[定位F02漂移帧段剪掉后段并插反应镜/道具空镜] + [F09对白切为正面<=10字闭口起手或三档简口型，长句走J-cut听者微演] + [F14显式锁死机位防乱动] + [F15剥离怪腔原生音，改走独立TTS事件表与-16 LUFS统一铺底]。",
+        "avoid_words": [
+          "自然流利说出整段长独白",
+          "逼真的嘴唇肌肉细节",
+          "原声直出无需后期",
+          "一口气连贯演完15秒"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "需要正面开口的镜头把台词严格控在 10 字内并写明起止秒数（如 0.8-2.2s 轻张口说 6 字），或直接生成闭口镜头交给后期三档口型贴片/低强度 LivePortrait 微调。",
+          "audio_synthesis": "全部对白从视频原生轨剥离：中文连载交 IndexTTS 2.5 做音色情感解耦与精确控时，外语或耳语喘息戏用 ElevenLabs v3 内联标签，配乐在 Flow Music 本地浏览器工作台生成，最后统一交常规后期响度脚本拉齐至 -16 LUFS 并在接缝做 100ms 交叉淡化。",
+          "cinematic_physics_video": "治 F14 乱动镜头时，在提示词句首显式写清「locked static camera, zero push-in, zero drift」；若仍有轻微漂移直接后期做防抖稳定与 8% 以内裁切，绝不重抽。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "长夜电台独白的 J-cut 听者反应镜与三档简口型救场",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "editorial_rescue_move": "1切反应镜 + 5插道具特写重置",
+            "lipsync_dialogue_strategy": "正面<=10字简3档口型 + 70%切听者反应镜",
+            "native_audio_handling": "对白全剥离重配，拉齐-16 LUFS并做100ms接缝淡化"
+          },
+          "director_ir": "9:16 竖屏对话场（7 秒，共 24 字长台词）。原先正面硬驱动全脸口型导致嘴部恐怖谷且第 5 秒脸部微漂（F09+F02）。救场方案：剪成三短镜拼接，原生音频全部剥离。镜一（0-2.0s）正面仅留 6 字短句「门早就锁死了」，生成闭口起手加三档简口型；镜二（2.0-4.8s）台词不停但画面切至听者静止特写，拍瞳孔微缩与喉结吞咽，完全绕开 12 字中段口型；镜三（4.8-7.0s）切老式磁带转盘特写收尾 6 字，IndexTTS 2.5 统一配音拉齐 -16 LUFS，两处切点做 100ms 环境底噪交叉淡化。",
+          "compiled_prompt_sample": {
+            "target_family": "audio_synthesis",
+            "prompt_zh": "【F09+F15 外科救场与三镜声画分轨单 | 竖屏 9:16，总长 7.00 秒，剥离全部视频原生音】\n0.00-7.00s | 环境轨 | 深夜封闭播音室低频电流嗡鸣连续铺底（跨三镜不断裂，切点 100ms 淡化） | -28 LUFS\n0.30-0.55s | 对白轨 | 说话人开口前轻吸气气口（对应镜一正面闭口抬眼） | IndexTTS 2.5，-16 LUFS\n0.55-1.95s | 对白轨 | 「门早就锁死了」（6字短句，镜一采用三档简口型，0.8秒处嘴部仅做闭-半-大三档开合） | 居中近场\n2.00-4.75s | 对白轨 | 「你以为钥匙还在抽屉里吗」（11字画外音，画面已硬切镜二听者静默反打拍瞳孔微缩，零口型风险） | 声像略偏右\n4.80-6.80s | 对白轨 | 「听磁带倒数声」（6字画外音，画面切镜三磁带转盘旋转特写，彻底剪掉原镜后段漂移） | 叠轻机械咔嗒声",
+            "prompt_en": "[F09+F15 surgical rescue & 3-shot audio-split sheet | vertical 9:16, 7.00s total, all native video audio stripped]\n0.00-7.00s | Ambience | Continuous late-night broadcast booth hum across all three cuts with 100ms crossfade seams | -28 LUFS\n0.30-0.55s | Voice | Pre-speech soft inhale breath cue (Shot 1 closed-mouth gaze lift) | IndexTTS 2.5, -16 LUFS\n0.55-1.95s | Voice | 6-character short line synced to Shot 1 discrete 3-state anime mouth cycle (closed/half/open) | Center close\n2.00-4.75s | Voice | Mid-sentence 11-character dialogue played off-screen over Shot 2 locked reaction close-up of listener's pupil constriction and swallow (zero lip-sync risk) | Slight right pan\n4.80-6.80s | Voice | Closing 6-character line played over Shot 3 spinning cassette reel insert (cleanly excises late-clip facial drift) | Paired with subtle mechanical click"
+          },
+          "why_original": "把长达 24 字极易崩口型的中文独白通过切反应镜、插道具特写与独立配音拉齐彻底救活，无需重抽正面长口型视频。"
+        },
+        {
+          "title": "飞艇拔剑废片用清晰帧定格加速度线与边缘裁切秒救",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "editorial_rescue_move": "3清晰帧定格6-10帧叠速度线 + 4边缘局部放大裁切",
+            "lipsync_dialogue_strategy": "无对白动作镜，仅留短促吸气音效",
+            "native_audio_handling": "仅保留原生拔剑金属摩擦作参考层，主风声与撞击重铺拉齐-16 LUFS"
+          },
+          "director_ir": "16:9 横屏动作废片救场（EP07-S019）：5 秒镜头前 2.2 秒拔剑起势锐利帅气，第 2.3 秒画面最右侧船栏边缘出现穿帮多出半截绳索，第 2.8 到 4.0 秒挥剑中段发生融手崩坏，第 4.1 秒剑尖劈开缆绳结果清晰。不回生成队列，在剪辑工程中（可用 pyJianYingDraft 落盘）做三步外科裁剪：全镜放大裁切 110% 切掉右侧栏杆穿帮；在第 2.2 秒拔剑极值清晰帧定格 8 帧叠硬边漫画速度线与 1 帧白闪；直接剪掉 2.8-4.0 秒崩坏中段，硬切接 4.1 秒缆绳绷断结果，并剥离跳变的原生风声统一重铺。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "【L1 剪辑救场说明 + 仅需补拍/保留区校验】横屏 16:9 保留原片 0.0-2.2 秒蓄势拔剑段与 4.1-5.0 秒缆绳崩断段，不整镜重抽：\n1. 边缘裁切：画面等比放大 110% 向左微移 4%，无损切出右侧船栏穿帮绳索。\n2. 定格爆发：在第 2.20 秒剑锋完全出鞘的最清晰单帧定格 8 帧（约 0.33 秒），叠加 1 帧高反差黑白闪断与放射状手绘速度线，将静态帧转为漫画爆发感。\n3. 省略中段：彻底删除 2.8-4.0 秒手部融化废帧，直接硬切跳接 4.1 秒粗缆绷断双端弹飞的后果帧（RULE-SYN-04）。\n4. 音轨修正：剥离响度跳变的原生高空风声，在定格前 80ms 抽空环境声，硬切点砸入高频断绳裂响与 45Hz 低频闷响，拉齐全片响度。",
+            "prompt_en": "[L1 editorial rescue recipe | salvages valid 0.0-2.2s draw and 4.1-5.0s snap segments with zero video re-roll] 16:9 horizontal:\n1. Edge crop: scale clip to 110% and shift 4% left to cleanly crop out the glitching rope artifact on the far-right ship railing.\n2. Freeze burst: hold the crispest fully-unsheathed frame at 2.20s for 8 frames (~0.33s), layering a 1-frame high-contrast monochrome flash and radial hand-drawn speed lines to turn the hold into comic impact.\n3. Skip broken middle: excise the fused-hand frames between 2.8s and 4.0s completely and hard-cut straight to the 4.1s severed-cable recoil result (RULE-SYN-04).\n4. Audio cleanup: strip the fluctuating native wind track, dip ambience 80ms before the freeze, and hit the hard cut with a crisp rope-snap transient plus 45Hz sub-bass thud normalized to target loudness."
+          },
+          "why_original": "完整串联定格速度线、边缘裁切、跳过中段硬切与剥离原生音频四招 L1/L2 低成本救场，直击半残废片变废为宝的工业实战。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    }
+  ]
+}

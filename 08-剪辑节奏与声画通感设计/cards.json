@@ -1,0 +1,1984 @@
+{
+  "module_id": "08-剪辑节奏与声画通感设计",
+  "dimension": "D7",
+  "schema_version": "1.0.0",
+  "cards": [
+    {
+      "id": "D7-01-cut_priority_tradeoff",
+      "dimension": "D7",
+      "sub_axis": "D7.1",
+      "axioms": [
+        "AX4",
+        "AX3",
+        "AX6"
+      ],
+      "name_zh": "六级切点优先级取舍",
+      "name_en": "Six-Tier Cut Priority Trade-off",
+      "aliases_deconstructed": [
+        "剪辑六法则",
+        "情绪优先剪辑",
+        "Rule of Six",
+        "穿帮不重要论"
+      ],
+      "one_line_hook": "两个切点各有毛病时，按情绪>叙事>节奏>视线>平面>三维的顺序保高弃低，让观众在硬切盲窗里自动抹掉 AI 的道具与袖口穿帮。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "editing_audio",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人眼在硬切瞬间有约 120-180ms（24fps 下 3-4 帧）的视觉重锁定盲窗，变化盲视机制让大脑优先处理情绪信号与因果信息，对三维空间小位移的察觉阈值大幅升高；六类剪辑诉求对观众感知的权重近似按 51% / 23% / 10% / 7% / 5% / 4% 递减。",
+        "why_it_works": "AI 视频模型最常翻车的恰好是权重最低的第 6 级（杯子歪两寸、发梢换边），只要前四级扣死，观众用完形闭合自动补平三维穿帮，创作者就不必为对齐一个道具重抽 20 次。",
+        "failure_mode_if_misunderstood": "把这套法则理解成「穿帮随便」，连第 4 级视线落点都不管，结果快切段每一刀眼球都要满屏找焦点，30 秒后观众疲劳划走。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "sacrifice_floor_tier",
+          "name_zh": "可牺牲层级下限",
+          "name_en": "Sacrifice Floor Tier",
+          "value_type": "discrete_levels",
+          "range_or_options": "仅弃第6级 / 弃第5-6级 / 弃第4-6级",
+          "unit": "tier",
+          "default_baseline": "弃第5-6级",
+          "low_end_effect": "只允许牺牲三维连续，成片严谨但可选切点少、重抽成本高",
+          "high_end_effect": "连视线落点都放弃，节奏凌厉但只适合 3 秒内的混乱或惊吓段"
+        },
+        {
+          "knob_id": "eye_trace_offset_ratio",
+          "name_zh": "前后镜焦点坐标偏移",
+          "name_en": "Eye-Trace Offset Ratio",
+          "value_type": "continuous_range",
+          "range_or_options": "0% - 40% 画面短边",
+          "unit": "%_short_edge",
+          "default_baseline": "≤20%",
+          "low_end_effect": "0-10%：眼球几乎不动，快切丝滑像同一镜头内变焦",
+          "high_end_effect": "30-40%：每刀都要大幅扫视，适合故意制造慌乱与失控"
+        },
+        {
+          "knob_id": "continuity_reset_insert_frames",
+          "name_zh": "空间重置插镜时长",
+          "name_en": "Continuity Reset Insert Length",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "0 - 800ms（0-19 帧）",
+          "unit": "ms",
+          "default_baseline": "580ms（14 帧）",
+          "low_end_effect": "不插镜直接硬接，越轴或方位跳变会被察觉",
+          "high_end_effect": "插入 0.6-0.8 秒无方向特写（指节、杯面）重置空间记忆，再切回精彩表演"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "情绪特写在瞳孔骤缩停稳第 4 帧切出，下一镜人物眼部落在画面同一高度",
+        "两镜之间道具或衣饰有 10-20 像素位置差，但连续播放时无人察觉",
+        "越轴对话中间夹一条 14 帧左右的手部或道具无方向特写"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏把视线焦点锁在画面中上 30%-55% 黄金注视带，前后镜眼部坐标纵向对齐比横向对齐更重要；横向偏移空间本来就窄，可容忍度反而更高。",
+        "horizontal_16_9": "横屏横向扫视距离长，第 4 级视线落点权重要上调，快切段焦点左右偏移控制在画面短边 15% 内；第 5 级轴线方向在宽画幅里更容易被察觉，越轴需插重置镜。"
+      },
+      "when_to_use": [
+        "精彩表演镜与道具连续性冲突，需要决定保哪条素材时",
+        "AI 抽卡素材存在小幅三维穿帮但情绪和节奏都对时，用来省掉重抽成本",
+        "复盘一段剪完觉得别扭的段落，逐刀排查是哪一级被牺牲了"
+      ],
+      "when_not_to_use": [
+        "核心道具本身就是剧情线索（如钥匙在谁手里）时，第 6 级升格为第 2 级叙事，不能牺牲",
+        "长镜头静态对峙里观众有充足时间审视画面，三维穿帮会被放大，此时盲窗不存在"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D7-02-peak_velocity_action_cut",
+          "relation": "synergy",
+          "combined_effect": "动作切藏在最高线速度帧，再叠加扫视抑制，第 6 级穿帮被双重掩蔽，可放心用半残 AI 素材。"
+        },
+        {
+          "target_dimension_or_card": "D4.5 轴线连续性与分镜脚本规范",
+          "relation": "prerequisite",
+          "combined_effect": "分镜阶段先锁 180 度轴线，剪辑时才只需在第 6 级做取舍，不必救第 5 级越轴。"
+        },
+        {
+          "target_dimension_or_card": "D8.4 全链路翻车故障树与精准修复",
+          "relation": "contrast_tension",
+          "combined_effect": "剪辑能吞掉的穿帮不进重抽队列，只把吞不掉的（身份漂移、核心道具错）送回 D8 修，算力省一半。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "在 7_cut_audio_binding 槽写明：[本镜出点] = [情绪峰值帧或线速度峰值帧] + [允许牺牲层级] + [下一镜入点焦点坐标(x%,y%)]，并标注哪些道具属于叙事级不可漂移。",
+        "avoid_words": [
+          "无缝衔接",
+          "完美连贯",
+          "电影级剪辑",
+          "丝滑转场"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "给上下两镜分别写明主体眼部或关键手部的百分比坐标（如眼睛位于画面纵向 38%、横向 50%），让两镜焦点自然对齐，便于硬切。",
+          "keyframe_control_video": "把叙事级道具（钥匙、断刃）画进首尾帧锁死，非叙事级的袖口发梢不再在提示词里反复强调，减少文本条件互相打架。",
+          "cinematic_physics_video": "不要要求跨镜三维连续，只描述本镜内部的动势方向（如 subject moving screen-left to screen-right），保证第 5 级方向一致即可。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "沉船打捞员认出铜铃上的家纹",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "sacrifice_floor_tier": "弃第5-6级",
+            "eye_trace_offset_ratio": "12%",
+            "continuity_reset_insert_frames": "0ms"
+          },
+          "director_ir": "9:16 竖屏。镜一：潜水服女打捞员在舱内手电冷白光下翻过一枚生锈铜铃，铃身家纹露出，她瞳孔骤缩，在骤缩停稳第 4 帧切出。镜二：极近特写她的护目镜反光，眼部位于画面纵向 40%，与镜一眼部高度一致；镜一她左手指缝里有一缕海藻，镜二消失，属于第 6 级，放弃。声音：镜一出点前 80ms 气泡声骤停。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16，2D硬边赛璐珞，沉船舱内冷白手电光与墨绿水体。0.0-1.6秒，女打捞员戴潜水头盔，双手翻转一枚锈蚀铜铃，铃面露出一枚三叶家纹。1.6-2.1秒，她护目镜后的瞳孔快速缩小后停住，眼睛位于画面纵向40%、横向50%，头盔与手部保持不动，只有细小气泡从面罩边缘上升。",
+            "prompt_en": "Vertical 9:16, 2D hard-edged cel shading, sunken ship cabin lit by cold white flashlight in murky green water. 0.0-1.6s: a female salvage diver in a diving helmet turns a rusted bronze bell, revealing a three-leaf family crest. 1.6-2.1s: behind her goggles her pupils contract sharply then hold still, eyes placed at 40% frame height and 50% width, helmet and hands motionless while tiny bubbles rise from the mask edge."
+          },
+          "why_original": "自创沉船打捞与家纹铜铃悬疑设定，用潜水场景特有的气泡停顿演示「保情绪弃三维」的取舍。"
+        },
+        {
+          "title": "星港调度员越轴争吵后的指节插镜",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "sacrifice_floor_tier": "弃第5-6级",
+            "eye_trace_offset_ratio": "18%",
+            "continuity_reset_insert_frames": "580ms（14帧）"
+          },
+          "director_ir": "16:9 横屏。两名轨道星港调度员隔着全息控制台争吵，正反打第三镜意外越轴（对手从画右跳到画左），但这条冷笑表演最好。处理：在越轴前插入 14 帧极近特写，调度员戴金属指套的手指在控制台边缘一下下敲击，无明确左右方向；随后切回越轴冷笑镜，观众空间记忆已被重置。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏极近特写，清晰闭合黑线与冷青色赛璐珞阴影，轨道星港调度室。一只戴哑光金属指套的手搭在发光控制台边缘，食指与中指交替短促敲击台面三下，台面全息蓝光随敲击轻微涟漪，镜头固定不动，背景完全虚化无方向线索。",
+            "prompt_en": "16:9 horizontal extreme close-up, crisp closed black outlines with cold cyan cel shadows, orbital starport control room. A hand wearing matte metal finger guards rests on the edge of a glowing console, index and middle fingers tapping the surface three times in quick alternation, holographic blue light rippling faintly with each tap, locked-off camera, background fully defocused with no directional cues."
+          },
+          "why_original": "原创星港调度员冲突，用无方向指节插镜替代重抽越轴镜，验证第 5 级可通过插镜救回。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D7-02-peak_velocity_action_cut",
+      "dimension": "D7",
+      "sub_axis": "D7.1",
+      "axioms": [
+        "AX3",
+        "AX4"
+      ],
+      "name_zh": "最高线速度动作切与回叠帧",
+      "name_en": "Peak-Velocity Action Cut with Overlap Frames",
+      "aliases_deconstructed": [
+        "动作接动作",
+        "Cut on Action",
+        "动势剪辑",
+        "隐形剪辑"
+      ],
+      "one_line_hook": "动作做到 60%-70% 速度最快时切走，下一镜往回倒叠 2-4 帧接入，剪辑点被扫视抑制藏住，还顺手剪掉 AI 起手发呆与收尾漂移。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "motion_i2v",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "眼球追踪高速运动物体时触发扫视抑制，对画面跳变的察觉阈值升高；同时切镜后视觉系统重新定焦约有 2 帧生理延迟，如果后镜从前镜出点严丝合缝接下去，大脑会感觉动作被吃掉了一截。",
+        "why_it_works": "把刀口放在线速度峰值，切换被运动本身掩蔽；后镜回叠 2-4 帧补齐丢失的视网膜采样，动作在主观上连续且更快。AI 视频开头 5-8 帧起步慢、末尾 6-12 帧易形变，这两段正好被截掉。",
+        "failure_mode_if_misunderstood": "等动作完全停稳再切，两镜之间出现 200ms 呆滞死区，能量泄光；或者回叠超过 6 帧，观众明显看到同一动作重复两次，像播放器卡顿。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "exit_point_progress",
+          "name_zh": "前镜出点动作进度",
+          "name_en": "Exit Point Motion Progress",
+          "value_type": "ratio",
+          "range_or_options": "40% - 95% 动作全程",
+          "unit": "%",
+          "default_baseline": "65%",
+          "low_end_effect": "40-50%：动作刚起就切，节奏急促，适合连招中段",
+          "high_end_effect": "85-95%：接近做完才切，稳重但容易露出 AI 收尾漂移"
+        },
+        {
+          "knob_id": "overlap_frames",
+          "name_zh": "后镜回叠帧数",
+          "name_en": "Entry Overlap Frames",
+          "value_type": "frame_cadence",
+          "range_or_options": "0 - 6 帧（0-250ms @24fps）",
+          "unit": "frames",
+          "default_baseline": "3 帧（125ms）",
+          "low_end_effect": "0 帧：严丝合缝，主观上动作被吃掉一截，显得跳",
+          "high_end_effect": "5-6 帧：刻意重复强调，适合重击的二次确认，再多就像卡顿"
+        },
+        {
+          "knob_id": "motion_axis_alignment",
+          "name_zh": "前后镜动势方向一致度",
+          "name_en": "Motion Axis Alignment",
+          "value_type": "directional_vector",
+          "range_or_options": "0° - 90° 方向夹角",
+          "unit": "degree",
+          "default_baseline": "≤15°",
+          "low_end_effect": "0-15°：同向贯穿，力道接力顺滑",
+          "high_end_effect": "60-90°：方向折转，制造受力反弹或场景被撞歪的冲击感"
+        },
+        {
+          "knob_id": "visual_lead_frames",
+          "name_zh": "画面切点对强拍提前量",
+          "name_en": "Visual Lead over Beat",
+          "value_type": "frame_cadence",
+          "range_or_options": "0 - 3 帧",
+          "unit": "frames",
+          "default_baseline": "1 帧（42ms）",
+          "low_end_effect": "0 帧：与鼓点同毫秒，体感画面慢半拍",
+          "high_end_effect": "2-3 帧：明显抢拍，适合急促慌乱段，再多声画脱节"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "挥臂或推门在越过中轴、速度最快的一帧被切断，没有停稳帧",
+        "后镜开头 2-4 帧重复了前镜最后一小段动作轨迹",
+        "前后镜运动方向在屏幕上基本同向，切点处有一声短促气流音",
+        "卡点段画面换镜比音频波峰早 1 帧"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏横向行程短，动作切优先做上下纵深或 45 度斜对角接力（由上砸落接由上碎裂），水平横穿动作在窄画幅里 6-8 帧就出框，出点要提前到 50%-60%。",
+        "horizontal_16_9": "横屏适合同方向水平贯穿（左向右冲刺接左向右破门），行程长可把出点放到 65%-75%，并利用右侧留白承接后镜动势。"
+      },
+      "when_to_use": [
+        "同一动作需要拆成远景加特写两镜表现力度时",
+        "AI 素材首尾有呆滞或形变，需要截掉又不想动作断裂时",
+        "音乐卡点或连招节拍需要画面跟手时"
+      ],
+      "when_not_to_use": [
+        "慢速仪式性动作（奉茶、跪拜、缓慢转身）要的是完整过程，切在中段会破坏庄重感",
+        "情绪戏的关键反应镜，优先级让位于情绪切，不要为了动作连贯切掉微表情"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D5.2 蓄力顿帧与反冲能量链",
+          "relation": "synergy",
+          "combined_effect": "蓄力镜切在最高速度，后镜直接进顿帧接触帧，省去中间平庸过渡，重量感与速度感同时拉满。"
+        },
+        {
+          "target_dimension_or_card": "RULE-SYN-04 漫画格间省略加速爽感",
+          "relation": "synergy",
+          "combined_effect": "出点放在挥击 60%，后镜直接给受击后果定格，AI 最易画崩的缠斗中间帧被完全省略。"
+        },
+        {
+          "target_dimension_or_card": "D4.2 高速连续甩镜",
+          "relation": "conflict_avoid",
+          "combined_effect": "前后镜都带大幅甩镜时再做动作切，两层运动叠加观众丢失主体，应只保留一方的运动。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "镜A：[动作]在[t1-t2]内加速，出点写[t1+0.65×(t2-t1)]；镜B：从同一动作[50%-60%]进度起始，方向保持[屏幕方向]，第1秒内完成剩余动作与受力反馈。",
+        "avoid_words": [
+          "流畅的动作",
+          "一气呵成",
+          "炫酷连招",
+          "超快速度"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "两镜分开生成，镜A只写到动作加速段并多留 0.5 秒冗余，镜B首秒写明动作从半程开始（如刀已出鞘一半），方便剪辑选回叠帧。",
+          "cinematic_physics_video": "用 'mid-swing at full speed' 'already halfway through the strike' 这类半程状态描述镜B开头，避免模型从静止重新起步。",
+          "keyframe_control_video": "镜B首帧直接画动作半程姿态（手臂过中轴），尾帧画受力后果，模型只补后半段，起步发呆帧天然消失。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "竹排艄公一篙撑开浮冰",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "exit_point_progress": "62%",
+            "overlap_frames": "3帧",
+            "motion_axis_alignment": "10°",
+            "visual_lead_frames": "1帧"
+          },
+          "director_ir": "9:16 竖屏。镜A 中景俯拍：初春冰河上老艄公把长竹篙由上向下猛插向浮冰，篙尖下压到 62% 时切出。镜B 极近特写：从篙尖距冰面一掌处（约 55% 进度）切入，回叠 3 帧，篙尖戳中冰面炸出放射裂纹，碎冰向下方水面散开。两镜动势均为自上而下。切点前 1 帧对齐低沉木鼓强拍。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "竖屏9:16极近特写，粗墨线配低饱和青灰平涂，早春冰河晨雾。首帧：一根粗竹篙尖端距离浮冰表面一掌高，正高速向下戳落。尾帧：篙尖已扎进冰面，冰层呈放射状裂开，碎冰块向画面下方水面散落。只描述中间过程：竹篙保持自上而下的直线高速下压，接触瞬间冰面先凹陷再爆裂，碎冰与水花沿裂纹方向飞出，镜头随撞击轻微向下一顿。",
+            "prompt_en": "Vertical 9:16 extreme close-up, bold ink outlines with muted grey-green flat shading, early spring frozen river in morning mist. Start frame: the tip of a thick bamboo pole one palm-width above an ice floe, plunging down at full speed. End frame: the tip embedded in the ice with radial cracks and ice chunks scattering toward the water below. Describe only the transition: the pole keeps a straight top-down high-speed thrust, the ice dents then bursts on contact, shards and spray fly along the crack lines, camera dips slightly on impact."
+          },
+          "why_original": "把动作切从格斗迁移到撑篙破冰的劳作场景，用纵向动势演示竖屏动作切的落帧方式。"
+        },
+        {
+          "title": "机库技师甩扳手卡住失控舱门",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "exit_point_progress": "68%",
+            "overlap_frames": "2帧",
+            "motion_axis_alignment": "5°",
+            "visual_lead_frames": "1帧"
+          },
+          "director_ir": "16:9 横屏。镜A 远景侧拍：机甲机库里一扇液压舱门正在失控下坠，女技师从画左向右甩出一把重型扳手，扳手飞过画面中线、速度最快时切出。镜B 近景：扳手从画左边缘入画（回叠 2 帧），水平飞向右侧卡进舱门缝，门板被硬生生顶住震颤。两镜动势均为左向右。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏近景，干净闭合线稿与暗橙工业灯光，机甲机库。一把沉重合金扳手已在半空高速旋转，从画面左侧边缘飞入，沿水平方向直冲右侧正在下坠的液压舱门缝隙，扳手卡进缝里的瞬间舱门猛地停住并剧烈震颤，门缝迸出火花与金属碎屑，摄影机随撞击短促一震。",
+            "prompt_en": "16:9 horizontal close-up, clean closed linework under dark orange industrial lights, mecha hangar. A heavy alloy wrench already spinning mid-air at full speed enters from the left frame edge, flying horizontally straight into the gap of a falling hydraulic hatch on the right; the instant it wedges in, the hatch jerks to a stop and shudders violently, sparks and metal shavings bursting from the gap, camera jolts briefly on impact."
+          },
+          "why_original": "原创机库救险情节，镜B 以「已在半空高速旋转」开头，演示如何让视频模型直接生成动作后半程。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D7-03-split_edit_audio_lead",
+      "dimension": "D7",
+      "sub_axis": "D7.1",
+      "axioms": [
+        "AX4",
+        "AX5"
+      ],
+      "name_zh": "声画错位切（J-Cut / L-Cut）",
+      "name_en": "Split Edit Audio Lead and Lag",
+      "aliases_deconstructed": [
+        "J切",
+        "L切",
+        "声音先行",
+        "Pre-lap",
+        "反应镜盖口型"
+      ],
+      "one_line_hook": "下一镜声音提前 300-800ms 进场，或台词尾巴拖进下一镜 250-600ms，用连续声音把两个空间焊住，顺手少拍正面对口型。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "storyboard",
+        "acting_lipsync",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "听觉通道传到皮层只需 20-40ms，视觉解码需 80-120ms；声音天然被感知为时间上连续的流，画面被感知为离散的块。把音频切点与视频切点错开，连续的声流会跨过画面断口，大脑把两个镜头归为同一事件。",
+        "why_it_works": "J-Cut 让观众先听到下一镜信息，产生「这是谁、发生了什么」的信息欠账，画面停在听者反应上就能预热势能；L-Cut 把台词的刺投射到听者脸上，同时绕开 AI 对口型后半句最易崩坏的区段。",
+        "failure_mode_if_misunderstood": "提前量超过 1.2 秒且下一镜声源不明，观众会以为音画不同步；或者每一刀都做错位，整场戏失去清晰的段落边界，变成黏糊糊的一团。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "j_lead_ms",
+          "name_zh": "J-Cut 声音提前量",
+          "name_en": "J-Cut Audio Lead",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "0 - 1200ms",
+          "unit": "ms",
+          "default_baseline": "500ms（12 帧）",
+          "low_end_effect": "150-300ms：几乎察觉不到，仅让换镜更顺",
+          "high_end_effect": "800-1200ms：明显的声音预告，制造悬念，超过则像音画错位"
+        },
+        {
+          "knob_id": "l_lag_ms",
+          "name_zh": "L-Cut 声音延后量",
+          "name_en": "L-Cut Audio Lag",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "0 - 1000ms",
+          "unit": "ms",
+          "default_baseline": "400ms（10 帧）",
+          "low_end_effect": "150-250ms：只带走尾字，顺滑过渡",
+          "high_end_effect": "600-1000ms：半句话都在听者脸上落完，台词分量全部转给反应"
+        },
+        {
+          "knob_id": "reaction_hold_before_reveal",
+          "name_zh": "反应镜停留到揭晓",
+          "name_en": "Reaction Hold before Reveal",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "300 - 2000ms",
+          "unit": "ms",
+          "default_baseline": "1000ms",
+          "low_end_effect": "300-500ms：快速揭晓，适合连续对话",
+          "high_end_effect": "1500-2000ms：长时间只看听者失守，悬疑势能拉满"
+        },
+        {
+          "knob_id": "ambience_crossfade_ms",
+          "name_zh": "环境声交叉淡化",
+          "name_en": "Ambience Crossfade",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "30 - 400ms",
+          "unit": "ms",
+          "default_baseline": "60ms",
+          "low_end_effect": "30-60ms：只防爆音，空间切换干脆",
+          "high_end_effect": "250-400ms：两个空间声场缓慢融合，适合梦境或回忆过渡"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "画面仍停在当前角色时，已能听到下一场景的开门声或冷笑",
+        "说话者的后半句台词在听者面部特写上说完，听者喉结或指节有动作",
+        "音频轨与视频轨的剪切点在时间线上错开 7-19 帧，呈 J 形或 L 形",
+        "两段环境声交接处没有可闻的爆音或断流"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏单人特写占比高，L-Cut 反应镜直接给听者半脸极近特写即可成立；手机外放声像窄，J-Cut 的预告声需要比画内声亮 2-3 dB 才能被注意到。",
+        "horizontal_16_9": "横屏可在反应镜里同时容纳听者与环境，J-Cut 预告声可做立体声方位提示（从画外右侧传来），让观众先往右看再切镜。"
+      },
+      "when_to_use": [
+        "关键台词或异响需要先打在听者身上再揭晓发声源的悬疑段",
+        "AI 对口型素材后半句嘴型跑偏，需要用反应镜盖住时",
+        "跨场景转场想保留情绪连续，不想用黑场或叠化时"
+      ],
+      "when_not_to_use": [
+        "动作戏打击瞬间要求声画同毫秒咬合，错位会削弱打击感",
+        "观众尚未认识下一镜声源角色时做长 J-Cut，声音无主，观众困惑而非好奇"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "RULE-SYN-06 声先画后反打延迟揭示",
+          "relation": "synergy",
+          "combined_effect": "异响提前 0.5 秒进场 + 听者微表情失守 + 1 秒后切回发声源，揭晓画面的冲击倍率明显抬高。"
+        },
+        {
+          "target_dimension_or_card": "D6.5 对白气口沉默与唇形异步",
+          "relation": "synergy",
+          "combined_effect": "L-Cut 把说话者咽回去的半秒停顿落在听者脸上，沉默的压迫感由两个人共同承担。"
+        },
+        {
+          "target_dimension_or_card": "D7-07-pre_impact_vacuum",
+          "relation": "conflict_avoid",
+          "combined_effect": "打击前的预真空窗口内不要塞进 J-Cut 预告声，否则真空被填满，撞击增益消失。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "7_cut_audio_binding：[下一镜声源] 提前 [X ms] 进入本镜尾部；本镜画面保持 [听者部位微动作] 至少 [Y ms]；揭晓镜从 [声源动作中段] 切入。",
+        "avoid_words": [
+          "声音很有冲击力",
+          "神转场",
+          "悬念感拉满",
+          "高级剪辑"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "反应镜单独生成，写明听者在 0-1.0 秒内的部位动作序列（瞳孔、喉结、指节），并要求嘴部全程闭合不说话，方便承接 L-Cut 台词。",
+          "audio_synthesis": "台词与预告异响单独出轨（IndexTTS 2.5 或 ElevenLabs v3），保留句尾 400ms 自然衰减不裁切，剪映里整段拖动形成 J/L 偏移。",
+          "cinematic_physics_video": "反应镜避免原生对白，提示词写 'no dialogue, mouth closed, listening'，防止模型自动生成口型与外部台词冲突。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "旧书店老板听见楼上第二个人的脚步",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "j_lead_ms": "700ms",
+            "reaction_hold_before_reveal": "1400ms",
+            "ambience_crossfade_ms": "60ms"
+          },
+          "director_ir": "9:16 竖屏。镜一：深夜旧书店，独居老板在柜台后补书脊，暖黄台灯。镜二（楼梯口）的木板吱呀脚步声提前 700ms 进入镜一尾部。画面停在老板极近特写 1.4 秒：手里的骨刀停在书脊上，眼球向上转 15 度，喉结吞咽一次。然后硬切镜二：空无一人的楼梯顶端，一只湿脚印正在木板上慢慢变淡。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16极近特写，细闭合墨线与三阶暖黄平涂，深夜旧书店台灯光从左下打亮半张脸。0.0-0.5秒，中年书店老板低头用骨质裁纸刀压平一本旧书书脊。0.5-0.9秒，裁纸刀停住不动，他的眼球缓慢向上转动约15度看向画外上方。0.9-1.4秒，喉结明显上下吞咽一次，嘴唇全程闭合不说话，台灯光圈里细小尘埃缓慢漂浮。",
+            "prompt_en": "Vertical 9:16 extreme close-up, thin closed ink lines with 3-tone warm yellow flat shading, late-night used bookstore, desk lamp lighting half the face from lower left. 0.0-0.5s: a middle-aged shopkeeper looks down, pressing an old book spine flat with a bone paper knife. 0.5-0.9s: the knife stops, his eyeballs slowly roll upward about 15 degrees toward off-screen above. 0.9-1.4s: his Adam's apple visibly swallows once, lips closed throughout with no speech, fine dust drifting slowly in the lamp's halo."
+          },
+          "why_original": "原创旧书店独居者与消失脚印设定，用纯声音预告加反应镜替代直接拍闯入者。"
+        },
+        {
+          "title": "宗门长老的判词落在跪地弟子背上",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "l_lag_ms": "650ms",
+            "reaction_hold_before_reveal": "900ms",
+            "ambience_crossfade_ms": "80ms"
+          },
+          "director_ir": "16:9 横屏。镜一：大殿高台上白须长老宣判「即日起，逐出山门」，说到「逐出」时画面已切到镜二。镜二：殿下跪地少年弟子的背影中景，「山门」二字在他背上落完（L-Cut 650ms），他脊背微微一塌，指尖扣进青砖缝，殿外风把他散落的发带吹起又落下。长老的嘴型只出现前半句，避开 AI 后半句口型漂移。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏中景背影，断续毛边墨线与低饱和岩彩平涂，空旷宗门大殿冷灰天光。少年弟子跪在青砖地面，背对镜头一动不动，片刻后脊背明显向下塌陷一寸，双手十指慢慢扣进砖缝，殿门外一阵冷风吹起他散落的灰色发带，发带飘起后缓缓落回肩头，人物不说话，镜头固定。",
+            "prompt_en": "16:9 horizontal medium shot from behind, broken rough-edged ink lines with muted mineral flat colors, empty sect hall under cold grey daylight. A young disciple kneels on blue-grey bricks with his back to camera, motionless, then his spine visibly sags an inch, all ten fingers slowly digging into the brick seams; a cold gust from the hall doors lifts his loose grey hair ribbon, which floats and slowly settles back on his shoulder, no speech, locked-off camera."
+          },
+          "why_original": "自创宗门逐徒场面，把判词后半句转嫁给背影，演示 L-Cut 绕开口型崩坏的实用价值。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D7-04-tension_breathing_waveform",
+      "dimension": "D7",
+      "sub_axis": "D7.2",
+      "axioms": [
+        "AX4",
+        "AX5"
+      ],
+      "name_zh": "镜头时长疏密呼吸波形",
+      "name_en": "Shot-Length Tension Breathing Waveform",
+      "aliases_deconstructed": [
+        "剪辑节奏感",
+        "快慢交替",
+        "张弛有度",
+        "防审美疲劳"
+      ],
+      "one_line_hook": "把每镜时长排成「蓄压-加速-刹停-爆发-复位」的波形，每 12-15 秒插一条 3-4 秒呼吸长镜，高潮才不会被前面的碎切提前用光。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "韦伯-费希纳定律：感官只对相对变化量放电，持续恒定的高刺激会让刺激基准线上移。高密度快切连续超过 12-15 秒没有长镜或静默托底，观众神经适应，后续同等强度的刺激主观强度明显下降。",
+        "why_it_works": "疏密交替让刺激基准线反复回落，每次加速坡都从低基线出发，同样 0.5 秒的碎切在长镜之后显得更快更狠；高潮前 200-450ms 的刹停悬崖再把基线压到最低，爆发的相对增量最大。",
+        "failure_mode_if_misunderstood": "把呼吸长镜做成纯空镜发呆，没有微表情或道具信息，观众在 3 秒低谷里直接划走；或者为了凑波形硬插长镜，打断了本该连续的动作因果。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "baseline_shot_length_sec",
+          "name_zh": "常态均镜时长",
+          "name_en": "Baseline Shot Length",
+          "value_type": "continuous_range",
+          "range_or_options": "1.2s - 5.5s",
+          "unit": "s",
+          "default_baseline": "竖屏 2.0s / 横屏 3.5s",
+          "low_end_effect": "1.2-1.6s：信息密度高，适合爽剧推进，但长期停留易疲劳",
+          "high_end_effect": "4.5-5.5s：沉稳电影感，适合横屏大画面与心理戏"
+        },
+        {
+          "knob_id": "ramp_floor_sec",
+          "name_zh": "加速坡最短镜",
+          "name_en": "Ramp Floor Shot Length",
+          "value_type": "continuous_range",
+          "range_or_options": "0.25s - 1.2s",
+          "unit": "s",
+          "default_baseline": "0.45s",
+          "low_end_effect": "0.25-0.35s：接近闪切，只能撑 2-3 镜",
+          "high_end_effect": "0.9-1.2s：温和加速，适合横屏与文戏升温"
+        },
+        {
+          "knob_id": "breath_interval_sec",
+          "name_zh": "呼吸长镜间隔",
+          "name_en": "Breathing Shot Interval",
+          "value_type": "continuous_range",
+          "range_or_options": "8s - 25s",
+          "unit": "s",
+          "default_baseline": "12-15s",
+          "low_end_effect": "8-10s：频繁复位，节奏舒缓偏文艺",
+          "high_end_effect": "20-25s：长时间高压，只适合全集唯一的高潮战"
+        },
+        {
+          "knob_id": "cliff_pause_ms",
+          "name_zh": "高潮前刹停悬崖",
+          "name_en": "Pre-Climax Cliff Pause",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "0 - 700ms",
+          "unit": "ms",
+          "default_baseline": "300ms",
+          "low_end_effect": "0-150ms：几乎不停，爆发直接冲出，力度偏平",
+          "high_end_effect": "450-700ms：明显定格或静止，适合必杀与真相揭露"
+        },
+        {
+          "knob_id": "aftermath_hold_sec",
+          "name_zh": "爆发后果滞留",
+          "name_en": "Aftermath Hold",
+          "value_type": "continuous_range",
+          "range_or_options": "0.4s - 3.0s",
+          "unit": "s",
+          "default_baseline": "1.8s",
+          "low_end_effect": "0.4-0.8s：后果一闪而过，观众来不及消化爽点",
+          "high_end_effect": "2.2-3.0s：充分展示受击与环境余波，再进入复位长镜"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "时间线上镜头块宽度先逐级变窄，在最窄处后出现一个极短的定格或静音块",
+        "高潮爆发镜明显比前面的加速镜长 3 倍以上",
+        "每 12-15 秒出现一条 3-4 秒的稳定机位长镜，环境声抬起、配乐退下",
+        "节奏图画出来是锯齿波而不是一条水平直线"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏短集首 3 秒压到 2 镜（约 1.2s + 1.6s），常态 1.6-2.4s，加速坡 0.4-0.8s，每 12-15 秒必须放一条 3.0-4.2s 呼吸镜；末尾断章在反转露脸后 6-10 帧直接黑屏。",
+        "horizontal_16_9": "横屏信息量大，常态均镜放宽 35%-50% 到 2.5-5.5s，加速坡最短 0.6-1.2s，极少连用 0.3s 碎切，避免把大画面剪成廉价广告感。"
+      },
+      "when_to_use": [
+        "整集排镜后觉得「一直很吵但不燃」时，用来重新分配镜头时长",
+        "一场打戏或对峙需要明确的蓄压与爆发结构时",
+        "喜剧包袱需要靠节奏突变制造笑点时"
+      ],
+      "when_not_to_use": [
+        "单镜一镜到底的长镜头段落（由镜内调度管节奏，不靠剪辑切换）",
+        "纯氛围 MV 或片头蒙太奇，节奏应跟音乐结构走，不必套戏剧波形"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "RULE-CON-04 全程高能无呼吸导致感官麻木",
+          "relation": "conflict_avoid",
+          "combined_effect": "本卡就是 CON-04 的解法：碎切连续不超过 8-10 秒，并以呼吸长镜和配乐退场把基线拉回。"
+        },
+        {
+          "target_dimension_or_card": "D7-12-score_spotting_silence_cliff",
+          "relation": "synergy",
+          "combined_effect": "刹停悬崖镜与配乐硬切静默同帧发生，视听两条通道同时清零，下一拍爆发的相对增量翻倍。"
+        },
+        {
+          "target_dimension_or_card": "D1.4 节拍密度与卡点断章",
+          "relation": "prerequisite",
+          "combined_effect": "剧本阶段先定每 15 秒一个情绪翻面，剪辑波形的复位窗才有内容可放，不会变成空镜。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "在分镜表为每镜标 [目标时长] 与 [波形阶段：蓄压/加速/悬崖/爆发/复位]；生成时按 [目标时长 + 0.6s 冗余] 出片，复位镜在 6_micro_performance 槽写明一个可读的微表情或道具变化。",
+        "avoid_words": [
+          "节奏紧凑",
+          "快节奏剪辑",
+          "一镜到底很燃",
+          "节奏感拉满"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "复位长镜按秒写满微动作（0-1s 眨眼、1-2s 指尖摩挲、2-3s 呼气肩落），防止 3-4 秒长镜在模型里变成静止图片。",
+          "cinematic_physics_video": "加速坡镜头只需 1-2 秒有效段，单镜提示词只写一个动作阶段，按目标时长 +0.6s 生成，减少无用算力。",
+          "keyframe_control_video": "刹停悬崖镜直接用后期抽静帧加 4%-6% 缓推，不必让视频模型生成定格，避免模型把定格理解成整段卡死。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "夜市摊主三刀切开会发光的瓜",
+          "genre": "comedy_parody",
+          "knob_settings": {
+            "baseline_shot_length_sec": "1.4s",
+            "ramp_floor_sec": "0.5s",
+            "cliff_pause_ms": "2400ms 冷场静镜",
+            "aftermath_hold_sec": "0.5s"
+          },
+          "director_ir": "9:16 竖屏喜剧。时长序列：1.6 / 1.4 / 1.2 / 1.0 秒，夜市瓜摊老板对着顾客吹嘘自家瓜，连切三刀，每刀一镜逐渐变短。第三刀下去瓜里射出一道金光，接 2.4 秒冷场静镜：老板与顾客面无表情对视，只剩远处炒锅声与一只飞蛾扑灯。最后 0.5 秒硬切：老板默默把瓜合上。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16中近景，粗线条三阶平涂喜剧画风，夜市瓜摊暖橙灯泡光。0.0-2.4秒固定机位：胖摊主与戴眼镜的年轻顾客隔着一个被切开、内部发出金光的大西瓜面无表情地对视，两人都不眨眼，金光照亮他们的下巴，只有一只飞蛾在灯泡旁绕圈，背景远处人群模糊。",
+            "prompt_en": "Vertical 9:16 medium close-up, bold-line 3-tone flat comedic style, night market melon stall under warm orange bulbs. 0.0-2.4s locked-off: a chubby vendor and a young customer in glasses stare at each other expressionless across a split watermelon glowing gold inside, neither blinks, the golden light uplighting their chins, only a moth circling the bulb, distant crowd blurred."
+          },
+          "why_original": "自创夜市发光瓜喜剧桥段，演示失重顿挫波里用 2.4 秒冷场静镜打破节拍惯性。"
+        },
+        {
+          "title": "冰原哨站狙击手等待第三声枪响",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "baseline_shot_length_sec": "4.2s",
+            "ramp_floor_sec": "0.35s",
+            "breath_interval_sec": "14s",
+            "aftermath_hold_sec": "2.6s"
+          },
+          "director_ir": "16:9 横屏。长镜潜伏-双闪突刺波：4.2 / 3.6 / 3.0 秒三条长镜，冰原哨站里披兽皮的女狙击手伏在雪堆后，呼吸白气一团团散开。随后 0.35 秒闪切远处雪雾里一点反光 + 0.4 秒她瞳孔收缩特写，再退回 3.8 秒长镜：她一动不动，雪花落在枪管上慢慢积起。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏固定长镜头，高反差二值化影调与灰蓝单色调，暴雪冰原哨站。披灰白兽皮的女狙击手趴在雪堆后，脸贴着长枪托，鼻息呼出的白气缓慢散开，雪花持续落在黑色枪管上逐渐堆积，她全程一动不动，只有睫毛上的霜偶尔颤动，远处雪雾里隐约有一点冷光闪烁一次。",
+            "prompt_en": "16:9 horizontal locked-off long take, high-contrast near-binary tones in a single slate-blue palette, blizzard ice-field outpost. A female sniper in grey-white fur lies behind a snowbank, cheek pressed to a long rifle stock, white breath slowly dispersing, snowflakes steadily piling on the black barrel, she stays completely still except the frost on her eyelashes trembling occasionally, a single cold glint flashes once in the distant snow haze."
+          },
+          "why_original": "原创冰原哨站狙击对峙，用长镜潜伏加两刀闪切证明长短反差比连续碎切更有压迫感。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D7-05-graphic_match_occlusion_wipe",
+      "dimension": "D7",
+      "sub_axis": "D7.2",
+      "axioms": [
+        "AX3",
+        "AX6"
+      ],
+      "name_zh": "图形匹配与物理遮挡转场",
+      "name_en": "Graphic Match and Natural Occlusion Transition",
+      "aliases_deconstructed": [
+        "匹配剪辑",
+        "Match Cut",
+        "遮挡转场",
+        "前景擦除",
+        "无缝转场"
+      ],
+      "one_line_hook": "让上一镜的圆、斜线或暗色前景在同一屏幕位置变成下一镜的另一种东西，用画面内部的几何当切刀，替掉廉价的 3D 翻转插件转场。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "格式塔相似性与连续性原则：视觉系统优先按形状、位置与运动方向把元素归组。当两个镜头中主要轮廓的中心坐标与面积偏差足够小，大脑先感知到「同一个形状」，后才意识到「时空已经换了」。暗色前景扫过全幅时，3-5 帧的低亮度窗口同样构成天然的视觉重置。",
+        "why_it_works": "转场被画面内容本身驱动，观众不会被提醒「这里有一次剪辑」，同时两个物体之间的形状关系还额外传递隐喻（血珠变灯笼、铜钱变古城）。",
+        "failure_mode_if_misunderstood": "两镜轮廓位置差太大或拉成 1 秒慢叠化，两张图糊成脏重影；遮挡物进出方向或速度不一致，观众能明显看到画面被硬切了一刀。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "shape_center_offset",
+          "name_zh": "轮廓中心偏差",
+          "name_en": "Shape Center Offset",
+          "value_type": "continuous_range",
+          "range_or_options": "0% - 20% 画面短边",
+          "unit": "%_short_edge",
+          "default_baseline": "≤8%",
+          "low_end_effect": "0-4%：几乎完全重合，转场隐形且隐喻强烈",
+          "high_end_effect": "12-20%：匹配感减弱，观众能察觉切镜，只剩弱联想"
+        },
+        {
+          "knob_id": "match_dissolve_frames",
+          "name_zh": "匹配叠化帧数",
+          "name_en": "Match Dissolve Frames",
+          "value_type": "frame_cadence",
+          "range_or_options": "0 - 24 帧",
+          "unit": "frames",
+          "default_baseline": "0-3 帧",
+          "low_end_effect": "0 帧硬切：干脆利落，适合动作与反转",
+          "high_end_effect": "12-24 帧慢叠化：两图重影，只在梦境回忆且明度结构接近时可用"
+        },
+        {
+          "knob_id": "occluder_dark_frames",
+          "name_zh": "遮挡暗场帧数",
+          "name_en": "Occluder Dark Window",
+          "value_type": "frame_cadence",
+          "range_or_options": "2 - 8 帧",
+          "unit": "frames",
+          "default_baseline": "4 帧（167ms）",
+          "low_end_effect": "2-3 帧：极快掠过，适合高速追逐",
+          "high_end_effect": "6-8 帧：遮挡停留可感，适合换场与时间跳跃"
+        },
+        {
+          "knob_id": "occluder_speed_mismatch",
+          "name_zh": "遮挡物进出速度偏差",
+          "name_en": "Occluder Speed Mismatch",
+          "value_type": "ratio",
+          "range_or_options": "0% - 50%",
+          "unit": "%",
+          "default_baseline": "≤20%",
+          "low_end_effect": "0-10%：进出连续，像同一物体穿过两个世界",
+          "high_end_effect": "30-50%：速度突变，观众察觉拼接"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "前镜最后一帧的圆形或斜线，与后镜第一帧的另一物体落在屏幕同一位置",
+        "一片暗色披风或飞鸟贴镜头扫过全幅，暗场持续 3-5 帧后已是另一场景",
+        "转场处没有任何旋转、翻页、百叶窗之类的插件效果",
+        "匹配切点处常伴随一声连续的环境音或材质音桥接两镜"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏优先做纵向几何匹配（垂落血珠接竖挂灯笼、竖立石柱遮挡），遮挡物从上往下或从下往上扫更容易覆盖窄画幅全宽。",
+        "horizontal_16_9": "横屏适合横向遮挡（列车、飞鸟群、横移人群）和宽幅圆形匹配（俯拍城池、车轮），遮挡物需覆盖更长横向行程，暗场帧可多 1-2 帧。"
+      },
+      "when_to_use": [
+        "换场、时间跳跃或今昔对照，需要比黑场更有信息量的过渡时",
+        "两个场景之间存在象征关联，想用形状直接说出隐喻时",
+        "AI 素材首尾恰好有暗色前景掠过，可顺势利用为遮挡切点时"
+      ],
+      "when_not_to_use": [
+        "同一场景内的连续对话，用图形匹配会显得刻意卖弄",
+        "两镜明度结构差异巨大（亮白雪地接漆黑洞穴），叠化会产生灰脏中间帧，只能硬切"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D4.3 构图几何与视线牵引",
+          "relation": "prerequisite",
+          "combined_effect": "分镜阶段先把两镜主轮廓安排在同一构图坐标，剪辑匹配才有素材可用。"
+        },
+        {
+          "target_dimension_or_card": "D8.1 跨镜一致性四层锁定体系",
+          "relation": "synergy",
+          "combined_effect": "把上镜尾帧的 Canny 线稿作为下镜首帧构图条件，图形匹配精度可达像素级。"
+        },
+        {
+          "target_dimension_or_card": "RULE-CON-02 高密碎线撞上全屏高速横移",
+          "relation": "conflict_avoid",
+          "combined_effect": "遮挡物若是密集花纹布料且高速横扫，模型易闪烁沸腾，遮挡物应选大块暗色简单轮廓。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "镜A 尾段：[形状/遮挡物] 位于画面 [x%,y%]、面积约 [S%]；镜B 首帧：[另一物体] 以相同轮廓落在 [x%,y%]、面积 [S%±8%]；遮挡转场写 [方向+角速度] 并在两镜一致。",
+        "avoid_words": [
+          "酷炫转场",
+          "无缝衔接",
+          "丝滑过渡",
+          "大片感转场"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "先出镜B首帧图，构图要求写明「画面中央偏上一个占画面宽度30%的正圆形城池俯视轮廓」，与镜A尾帧的铜钱位置一致。",
+          "node_graph_pipeline": "从镜A尾帧提取 Canny/Lineart，作为镜B首帧 ControlNet 条件（权重 0.5-0.7），只锁轮廓不锁内容。",
+          "cinematic_physics_video": "遮挡转场两镜分别写 'a dark cloak sweeps across the lens from left to right filling the frame' 作为结尾与开头，剪辑时在暗场最深处切换。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "当票上的红印变成刑场的落日",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "shape_center_offset": "5%",
+            "match_dissolve_frames": "3帧",
+            "occluder_dark_frames": "0帧"
+          },
+          "director_ir": "9:16 竖屏。镜A：当铺柜台俯拍特写，掌柜把一枚朱红圆印重重盖在当票上，红印位于画面纵向 35%、横向 50%，直径约占画宽 28%。镜B：城外刑场远景，一轮压低的红日落在同一位置、同一大小，下方是一排沉默的木桩。3 帧叠化，声音桥接：盖印的「咚」接远处一声闷鼓。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "竖屏9:16首帧，断续毛边墨线与三阶低饱和岩彩，黄昏城外荒地远景。一轮朱红色正圆落日位于画面纵向35%、横向正中，直径约占画面宽度28%，日轮边缘清晰；画面下方三分之一是一排黑色剪影木桩与干裂土地，天空由暗赭向灰紫过渡，无人物。",
+            "prompt_en": "Vertical 9:16 first frame, broken rough-edged ink lines with 3-tone muted mineral colors, distant wasteland outside a city at dusk. A vermilion perfectly round setting sun sits at 35% frame height, dead center horizontally, diameter about 28% of frame width with a crisp edge; the lower third holds a row of black silhouetted wooden stakes on cracked earth, sky grading from dark ochre to grey-violet, no figures."
+          },
+          "why_original": "自创当铺红印与刑场落日的图形隐喻，零借用任何作品画面。"
+        },
+        {
+          "title": "货运无人机掠过镜头切进地下诊所",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "occluder_dark_frames": "4帧",
+            "occluder_speed_mismatch": "12%",
+            "shape_center_offset": "不适用（遮挡转场）"
+          },
+          "director_ir": "16:9 横屏。镜A：霓虹雨夜高架街，一架黑色货运无人机自画左贴镜头高速掠向画右，机腹暗面覆盖全幅 4 帧。镜B：同样一块黑色暗面从画左移出画右（速度偏差 12%），露出地下诊所内景，冷白手术灯下医生正摘下手套。剪辑在暗场第 2 帧切换，嗡鸣的旋翼声从高架街的宽混响过渡到诊所的短混响。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏，干净闭合线稿与湿润霓虹反光，地下诊所内景。开场一块大面积纯黑暗面正从画面左侧向右侧高速移出，像有物体贴着镜头掠过，0.2秒后完全露出冷白手术灯下的狭小诊室，一名医生站在铁床旁慢慢摘下沾血的橡胶手套，镜头固定。",
+            "prompt_en": "16:9 horizontal, clean closed linework with wet neon reflections, underground clinic interior. The shot opens with a large solid black surface sweeping out from left to right at high speed as if an object grazes the lens; after 0.2s it fully reveals a cramped clinic under cold white surgical light, a doctor beside a steel bed slowly peeling off blood-stained rubber gloves, locked-off camera."
+          },
+          "why_original": "原创货运无人机遮挡转场，并用混响长短变化让观众在暗场里同时听到空间切换。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D7-06-freeze_closure_salvage",
+      "dimension": "D7",
+      "sub_axis": "D7.2",
+      "axioms": [
+        "AX3",
+        "AX6",
+        "AX4"
+      ],
+      "name_zh": "静帧变奏与 AI 废帧救场",
+      "name_en": "Freeze Variation and AI Bad-Frame Salvage",
+      "aliases_deconstructed": [
+        "定格",
+        "抽帧救片",
+        "变速剪辑",
+        "Speed Ramp",
+        "剪掉穿模"
+      ],
+      "one_line_hook": "把融手、软绵、尾帧漂移的半残 AI 素材当原料：截肢、抽帧、定格加 1 帧冲击帧，把穿模翻车改造成漫画式卡肉，不必整段重抽。",
+      "difficulty": "advanced",
+      "production_stages": [
+        "editing_audio",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "完形闭合让大脑自动补全被省略的运动中段；视觉暂留使 1 帧高反差闪断足以重置视网膜对比度、掩盖前后帧的结构差异。生成模型方面，3D 因果 VAE 的时间记忆衰减使片段首 5-8 帧起步迟滞、末 6-12 帧形变漂移，问题集中在可预测的时间区段。",
+        "why_it_works": "AI 废帧的问题帧位置有规律且持续时间短（2-12 帧），剪辑可以精确定位并替换为定格、抽帧或冲击帧；这些替换手段本身就是二维动画的原生语法，观众读到的是风格而非故障。",
+        "failure_mode_if_misunderstood": "穿模持续超过 10 帧或发生在慢速静态特写中央还硬救，定格停太久像播放器死机；或在每一个小瑕疵处都插冲击帧，满屏闪白导致视觉疲劳。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "head_tail_trim_frames",
+          "name_zh": "首尾截肢帧数",
+          "name_en": "Head and Tail Trim Frames",
+          "value_type": "frame_cadence",
+          "range_or_options": "首 0-10 帧 / 尾 0-14 帧",
+          "unit": "frames",
+          "default_baseline": "首 6 帧 / 尾 8 帧",
+          "low_end_effect": "截少：保留更多时长，但起步发呆与尾部融脸可能露出",
+          "high_end_effect": "截多：只留最干净的中段，片段可能短于 0.8 秒需配合定格补时"
+        },
+        {
+          "knob_id": "freeze_hold_ms",
+          "name_zh": "极值定格时长",
+          "name_en": "Peak Freeze Hold",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "80 - 700ms",
+          "unit": "ms",
+          "default_baseline": "300ms",
+          "low_end_effect": "80-160ms：卡肉式短停，承接连击",
+          "high_end_effect": "450-700ms：漫画分格式长停，适合媒介越界二值化定格"
+        },
+        {
+          "knob_id": "speed_ramp_profile",
+          "name_zh": "三段变速曲线",
+          "name_en": "Three-Stage Speed Ramp",
+          "value_type": "ratio",
+          "range_or_options": "蓄力 0.4x-0.9x / 挥击 1.5x-4.0x / 收势 0.6x-1.0x",
+          "unit": "x",
+          "default_baseline": "0.6x / 3.0x / 0.8x",
+          "low_end_effect": "挥击段 1.5x：温和提速，仍保留部分软绵感",
+          "high_end_effect": "挥击段 3.5-4.0x 且关闭光流补帧：抽帧跳跃明显，二维脆感最强"
+        },
+        {
+          "knob_id": "impact_flash_frames",
+          "name_zh": "切口冲击帧数",
+          "name_en": "Cut-Point Impact Flash Frames",
+          "value_type": "frame_cadence",
+          "range_or_options": "0 - 3 帧",
+          "unit": "frames",
+          "default_baseline": "1 帧",
+          "low_end_effect": "0 帧：直接跳切，适合轻微瑕疵",
+          "high_end_effect": "2-3 帧黑白反转：强掩盖但每 10 秒内只能用 1 次"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "动作中段出现 1 帧黑白高反差剪影，前后画面伴随 1.5% 幅度的微震",
+        "挥击段明显抽帧跳跃（1 拍 2 或 1 拍 3 的停顿感），没有光流补帧的果冻拖影",
+        "蓄力极值处画面定住 250-450ms 并缓慢推近 4%-6%",
+        "片段开头直接从动作加速起，没有原地发呆的前几帧"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏定格时把受力点放在画面中上三分之一，缓推中心对准受力点；冲击帧剪影要更极简，手机小屏上细节剪影读不出来。",
+        "horizontal_16_9": "横屏定格可同时展示施力方与受击方的左右拉锯，冲击帧可保留更多环境剪影；变速段横向位移大，抽帧跳跃感更明显，挥击段倍率可略低（2.5x）。"
+      },
+      "when_to_use": [
+        "抽卡素材构图光色很好，只有首尾或中段 2-10 帧出问题时",
+        "AI 把有力动作算成匀速软绵的滑冰感时",
+        "需要在打戏中做漫画式省略与停顿，增加二维作画味道时"
+      ],
+      "when_not_to_use": [
+        "身份漂移（整段换脸）或关键道具错误，剪辑救不了，必须回 D8 修锚点",
+        "慢速抒情文戏里的瑕疵，插冲击帧或定格会破坏情绪基调，只能截肢或重抽"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D5.4 冲击帧与视网膜对比度闪断",
+          "relation": "synergy",
+          "combined_effect": "D5.4 决定冲击帧长什么样，本卡决定把它插在哪一帧去盖住穿模，两张卡一起把翻车帧改成高燃卡肉。"
+        },
+        {
+          "target_dimension_or_card": "RULE-SYN-05 媒介越界情绪爆破",
+          "relation": "synergy",
+          "combined_effect": "定格帧做二值化加单一高纯色，既是救场也是情绪爆点，画风越界本身成为强信号。"
+        },
+        {
+          "target_dimension_or_card": "D8.4 全链路翻车故障树与精准修复",
+          "relation": "prerequisite",
+          "combined_effect": "先用故障树判断问题属于时段型（可剪救）还是身份型（必须重抽），再决定是否动用本卡。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "生成阶段：主动多生成 [首 0.4s + 尾 0.6s] 冗余；把关键接触帧写成 [明确静态极值姿态]，便于剪辑抽为定格；剪辑阶段按 [截肢-变速-定格-冲击帧] 顺序处理。",
+        "avoid_words": [
+          "修复穿模",
+          "高帧率丝滑",
+          "顶级作画",
+          "无瑕疵"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "在时间轴里写出动作极值帧的静态姿态（如 1.2 秒时刀尖抵住盾面、手臂完全伸直），给剪辑提供干净的定格源帧。",
+          "cinematic_physics_video": "不要求模型自己生成定格或顿帧（易整段卡死），只要求清晰的蓄力、加速、接触三段运动，停顿交给后期。",
+          "keyframe_control_video": "中段穿模严重时，用穿模前最后一帧作首帧、受击后果作尾帧重新插值 1 秒，替换掉坏段。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "驯鹰人收鹰时 AI 多画了一只爪",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "head_tail_trim_frames": "首6帧/尾10帧",
+            "freeze_hold_ms": "320ms",
+            "impact_flash_frames": "1帧",
+            "speed_ramp_profile": "0.6x / 2.8x / 0.8x"
+          },
+          "director_ir": "9:16 竖屏。原素材 5 秒：黑铁护臂的驯鹰人抬臂接住俯冲巨鹰，第 2.3-2.5 秒鹰爪多出一只。处理：截掉首 6 帧和尾 10 帧；俯冲段提速到 2.8x；在鹰爪触到护臂前最后一帧干净帧定格 320ms 并缓推 5%；删掉多爪的 5 帧，插 1 帧黑白剪影冲击帧；随后接鹰翅收拢、护臂下沉的干净后段 0.8x。声音：定格前 90ms 风声抽空，冲击帧处一声皮革拍击加 45Hz 低频。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "竖屏9:16低角度，粗粝墨线与灰蓝单色调暗黑奇幻画风，阴云崖顶。0.0-1.0秒，一只翼展巨大的黑羽鹰从画面上方俯冲而下。1.0-1.2秒，鹰的双爪张开刚好悬停在驯鹰人黑铁护臂上方一拳处，羽毛向后贴紧，姿态清晰完整（作为定格源帧）。1.2-2.5秒，双爪扣住护臂，驯鹰人手臂下沉一寸，鹰翅缓缓收拢，羽毛末端滞后抖动。",
+            "prompt_en": "Vertical 9:16 low angle, rough ink lines in a single slate-blue dark fantasy palette, overcast cliff top. 0.0-1.0s: a huge black-feathered hawk dives from the top of frame. 1.0-1.2s: both talons spread and hover exactly one fist above the falconer's black iron vambrace, feathers pressed back, pose clean and complete as a freeze source frame. 1.2-2.5s: talons grip the vambrace, the falconer's arm sinks an inch, wings slowly fold with feather tips trailing and trembling."
+          },
+          "why_original": "原创崖顶驯鹰场景，把 AI 多爪翻车改造成定格加冲击帧的作画节奏，演示完整救场流程。"
+        },
+        {
+          "title": "高三学生甩出粉笔头被算成慢动作",
+          "genre": "campus_slice",
+          "knob_settings": {
+            "speed_ramp_profile": "0.7x / 3.5x / 1.0x",
+            "freeze_hold_ms": "120ms",
+            "impact_flash_frames": "0帧",
+            "head_tail_trim_frames": "首8帧/尾6帧"
+          },
+          "director_ir": "16:9 横屏。原素材：教室后排男生把粉笔头弹向前排打瞌睡的同桌，AI 把飞行段算成匀速慢飘。处理：截掉首 8 帧原地发呆；弹指蓄力 0.7x；飞行段提速到 3.5x 并关闭光流补帧，粉笔头呈抽帧跳跃；命中后脑勺前定格 120ms；同桌惊醒抬头的反应段 1.0x 原速。声音：飞行段一声短促哨音，命中「嗒」一声轻脆瞬态。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏中景，干净细线与明亮三阶校园平涂，午后阳光斜照的教室。后排男生用拇指与中指夹住一截白色粉笔头，手指先向后蓄力弯曲，随后猛然弹出，粉笔头沿直线飞向前排趴桌睡觉的同学后脑勺，命中瞬间粉笔灰炸开一小团，被打中的同学猛地抬头坐直，课本从桌面滑落。",
+            "prompt_en": "16:9 horizontal medium shot, clean thin lines with bright 3-tone school flat shading, classroom in slanted afternoon sunlight. A back-row boy pinches a stub of white chalk between thumb and middle finger, fingers cock back to load then snap forward, the chalk flies in a straight line toward the head of a classmate dozing face-down in the front row; on contact a small puff of chalk dust bursts, the hit student jerks upright and a textbook slides off the desk."
+          },
+          "why_original": "自创校园粉笔头日常桥段，演示三段变速如何把软绵匀速飞行改成二维抽帧脆感。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D7-07-pre_impact_vacuum",
+      "dimension": "D7",
+      "sub_axis": "D7.3",
+      "axioms": [
+        "AX4",
+        "AX5"
+      ],
+      "name_zh": "撞击前预真空动态抽空",
+      "name_en": "Pre-Impact Acoustic Vacuum Drop",
+      "aliases_deconstructed": [
+        "打击前静音",
+        "抽空环境音",
+        "声音留白",
+        "炸裂前消音"
+      ],
+      "one_line_hook": "撞击前 60-120ms 把环境底噪与配乐骤降 12-24 dB，强行重置人耳增益基准，不用拉爆音量表就能把随后一击的冲击力放大两倍。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "听觉感知服从相对动态对比度重置（AX4）：耳蜗与听觉神经会自动适应持续背景音量，当撞击前背景一直顶在 -16 LUFS，撞击声再响也拉不开净增量。提前 60-120ms 抽空背景声，灵敏度瞬间回弹高位。",
+        "why_it_works": "真空窗口把动态余量一次性腾出来，同时切断背景连续惯性触发警觉，紧接着落下的瞬态与低频在主观响度上放大 2-3 倍，总峰值仍稳守 -1 dB 以内不削波失真。",
+        "failure_mode_if_misunderstood": "普通轻击强拉超过 200ms 死寂且画面没有对应顿帧或蓄力定格，观众会误判为素材掉音轨或播放器故障。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "vacuum_window_ms",
+          "name_zh": "预真空静音窗长",
+          "name_en": "Pre-Impact Vacuum Window",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "40 - 350ms",
+          "unit": "ms",
+          "default_baseline": "90ms",
+          "low_end_effect": "40-60ms：轻快多段连击的微弱抽空，不打断连续感",
+          "high_end_effect": "200-350ms：必杀破防或古风静默墨断的窒息悬崖感"
+        },
+        {
+          "knob_id": "attenuation_depth_db",
+          "name_zh": "背景骤降深度",
+          "name_en": "Background Attenuation Depth",
+          "value_type": "continuous_range",
+          "range_or_options": "-8 dB 至 -48 dB（近全切）",
+          "unit": "dB",
+          "default_baseline": "-18 dB",
+          "low_end_effect": "-8 至 -12 dB：柔和压低，仅清掉配乐中高频",
+          "high_end_effect": "-30 至 -48 dB：彻底断声真空，冲击反差极端猛烈"
+        },
+        {
+          "knob_id": "reverse_suckback_ms",
+          "name_zh": "抽空前吸气扫频时长",
+          "name_en": "Pre-Drop Reverse Swell",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "0 - 350ms",
+          "unit": "ms",
+          "default_baseline": "220ms",
+          "low_end_effect": "0ms：毫无预告直接跌进真空，偏冷峻写实与突袭",
+          "high_end_effect": "250-350ms：200Hz 爬升至 4kHz 倒吸气流，强烈预示必杀爆发"
+        },
+        {
+          "knob_id": "ambience_recovery_ms",
+          "name_zh": "撞击后环境声回升时长",
+          "name_en": "Post-Impact Ambience Recovery",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "150 - 1500ms",
+          "unit": "ms",
+          "default_baseline": "500ms",
+          "low_end_effect": "150-250ms：风声雨声立刻扑回，节奏紧绷不歇气",
+          "high_end_effect": "1000-1500ms：撞击后残留耳鸣式延迟回升，放大重创余悸"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "波形图上撞击峰值正前方存在一段 60-120ms 明显收窄的低电平凹槽",
+        "凹槽前紧挨一条频率上扬的反向气流包络，并在进入凹槽前 1 帧干脆截断",
+        "撞击后雨声或风声并非瞬间切回，而是经过 300-800ms 爬坡回到原电平"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏手机外放本身动态范围窄，预真空抽空要更果断（压降 -18 至 -30 dB），用绝对静默差值弥补手机喇叭响度上限不足。",
+        "horizontal_16_9": "横屏耳机佩戴率高，动态细节极敏锐，压降 -12 至 -20 dB 并保留极微弱空气高频丝丝声，比完全切死 0 电平更显影院质感。"
+      },
+      "when_to_use": [
+        "重拳破防、刀剑断刃、巨物砸地等需要全集最高重量感的一击",
+        "文戏里的物理震慑瞬间（拍碎茶碗、重摔证据、一巴掌打断争吵）",
+        "视觉特效相对克制，想靠心理声学补足双倍压迫感时"
+      ],
+      "when_not_to_use": [
+        "每秒三四下的高频机关枪连打，次次抽空会把音轨剪成断断续续的卡顿噪音",
+        "需要轻松轻快氛围的日常小动作，抽空会过度戏剧化显得做作"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "RULE-SYN-01 视听冲击倍增三角",
+          "relation": "synergy",
+          "combined_effect": "与 D3 高反差剪影布光、D5 蓄力顿帧毫秒对齐，视觉对比与听觉动态同时清零重启，体感冲击成倍抬升。"
+        },
+        {
+          "target_dimension_or_card": "D7-08-transient_material_crack",
+          "relation": "synergy",
+          "combined_effect": "真空窗口刚结束的第 0 毫秒砸入 2-10kHz 高频材质裂响，锐利度与痛感立竿见影。"
+        },
+        {
+          "target_dimension_or_card": "D7-03-split_edit_audio_lead",
+          "relation": "conflict_avoid",
+          "combined_effect": "预真空窗内不可叠入下一镜的 J-Cut 台词或杂音，否则动态基线无法重置。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "7_cut_audio_binding：在 [T1-300ms 至 T1-90ms] 加入 200Hz→4kHz 反向吸气扫频；[T1-90ms 至 T1] 将环境底噪与配乐硬衰减 [-18dB]；[T1] 准时切入主撞击瞬态；[T1+500ms] 环境音爬坡回升。",
+        "avoid_words": [
+          "震撼爆炸音",
+          "超燃音效",
+          "音量拉满",
+          "震耳欲聋"
+        ],
+        "model_adaptations": {
+          "audio_synthesis": "在 DAW 或剪映自动化包络线上，于命中帧前 90ms 对环境轨与配乐轨打硬下降关键帧（下降斜坡 15ms），命中后 400-600ms 缓慢恢复，不依赖视频模型原生声赌运气。",
+          "frame_precision_video": "原生音频提示词明确写出 'storm ambience abruptly drops silent a split second before blade contact, then erupts with a sharp metallic snap'，但成片后期仍须手动校准波形毫秒。",
+          "cinematic_physics_video": "用画面上的呼吸蓄力停顿（雨滴微滞、衣角绷紧）配合 90ms 声音抽空，让视觉与听觉同步收紧。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "雪地石桥双刃错锋前的九十毫秒风哑",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "vacuum_window_ms": "95ms",
+            "attenuation_depth_db": "-24 dB",
+            "reverse_suckback_ms": "180ms",
+            "ambience_recovery_ms": "700ms"
+          },
+          "director_ir": "9:16 竖屏中近景。风雪呼啸的石桥上，两名披蓑衣刀客错身对冲。0.0-1.1s 呼啸北风与碎雪打蓑衣声饱满铺底；1.1-1.28s 刀锋贴近瞬间带起 180ms 尖锐破风上扬；1.28-1.375s（95ms）风雪声与低频配乐骤降 24 dB 跌进真空；1.375s 双刃硬碰爆发 4-8kHz 钢裂脆响与 42Hz 低频闷震，随后 700ms 风雪声重新灌满耳道。",
+          "compiled_prompt_sample": {
+            "target_family": "audio_synthesis",
+            "prompt_zh": "多轨音效指令（24fps，命中点 T=1.375s）：L3暴风雪环境轨在 0.0-1.28s 维持 -34 LUFS；1.10-1.28s 叠加 200Hz 爬升至 4.2kHz 的短促反向破风音；1.28-1.375s 将 L3 与 L4 同步压降 24 dB（15ms 硬落坡）形成 95ms 预真空；1.375s 准时触发高碳钢硬碰清脆瞬态（5-7kHz），延迟 15ms 叠入 42Hz 短促亚低频下潜，1.55-2.25s 暴风雪环境轨线性回升。",
+            "prompt_en": "Multitrack SFX spec (24fps, impact at T=1.375s): L3 blizzard ambience holds at -34 LUFS from 0.0-1.28s; layer a 180ms reverse wind-shear swell rising 200Hz to 4.2kHz across 1.10-1.28s; drop L3 and L4 by 24 dB (15ms fall slope) across 1.28-1.375s for a 95ms pre-impact vacuum; trigger dry high-carbon steel crack (5-7kHz) cleanly at 1.375s, follow 15ms later with a tight 42Hz sub drop, then ramp blizzard ambience back up from 1.55-2.25s."
+          },
+          "why_original": "原创雪桥蓑衣双刀错锋，用风雪声的骤哑与回灌把寒冷肃杀感做成可量化的毫秒包络。"
+        },
+        {
+          "title": "电磁轨道炮击发前的断电寂静",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "vacuum_window_ms": "120ms",
+            "attenuation_depth_db": "-36 dB",
+            "reverse_suckback_ms": "300ms",
+            "ambience_recovery_ms": "1100ms"
+          },
+          "director_ir": "16:9 横屏低机位仰拍。雨夜高架桥下，改装工程车顶的轨道炮电容充能。0.0-1.4s 电流高频啸叫从 300Hz 爬升至 5.5kHz，周围暴雨与警笛嘈杂；1.40-1.52s（120ms）所有电流啸叫、雨声与警笛瞬间断电归零，炮口冷却白雾定在半空；1.52s 击发，极短电弧爆裂接 32Hz 胸腔震动，随后 1.1 秒耳鸣式渐进恢复暴雨声。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏低角度仰拍，高闭合冷青线稿与潮湿霓虹胶片质感，雨夜高架桥下。0.0-1.4秒，车顶电磁轨道炮导轨积聚刺目品红电弧，白色冷却雾气向炮口中心倒吸聚拢。1.4-1.52秒，导轨电弧与周遭雨丝出现极短停滞悬停。1.52-2.6秒，炮口猛烈迸出刺眼白蓝光束，冲击气浪把积水路面震成环形白雾，摄影机向后剧烈回弹震颤。原生声音要求：1.40-1.52秒所有环境雨声与充能啸叫突然截断静音，1.52秒爆发清脆电弧裂响与深沉低频震荡。",
+            "prompt_en": "16:9 horizontal low-angle shot, crisp closed cyan-tinted linework with damp neon film grain under a rainy overpass. 0.0-1.4s: bright magenta arcs build along a truck-mounted railgun barrel while white coolant vapor pulls inward toward the muzzle. 1.4-1.52s: arcs and falling rain briefly suspend in tense stillness. 1.52-2.6s: a blinding blue-white bolt blasts out, air pressure flattening road puddles into a white ring mist as the camera kicks backward and shudders. Audio cue: all rain and rising charge whine snap dead silent across 1.40-1.52s, erupting at 1.52s with a sharp arc snap and deep sub-bass rumble."
+          },
+          "why_original": "自创高架桥下改装电磁炮击发，把充能断电物理动机与 120ms 听觉真空合二为一。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D7-08-transient_material_crack",
+      "dimension": "D7",
+      "sub_axis": "D7.3",
+      "axioms": [
+        "AX4",
+        "AX1"
+      ],
+      "name_zh": "0-20ms 高频瞬态材质裂响",
+      "name_en": "Zero-to-20ms High-Frequency Transient Material Crack",
+      "aliases_deconstructed": [
+        "拳拳到肉",
+        "清脆打击音",
+        "破防音效",
+        "利刃脆响"
+      ],
+      "one_line_hook": "大脑靠撞击头 20ms 的 2-10kHz 陡峭起音分辨材质与痛感；按四种物理介质叠干脆瞬态层，手机小喇叭也能听出骨裂与刀锋。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "editing_audio",
+        "storyboard"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人类听觉系统在前 0-20ms 的瞬态包络（Attack ≤ 5ms）里完成碰撞材质识别（硬度、脆度、湿润度与锐利度），能量集中在 2kHz-10kHz。同时，手机外放扬声器物理尺寸极小，80Hz 以下衰减剧烈，高频瞬态与 200-800Hz 中频体量才是竖屏观众真正听到的主体。",
+        "why_it_works": "给每次撞击精确匹配「高频材质脆裂层（2-10kHz）+ 中频厚度体量层（200-800Hz）」，大脑立刻把声音映射成真实的物理接触痛感，避免声音发闷发糊。",
+        "failure_mode_if_misunderstood": "只叠闷雷式重低音不给高频瞬态，手机外放听起来像空气糊了一下；或者 6-8kHz 高频拉太猛且拖尾太长，听起来像厨房铁锅掉瓷砖一样刺耳廉价。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "attack_rise_ms",
+          "name_zh": "瞬态起音攻速",
+          "name_en": "Transient Attack Rise Time",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "0.5 - 25ms",
+          "unit": "ms",
+          "default_baseline": "3ms",
+          "low_end_effect": "0.5-3ms：如针刺、刀裂、冰碎，锋利痛感极强",
+          "high_end_effect": "15-25ms：钝重厚实，适合重锤砸泥土或隔甲闷击"
+        },
+        {
+          "knob_id": "crack_center_khz",
+          "name_zh": "材质裂响主频带",
+          "name_en": "Primary Material Crack Band",
+          "value_type": "continuous_range",
+          "range_or_options": "1.5 - 10.0 kHz",
+          "unit": "kHz",
+          "default_baseline": "4.5 kHz",
+          "low_end_effect": "1.5-3.5kHz：干木折断、骨裂、湿皮革拍打的厚实痛感",
+          "high_end_effect": "6.0-10.0kHz：冰晶爆裂、高压水刃、钢刃崩缺的寒芒锐度"
+        },
+        {
+          "knob_id": "medium_layer_recipe",
+          "name_zh": "物理介质双层配比",
+          "name_en": "Physical Medium Layer Recipe",
+          "value_type": "discrete_levels",
+          "range_or_options": "刚体脆裂 / 肉体钝击 / 流体冰霜 / 能量电离",
+          "unit": "preset",
+          "default_baseline": "刚体脆裂",
+          "low_end_effect": "单一材质干声：写实克制，适合悬疑与近身格斗",
+          "high_end_effect": "双层叠加（表皮瞬态 + 中频体量）：兼具锋利触感与质量厚重"
+        },
+        {
+          "knob_id": "transient_decay_ms",
+          "name_zh": "瞬态尾音截断时长",
+          "name_en": "Transient Decay Cutoff",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "20 - 160ms",
+          "unit": "ms",
+          "default_baseline": "45ms",
+          "low_end_effect": "20-40ms：极干脆利落，给后续亚低频腾出清晰通道",
+          "high_end_effect": "120-160ms：保留明显金属振颤或碎碴余响，偏玄幻与重兵器"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "波形起点呈近垂直尖峰，峰值在 3-5ms 内到达并在 50ms 内迅速收窄",
+        "频谱图 2-8kHz 在接触第 1 帧瞬间点亮，随后立即回落",
+        "关掉 80Hz 以下超低频用手机外放试听，依然能听出是砸在骨甲、木板还是铁皮上"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏面向手机外放，瞬态层（2.5-6kHz）与中频体量层（250-600Hz）电平应比横屏混音高出 2-3 dB，并做轻度瞬态塑形（Transient Shaper）拉陡起音，避免外放发软。",
+        "horizontal_16_9": "横屏耳机高频极易刺耳，5-8kHz 处需加轻度动态均衡压住尖峰，把更多厚重感交还给下一阶段 25-60Hz 亚低频层。"
+      },
+      "when_to_use": [
+        "所有近身格斗、兵器交锋、道具碎裂需要明确交代接触材质时",
+        "手机外放试听发现打戏发闷无力，检查后缺少中高频起音时",
+        "需要和 D5.2 视觉顿帧的第 1 帧完成毫米级咬合时"
+      ],
+      "when_not_to_use": [
+        "远景大爆炸或隔墙传来的闷响（空气和墙体会吃掉 3kHz 以上高频，硬加清脆瞬态违背物理距离）",
+        "台词密集重叠的瞬间，强 2-4kHz 瞬态会直接遮蔽字头导致台词听不清"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D5.5 四大物理媒介特效衍生法",
+          "relation": "synergy",
+          "combined_effect": "画面按刚体/流体/气压/光能做形变，声音按同种介质挑瞬态材质层，视听物理定律完全咬合统一。"
+        },
+        {
+          "target_dimension_or_card": "D7-09-sub_bass_spatial_tail",
+          "relation": "synergy",
+          "combined_effect": "本卡锁定 T+0ms 清脆咬合，D7-09 延迟 10-25ms 推出亚低频震动，高频不与低频抢限幅器，清脆与沉重兼得。"
+        },
+        {
+          "target_dimension_or_card": "D7-10-four_layer_spectral_carving",
+          "relation": "prerequisite",
+          "combined_effect": "必须在配乐与环境轨留出 2-5kHz 瞬态通道，否则干脆的材质声会被嘈杂背景吞没。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "7_cut_audio_binding：接触第 1 帧（T+0ms）叠入双层材质瞬态：[表层 2-8kHz 干脆瞬态（Attack ≤ 3ms，衰减 45ms）] + [中频 250-600Hz 实心体量层]；避开老土合成器激光/爆炸罐头音。",
+        "avoid_words": [
+          "炫酷打击音",
+          "游戏爆破声",
+          "科幻激光咻咻声",
+          "震天动地"
+        ],
+        "model_adaptations": {
+          "audio_synthesis": "在拟音库或 AI 音效生成工具里拆成两条干声分别合成（如 Layer A: dry ceramic crack & brittle bone snap, 3ms attack；Layer B: heavy stone thud 300Hz body），再在 DAW/剪映对齐起音。",
+          "frame_precision_video": "原生音频描述只写具体日常物理发声体（wet leather slap + dry wood snap），不写抽象 'powerful punch sound'，模型生成瞬态更贴近真实材质。",
+          "cinematic_physics_video": "画面上同步交代接触点的表皮破裂、火星或木屑飞溅，帮观众把高频脆响自动绑定到物体材质。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "骨矛刺穿石像胸甲的脆石与闷震",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "attack_rise_ms": "2.5ms",
+            "crack_center_khz": "4.2 kHz",
+            "medium_layer_recipe": "刚体脆裂",
+            "transient_decay_ms": "50ms"
+          },
+          "director_ir": "9:16 竖屏近景。地下遗迹火把暖光下，猎手双手将惨白骨矛捅进风化石像胸口。接触第 1 帧（视觉顿帧起点）：叠入 2.5ms 极速起音的厚陶瓷碎裂声（4.2kHz 主峰，衰减 50ms）+ 380Hz 实心青石磕碰干声；手机外放试听清晰可辨石甲崩裂的硬脆痛感。",
+          "compiled_prompt_sample": {
+            "target_family": "audio_synthesis",
+            "prompt_zh": "分层拟音生成与混音指令（接触帧 T=0ms）：Layer A 高频瞬态，厚釉陶瓷板被铁锥瞬时击裂的极干脆裂响，主频 3.5-5.5kHz，起音小于 3ms，50ms 后快速收尾；Layer B 中频体量，两块实心玄武岩硬碰的短促闷响，保留 280-550Hz 实心厚度，高通切掉 90Hz 以下留给后段亚低频。严禁加长金属颤音或电子爆炸声。",
+            "prompt_en": "Layered foley spec (contact frame T=0ms): Layer A high-frequency transient, razor-dry snap of thick glazed ceramic pierced by an iron spike, primary energy 3.5-5.5kHz, attack under 3ms, tight 50ms decay; Layer B mid-body weight, two solid basalt blocks knocking together cleanly across 280-550Hz, high-passed below 90Hz to leave headroom for delayed sub-bass. No ringing metallic tails or synthetic explosion presets."
+          },
+          "why_original": "自创遗迹骨矛破石甲设定，把抽象的「破防感」还原成陶瓷脆裂加玄武岩中频的双层频谱。"
+        },
+        {
+          "title": "铁锅平底拍飞偷油机械鼠的闷脆一击",
+          "genre": "comedy_parody",
+          "knob_settings": {
+            "attack_rise_ms": "4ms",
+            "crack_center_khz": "2.8 kHz",
+            "medium_layer_recipe": "肉体钝击",
+            "transient_decay_ms": "35ms"
+          },
+          "director_ir": "16:9 横屏中景。废土餐车厨房里，厨娘反手抡起厚铸铁锅底拍飞偷喝机油的发条机械鼠。命中第 1 帧：2.8kHz 湿皮革拍打加短促铸铁钝击「砰」（刻意切掉 7kHz 以上烦人的锅盖长鸣，衰减压到 35ms），紧接发条崩断的细碎清脆弹响，笑点与实打实的重量感同时落地。",
+          "compiled_prompt_sample": {
+            "target_family": "audio_synthesis",
+            "prompt_zh": "喜剧动作拟音分层（T=0ms）：Layer A 干脆表面触感，湿厚皮革拍打铸铁锅底的 2.5-3.5kHz 结实脆响，起音 4ms，35ms 内收干，用低通柔和削掉 6.5kHz 以上刺耳锅鸣；Layer B 实心低中频「咚」体量（220-450Hz）；T+30ms 补一条 6-9kHz 极细小的钟表发条崩开弹响作为喜剧材质点缀。",
+            "prompt_en": "Comedic impact foley layers (T=0ms): Layer A crisp surface slap of damp thick leather hitting a heavy cast-iron pan bottom centered at 2.5-3.5kHz, 4ms attack, damped tight within 35ms with harsh ringing above 6.5kHz rolled off; Layer B solid low-mid thump at 220-450Hz; add a tiny 6-9kHz clockwork spring twang at T+30ms as material comic punctuation."
+          },
+          "why_original": "原创废土餐车铁锅拍机械鼠，验证喜剧场景同样靠控瞬态衰减与删刺耳泛音出实打实手感。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D7-09-sub_bass_spatial_tail",
+      "dimension": "D7",
+      "sub_axis": "D7.3",
+      "axioms": [
+        "AX4",
+        "AX1"
+      ],
+      "name_zh": "亚低频胸腔冲击与空间尾音",
+      "name_en": "Sub-Bass Chest Impact and Spatial Decay Tail",
+      "aliases_deconstructed": [
+        "重低音炸响",
+        "Sub Drop",
+        "低频震感",
+        "大片回响"
+      ],
+      "one_line_hook": "在高频裂响后 10-25ms 推出 20-60Hz 下潜低频，叠一层 80-160Hz 谐波骗过手机小喇叭，再按真实空间尺寸配残响与碎石善后声。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "20-60Hz 长波声压直接引发胸腔共振与体感震动；同时人耳存在缺失基频效应（Missing Fundamental），听到干净的 80-160Hz 二/三次谐波时，大脑会自动补脑出 40Hz 的厚重基频。物体撞击后的反射尾音时长与高频衰减率直接编码物理空间尺度（AX1）。",
+        "why_it_works": "把亚低频错开瞬态 10-25ms 推峰，彻底避开母带限幅器互相踩压发浑；叠加 80-160Hz 谐波让竖屏手机用户也能听出千钧重量；匹配环境尺寸的残响尾音加碎屑落地声让力量在物理世界里真正落定。",
+        "failure_mode_if_misunderstood": "把 30Hz 纯正弦波直接死贴在瞬态同一毫秒，限幅器疯狂抽吸把整段声音压扁；或者给狭小木屋里的拍桌套上 2.5 秒教堂大混响，声画空间当场穿帮。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "sub_pitch_drop_hz",
+          "name_zh": "亚低频下潜起止频率",
+          "name_en": "Sub-Bass Pitch Drop Range",
+          "value_type": "continuous_range",
+          "range_or_options": "90Hz->45Hz 至 65Hz->26Hz",
+          "unit": "Hz",
+          "default_baseline": "75Hz -> 32Hz（180ms）",
+          "low_end_effect": "90->45Hz：紧致有弹性的拳击胸口闷震，不拖泥带水",
+          "high_end_effect": "65->26Hz：大地坍塌、巨型机甲坠落的窒息级超低震波"
+        },
+        {
+          "knob_id": "transient_to_sub_offset_ms",
+          "name_zh": "瞬态到亚低频错峰延迟",
+          "name_en": "Transient-to-Sub Peak Offset",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "0 - 40ms",
+          "unit": "ms",
+          "default_baseline": "15ms",
+          "low_end_effect": "0ms：两者同毫秒撞上限幅器，易发浑或互压",
+          "high_end_effect": "30-40ms：出现明显「先啪后轰」两段节奏，适合延迟爆破与顿帧解冻"
+        },
+        {
+          "knob_id": "mobile_harmonic_saturation_pct",
+          "name_zh": "手机谐波饱和补强（80-160Hz）",
+          "name_en": "Mobile Harmonic Overtone Drive",
+          "value_type": "continuous_range",
+          "range_or_options": "0% - 60%",
+          "unit": "%",
+          "default_baseline": "30%",
+          "low_end_effect": "0-10%：纯低音，耳机极爽但手机外放几乎无重量",
+          "high_end_effect": "45-60%：手机外放厚重凶猛，超过 60% 低频显脏发破"
+        },
+        {
+          "knob_id": "spatial_tail_decay_sec",
+          "name_zh": "空间残响尾音时长",
+          "name_en": "Spatial Reverb Tail Decay",
+          "value_type": "continuous_range",
+          "range_or_options": "0.25s - 2.5s",
+          "unit": "s",
+          "default_baseline": "0.9s",
+          "low_end_effect": "0.25-0.45s：狭小木屋、车厢、电梯内的紧实短反射",
+          "high_end_effect": "1.6-2.5s：山谷、大殿、冰川裂谷的浩荡回声（高频早于低频衰减）"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "接触第 1 帧先响清脆裂响，15ms 后（或顿帧解冻第 1 帧）厚重低频下潜紧随轰出",
+        "频谱图 30-60Hz 与 90-150Hz 同时出现清晰的斜向下滑能量带",
+        "撞击结束 0.3-1.5 秒内能听到碎石弹跳、尘土簌簌或水滴落回的尾声，与画面场景尺寸一致"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "必须把 80-160Hz 谐波饱和推到 30%-45%，同时把 30Hz 以下超低频高通切干净，避免看不见的次声波白白吃掉手机扬声器的总响度额度。",
+        "horizontal_16_9": "耳机和音箱可完整回放 28-55Hz，谐波饱和降到 15%-20% 保持低频纯净度，空间残响尾音可做宽立体声扩散拉大银幕感。"
+      },
+      "when_to_use": [
+        "与 D5.2 动量滞留顿帧配合，在解冻弹射第 1 帧释放积蓄的巨量动能",
+        "巨物坠落、重兵器砸地、气压坍缩等需要交代恐怖质量的场面",
+        "古风大殿、旷野峡谷需要用声音尾音把空间尺度立起来时"
+      ],
+      "when_not_to_use": [
+        "3 秒内连续五六次高频低频叠放，低频尾音互相糊成一团轰鸣泥浆",
+        "轻巧灵敏的闪避、暗器点刺、日常文戏，乱塞 35Hz 重低音会显得滑稽出戏"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D5-01-momentum_arrest_recoil",
+          "relation": "synergy",
+          "combined_effect": "顿帧起点放 D7-08 脆裂咬合，顿帧解冻弹射第 1 帧砸入本卡亚低频下潜与碎片飞溅，三段声画严丝合缝。"
+        },
+        {
+          "target_dimension_or_card": "D7-07-pre_impact_vacuum",
+          "relation": "prerequisite",
+          "combined_effect": "先有 60-120ms 抽空腾出低频净空，亚低频弹出时才有胸腔震感而不顶爆限幅器。"
+        },
+        {
+          "target_dimension_or_card": "D7-10-four_layer_spectral_carving",
+          "relation": "synergy",
+          "combined_effect": "亚低频触发时短暂高通或压低配乐的 100Hz 以下低音，彻底消灭重击与 BGM 贝斯打架。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "7_cut_audio_binding：在 [T1+15ms（或顿帧解冻第1帧）] 推出 [75Hz→32Hz 亚低频下潜] + [30% 80-160Hz 泛音饱和] + [匹配场景尺度的 X 秒空间残响与物理善后碎屑声]；低频出声期间对 BGM 100Hz 以下做闪避。",
+        "avoid_words": [
+          "超强重低音",
+          "动次打次",
+          "炸街低音",
+          "史诗级轰鸣"
+        ],
+        "model_adaptations": {
+          "audio_synthesis": "在 DAW/剪映里单建一条独立 Sub 轨，用正弦波下潜采样并挂轻度谐波激励（80-160Hz），单独切掉 25Hz 以下直流分量；空间混响只挂在中高频碎片层，严禁给 60Hz 以下亚低频加长混响导致浑浊。",
+          "cinematic_physics_video": "在画面提示词补齐物理余波（碎石滚落、地面环形涟漪、烟尘缓散），让 1-2 秒空间残响和善后拟音有视觉落点。",
+          "frame_precision_video": "明确写出解冻后第 1 帧的冲击波向外扩散半径与速度，方便后期把亚低频下潜曲线长度与视觉冲击波扩散时长对齐。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "百吨勘探机甲坠入冰川裂谷的深谷回震",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "sub_pitch_drop_hz": "68Hz -> 28Hz（240ms）",
+            "transient_to_sub_offset_ms": "20ms",
+            "mobile_harmonic_saturation_pct": "20%",
+            "spatial_tail_decay_sec": "2.2s"
+          },
+          "director_ir": "16:9 横屏远景俯拍。失控的百吨重型橙黑勘探机甲单膝砸进冰川裂谷底。T+0ms：冰面龟裂与合金装甲磕碰的 5kHz 尖锐脆响；T+20ms：68Hz 下潜至 28Hz 的厚重亚低频轰出（附 20% 80-150Hz 谐波）；T+0.2s 至 T+2.4s：长达 2.2 秒的冰谷窄缝反射回声（高频 1 秒后衰减完，只剩沉闷中低频在谷壁回荡），末尾补三两块碎冰滚落撞击冰壁的清脆余音。",
+          "compiled_prompt_sample": {
+            "target_family": "audio_synthesis",
+            "prompt_zh": "16:9 巨物坠地多轨声音规格：T+0ms 为冰层脆裂与厚钢甲撞击的 4-7kHz 干脆瞬态；T+20ms 推入 68Hz→28Hz（240ms）单声道纯亚低频下潜，并联 20% 的 90-150Hz 温和泛音饱和；对 180Hz 以上碎冰与撞击声挂 2.2 秒长窄峡谷混响（3kHz 以上阻尼快速衰减）；T+0.8s 至 T+2.0s 零星点缀几颗冰块在两侧声像 ±55% 滚落碰撞声。",
+            "prompt_en": "16:9 colossal impact multitrack spec: at T+0ms fire a crisp 4-7kHz ice-fracture and thick steel impact transient; at T+20ms trigger a mono 68Hz-to-28Hz sub-bass sine drop over 240ms with 20% warm harmonic saturation across 90-150Hz; feed only layers above 180Hz into a 2.2s narrow glacial canyon reverb with rapid damping above 3kHz; sprinkle sparse falling ice chunks panned across ±55% from T+0.8s to T+2.0s."
+          },
+          "why_original": "自创冰川裂谷勘探机甲坠落，把亚低频单声道纯净度与高频峡谷衰减分轨处理，杜绝低频混响发浑。"
+        },
+        {
+          "title": "石窟古钟被掌风震出的一点八秒穹顶低鸣",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "sub_pitch_drop_hz": "82Hz -> 40Hz（200ms）",
+            "transient_to_sub_offset_ms": "15ms",
+            "mobile_harmonic_saturation_pct": "40%",
+            "spatial_tail_decay_sec": "1.8s"
+          },
+          "director_ir": "9:16 竖屏低机位仰拍。幽暗石窟中央悬着一口满布绿锈的青铜古钟，修士隔空一掌拍出气压。T+0ms：袖风急抽加青铜外壁干涩一震（3.2kHz）；T+15ms：82Hz 滑至 40Hz 亚低频胸腔震波弹出，并推 40% 85-160Hz 谐波饱和保手机外放厚重感；T+0.2s 至 T+2.0s：1.8 秒石窟穹顶沉闷回旋尾音，顶部细碎沙粒簌簌落下砸在青砖地面。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "竖屏9:16仰拍，断续毛边粗墨线配低饱和矿石青绿平涂，幽暗石窟顶光斜射。悬空青铜古钟受到无形掌风正面轰击，钟身先猛烈向后震颤一寸，钟面陈年绿锈与干灰呈环形向四周炸散，石窟穹顶被震落一缕缕细沙缓缓砸在下方石砖上。声音层次：干脆青铜闷震紧接深沉厚重低频下潜与长达1.8秒的石窟嗡鸣回声，末尾只剩沙粒落地簌簌轻响。",
+            "prompt_en": "Vertical 9:16 low-angle shot, rough broken ink outlines with muted mineral cel shading in a dim stone grotto lit by a slanted overhead shaft. A suspended verdigris bronze bell absorbs an invisible palm shockwave, jolting backward an inch as dry dust and rust blast off in a crisp ring, followed by thin streams of sand shaking loose from the cavern ceiling onto stone tiles below. Sound layers: dry bronze knock followed immediately by a heavy sub-bass drop and a 1.8s domed stone-cave drone tail, ending in delicate falling sand grit."
+          },
+          "why_original": "原创石窟古钟隔空震灰场景，在竖屏手机混音上重点演示 40% 谐波饱和与沙粒落地善后拟音。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D7-10-four_layer_spectral_carving",
+      "dimension": "D7",
+      "sub_axis": "D7.4",
+      "axioms": [
+        "AX4",
+        "AX5"
+      ],
+      "name_zh": "四层音景频段避让与底噪缝合",
+      "name_en": "Four-Layer Soundscape Spectral Carving and Ambience Glue",
+      "aliases_deconstructed": [
+        "声音打架",
+        "配乐盖台词",
+        "混音发糊",
+        "环境音断层"
+      ],
+      "one_line_hook": "把对白、拟音、连续环境底噪、配乐各锁进专属频段与声像领地，给 1-3.5kHz 挖出对白通道，同时用一条贯穿全场的底噪把 AI 拼接镜焊成同一空间。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "editing_audio",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "听觉临界频带遮蔽效应（AX4）：当多路声音同时挤在 1kHz-3.5kHz 人声咬字核心窗，弱信号会被强信号完全吞没。此外，AI 视频单镜独立生成导致每镜环境底噪频谱各异，硬切时底噪突变会直接打破观众的空间连续错觉。",
+        "why_it_works": "以对白 -16 LUFS 响度基准为核心，让环境轨与配乐轨主动在 1-3.5kHz 挖槽闪避，同时拉通整场戏的连续 L3 环境底噪轨，既保台词清晰可辨，又一键抹平不同批次 AI 素材的拼接缝。",
+        "failure_mode_if_misunderstood": "简单把配乐总音量压到几乎听不见，整片干瘪无氛围；或者随镜头把环境底噪一刀刀剪断，每 2 秒空间空气声跳一次，观众瞬间出戏。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "mid_carve_depth_db",
+          "name_zh": "配乐与底噪中频挖槽深度（1-3.5kHz）",
+          "name_en": "Mid-Range Dialogue Carving Depth",
+          "value_type": "continuous_range",
+          "range_or_options": "-2 dB 至 -8 dB",
+          "unit": "dB",
+          "default_baseline": "-4 dB",
+          "low_end_effect": "-2 dB：配乐厚实但轻声对白易被遮蔽",
+          "high_end_effect": "-6 至 -8 dB：台词极度透亮，但配乐单听略显空心，宜用动态 EQ 仅在对白发声时触发"
+        },
+        {
+          "knob_id": "score_duck_depth_db",
+          "name_zh": "对白期配乐闪避深度",
+          "name_en": "Score Ducking under Dialogue",
+          "value_type": "continuous_range",
+          "range_or_options": "-4 dB 至 -14 dB",
+          "unit": "dB",
+          "default_baseline": "-9 dB（对齐标准侧链压低 8-10 dB）",
+          "low_end_effect": "-4 至 -6 dB：情绪燃但手机外放极易听不清字",
+          "high_end_effect": "-12 至 -14 dB：嘈杂地铁里竖屏外放也能字字清晰"
+        },
+        {
+          "knob_id": "ambience_glue_floor_lufs",
+          "name_zh": "连续环境底噪缝合电平",
+          "name_en": "Continuous Ambience Glue Level",
+          "value_type": "continuous_range",
+          "range_or_options": "-44 LUFS 至 -28 LUFS",
+          "unit": "LUFS",
+          "default_baseline": "-36 LUFS",
+          "low_end_effect": "-42 至 -44 LUFS：室内安静戏的极轻空间空气感",
+          "high_end_effect": "-28 至 -32 LUFS：暴雨、机房、闹市等强氛围场景，须同步加深中频挖槽"
+        },
+        {
+          "knob_id": "foley_pan_width_pct",
+          "name_zh": "拟音声像左右摆位宽度",
+          "name_en": "Foley Stereo Pan Width",
+          "value_type": "continuous_range",
+          "range_or_options": "±15% 至 ±75%",
+          "unit": "%_pan",
+          "default_baseline": "竖屏 ±30% / 横屏 ±60%",
+          "low_end_effect": "±15%：高度安全防单声道相位抵消，适合手机竖屏",
+          "high_end_effect": "±60% 至 ±75%：耳机空间定位感强，适合横屏追踪画内物体移动"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "同一场戏连续切换 10 个 AI 镜头，背景雨声或室内空气底噪完全连续无断层",
+        "台词出口瞬间配乐中频自动让出通道，台词停顿 0.6 秒后配乐自然回填",
+        "单声道合并试听手机外放时，拟音与对白均无明显塌陷或浑浊打架"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏手机外放常在嘈杂环境播放，对白信噪比比横屏高 2-3 dB，配乐闪避直取 -10 dB，拟音摆位收死在 ±35% 内防单扬声器相位抵消。",
+        "horizontal_16_9": "横屏耳机与音箱声场宽，可将配乐与环境轨立体声拉开让出正中央给对白，拟音随画面坐标摆位至 ±65%，保留更饱满的室内空间氛围。"
+      },
+      "when_to_use": [
+        "一场戏由多个批次抽卡镜头拼成，原生底噪忽大忽小、听感破碎时",
+        "加入了精致配乐与丰富拟音后，手机试听却觉得台词发糊听不清时",
+        "高密度动作夹杂关键台词，需要四轨共存而不吵架时"
+      ],
+      "when_not_to_use": [
+        "无台词纯音乐高潮蒙太奇，配乐升级为主角，不应对中频做常驻深挖槽",
+        "需要刻意制造「彻底失去外部环境感」的失聪或耳鸣主观视点段，应主动抽掉 L3 底噪"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D7-07-pre_impact_vacuum",
+          "relation": "synergy",
+          "combined_effect": "只有先建好分轨清晰的 L3 底噪与 L4 配乐母线，才能一键拉下 18 dB 做出干净利落的预真空抽空。"
+        },
+        {
+          "target_dimension_or_card": "D7-11-voice_breath_distance_direction",
+          "relation": "synergy",
+          "combined_effect": "中频 1.5-3.5kHz 清理干净后，声优微弱的吸气、吞咽和低语细节才不会被背景淹没。"
+        },
+        {
+          "target_dimension_or_card": "D1.5 视听叙事分工与台词压缩",
+          "relation": "prerequisite",
+          "combined_effect": "剧本先把废话台词压短，音景里才留得出给拟音和环境呼吸的空白拍。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "7_cut_audio_binding：指定四轨职责 [L1 对白居中 -16 LUFS] + [L2 拟音坐标摆位] + [L3 贯穿全场环境底噪 -36 LUFS，1-3.5kHz 挖 4dB] + [L4 纯器乐配乐 -27 LUFS，对白期压 9dB]；终混响度与限幅交标准后期响度管线。",
+        "avoid_words": [
+          "饱满背景音乐",
+          "丰富热闹音效",
+          "电影级环绕混音",
+          "全频段拉满"
+        ],
+        "model_adaptations": {
+          "audio_synthesis": "在 Udio 或 Flow Music（flowmusic.app 浏览器工作台）生成纯器乐 BGM 时显式写 'instrumental only, sparse mid-range 1k-3kHz for dialogue headroom'；后期用 pyJianYingDraft 分四轨导入剪映并由 FFmpeg 响度脚本验收 -16 LUFS。",
+          "frame_precision_video": "若开启视频原生音频，只提示保留特定前景动作拟音并写 'minimal quiet background room tone'，避免模型自带轰鸣底噪污染整场缝合。",
+          "cinematic_physics_video": "整场戏的天气与环境声锚点（如持续细雨、通风管低鸣）保持一致，切勿上一镜晴天静谧、下一镜突然狂风呼啸。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "高架桥下暴雨车内的压低密谈",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "mid_carve_depth_db": "-5 dB",
+            "score_duck_depth_db": "-10 dB",
+            "ambience_glue_floor_lufs": "-32 LUFS",
+            "foley_pan_width_pct": "±30%"
+          },
+          "director_ir": "9:16 竖屏近景双人车内戏，共 7 个正反打与仪表盘特写。剥离全部 AI 片段自带杂乱雨声，铺一条贯穿全场的 L3 车内挡风玻璃暴雨底噪（-32 LUFS，1-3.5kHz 挖槽 5dB）；L2 雨刷刮水声摆位左 25%，打火机盖弹开摆位右 30%；L1 两人压低声音对话稳守 -16 LUFS 居中；L4 低频悬疑脉冲配乐对白期压低 10 dB。",
+          "compiled_prompt_sample": {
+            "target_family": "audio_synthesis",
+            "prompt_zh": "四层音景混音配置（9:16 手机外放优先）：L1 压低对白轨居中 -16 LUFS（80Hz 高通）；L3 贯穿整场 25 秒的密闭车厢雨打玻璃底噪 -32 LUFS，在 1.2-3.5kHz 静态衰减 5 dB；L2 拟音单轨，雨刷每 1.8 秒摆位 L25%，金属打火机弹盖声摆位 R30%；L4 纯低频合成器铺底（Flow Music 浏览器工作台定制，无高频主旋律）打底 -27 LUFS，台词期间动态拉低 10 dB。",
+            "prompt_en": "Four-layer soundscape mix (9:16 mobile speaker priority): L1 hushed dialogue centered at -16 LUFS (80Hz high-pass); L3 continuous 25s interior car-cabin rain-on-glass bed at -32 LUFS with a static 5 dB dip across 1.2-3.5kHz; L2 foley panned tight within L25% for wipers every 1.8s and R30% for metal lighter flip; L4 low-end dark synth pulse (instrumental only, sparse mid-range) at -27 LUFS ducked 10 dB under speech."
+          },
+          "why_original": "自创暴雨车内密谈，解决 7 个 AI 正反打镜头雨声断层的工业高频痛点。"
+        },
+        {
+          "title": "霓虹夜市煎饼摊前的加密芯片交易",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "mid_carve_depth_db": "-4 dB",
+            "score_duck_depth_db": "-8 dB",
+            "ambience_glue_floor_lufs": "-35 LUFS",
+            "foley_pan_width_pct": "±60%"
+          },
+          "director_ir": "16:9 横屏。嘈杂的赛博夜市里，两名情报员假装买夜宵递交芯片。L3 铺连续立体声街市远喧与全息招牌微弱电流嗡鸣（-35 LUFS，1.5-3.2kHz 挖 4dB）；L2 铁板滋滋声摆左 55%，磁吸芯片落进纸袋的轻脆咔哒摆右 45%；L1 冷淡寒暄居中清晰透出；L4 脉冲电子配乐只保留 60-200Hz 低频律动与 4kHz 以上空灵泛音。",
+          "compiled_prompt_sample": {
+            "target_family": "audio_synthesis",
+            "prompt_zh": "Udio 纯器乐 BGM 提示词与混音规划：生成一段冷峻克制的赛博悬疑纯器乐铺底，仅保留紧致 60-200Hz 模拟合成器低频脉冲与极稀疏 4.5kHz 以上玻璃质感泛音，中频 1k-3.5kHz 大幅留白，无鼓点轰炸、无人声。混音时配 L3 连续立体声夜市环境底噪（-35 LUFS 挖中频 4dB），铁板油声左摆 55%，芯片轻响右摆 45%，台词居中。",
+            "prompt_en": "Instrumental only, no vocals, sparse mid-range 1k-3.5kHz for dialogue clarity, restrained dark synth thriller underscore built from a tight 60-200Hz analog bass pulse and minimal glassy harmonics above 4.5kHz, no heavy drums; mixed over a continuous stereo night-market ambience bed at -35 LUFS (carved 4 dB at 1.5-3.2kHz) with griddle sizzle panned L55% and chip click R45%."
+          },
+          "why_original": "原创夜市摊位地下交易，展示如何在高噪商业街环境里用频段分工保住低语对白。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D7-11-voice_breath_distance_direction",
+      "dimension": "D7",
+      "sub_axis": "D7.4",
+      "axioms": [
+        "AX4",
+        "AX5",
+        "AX6"
+      ],
+      "name_zh": "AI 声优气口与声学距离导演",
+      "name_en": "AI Voice Breath Pause and Acoustic Distance Direction",
+      "aliases_deconstructed": [
+        "AI配音去播报腔",
+        "声优演技",
+        "配音气口",
+        "配音贴脸感"
+      ],
+      "one_line_hook": "用 120-450ms 非对称气口停顿、近远声学距离滤镜、音色与情感解耦样本和内联演技标签，把念经式 AI 配音改造成带潜台词的真实角色。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "acting_lipsync",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人类听觉高度依赖非语言声学线索解码潜台词（AX4/AX5）：开口前 120-450ms 的吸气或咽气暴露犹豫，语速骤变 20%-35% 暴露心率波动；物理声传播规律决定远距离声音低频滚降快、直达声与反射湿声比例下降，近距离则出现 120-200Hz 近讲效应与清晰气声。",
+        "why_it_works": "默认 TTS 输出全是等长停顿与「贴麦 15 厘米播音棚」单一距离。给每句台词明确规定开口气口、唯一重音词、情绪参考样本及物理距离 EQ/混响，大脑立刻将其判定为活在三维画面里的真实角色。",
+        "failure_mode_if_misunderstood": "用自动删静音脚本把句内戏剧停顿一刀切光，角色像机关枪背书；或者想演愤怒就全句破音嘶吼，不仅像廉价广播剧，还会把后续真正爆发的动态上限用光。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "pre_line_breath_ms",
+          "name_zh": "开口前吸气与犹豫气口",
+          "name_en": "Pre-Line Breath and Hesitation Pause",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "80 - 600ms",
+          "unit": "ms",
+          "default_baseline": "220ms",
+          "low_end_effect": "80-120ms：急促抢话、争吵反击，压迫感强",
+          "high_end_effect": "350-600ms：话到嘴边咽一下再吐出，极强撒谎或克制潜台词"
+        },
+        {
+          "knob_id": "acoustic_proximity_zone",
+          "name_zh": "物理声学距离档位",
+          "name_en": "Acoustic Proximity Zone",
+          "value_type": "discrete_levels",
+          "range_or_options": "贴耳低语(<0.3m) / 常态对话(1-2m) / 远距隔墙(>8m)",
+          "unit": "zone",
+          "default_baseline": "常态对话(1-2m)",
+          "low_end_effect": "贴耳低语：保 120-200Hz 近讲暖度与 5-8kHz 气声、近零混响，亲密或毛骨悚然",
+          "high_end_effect": "远距喊话：250-350Hz 以下高通切掉、6kHz 以上略滚降、加 25%-35% 空间早反射湿声"
+        },
+        {
+          "knob_id": "tempo_step_pct",
+          "name_zh": "情绪拐点语速阶跃",
+          "name_en": "Emotional Tempo Shift",
+          "value_type": "continuous_range",
+          "range_or_options": "-30%（压低放慢）至 +35%（慌乱急促）",
+          "unit": "%",
+          "default_baseline": "±20%",
+          "low_end_effect": "-20% 至 -30%：放慢且降音量 3-5 dB，冷血威胁感远胜大喊",
+          "high_end_effect": "+25% 至 +35%：心虚辩解、临危急报，暴露角色失控"
+        },
+        {
+          "knob_id": "emotion_decouple_mode",
+          "name_zh": "情绪控制实现机制",
+          "name_en": "Emotion Control Mechanism",
+          "value_type": "discrete_levels",
+          "range_or_options": "音色情感解耦参考(IndexTTS 2.5) / 内联音频标签(ElevenLabs v3) / 少样本特色音色(Fish Audio)",
+          "unit": "engine",
+          "default_baseline": "音色情感解耦参考(IndexTTS 2.5)",
+          "low_end_effect": "纯文本默认朗读：无情绪锚点，极易念经",
+          "high_end_effect": "固定角色音色锚 + 独立情绪样本或内联气声标签：全季不换声且演技细腻"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "句与句之间停顿长短参差不齐，关键词前留有 250-500ms 明显呼吸或吞咽气口",
+        "角色站在走廊尽头喊话时，低频明显削薄且带真实走廊反射湿声，走近后声音逐步变干变厚",
+        "威胁或反杀台词反而比常态轻 3 dB、慢 25%，听感比嘶吼更有寒意"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏画面以近景与特写为主，贴耳低语和细微气息声极有穿透力；但远距隔墙声切低频不可过猛（高通止于 220Hz），避免手机外放里声音虚到听不清字。",
+        "horizontal_16_9": "横屏远景、过肩与大景深镜头多，必须严格随人物在画面里的景深距离动态调整干湿比与高频滚降，否则大远景里传出录音棚贴脸声立刻出戏。"
+      },
+      "when_to_use": [
+        "中文连载长剧用 IndexTTS 2.5（配合音谷批量拆轨）或 Fish Audio 解决全季声线漂移与情感扁平时",
+        "出海英/日漫剧用 ElevenLabs v3 制作广播剧级高情感对白时",
+        "角色在不同景别（特写贴脸 vs 街对面远景）连续说话需要真实空间贴合时"
+      ],
+      "when_not_to_use": [
+        "禁止未经授权克隆真实艺人、声优或他人的声音，必须使用自有或明确授权的音色",
+        "单镜 1-2 秒的短促战吼或带复杂环境互动的叹词，视频原生音频（如 Seedance 2.5/Veo 3.1）口型更贴，不必强行替换"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D6.5 对白气口沉默与唇形异步",
+          "relation": "synergy",
+          "combined_effect": "先跑出带准确气口的定稿配音轨，再反推 D6 表演与分镜秒数，画面呼吸与声音气口严丝合缝。"
+        },
+        {
+          "target_dimension_or_card": "D7-03-split_edit_audio_lead",
+          "relation": "synergy",
+          "combined_effect": "把犹豫后的那半句用 L-Cut 落在听者脸上，声优演技与听者微表情双向放大。"
+        },
+        {
+          "target_dimension_or_card": "D7-10-four_layer_spectral_carving",
+          "relation": "prerequisite",
+          "combined_effect": "必须先用 L4 闪避和 L3 挖槽腾出干净中频，贴耳低语里的气声和吞咽声才听得见。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "先定稿对白脚本：每句标 [唯一重音词] + [开口前气口 ms] + [距离档位] + [语速/情绪参考样本]；中文连载优先 IndexTTS 2.5 解耦控制时长，出海精品优先 ElevenLabs v3 内联标签，成轨后走标准后期响度统一与保护性缩气口。",
+        "avoid_words": [
+          "充满感情地朗读",
+          "专业配音员腔",
+          "像某著名声优",
+          "播音腔"
+        ],
+        "model_adaptations": {
+          "audio_synthesis": "IndexTTS 2.5：固定角色 5 秒干净音色锚点，按剧情切换 4 条情绪参考（冷峻/低语/咬牙/喘息）并指定目标秒数；ElevenLabs v3：直接插入 [whispers] [hesitates] [exhales sharply] 与省略号控气口；远距喊话在剪映/DAW 加 250Hz 高通 + 25% 房间混响。",
+          "frame_precision_video": "采用声音先行法：拿到定稿配音精确秒数（如 2.8 秒，其中前 0.4 秒为吸气犹豫），再把 0.0-0.4s 闭嘴吸气微动作写进视频时间轴。",
+          "keyframe_control_video": "多人对话需要保稳定声线时，视频生成显式关闭或剥离原生中文对白，仅靠后期对口型或 L-Cut 反打镜承接外部定稿配音。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "图书馆闭馆前隔着两排书架的压低道别",
+          "genre": "campus_slice",
+          "knob_settings": {
+            "pre_line_breath_ms": "420ms",
+            "acoustic_proximity_zone": "常态对话转远距(隔书架)",
+            "tempo_step_pct": "-22%",
+            "emotion_decouple_mode": "音色情感解耦参考(IndexTTS 2.5)"
+          },
+          "director_ir": "9:16 竖屏过肩远景。黄昏空荡的旧图书馆，女生站在两排木书架后背对男生。先用 IndexTTS 2.5 绑定女生固定音色与「克制低语」情绪样本，锁定总时长 3.4 秒：前 420ms 保留轻微吸气停顿，放慢语速 22% 念出「书夹里那张车票，不用还了」，重音压在「不用」。后期对声音做 220Hz 高通轻切与 18% 木质大厅早反射，还原隔着书架的克制距离感。",
+          "compiled_prompt_sample": {
+            "target_family": "audio_synthesis",
+            "prompt_zh": "IndexTTS 2.5 导演参数：音色参考 = Char_Lin_Base.wav（自有授权音色），情感参考 = Emo_Restrained_Low.wav（压抑低语，情感权重 0.72），强制目标时长 = 3.0s，文本 = 「书夹里那张车票，……不用还了。」（重音落「不用」）。后期剪辑在句首前补 420ms 极轻吸气气口，挂 220Hz 高通滤镜、5.5kHz 轻滚降 -2 dB 与 18% 大房间早期反射，严禁使用自动删静音工具抹掉句中逗号停顿。",
+            "prompt_en": "ElevenLabs v3 / TTS voice direction (English adaptation): [hesitates] [soft quiet voice, restrained] \"That train ticket tucked in the book... you don't have to return it.\" Keep 420ms soft inhale before onset, stress on \"don't\", pace 22% slower than neutral. Post EQ/space: gentle high-pass at 220Hz, -2 dB shelf above 5.5kHz, 18% woody hall early reflections to place the speaker two bookshelves away; preserve internal pause."
+          },
+          "why_original": "自创闭馆图书馆隔架道别，把 IndexTTS 2.5 情感解耦与隔物声学距离 EQ 组合成可复用参数。"
+        },
+        {
+          "title": "地牢走廊由远及近脚步伴随审问官逼近",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "pre_line_breath_ms": "180ms",
+            "acoustic_proximity_zone": "远距(>8m) 渐变为 贴耳低语(<0.3m)",
+            "tempo_step_pct": "-25%",
+            "emotion_decouple_mode": "内联音频标签(ElevenLabs v3)"
+          },
+          "director_ir": "16:9 横屏一镜推近。石砌地牢外，审问官边走边说话，从走廊暗处 10 米外走到铁栏前 30 厘米。前句「你藏了三年」走远距参数（300Hz 高通 + 32% 石廊湿混响），伴随沉重靴声由小变大；后句走到铁栏前骤然切为贴耳低语（关闭高通恢复 150Hz 胸腔厚度、混响降至 4%、保留清晰冷笑鼻息），语速压慢 25% 吐出「可他只用了三分钟就卖了你」。",
+          "compiled_prompt_sample": {
+            "target_family": "audio_synthesis",
+            "prompt_zh": "ElevenLabs v3 多距离渐变台词指令：第1句（远距走廊，0-2.2s）用 [calm, cold] 输出「你替他藏了整整三年」，后期做 300Hz 高通 + 32% 石砌长廊混响；2.2-3.0s 脚步声在栏杆前停住并保留 180ms 轻笑鼻息；第2句（贴栏低语，3.0-5.8s）用 [laughs bitterly] [whispers, slow and close] 输出「可他只用了三分钟，就把你的名字交出来了」，混响随自动化曲线在 0.5 秒内收干至 4% 并补回 150Hz 近讲厚底。",
+            "prompt_en": "ElevenLabs v3 proximity-shift voice spec: Line 1 (corridor 10m away, 0.0-2.2s): [cold, measured] \"You hid it for him for three full years.\" Apply 300Hz high-pass and 32% stone corridor wet reverb. 2.2-3.0s: boots halt at the iron bars with a 180ms cold nasal breath. Line 2 (0.3m at bars, 3.0-5.8s): [laughs bitterly] [whispers, slow] \"Yet it took him three minutes to trade your name.\" Automate reverb down to 4% and restore full 150Hz proximity warmth."
+          },
+          "why_original": "自创地牢审问官由远及近逼问，演示动态声学距离自动化如何零成本制造窒息压迫感。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D7-12-score_spotting_silence_cliff",
+      "dimension": "D7",
+      "sub_axis": "D7.4",
+      "axioms": [
+        "AX4",
+        "AX5"
+      ],
+      "name_zh": "配乐情绪进退与静默断崖",
+      "name_en": "Score Entry Swell and Hard-Drop Silence Cliff",
+      "aliases_deconstructed": [
+        "BGM进歌时机",
+        "高潮断音",
+        "神配乐切入",
+        "情绪烘托"
+      ],
+      "one_line_hook": "不在 0 秒乱铺一整首 BGM：在意图拐点后 200-400ms 悄悄进乐、随切镜逐层加编曲、在核心反转前 500-1500ms 一刀切死成静默断崖，退场后再留 3-8 秒无乐呼吸。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "concept_script",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "情绪唤醒依赖预期建立与预期中断（AX4 + AX5）。从头响到尾的配乐会在 20 秒内退化成电梯背景白噪音；相反，只在心理转折点进入并在攀升最高点突然抽离支撑，会让观众听觉惯性瞬间踩空，产生强烈的生理失重与专注力飙升。",
+        "why_it_works": "进点锁住意图变化、推升层与镜头加速度同频、反转前硬切断崖制造情绪失重、退场后留足无乐空白把听觉基准线复位，一首普通纯器乐能打出电影原声级别的拉扯力。",
+        "failure_mode_if_misunderstood": "从 00:00 到 01:30 铺满高燃带人声歌曲，对白听不清且全程没有起伏；或者把配乐断崖乱用在无关紧要的普通换镜处，观众只觉得歌曲播完了或剪辑漏接。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "entry_sneak_in_ms",
+          "name_zh": "意图拐点后进乐延迟与淡入",
+          "name_en": "Post-Shift Entry Sneak-In",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "0ms（单音硬入）至 3000ms（悄然潜入）",
+          "unit": "ms",
+          "default_baseline": "拐点后 300ms 起，淡入 1800ms",
+          "low_end_effect": "0ms 单音硬切（如一声低音钢琴/古琴泛音）：干脆定调，适合惊变与亮底牌",
+          "high_end_effect": "1800-3000ms 低频潜入：观众毫无防备已被拽进压迫情绪"
+        },
+        {
+          "knob_id": "layer_escalation_interval_sec",
+          "name_zh": "编曲加层间隔",
+          "name_en": "Arrangement Layer Escalation Interval",
+          "value_type": "continuous_range",
+          "range_or_options": "4s - 15s",
+          "unit": "s",
+          "default_baseline": "8s",
+          "low_end_effect": "4-6s 快速叠层：竖屏短集密集推进，迅速推到顶峰",
+          "high_end_effect": "12-15s 慢叠层：横屏番剧史诗铺陈，耐得住长线蓄压"
+        },
+        {
+          "knob_id": "pre_reveal_hard_drop_ms",
+          "name_zh": "反转前硬切静默断崖窗",
+          "name_en": "Pre-Reveal Hard-Drop Silence Window",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "400 - 1800ms",
+          "unit": "ms",
+          "default_baseline": "900ms（留 200ms 残响尾散去）",
+          "low_end_effect": "400-600ms：利落一顿立刻砸出真相，适合爽剧快翻面",
+          "high_end_effect": "1200-1800ms：漫长真空只剩呼吸或电流声，适合惨烈背叛与惊悚揭晓"
+        },
+        {
+          "knob_id": "unscored_breathing_gap_sec",
+          "name_zh": "退场后无乐呼吸空白",
+          "name_en": "Unscored Breathing Gap",
+          "value_type": "continuous_range",
+          "range_or_options": "3s - 12s",
+          "unit": "s",
+          "default_baseline": "竖屏 4s / 横屏 8s",
+          "low_end_effect": "3-4s：短集里最低限度的感官复位窗",
+          "high_end_effect": "8-12s：纯环境音与人声呼吸，让下一段配乐进场再次像第一次那样抓人"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "时间线配乐轨呈分段情绪块分布，中间留有清晰空白间隙，绝非从头拉通的直条",
+        "角色眼神变冷或搭上刀柄后约 0.3 秒，低频弦乐或合成器才开始爬起",
+        "最核心的反转台词或露脸前约 1 秒，正在狂飙的配乐突然截断，仅余 200ms 混响尾音与裸露环境声"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏 60-90 秒单集节奏紧凑，全集安排 1-2 次清晰配乐断崖即可，无乐呼吸空白压到 3-5 秒防冷场划走，OP/ED 不占前 3 秒钩子。",
+        "horizontal_16_9": "横屏 2-5 分钟短片可做完整的三段配乐起落弧线，无乐空白敢留到 8-12 秒用精致环境声托底，反转断崖可拉满 1.5 秒。"
+      },
+      "when_to_use": [
+        "真相揭晓、同伴背叛、认出旧友、荒诞反转等需要把观众情绪狠狠拽一下的瞬间",
+        "全集配乐听起来像毫无波澜的背景超市音乐，需要重新设计起落时",
+        "在 Flow Music 浏览器工作台、Udio 与 Suno v5 之间分配不同段落配乐职责时"
+      ],
+      "when_not_to_use": [
+        "对白戏中严禁铺带人声歌词的 Suno 歌曲（必须剥离人声或换纯器乐 Udio / Flow Music）",
+        "30 秒内连用三次以上硬切静默断崖，狼来了效应会彻底透支断崖的惊吓力"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D7-04-tension_breathing_waveform",
+          "relation": "synergy",
+          "combined_effect": "编曲加层间隔与镜头时长加速坡同步，反转断崖与刹停悬崖镜重合，音画呼吸合为一体。"
+        },
+        {
+          "target_dimension_or_card": "D1.3 情绪势能与高频翻面",
+          "relation": "prerequisite",
+          "combined_effect": "配乐进退必须严格贴着剧本的情绪翻面点走，不能跟着无关的转场走。"
+        },
+        {
+          "target_dimension_or_card": "RULE-CON-04 全程高能无呼吸导致感官麻木",
+          "relation": "conflict_avoid",
+          "combined_effect": "留出 3-8 秒无乐呼吸区正是破解 15 秒听觉麻木最直接的工程开关。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "7_cut_audio_binding：标死四节点 [进点：触发动作+300ms 淡入 1.8s] → [加层点：每 X 秒叠打击乐/弦乐] → [断崖点：反转前 Y ms 硬切只留 200ms 残响] → [退场点：2.5s 淡出并留 Z 秒无乐呼吸]；纯器乐走 Flow Music（浏览器工作台）或 Udio，无对白燃曲/OPED 走 Suno v5。",
+        "avoid_words": [
+          "全程高燃BGM",
+          "动感带感神曲",
+          "史诗配乐拉满",
+          "某著名作曲家风格"
+        ],
+        "model_adaptations": {
+          "audio_synthesis": "Flow Music（通过本地浏览器工作台登录 flowmusic.app）：按单场精确时长与情绪递进定制无版权纯器乐情绪段；Udio：分两段生成「低频铺底版」与「叠打击乐推升版」方便剪映精准叠层与硬切；Suno v5：仅用于 OP/ED 与完全关闭对白的纯画面高燃蒙太奇。",
+          "frame_precision_video": "硬切静默断崖那 1 秒的画面必须给出极静极细的视觉锚点（如白炽灯管微微闪烁、雨滴顺帽檐滑落），让断乐后观众眼球有处落脚。",
+          "cinematic_physics_video": "无乐呼吸区给足真实环境动态（风吹草动、远处车灯滑过），靠自然环境声接棒情绪，不显得冷场尴尬。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "法医翻开伪造病历前一秒弦乐骤停",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "entry_sneak_in_ms": "300ms 延迟 / 2000ms 淡入",
+            "layer_escalation_interval_sec": "7s",
+            "pre_reveal_hard_drop_ms": "1000ms",
+            "unscored_breathing_gap_sec": "5s"
+          },
+          "director_ir": "9:16 竖屏悬疑高潮。法医在档案室核对十年前失踪案卷宗。0-5s 纯环境音（翻纸声、走廊远钟，无配乐）；第 5.3s 发现一页纸质发新后，低音大提琴铺底 2 秒悄悄潜入；第 12s 叠入急促拨弦脉冲，镜长从 2.4s 缩到 0.7s；第 19s 手指掀开最后一张伪造签名页前 1.0 秒，配乐一刀硬切（留 200ms 尾音散去），只剩头顶老式白炽灯管滋滋电流声与她停住的呼吸；签名揭晓后留 5 秒纯环境音定场。",
+          "compiled_prompt_sample": {
+            "target_family": "audio_synthesis",
+            "prompt_zh": "Udio 与剪辑配乐调度指令：生成 20 秒递增悬疑纯器乐（前 7 秒仅单把低音大提琴长弓暗鸣，7-15 秒加入紧绷短促提琴拨弦脉冲，无鼓点无人声，1-3kHz 留白）。剪映摆位：0-5s 完全空置；5.3s 淡入 2 秒进乐；19.0s（翻页露出伪造签名前 1.0 秒）在音频轨直接剪断并加 200ms 空间混响尾，19.0-24.0s 仅保留 L3 日光灯 120Hz 电流嗡鸣与纸页轻响。",
+            "prompt_en": "Udio instrumental score + spotting cue: generate a 20s escalating suspense underscore (0-7s solo low cello sustained drone only; 7-15s add tight dry pizzicato pulse, no percussion, no vocals, hollow 1-3kHz midrange). Timeline spotting: keep 0-5s completely unscored; sneak in at 5.3s with 2s fade; execute a hard cut at 19.0s (1.0s before the forged signature reveal) leaving only a 200ms reverb tail over bare fluorescent hum and paper rustle for 5s."
+          },
+          "why_original": "自创档案室查伪造病历桥段，精确量化无乐起手、悄悄潜入、加层推升与 1 秒硬切断崖。"
+        },
+        {
+          "title": "长街雨战鼓点叠满后认出蒙面旧友的骤哑",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "entry_sneak_in_ms": "0ms（单声低鼓定调）",
+            "layer_escalation_interval_sec": "6s",
+            "pre_reveal_hard_drop_ms": "1300ms",
+            "unscored_breathing_gap_sec": "7s"
+          },
+          "director_ir": "16:9 横屏长街夜雨对决。首刀落地瞬间单声低沉大鼓硬入定调；6 秒后加入竹笛急促短音与双鼓交错，配合动作镜加速至 0.6s；第 18 秒主角一刀挑落对方蒙面黑布的瞬间前 1.3 秒，全部鼓点与笛声一刀斩断（干切无长尾），黑布慢动作飘落，整条长街只剩细密雨水敲打青石板的沙沙声，持续 7 秒无配乐凝视。",
+          "compiled_prompt_sample": {
+            "target_family": "audio_synthesis",
+            "prompt_zh": "Flow Music（flowmusic.app 浏览器工作台）定制纯器乐战乐与断崖指令：定制 18 秒递进国风打击乐纯音乐，118 BPM，第 0 秒一记单声厚重低音堂鼓定调，0-6 秒仅干脆低鼓律动，6-18 秒叠入急促高频竹笛短句与密鼓推升，无演唱人声。剪辑在第 16.7 秒挑落黑布瞬间硬切止乐，让 L3 连续雨打石板底噪自然浮出并保持 7 秒纯环境声对视。",
+            "prompt_en": "Flow Music browser workbench instrumental battle cue + drop spec: custom 18s escalating East-Asian percussion underscore at 118 BPM, opening with a single deep war-drum hit at 0s, 0-6s sparse low drum pulse only, 6-18s layering brisk bamboo-flute staccato phrases and dense drums, strictly instrumental with no vocals. Hard-cut the score dead at 16.7s as the black veil lifts, letting continuous rain-on-cobblestone ambience carry 7 full seconds of unscored silent stare."
+          },
+          "why_original": "自创长街挑落蒙面认旧友场面，演示 Flow Music 浏览器工作台定制递进纯器乐并配合 7 秒无乐雨声震慑。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,2278 @@
+{
+  "module_id": "02-叙事留存与剧本引擎",
+  "dimension": "D1",
+  "schema_version": "1.0.0",
+  "cards": [
+    {
+      "id": "D1-01-visual_anomaly_hook",
+      "dimension": "D1",
+      "sub_axis": "D1.1",
+      "axioms": [
+        "AX5",
+        "AX3"
+      ],
+      "name_zh": "0.3秒视觉异常开局",
+      "name_en": "0.3s Visual Anomaly Hook",
+      "aliases_deconstructed": [
+        "黄金三秒",
+        "吸睛首帧",
+        "视觉奇观开场"
+      ],
+      "one_line_hook": "在极普通日常背景里塞入一个违背物理或社会常识的单一视觉反常物，0.3秒强行截停划走手指。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人眼视觉皮层遵循预期误差优先原则（AX3）：对常规环境自动降权忽略，却会对违背重力、比例、因果或社会常态的单一像素异常瞬间分配全部注意力，同时在零台词状态下直接产生待解信息欠账（AX5）。",
+        "why_it_works": "移动端信息流中大量观众处于静音起播状态，视觉异常无需听完一句解释就能在500毫秒内完成解码，以极低认知成本拉高停留意愿。",
+        "failure_mode_if_misunderstood": "把整个背景都做成混乱赛博特效或满屏奇观，导致失去「正常参照物」，观众反而看不出哪里反常，觉得是普通随机AI图直接划走。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "normality_contrast_ratio",
+          "name_zh": "日常底噪占比",
+          "name_en": "Mundane Baseline Ratio",
+          "value_type": "ratio",
+          "range_or_options": "50:50 至 90:10（日常环境面积 : 异常物面积）",
+          "unit": "ratio",
+          "default_baseline": "80:20",
+          "low_end_effect": "50:50：偏奇幻大战或超现实梦境开场，视觉刺激强但缺真实代入反差",
+          "high_end_effect": "90:10：高度写实的日常通勤或茶馆环境里藏一处细微诡异，悬疑与诡谲感拉满"
+        },
+        {
+          "knob_id": "anomaly_read_time_ms",
+          "name_zh": "异常识别耗时",
+          "name_en": "Anomaly Recognition Window",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "200ms - 1200ms",
+          "unit": "ms",
+          "default_baseline": "400ms",
+          "low_end_effect": "200-350ms：第一帧静止状态即显露明显物理违背，适配竖屏强留存",
+          "high_end_effect": "800-1200ms：开场先正常0.6秒再突然偏离常规，适合横屏悬疑慢灼"
+        },
+        {
+          "knob_id": "motion_isolation_mode",
+          "name_zh": "动静隔离模式",
+          "name_en": "Motion Isolation Mode",
+          "value_type": "discrete_levels",
+          "range_or_options": "全静唯异常动 / 全动唯异常静 / 反向违背运动",
+          "unit": "mode",
+          "default_baseline": "全静唯异常动",
+          "low_end_effect": "全静唯异常动：画面稳定且极利于AI锁住人物不崩，焦点100%锁死异常点",
+          "high_end_effect": "反向违背运动：全员顺流而唯独主体逆向，情绪压迫强但需严控镜头稳定度"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "开场前0.5秒画幅视觉重心存在明确违背重力、阴影方向或材质常识的单一物体",
+        "其余70%以上画面保持低饱和、低动态的普通日常场景作为认知参照基准",
+        "关掉音频只看首帧与前2秒动态，仍能立刻发问「这东西怎么会这样」"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "异常物必须落在竖屏中上40%-62%区域，避开底部标题字幕与右侧互动图标，且占据至少15%画幅宽度以防手机小屏看不清。",
+        "horizontal_16_9": "可利用宽画幅左右对称或群像背景做日常参照，把单一异常物放在三分线偏右位置，让观众视线扫过常规群体后猛然撞上反常点。"
+      },
+      "when_to_use": [
+        "竖屏信息流或短视频平台第1集首镜，需要在静音起播状态下1秒内留住路人",
+        "奇幻、悬疑、怪谈或科幻题材，需要不靠旁白直接亮出世界观异常规则时"
+      ],
+      "when_not_to_use": [
+        "日常治愈或平实校园文戏里强塞猎奇特效，会导致观众期待与后续正片割裂而骂标题党",
+        "异常元素本身太小太暗（如远景角落里的一行小字），手机缩略图下根本看不见"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D3.2 前中后景三阶明度分离",
+          "relation": "synergy",
+          "combined_effect": "把日常背景压进中灰低饱和区间，仅给异常物施加高反差明度或单一色温刺点，异常识别耗时可压缩至300ms以内。"
+        },
+        {
+          "target_dimension_or_card": "D7.3 预真空静音与孤立拟音",
+          "relation": "synergy",
+          "combined_effect": "开场瞬间压低普通环境嘈杂声，只放大异常物发出的细微违和声响（如水倒流滴答声），视听双轨锁定诡异感。"
+        },
+        {
+          "target_dimension_or_card": "D4.2 高速大幅晃动运镜",
+          "relation": "conflict_avoid",
+          "combined_effect": "首镜剧烈甩镜或大幅手持晃动会直接淹没日常与异常之间的细微参照差，应锁定机位或仅做极慢前推。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "锁定[画幅]稳机位，80%画幅呈现低饱和写实日常的[具体场所与常态群体]，视觉中心20%区域聚焦[单一明确违背物理或常识的异常物体与动态]，周围人物尚未察觉，形成强烈静默反差。",
+        "avoid_words": [
+          "视觉震撼",
+          "大片开场",
+          "吸睛奇观",
+          "高级悬疑感",
+          "超现实史诗"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "首帧先定死日常背景的平实色调与几何规整度，再把异常物的轮廓、反光材质或逆重力方向写到具体厘米级构图位置。",
+          "frame_precision_video": "按0.0-0.8s建立常规静止环境、0.8-2.5s仅让异常物独立发生逆物理运动，显式写出其余人物与背景保持稳定不乱动。",
+          "cinematic_physics_video": "强调周围环境的真实惯性与唯独中心物体的违背物理矢量（如水柱向上凝聚、影子独立抬臂），机位缓慢稳推增强窥视压迫感。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "清晨茶馆逆流茶柱指认账房",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "normality_contrast_ratio": "82:18",
+            "anomaly_read_time_ms": "350ms",
+            "motion_isolation_mode": "全静唯异常动"
+          },
+          "director_ir": "9:16竖屏平视固定近景。粗墨线配三阶低饱和灰褐宣纸岩彩质感，清晨薄雾中的普通青砖茶馆木桌。画面80%是寻常木桌、热气微散的粗瓷壶与背景模糊闲聊茶客；画面正中偏上一只青灰粗瓷碗内，滚烫茶水却违背重力向上拉出一道三寸细亮水柱，如罗盘指针般笔直颤动着指向门外刚跨过门槛、身着靛蓝长衫的账房先生，茶水表面倒映出门外人惊疑微缩的瞳孔。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "9:16竖屏固定机位近景，2D手绘干墨线配三阶低饱和灰褐岩彩平涂，清晨柔和漫射窗光。寻常古代木桌占据画面下方，背景茶客模糊静止。0.0-0.6秒，画面中上部的青灰粗瓷茶碗平静冒着淡白热气。0.6-2.5秒，碗内琥珀色茶水违背重力垂直向上拉起一道细窄晶亮水柱，水柱在空中微微弯曲颤动，笔直指向右侧虚焦门口刚踏入的蓝衫账房先生，其余茶具与背景纹丝不动。声音：轻柔早市环境底噪突然压低，仅剩细微水珠凝结的清脆拉丝声。",
+            "prompt_en": "Vertical 9:16 locked eye-level close-up, 2D dry-ink outlines with 3-tone muted mineral wash cel shading, soft diffused morning window light. An ordinary worn wooden teahouse table fills the lower frame with static blurred patrons behind. 0.0-0.6s: a plain gray ceramic tea bowl sits quietly emitting faint steam. 0.6-2.5s: amber tea rises upward against gravity into a thin glistening liquid needle hovering three inches above the bowl, trembling slightly as its tip bends horizontally to point directly at a blue-robed accountant stepping across the out-of-focus doorway on the right; all surrounding objects stay completely still. Audio: muted teahouse murmur drops away leaving only a sharp liquid tension hum."
+          },
+          "why_original": "用日常古风茶碗叠加逆重力液体指向，不花一句旁白交代法器追踪与危机逼近，零抄袭既有修仙开场。"
+        },
+        {
+          "title": "末班地铁逆向抬手的独立黑影",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "normality_contrast_ratio": "85:15",
+            "anomaly_read_time_ms": "500ms",
+            "motion_isolation_mode": "反向违背运动"
+          },
+          "director_ir": "16:9横屏平视中景微缓前推。冷白日光灯管照亮凌晨近乎空荡的旧地铁车厢，干净深靛蓝彩线配二阶冷灰赛璐珞阴影与细微胶片暗部噪点。四名疲惫低头看手机的乘客并排坐在左侧，地面投下的四个影子齐齐斜向左前方静止；唯有最右侧靠门站立、双手规矩插在明黄雨衣口袋里的短发女子，她在金属地板与车门上的黑色倒影却脱离身体姿势，缓缓抬起右臂五指张开按向玻璃车窗，车厢其余一切正常行驶。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏中景缓慢匀速前推，冷白顶灯照明的凌晨空荡地铁车厢，清晰深蓝彩线与冷灰二阶赛璐珞阴影，轻微颗粒感。左侧几名上班族低头静止看手机，地面投影整齐向左倾斜；右侧车门旁穿哑光黄雨衣的短发女子双手安静插在衣兜里一动不动，但她投在银灰车门上的深黑影子却违背本体姿势，独自缓缓抬起右臂将五指贴向玻璃窗面。列车平稳微晃，其余灯影与乘客维持日常常态。",
+            "prompt_en": "Horizontal 16:9 slow steady push-in medium shot inside a nearly empty late-night subway car under cold fluorescent overhead tubes, crisp deep-indigo linework with 2-tone cool gray cel shading and subtle grain. Seated commuters on the left stare motionless at their phones with uniform shadows angled left. Standing by the right door, a short-haired woman in a matte yellow raincoat keeps both hands motionless inside her pockets, yet her dark shadow cast across the brushed metal door moves independently, slowly raising its right arm to press five spread fingers against the window glass while the train glides steadily on."
+          },
+          "why_original": "利用乘客高度规整的日常通勤画面放大单一影子越轨，静音起播也能在半秒内拉满都市怪谈悬疑势能。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D1-02-inverted_causality_cold_open",
+      "dimension": "D1",
+      "sub_axis": "D1.1",
+      "axioms": [
+        "AX5",
+        "AX4"
+      ],
+      "name_zh": "因果倒置结果前置开局",
+      "name_en": "Inverted Causality Cold Open",
+      "aliases_deconstructed": [
+        "倒叙开头",
+        "先果后因",
+        "名场面切片前置"
+      ],
+      "one_line_hook": "第0秒直接抛出已经发生的不可逆后果并藏起一半原因，逼迫大脑留下来追问「到底发生了什么」。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "大脑天然排斥「已知强烈结果却缺失前置因果」的认知缺口（AX5信息欠账与蔡格尼克效应）；把原本位于第40秒的后果切到第0秒，立刻压缩钩子延迟并激活观众的主动推理模式（AX4主观时间加速进入）。",
+        "why_it_works": "彻底绕开顺叙开局必须先介绍人物关系、地点与动机的沉闷期，用已经落地的高浓度情绪或荒诞处境替前史铺垫「预付利息」。",
+        "failure_mode_if_misunderstood": "一是把结局彻底剧透光导致后面无悬念；二是回切前史后拖沓超过30秒还没接上开头，观众彻底忘记首镜欠账并划走。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "outcome_exposure_ratio",
+          "name_zh": "后果暴露比例",
+          "name_en": "Outcome Exposure Ratio",
+          "value_type": "ratio",
+          "range_or_options": "30% - 70%（露出视觉后果，隐去动机或始作俑者）",
+          "unit": "ratio",
+          "default_baseline": "50%",
+          "low_end_effect": "30%：只露局部狼藉或残缺道具，悬疑浓但情绪冲击稍弱",
+          "high_end_effect": "70%：直接展示角色狼狈或极端抉择现场，保留「为何如此」核心谜底，强抓泛流量"
+        },
+        {
+          "knob_id": "rewind_anchor_interval_sec",
+          "name_zh": "回切前史间隔",
+          "name_en": "Flashback Rewind Window",
+          "value_type": "continuous_range",
+          "range_or_options": "2.0s - 6.0s",
+          "unit": "sec",
+          "default_baseline": "3.0s",
+          "low_end_effect": "2.0s：极快闪切进主线，适配9:16快节奏爽剧与喜剧反差",
+          "high_end_effect": "5.0-6.0s：给足悲剧或史诗残局的喘息氛围，适配16:9中长漫剧"
+        },
+        {
+          "knob_id": "anchor_prop_persistence",
+          "name_zh": "跨时间锚点物件数",
+          "name_en": "Cross-Time Anchor Props",
+          "value_type": "discrete_levels",
+          "range_or_options": "1个核心物件 / 2个物件联动",
+          "unit": "count",
+          "default_baseline": "1个核心物件",
+          "low_end_effect": "1个高辨识物件（如带编号的熔毁芯片或碎裂佩玉），回切前史瞬间观众立刻对上时间线",
+          "high_end_effect": "2个物件联动适合悬疑双线，但需防手机小屏认知超载"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "第0-3秒直接呈现极端状态（毁掉珍物、身陷险境、高傲者狼狈跌落），不交代前因",
+        "画面包含一个颜色或形状极醒目的锚点物件，并在第3-6秒通过黑场或时间戳字幕硬切回事件发生前",
+        "回切后的第1个镜头里，同一锚点物件以完好无损的常态出现，瞬间完成时空绑定"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "时间戳转场字号要大且居中偏上（如「十分钟前」），停顿不超过0.8秒，切回起因后首镜直接特写完好状态的同一锚点物件。",
+        "horizontal_16_9": "可用声音倒带或低频抽空配合2帧白闪完成时空回溯，在左右分屏或景深变化里做「破损结果 vs 完好起因」的强烈对比。"
+      },
+      "when_to_use": [
+        "故事前史铺垫需要15秒以上、顺叙必然导致前3秒平淡流失的剧情集",
+        "反差喜剧或智斗反转剧，先把荒诞惨状摆出来能直接拉满好奇心"
+      ],
+      "when_not_to_use": [
+        "本身开场第1秒就已经在激烈交手、无需回溯铺垫的直给动作集",
+        "连续三集都用「三十分钟前」同一招式倒叙，会让追更观众产生套路疲劳"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D7.2 图形匹配转场",
+          "relation": "synergy",
+          "combined_effect": "把首镜里「烧毁变黑的芯片」通过同位置同大小的图形匹配硬切为十分钟前「崭新发亮的芯片」，连时间戳字幕都能省去一半字数。"
+        },
+        {
+          "target_dimension_or_card": "D1-13 道具状态替代旁白",
+          "relation": "prerequisite",
+          "combined_effect": "倒叙前后必须靠同一具象道具的「破损 vs 完好」状态完成时间锚定，否则观众会晕时间线。"
+        },
+        {
+          "target_dimension_or_card": "D1-03 单镜认知负荷预算闸门",
+          "relation": "conflict_avoid",
+          "combined_effect": "倒叙首镜严禁同时塞进大段前史字幕解释，否则既剧透又炸穿认知预算。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "分两镜构建因果倒置：镜A（0-3s）极近景锁定[角色亲手造成或承受的不可逆极端结果]与[高辨识锚点物件受损态]，伴随反常冷静或崩溃微表情；镜B（3-5s）同构图硬切为[回溯时间前]该锚点物件的完好常态，直接开启起因冲突。",
+        "avoid_words": [
+          "震撼倒叙",
+          "反转开局",
+          "悬念拉满",
+          "烧脑神剧感"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "把镜A与镜B拆成两段独立2.5秒提示词，明确锁定锚点物件在两镜中的相同屏幕坐标（如居中偏下55%），依靠后期硬切完成时空回跳。",
+          "keyframe_control_video": "用首尾帧或两张同构图首帧图分别画好「受损结果态」与「完好起因态」，避免视频模型单段硬切时把角色脸和物件一起融变形。",
+          "audio_synthesis": "镜A末尾加入150ms高频磁带倒转或金属回弹音效，在回切镜B瞬间落入安静日常环境底噪，强化时间倒流体感。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "熔炉焚毁忠诚徽章十分钟前",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "outcome_exposure_ratio": "55%",
+            "rewind_anchor_interval_sec": "3.0s",
+            "anchor_prop_persistence": "1个核心物件"
+          },
+          "director_ir": "9:16竖屏极近景。冷青工业铁壁与炽橙熔炉底光强烈对撞，硬边锐利黑线配二阶高反差赛璐珞。0.0-2.8s，穿灰白审核员制服的年轻男人戴着漆黑隔热手套，面带如释重负的微笑，松手将一枚刻着醒目赤红编号「07」的银白金属记忆芯片扔进翻滚橙红铁水，芯片沉没瞬间火花四溅；2.8s硬切极简黑底白字「十分钟前」；3.5s同位置极近景，同一枚崭新发亮的「07」芯片正被一只颤抖的手别在他的胸口领章上。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "9:16竖屏极近景，硬边闭合黑线与高反差赛璐珞阴影，暗蓝钢壁与下方炽橙熔炉强逆光。0.0-1.2秒，一只戴哑光黑隔热手套的手悬在翻滚铁水上方，指间捏着一枚带醒目赤红数字07的银色六角芯片，背景里年轻男审核员下巴与嘴角透出平静微笑。1.2-2.8秒，手指果断松开，芯片垂直坠入炽热铁水激起一圈亮橙火星，逐渐沉没变红。声音：低沉熔炉轰鸣与金属入液嗤响，末尾0.2秒骤然静默。",
+            "prompt_en": "Vertical 9:16 extreme close-up, crisp closed black ink lines with high-contrast 2-tone cel shading, cold slate steel wall lit from below by intense orange furnace glow. 0.0-1.2s: a matte black insulated gloved hand holds a silver hexagonal memory chip stamped with a bold crimson number 07 above molten metal, the blurred lower face of a young inspector smiling calmly behind it. 1.2-2.8s: the fingers release cleanly, the chip drops straight into glowing orange liquid steel bursting small sparks as it sinks. Audio: deep furnace roar and sharp metallic hiss cutting abruptly to silence at the end."
+          },
+          "why_original": "把「亲手销毁刚获嘉奖的忠诚芯片」提前到第0秒，无需铺陈赛博洗脑背景即刻制造强认知违背。"
+        },
+        {
+          "title": "宗门长老被缚灶台踩风箱",
+          "genre": "comedy_parody",
+          "knob_settings": {
+            "outcome_exposure_ratio": "65%",
+            "rewind_anchor_interval_sec": "2.5s",
+            "anchor_prop_persistence": "1个核心物件"
+          },
+          "director_ir": "16:9横屏平视中景。明快粗细变化墨线配暖调三阶平涂，烟火气浓厚的土灶柴房。0.0-2.5s，身着华丽暗金云纹道袍、须发威严的白眉老者，腰间被麻绳牢牢绑在灶台柱上，左脚正屈辱而卖力地猛踩木风箱，灶台边缘蹲着一只甩尾巴的肥橘猫死死盯着砂锅鱼汤，老者身旁断成两截的青铜戒尺插在柴火堆里；2.5s快闪切回「半刻钟前」，同一把完好无损的青铜戒尺正被老者气势汹汹拍在破院木门上。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏中景固定机位，明快粗细变化的2D手绘黑线与暖黄三阶赛璐珞平涂，农村土灶柴房暖火光。身穿华丽暗金云纹道袍的威严白眉老者被粗麻绳绑在灶台边，脸上沾着两道黑灰，一脸悲愤却不得不右脚飞快踩着木风箱鼓风，灶台石沿蹲着一只圆润橘猫淡定盯着冒白气的砂锅，前方柴堆插着半截断掉的青铜戒尺。热气袅袅上升，画面干净搞笑反差感足。",
+            "prompt_en": "Horizontal 16:9 locked medium shot, expressive varied-weight 2D ink lines with warm 3-tone cel shading inside a rustic firewood kitchen lit by glowing hearth fire. A dignified white-browed elder in ornate dark-gold ceremonial robes is tied to a stove post with hemp rope, soot smudged across his grimacing cheek as he furiously pumps a wooden foot bellows; a plump ginger cat sits calmly on the stone ledge watching a steaming clay soup pot, with a snapped bronze ruler jammed into the kindling pile in the foreground."
+          },
+          "why_original": "用高威严角色落入琐碎屈辱的荒诞后果前置，把喜剧期待势能瞬间推顶。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D1-03-cognitive_load_gatekeeper",
+      "dimension": "D1",
+      "sub_axis": "D1.1",
+      "axioms": [
+        "AX5",
+        "AX6",
+        "AX3"
+      ],
+      "name_zh": "单镜认知负荷预算闸门",
+      "name_en": "Single-Shot Cognitive Load Gatekeeper",
+      "aliases_deconstructed": [
+        "做减法",
+        "删废话",
+        "单镜一件事",
+        "防模型算崩"
+      ],
+      "one_line_hook": "把开局及关键单镜死锁在「1主体+1核心物理动作+≤1信息轨」，同时防住观众划走与AI模型注意力稀释。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "motion_i2v",
+        "post_fix"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人类工作记忆在2秒内仅能可靠追踪1到2个显著变化焦点（AX5/AX3）；扩散视频模型（DiT）的交叉注意力机制在单条3-5秒片段内面对多主体多阶段指令时同样发生权重摊薄，触发换脸、肢体增生与跳动作（AX6）。",
+        "why_it_works": "严控单镜信息实体数，既把人类解码阻力压到地板，又把生成模型的时空算力100%集中到唯一要表现的戏剧动作上，实现留存率与首抽成功率双赢。",
+        "failure_mode_if_misunderstood": "误以为「减负荷」等于「画面空洞无事发生」，把唯一焦点也删成空旷慢推风景，结果负荷虽低但刺激归零。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "focal_subject_cap",
+          "name_zh": "焦点主体上限",
+          "name_en": "Focal Subject Cap",
+          "value_type": "discrete_levels",
+          "range_or_options": "1主0副 / 1主1前景虚化副 / 2主对峙（严禁≥3主）",
+          "unit": "subjects",
+          "default_baseline": "1主1前景虚化副",
+          "low_end_effect": "1主0副：极限聚焦单人状态或单一关键道具，AI稳定性最高",
+          "high_end_effect": "2主对峙：适合反打或对抗，但必须以景深或明度明确视觉主次"
+        },
+        {
+          "knob_id": "causal_steps_per_shot",
+          "name_zh": "单镜物理因果阶数",
+          "name_en": "Causal Action Steps Per Shot",
+          "value_type": "discrete_levels",
+          "range_or_options": "1阶单一动作 / 2阶起承动作（超过必拆镜）",
+          "unit": "steps",
+          "default_baseline": "1阶单一动作",
+          "low_end_effect": "1阶单一动作（如「伸手按入齿轮」）：2-3秒精准演透，零穿模",
+          "high_end_effect": "2阶起承（如「推门后猛然停步」）：适合4-5秒过渡，不可再叠第3动作"
+        },
+        {
+          "knob_id": "jargon_term_budget",
+          "name_zh": "首10秒专有名词预算",
+          "name_en": "First-10s Proper Noun Budget",
+          "value_type": "continuous_range",
+          "range_or_options": "0 - 2 个（前3秒强制为0）",
+          "unit": "terms",
+          "default_baseline": "0 个",
+          "low_end_effect": "0个生僻专有名词：零门槛入戏，泛流量与跨文化观众无障碍看懂",
+          "high_end_effect": "2个以上生僻设定词：立刻筛走80%非原著路人观众"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "任意暂停一帧，观众无需思考即可用一句主谓宾短语复述画面内容（谁在做什么）",
+        "画面、字幕与声音三轨绝不同时灌输两条互不相关的独立信息",
+        "前10秒剧本中不出现超过1个世界观专有名词，背景靠服饰器物自然显露"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏横向像素极窄，开局必须坚守「1主0副」或「前景虚化遮挡+中景1主」的纵向单焦点布局，严禁并排塞入三个半身人物。",
+        "horizontal_16_9": "横屏可容纳双人对峙或「1主+环境大道具」，但单镜核心动态仍应限制在1到2阶，防止多处同时发生大位移让眼球失焦。"
+      },
+      "when_to_use": [
+        "把长篇小说第一章改写为1-3分钟AI漫剧开场脚本的删减审计阶段",
+        "某个分镜连续抽卡超过3次依然崩手、跳动作或观众反馈看不懂时"
+      ],
+      "when_not_to_use": [
+        "剧集已经建立完整认知（第60秒后）需要刻意用多线交叉快剪制造大战混乱压迫时",
+        "专供硬核设定党逐帧暂停寻找彩蛋的片尾世界观地图画面"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D8.4 单镜多因果翻车排查",
+          "relation": "synergy",
+          "combined_effect": "在剧本阶段就拦住超过2阶动作和3个主体的镜次，直接从源头砍掉下游60%的视频模型抽卡废片。"
+        },
+        {
+          "target_dimension_or_card": "D4.4 漫画格间留白省略",
+          "relation": "synergy",
+          "combined_effect": "把原本塞在一条镜里的「拔刀→冲刺→斩断→落血」四阶动作，砍成「拔刀蓄力」直接硬切「落血定格」，负荷减半而张力翻倍。"
+        },
+        {
+          "target_dimension_or_card": "D1-13 道具状态替代旁白",
+          "relation": "prerequisite",
+          "combined_effect": "砍掉专有名词旁白后，必须用1件可视化道具状态承接被删掉的设定信息。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "将多步骤剧本文本拆解为原子单镜：仅留[1名焦点主体]、[1个视觉锚物]与[1项可观测物理变化]，删去所有历史背景词、人名头衔与次要角色动作，把被拆出的后续动作移交下一镜。",
+        "avoid_words": [
+          "信息量拉满",
+          "宏大群像同时交战",
+          "复杂连招一镜到底",
+          "交代完整背景"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "每条3-5秒提示词严格只写1个主动作弧线与1个次级物理反应（如发丝或水汽），其余画面元素显式锁定为静态支撑。",
+          "cinematic_physics_video": "当剧本存在多阶段动作时，主动拆为两镜接力，不在单条提示词内同时要求推镜、转身、掏道具和开口说长句。",
+          "keyframe_control_video": "用单张构图干净的首帧图框死单焦点构图，只让画面中唯一的关键手部或机关发生状态变化。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "铁匠徒弟肉身嵌合烫红齿轮",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "focal_subject_cap": "1主0副",
+            "causal_steps_per_shot": "1阶单一动作",
+            "jargon_term_budget": "0 个"
+          },
+          "director_ir": "9:16竖屏大特写固定机位。删去全部宗门历史旁白，只保留1只布满旧烫疤的少年右手与左前臂裸露的青铜凹槽。干笔粗墨线配暗褐三阶平涂，冷灰炉房背景全虚化。0.0-2.2s，少年手指发颤却毫不犹豫地将一枚暗红滚烫的小型青铜齿轮按进左臂凹槽，接触皮肉瞬间冒出一缕急促白烟，齿牙咬合发出干脆一声金属锁死轻响。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "9:16竖屏固定机位大特写，2D粗墨线与暗褐低饱和三阶平涂，背景深度虚化。画面唯一焦点是少年布满烫疤的双手与左小臂内侧的金属凹槽。0.0-1.0秒，右手颤抖捏着一枚泛着暗红余温的青铜小齿轮贴近左臂凹槽。1.0-2.5秒，右手猛力将齿轮按压嵌死进凹槽，皮肉接触处嗤地腾起一小缕细白蒸气，手指因吃痛瞬间绷紧发白。全镜无多余人物与文字。",
+            "prompt_en": "Vertical 9:16 locked extreme close-up, 2D bold ink linework with muted dark-brown 3-tone cel shading against a deeply blurred workshop background. The sole focus is a teen's scarred hands and a recessed bronze socket built into his left forearm. 0.0-1.0s: trembling right fingers position a faintly glowing hot bronze gear above the forearm socket. 1.0-2.5s: the fingers press the gear firmly until it snaps flush into place, sending up a thin sudden wisp of white steam from the skin while the knuckles clench pale with pain. Zero extra characters or text."
+          },
+          "why_original": "把原本200字玄幻世界观与人物身世压成一个1主体1动作的2.5秒物理特写，零专有名词却交代全部悲壮处境。"
+        },
+        {
+          "title": "深海窗裂高压水丝削断钢扶手",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "focal_subject_cap": "1主0副",
+            "causal_steps_per_shot": "1阶单一动作",
+            "jargon_term_budget": "0 个"
+          },
+          "director_ir": "16:9横屏微仰近景稳机位。昏暗深海舱室仅靠暗蓝舷窗微光与顶部橙色警示闪灯照亮，锐利闭合黑线与硬边金属高光。全镜不出现多余船员与操作台文字，唯一焦点是厚重圆形观察窗边缘崩开的一道细缝：0.0-2.0s，一条极细亮白高压水线从裂缝猛射而出，精准斜削过前景一根冷灰钢制扶手，切口瞬间迸出尖锐火花并将半截钢管震落画外。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏稳定近景，锐利闭合黑线与硬边赛璐珞金属高光，昏暗深海潜航舱内幽蓝窗光对抗间歇暗橙警示灯。厚重圆形观察窗玻璃边缘裂开一道细纹，一条笔直刺目的高压白水柱从细缝骤然喷射，如激光般精准切过前景冷灰不锈钢扶手，切口爆出一簇短暂亮白火花，截断的半段钢管清脆坠落出画。构图极简，仅聚焦裂缝、水丝与断管三者因果。",
+            "prompt_en": "Horizontal 16:9 steady close-up, crisp closed black ink outlines with sharp metallic cel highlights inside a dim deep-sea cabin lit by cold abyssal blue window glow and a pulsing amber warning lamp. A hairline crack opens at the rim of the thick circular porthole, shooting a razor-thin high-pressure white jet of seawater straight across a foreground steel handrail; sparks flare briefly as the jet slices cleanly through the metal bar, sending the severed half tumbling out of frame. Clean minimal composition focused strictly on crack, water jet, and severed pipe."
+          },
+          "why_original": "用单镜单一物理事件替代深海气压科普旁白，观众0.5秒体会八百大气压的致命杀伤力，且极利于模型稳定输出。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D1-04-desire_resistance_irreversible_stakes",
+      "dimension": "D1",
+      "sub_axis": "D1.2",
+      "axioms": [
+        "AX5"
+      ],
+      "name_zh": "欲望阻力不可逆代价三元引擎",
+      "name_en": "Desire-Resistance-Irreversible Stakes Engine",
+      "aliases_deconstructed": [
+        "戏剧冲突",
+        "强冲突",
+        "压迫感",
+        "防流水账"
+      ],
+      "one_line_hook": "用「可见目标×打得痛的阻力×输了无法撤回的代价」乘法核验每场戏，任一项归零立刻重写。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "concept_script",
+        "storyboard"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "依据AX5戏剧最小原子公理，观众是否揪心取决于「具体欲望×实质阻力×不可逆代价」三项乘积。只要代价可逆（输了能重来）或阻力虚假（反派纯嘴炮一碰就碎），乘积趋近于零，再昂贵的特效也只是一场无聊演示。",
+        "why_it_works": "把抽象的「我要变强/复仇」具象成屏幕可见的争夺标的，并绑上一旦失手就永久丧失的硬代价，让观众立刻站进主角视角共同计算得失。",
+        "failure_mode_if_misunderstood": "用「毁灭全宇宙」这类宏大空洞代价充数，观众反而毫无痛感；真正刺痛观众的是贴近肉身与个人执念的具象不可逆损失。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "desire_concreteness",
+          "name_zh": "欲望可视化刻度",
+          "name_en": "Desire Visual Concreteness",
+          "value_type": "discrete_levels",
+          "range_or_options": "抽象理念 / 具象单件目标物 / 限时触手可及目标",
+          "unit": "level",
+          "default_baseline": "具象单件目标物",
+          "low_end_effect": "抽象理念：只能靠角色喊口号表达，极易沦为说教",
+          "high_end_effect": "限时触手可及目标（如滑向深渊边缘的半枚解药）：零台词也能瞬间拉紧神经"
+        },
+        {
+          "knob_id": "resistance_tier",
+          "name_zh": "阻力硬核层级",
+          "name_en": "Resistance Severity Tier",
+          "value_type": "discrete_levels",
+          "range_or_options": "口头嘲讽 / 物理强压 / 规则锁死 / 内在自我撕裂",
+          "unit": "tier",
+          "default_baseline": "物理强压",
+          "low_end_effect": "口头嘲讽：仅能当开胃挑衅，不能撑过15秒主冲突",
+          "high_end_effect": "规则锁死或内在撕裂：逼迫主角动脑或流血破局，单集记忆点极强"
+        },
+        {
+          "knob_id": "stakes_irreversibility",
+          "name_zh": "代价不可逆度",
+          "name_en": "Stakes Irreversibility",
+          "value_type": "continuous_range",
+          "range_or_options": "1（可挽回丢脸） - 10（永久毁灭/失去不可替代之物）",
+          "unit": "score",
+          "default_baseline": "7",
+          "low_end_effect": "1-3分：适合轻量校园日常与喜剧社死，靠高频荒诞补足张力",
+          "high_end_effect": "7-10分：适合动作、悬疑与暗黑奇幻，确保每场交锋都带有真实肉痛感"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "开场前15秒内画面明确出现主角想要保住或抢到的具体实物/人/证明",
+        "阻力方在画面中对主角造成真实可见的物理受损、空间压缩或处境恶化",
+        "冲突临界点清晰展示「失手就会当场永久损毁或失去」的视觉凭证"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "利用上下纵深把「渴望目标物」置于画面下方伸手可及处，把「压迫阻力」压在画面上方形成垂直泰山压顶构图。",
+        "horizontal_16_9": "将主角与目标物置于左右两端，把阻力方横插在中间阻断通道，一眼建立三元空间拓扑。"
+      },
+      "when_to_use": [
+        "每一集剧本立项和分场审稿前，作为强制性「三元乘法体检门禁」",
+        "当爽剧变得乏味、观众评论主角像开挂走过场时，立刻加厚阻力与代价"
+      ],
+      "when_not_to_use": [
+        "纯治愈风景散文或毫无叙事诉求的纯视觉情绪MV",
+        "连载前两集就把代价直接拧到「世界末日」，导致后50集彻底失去升级余地"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D1-05 硬倒计时物理压迫",
+          "relation": "synergy",
+          "combined_effect": "给三元冲突加上明确物理截止时间，让不可逆代价从静态威胁变成每秒迫近的窒息压力。"
+        },
+        {
+          "target_dimension_or_card": "D6.1 潜台词与情绪掩饰链",
+          "relation": "synergy",
+          "combined_effect": "当不可逆代价压顶而主角又必须强装镇定不露破绽时，微小部位泄露的情绪张力会翻倍爆发。"
+        },
+        {
+          "target_dimension_or_card": "D5.2 蓄力顿帧与反冲能量链",
+          "relation": "synergy",
+          "combined_effect": "戏里的实质阻力直接对应物理上的停滞顿帧与受力形变，让剧作张力和动作重量感彻底同频。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "同一镜头内同时可视化三元坐标：前景或一侧给出[具象目标物与濒临损毁的不可逆状态]，主体呈现[带伤或受限姿态拼死逼近]，阻力方以[压倒性空间占比或物理封锁]卡死路径。",
+        "avoid_words": [
+          "命运之战",
+          "绝境求生",
+          "燃爆全场",
+          "拯救世界",
+          "满屏紧张感"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "用清晰三点三角构图把「受伤主体」「阻挡障碍」「濒危目标物」摆进同一首帧，靠明度高光突出目标物。",
+          "cinematic_physics_video": "聚焦主角身体对抗物理阻力的真实吃力感（指节抠裂石沿、肩背负重下沉）与目标物逐渐滑落或焚毁的动态威胁。",
+          "frame_precision_video": "拆为前1.5秒展现阻力压垮防线，后1.5秒特写目标物即将不可逆毁灭的细微物理变化（如纸页卷边燃火）。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "火海账房徒手抢夺孤本契约",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "desire_concreteness": "限时触手可及目标",
+            "resistance_tier": "物理强压",
+            "stakes_irreversibility": "9"
+          },
+          "director_ir": "9:16竖屏低机位仰俯纵深。暗棕木梁塌落与明橙烈焰强反差，粗粝墨线与三阶岩彩阴影。0.0-3.0s，滚烫断梁横压在瘦削账房少年后背将其死死按在青砖地，少年咬牙拖着渗血右臂拼命向前探指，距他指尖仅剩五厘米处，一页盖着朱红官印的泛黄卖身孤本契约一角已被火舌舔焦卷曲，火星不断飘落向印章中心。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "9:16竖屏贴地低机位纵深特写，粗粝干墨线与三阶暖橙暗褐平涂，起火古代账房内火光剧烈跳动。前景地面躺着一页盖有朱红方印的泛黄纸契，纸角正被橘红火苗舔烧卷黑并逼近印章；中景处一根燃烧断木横压在瘦弱少年后背，他青筋暴起的右手从木梁下死命前伸，指尖颤抖距纸契仅差寸许，灼热灰烬不断滚落。镜头贴地微颤，压迫感凝实。",
+            "prompt_en": "Vertical 9:16 ground-level low-angle depth close-up, gritty dry-ink outlines with 3-tone burnt-amber and dark-umber cel shading inside a burning timber ledger hall. In the sharp foreground lies a yellowed paper deed stamped with a vermilion seal as orange flames curl across its corner toward the stamp; just behind, a charred roof beam pins a thin youth to the flagstones while his scratched right arm strains forward desperately, trembling fingertips mere inches short of the burning contract as hot ash falls."
+          },
+          "why_original": "把「救家族清白」压成一张正被烧向红印的孤本契约和压背断梁，三元冲突在一帧里无需解说全部成立。"
+        },
+        {
+          "title": "失压气闸外夺回女儿旧磁带",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "desire_concreteness": "限时触手可及目标",
+            "resistance_tier": "规则锁死",
+            "stakes_irreversibility": "8"
+          },
+          "director_ir": "16:9横屏平视中近景。幽暗潮湿的旧石廊与灰白雾墙对撞，细密排线配冷蓝单色基调与单点暗黄暖光。吞噬记忆的灰白雾幕正以肉眼可见的速度吞没走廊地板，雾幕边缘静静躺着一盘缠着淡黄贴纸的旧式录音磁带；被门框银色禁制锁链拉住脚踝的守塔人单膝跪地前扑，锁链崩得笔直火星微溅，灰雾已漫过磁带塑料壳一半，贴纸颜色正在迅速褪成死白。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏中近景固定机位，细密手绘排线配低饱和冷灰蓝基调，唯独右侧地面一盘淡黄贴纸旧磁带泛着微弱暖色。0.0-1.5秒，右侧翻涌的苍白浓雾贴着石地缓慢推进，吞没半截磁带，贴纸色彩肉眼可见褪成灰白。1.5-3.0秒，左侧守塔人奋力向前扑抓，脚踝上亮银锁链瞬间绷直发颤迸出细小火花，将他死死拽停在距磁带一掌之外。",
+            "prompt_en": "Horizontal 16:9 locked medium close-up, fine hatched ink linework with desaturated slate-blue wash, punctuated only by a pale yellow sticker on an old cassette tape resting on the right stone floor. 0.0-1.5s: a dense pale mist creeps steadily across the flagstones, swallowing half the cassette as its yellow label visibly bleaches into dead gray. 1.5-3.0s: a tower keeper lunges desperately from the left until silver ward-chains bolted to his ankle snap taut with sharp metallic sparks, halting his outstretched fingers a palm's width short of the fading tape."
+          },
+          "why_original": "用「褪色磁带」可视化记忆永久抹除的不可逆代价，叠加银链物理禁制，建立高共情奇幻冲突。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D1-05-ticking_clock_compression",
+      "dimension": "D1",
+      "sub_axis": "D1.2",
+      "axioms": [
+        "AX5",
+        "AX4"
+      ],
+      "name_zh": "硬倒计时物理压迫",
+      "name_en": "Physical Ticking-Clock Compression",
+      "aliases_deconstructed": [
+        "倒计时",
+        "生死时速",
+        "紧迫感"
+      ],
+      "one_line_hook": "用不可逆燃烧、渗漏或合拢的物理计时载体锁死剩余时间，迫使主观时间拉长并剥夺角色退缩余地。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "motion_i2v",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "明确的截止边界会同步激活AX4高危预测时间感知（主观秒数被拉长）与AX5资源稀缺效应；当计时载体以连续可见的物理耗损（而非屏幕浮夸UI红字）呈现时，观众大脑无需换算数字就能直观感到生死迫近。",
+        "why_it_works": "普通打斗或解谜如果没有截止线，观众会默认「慢慢打总能赢」；塞进一条肉眼可见的耗损进度条，每一个微小卡顿或失误瞬间都变成致命威胁。",
+        "failure_mode_if_misunderstood": "一是倒计时到了0秒却毫无后果继续磨蹭（彻底毁掉信任）；二是屏幕角落硬叠廉价数字红字而画面内部毫无时间流逝感。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "clock_carrier_type",
+          "name_zh": "计时物理载体",
+          "name_en": "Physical Clock Carrier",
+          "value_type": "discrete_levels",
+          "range_or_options": "燃烧耗尽物 / 液面淹没或滴漏 / 机械合拢结构 / 生理读数灯",
+          "unit": "carrier",
+          "default_baseline": "机械合拢结构",
+          "low_end_effect": "生理读数灯（如呼吸阀红格）：极易读且适配科幻医疗，但偏冷机械",
+          "high_end_effect": "燃烧耗尽物或液面淹没（如燃到指尖的引信、漫过下巴的冰水）：自带触觉痛感与全年龄跨文化可读性"
+        },
+        {
+          "knob_id": "cutback_frequency_sec",
+          "name_zh": "倒计时插切频次",
+          "name_en": "Clock Cutback Interval",
+          "value_type": "continuous_range",
+          "range_or_options": "每 8s 一次加速至每 1.5s 一次",
+          "unit": "sec",
+          "default_baseline": "每 5s → 3s → 1.5s 渐密",
+          "low_end_effect": "恒定慢插切：适合悬疑慢熬与潜伏渗透",
+          "high_end_effect": "渐密插切配合剪辑加速：把最后5秒逼出窒息心率同步效应"
+        },
+        {
+          "knob_id": "deadline_breach_consequence",
+          "name_zh": "归零违约率",
+          "name_en": "Deadline Breach Reality",
+          "value_type": "discrete_levels",
+          "range_or_options": "最后0.1秒惊险截停 / 真正归零承受部分不可逆后果",
+          "unit": "mode",
+          "default_baseline": "真正归零承受部分不可逆后果",
+          "low_end_effect": "每次都在0.1秒完美脱险：用过两次后观众就再也不紧张",
+          "high_end_effect": "允许偶尔真正归零付出惨痛代价：彻底立住全剧铁律，后续每次倒计时都让人真捏汗"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "每隔数镜规律性切回同一计时物理载体，显示其剩余长度、液位或缝隙肉眼可见缩减",
+        "配乐或拟音带有稳定节拍脉冲（滴水、齿轮咔哒、警报短鸣），且随时间逼近频率加快或音高微升",
+        "角色动作明显受时间逼迫出现失误、打滑或放弃优雅动作改用暴力破局"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏天然适合「自上而下压迫」的物理计时（坠落的青铜闸门、向上漫升的水线、往下烧尽的烛芯），进度一目了然。",
+        "horizontal_16_9": "横屏适合「左右夹逼」的计时（两侧合拢的铁壁、横向蔓延的导火索或列车冲向断桥的横向进度）。"
+      },
+      "when_to_use": [
+        "解谜、潜入、拆弹、谈判或逃生等原本缺少肉搏视觉刺激的文戏段落",
+        "单集高潮前30秒，用来强制收束节奏并逼出角色极限爆发"
+      ],
+      "when_not_to_use": [
+        "角色正处于慢节奏回忆、情感倾诉或需要品味的静谧余韵段落",
+        "明知剧本最后不敢让归零发生、且前两集刚刚玩过「最后1秒解除」的套路时"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D7.2 剪辑渐密呼吸波形",
+          "relation": "synergy",
+          "combined_effect": "把计时载体的插切间隔从4秒缩短到1.5秒再到0.6秒，画面频率直接接管观众心率。"
+        },
+        {
+          "target_dimension_or_card": "D6.2 手部与颈喉微编码",
+          "relation": "synergy",
+          "combined_effect": "倒计时特写紧接角色插钥匙打滑、指节出汗发抖的局部特写，紧张感远胜人脸大喊大叫。"
+        },
+        {
+          "target_dimension_or_card": "D1-14 冗长解释性台词",
+          "relation": "conflict_avoid",
+          "combined_effect": "倒计时还剩十秒却站着互喷半分钟嘴炮，会瞬间击穿物理可信度，此时对白必须压到3字短指令。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "设置可跨镜追踪的[物理耗损计时载体]（标明起始余量与当前余量比例），通过与[主角受阻焦灼动作]交替插切，配合[单调重复且渐急的物理拟音脉冲]推进压迫。",
+        "avoid_words": [
+          "时间不多了",
+          "分秒必争",
+          "扣人心弦的倒计时",
+          "生死一线"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "单独生成1.5-2秒纯计时载体特写插入镜（如水银柱下降、引信滋滋缩短最后三厘米），精确写清每0.5秒缩减比例，切进主时间轴反复插剪。",
+          "cinematic_physics_video": "将计时载体与主角置于同一纵深画框（前景合拢石门、中景伏地爬行主体），靠物理光影缝隙逐渐变窄强化视觉紧迫。",
+          "audio_synthesis": "设计独立节拍拟音轨（如每秒1次滴水或金属棘轮声），在最后5秒将间隔线性压缩至0.4秒一次，并在截停或归零帧骤然静音。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "冰窖融冰水滴落向干火药盘",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "clock_carrier_type": "液面淹没或滴漏",
+            "cutback_frequency_sec": "每 4s → 2s → 1s",
+            "deadline_breach_consequence": "真正归零承受部分不可逆后果"
+          },
+          "director_ir": "9:16竖屏极近景特写。暗冷蓝灰石窖，单束顶光穿过穹顶裂口照亮一根倒垂的尖锐冰凌。细锐墨线配透明冷青二阶赛璐珞水光。0.0-2.5s，冰尖一颗浑圆水珠在顶光下越聚越大、拉长变形；下方焦外隐约可见一只盛满干燥黑火药与赤磷引子的漆盘，水珠坠落瞬间镜头贴着水珠急坠，背景响起铁锁撬动的急促金属刮擦声。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "9:16竖屏大特写，冷蓝灰暗调2D手绘赛璐珞风格，一束窄冷顶光打亮石窖顶部垂落的尖锐冰凌。0.0-1.5秒，冰尖悬垂的水珠逐渐变大拉长，折射微冷高光，下方虚焦处隐约露出盛放暗红赤磷与黑粉的浅瓷盘。1.5-2.5秒，水珠猛然挣脱冰尖垂直下坠，镜头微向下压追踪半寸，水珠拖出细长反光尾迹。声音：远处急促撬锁金属刮擦声叠入一声极清脆的水珠脱离轻响。",
+            "prompt_en": "Vertical 9:16 macro close-up, cold slate-blue 2D cel-shaded anime look with a single narrow top beam lighting a sharp hanging icicle in a stone cellar. 0.0-1.5s: a clear water droplet swells and stretches at the icicle tip, catching a bright specular highlight above an out-of-focus shallow dish filled with dark powder and crimson phosphorus below. 1.5-2.5s: the droplet snaps free and plummets straight down, leaving a crisp vertical glint as the camera tilts slightly to track it. Audio: frantic distant lock-picking scrapes layered with a sharp crystalline droplet snap."
+          },
+          "why_original": "用「遇水自燃的赤磷火药盘+融化冰凌水滴」打造天然古风物理倒计时，无字无表却一眼看懂倒数。"
+        },
+        {
+          "title": "轨道维修舱氧气阀红格归零",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "clock_carrier_type": "生理读数灯",
+            "cutback_frequency_sec": "每 3s → 1.5s",
+            "deadline_breach_consequence": "最后0.1秒惊险截停"
+          },
+          "director_ir": "16:9横屏压抑近景。失重狭小检修舱内主光源完全熄灭，仅靠头盔面罩内侧反射的橘红呼吸灯条照明。极细深蓝彩线配暗红二阶硬阴影与面罩轻微水汽雾蒙。0.0-3.0s，面罩玻璃倒影里一排八格红色光条正逐格熄灭，仅剩最后两格急促闪烁，同时每次粗重喘息都在面罩内侧结出更厚一层白雾，把外面正在拧动的应急手柄越遮越模糊。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏极近景，暗黑狭小太空检修舱内，极细深蓝手绘线稿与高反差暗红赛璐珞光影。镜头紧贴宇航员半透明面罩外部，面罩内侧倒映着一排即将耗尽的红色LED格子，倒数第二格猛然闪烁熄灭只剩最后一格急促红闪；随着面罩内粗重呼吸，厚重白雾在玻璃内壁迅速扩散，把里面焦灼睁大的瞳孔渐次遮暗。音频：沉重闷响的呼吸声与频率加快的短促低频电子警报滴声。",
+            "prompt_en": "Horizontal 16:9 tight close-up inside a dark cramped orbital maintenance pod, crisp thin indigo ink lines with high-contrast crimson cel lighting. Framing tightly against a translucent helmet visor, a row of reflected red LED oxygen bars flickers and drops to the final blinking crimson segment; each heavy ragged breath blooms thicker white condensation across the inner glass, progressively obscuring the technician's wide anxious eyes behind it. Audio: muffled heavy breathing synced with an accelerating low-pitched electronic warning beep."
+          },
+          "why_original": "把氧气倒计时和「呼吸白雾遮挡视线」绑定，时间越少画面越盲，双重物理压迫零台词立住。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D1-06-no_exit_dilemma_fork",
+      "dimension": "D1",
+      "sub_axis": "D1.2",
+      "axioms": [
+        "AX5",
+        "AX3"
+      ],
+      "name_zh": "封死退路的两难抉择分叉",
+      "name_en": "No-Exit Dilemma Fork",
+      "aliases_deconstructed": [
+        "二选一",
+        "艰难抉择",
+        "人物弧光转折点"
+      ],
+      "one_line_hook": "剥夺主角「既要又要」的第三选项，强迫在两个等重且互斥的不可逆代价间当场选边，一镜立住人物灵魂。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "acting_lipsync"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "观众记住一个角色，依靠的是「付出代价时的选择」而不是口头宣言（AX5）。当正面选项与备选方案的损失权重接近且互相排斥、且退路被空间或倒计时封死时，大脑会强烈代入道德与战术计算，角色瞬间从纸片工具人变成活人。",
+        "why_it_works": "两难选择把外在动作冲突转化成高度浓缩的内在心理撕裂，即便静态特写3秒不动，也能产生压倒复杂打戏的情绪重量。",
+        "failure_mode_if_misunderstood": "一是选项权重失衡（救亲妹妹 vs 救一个陌生反派，毫无纠结感）；二是主角最后靠编剧硬塞的「天降神器」两全其美，彻底毁掉前面积蓄的全部痛苦与分量。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "option_weight_balance",
+          "name_zh": "双选项代价均衡度",
+          "name_en": "Option Cost Parity",
+          "value_type": "ratio",
+          "range_or_options": "50:50（势均力敌）至 70:30（理性占优但情感剧痛）",
+          "unit": "ratio",
+          "default_baseline": "50:50",
+          "low_end_effect": "50:50：选哪边都撕心裂肺，最适合悲剧、暗黑奇幻与悬疑高潮",
+          "high_end_effect": "70:30：理性明确指向A但情感本能冲向B，极易激发评论区观众站队争论"
+        },
+        {
+          "knob_id": "hesitation_hold_sec",
+          "name_zh": "凝视抉择悬停时长",
+          "name_en": "Decision Hesitation Window",
+          "value_type": "continuous_range",
+          "range_or_options": "1.2s - 4.0s",
+          "unit": "sec",
+          "default_baseline": "2.2s",
+          "low_end_effect": "1.2-1.5s：极快决断，刻画冷血老辣或瞬间燃爆的破釜沉舟",
+          "high_end_effect": "3.0-4.0s：搭配静默环境音与双眼左右扫视，把内耗绞痛拍透"
+        },
+        {
+          "knob_id": "exit_seal_mechanism",
+          "name_zh": "退路封死方式",
+          "name_en": "Exit Sealing Mechanism",
+          "value_type": "discrete_levels",
+          "range_or_options": "单手二择物理限制 / 不可逆开关互斥 / 延迟即双输",
+          "unit": "mode",
+          "default_baseline": "延迟即双输",
+          "low_end_effect": "单手二择：画面最直观，一眼看懂只能抓一样",
+          "high_end_effect": "延迟即双输：连「不选」的逃避权都剥夺，迫使角色亲手承担后果"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "画面以中轴对称或左右分置结构呈现两个具体且互斥的物理对象（或两处危境）",
+        "主体视线在两个对象之间来回切换至少一次，身体重心出现细微摇摆或手指颤抖停顿",
+        "做出选择的瞬间伴随干脆的物理截断音（拉闸、剪绳、松手）与另一侧不可逆坠落或毁灭"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏难以同框左右并排展示两个远距目标，优先采用「三连正反切」：目标A特写（0.8s）→ 主角居中双眼左右扫视（1.5s）→ 目标B特写（0.8s）。",
+        "horizontal_16_9": "横屏可直接把主角放在中轴线中央，左三分线与右三分线同框呈现两个互斥对象，单镜完成视觉天平压迫。"
+      },
+      "when_to_use": [
+        "角色成长弧光的关键转折集，需要用一次真实割舍向观众证明角色底色",
+        "想自然激发评论区「如果是我会怎么选」的高互动讨论时"
+      ],
+      "when_not_to_use": [
+        "纯解压无脑轻喜剧，过度沉重的两难割舍会破坏轻松爽感基调",
+        "编剧后续打算偷懒安排「两全其美」把牺牲撤销，否则观众会有被耍感"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D6.2 眼眉口手微编码",
+          "relation": "synergy",
+          "combined_effect": "抉择瞬间放弃喊叫，仅拍手指在两个开关上方悬停微颤、喉结滚动与瞳孔骤然定焦，人物厚重感直接拉满。"
+        },
+        {
+          "target_dimension_or_card": "D3.3 冷暖色温对抗",
+          "relation": "synergy",
+          "combined_effect": "把左侧选项染成暖橙求生色、右侧选项染成冷青理性色，光打在主角左右半张脸上形成视觉化的内心分裂。"
+        },
+        {
+          "target_dimension_or_card": "D5.4 满屏狂暴特效",
+          "relation": "conflict_avoid",
+          "combined_effect": "两难犹豫的2秒窗口内若叠加全屏爆炸光效，会直接打断观众替角色做心理计算的沉浸感。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "构建对称分裂构图：主角位于中轴，左右（或先后两镜）分别具象化[代价A]与[代价B]；主角在[悬停秒数]内完成眼神往返与手指颤抖停顿，随后以[明确不可逆物理动作]选中其一并承受另一侧即刻损毁。",
+        "avoid_words": [
+          "陷入两难",
+          "内心万分挣扎",
+          "人性考验",
+          "艰难的决定"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "按0.0-1.0s视线左移微颤、1.0-2.0s视线右移咬牙、2.0-3.2s手部决绝按下单侧拉杆并伴随另一侧指示灯彻底熄灭来写秒表脚本。",
+          "stylized_image_t2i": "用左右双光源（暖光对冷光）将主角面部中线劈开，双手中轴前方清楚摆出两个互斥物理开关或物件。",
+          "audio_synthesis": "抉择悬停2秒将背景配乐完全抽空，仅留沉重心跳与轻微电流嗡鸣，选择落手瞬间给一声干脆冰冷的机械锁死声。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "雪夜信号塔截断生还绳或传出求救码",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "option_weight_balance": "50:50",
+            "hesitation_hold_sec": "2.4s",
+            "exit_seal_mechanism": "单手二择物理限制"
+          },
+          "director_ir": "16:9横屏中近景对称构图。暴雪寒夜的破损机甲胸舱内，冷蓝雪光从左侧破洞灌入，右侧应急电台亮着微弱暖橙灯。厚实闭合黑线配二阶冷暖对撞阴影。0.0-2.4s，机师左臂骨折垂落，仅剩的右手悬在两处之间：左侧是滑出舱口、吊着下方昏迷副驾的钢索锁扣（已磨损至最后两股钢丝），右侧是必须持续按住三秒才能发完最后一段敌袭坐标的橙色发射键（舱体正在塌陷）。他的眼神在崩响的钢索与跳动82%的发射条间剧烈来回扫过，手背青筋暴起。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏中近景，硬边闭合黑线与冷蓝对暖橙双色赛璐珞布光，风雪灌入的破损机甲驾驶舱内。左肩下垂的机师居中，仅能活动的右手悬停在画面中央。0.0-1.0秒，他目光猛向左看，左侧破洞口一根承载重量的钢索仅剩几股银丝滋滋崩裂。1.0-2.0秒，他目光切向右前方控制台，亮着暖橙光的圆形发送键旁进度条卡在82%急促闪烁。2.0-3.0秒，他悬空的右手猛地一颤，指节攥白后决然转向一侧压下。无多余对白，雪风呼啸与钢丝崩断杂音交替。",
+            "prompt_en": "Horizontal 16:9 medium close-up inside a snow-blasted damaged mecha cockpit, crisp closed black ink lines with split cold-blue left light and warm-amber right console glow. Centered pilot with a limp injured left arm holds his working right hand suspended mid-air. 0.0-1.0s: his eyes dart left to a strained steel winch cable fraying down to its final snapping strands outside the hull breach. 1.0-2.0s: his gaze snaps right to an amber transmission button blinking beside an 82% progress bar. 2.0-3.0s: his suspended hand trembles hard, knuckles turning white before lunging decisively toward one side. Audio: howling wind and taut wire twangs."
+          },
+          "why_original": "把「救战友还是传情报」做成纯物理单手二择空间構图，观众不用听一句煽情台词就同步陷入两难撕裂。"
+        },
+        {
+          "title": "校史室交出暗恋旧信换免除处分",
+          "genre": "campus_slice",
+          "knob_settings": {
+            "option_weight_balance": "65:35",
+            "hesitation_hold_sec": "2.8s",
+            "exit_seal_mechanism": "不可逆开关互斥"
+          },
+          "director_ir": "9:16竖屏过肩俯拍近景。午后斜射暖黄窗光切过老旧木桌，清透细彩线配柔和三阶水彩平涂。桌上左侧放着一张只需签字就能立刻撤回退学警告的白色处分回执与黑钢笔，右侧是一只旧铁盒里折得方正、贴着褪色邮票的未寄信封（只要在场众人面前交出就能替自己洗脱盗窃嫌疑，却会当众把好友藏了三年的秘密彻底撕开）。少女右手握着钢笔悬在纸面上方两厘米处停住2.5秒，笔尖渗出一滴黑墨落在签名栏旁晕开小圆点，她缓缓合上笔帽盖住了旧铁盒。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "9:16竖屏微俯拍桌案近景，柔和深棕细线与清透三阶午后暖光赛璐珞平涂，窗格斜影落在老木桌上。左侧白纸处分表旁，少女握着黑钢笔的手指悬停纸面上方微微发颤；右侧旧铁盒敞开露出一封贴着褪色邮票的手折淡蓝信封。笔尖静止悬空片刻，一滴黑墨垂落白纸晕开圆点，随后她安静扣回钢笔帽，伸手轻轻推合铁盒盖子把信封藏回暗处，手指按在盒盖上久久未松。",
+            "prompt_en": "Vertical 9:16 high-angle tabletop close-up, fine warm-brown ink lines with translucent 3-tone afternoon cel shading and slanted window shadows across an old wooden desk. Left side holds a white disciplinary waiver form; right side holds an open tin box revealing a neatly folded pale-blue letter with a faded stamp. A teen girl's hand hovers with a fountain pen trembling inches above the signature line; a single drop of black ink falls and blooms onto the paper before she quietly caps the pen and pushes the tin lid shut over the letter, keeping her palm pressed firmly on top."
+          },
+          "why_original": "把两难分叉迁移到细腻校园日常，用一滴落纸黑墨与轻合盒盖完成零喧哗的人物高光立柱。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D1-07-information_asymmetry_lever",
+      "dimension": "D1",
+      "sub_axis": "D1.3",
+      "axioms": [
+        "AX5",
+        "AX3"
+      ],
+      "name_zh": "观众信息差杠杆",
+      "name_en": "Audience Information Asymmetry Lever",
+      "aliases_deconstructed": [
+        "悬念",
+        "上帝视角",
+        "伏笔回收",
+        "草蛇灰线"
+      ],
+      "one_line_hook": "精准控制「观众知道 vs 角色知道」的信息差方向，让最平静的端茶寒暄变成剑拔弩张的心理战。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "信息对称的平淡对话产生零张力；一旦把某项关键事实只交予观众（俯视悬疑）或只交予主角（反转盲区），观众大脑就会自动把场内每一个普通动作重新编码为「踩雷倒计时」或「暗藏杀机」（AX5）。",
+        "why_it_works": "相比雇佣庞大算力去炸大楼，用一个0.8秒的桌下暗器或调包道具特写建立信息差，成本几乎为零，却能让随后20秒廉价文戏保持超高完播率。",
+        "failure_mode_if_misunderstood": "一是伏笔藏得太隐蔽、镜头一闪而过不到0.3秒观众根本没看见（变成事后硬扯）；二是怕观众不懂让旁白把伏笔念出来，彻底杀死发现快感。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "asymmetry_polarity",
+          "name_zh": "信息差极性方向",
+          "name_en": "Asymmetry Polarity Direction",
+          "value_type": "discrete_levels",
+          "range_or_options": "观众>角色（悬疑俯视） / 角色>观众（反转盲区） / 双盲第三真相",
+          "unit": "mode",
+          "default_baseline": "观众>角色（悬疑俯视）",
+          "low_end_effect": "观众>角色：把接下来15秒的普通对话都变成替主角捏汗的炸弹拆解",
+          "high_end_effect": "双盲第三真相：在双方互以为稳赢时由第三视角推翻全局，最适合集尾大反转"
+        },
+        {
+          "knob_id": "clue_dwell_ms",
+          "name_zh": "线索视觉驻留时长",
+          "name_en": "Clue Visual Dwell Time",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "500ms - 1800ms",
+          "unit": "ms",
+          "default_baseline": "900ms",
+          "low_end_effect": "500-700ms：藏在前景边缘一闪即逝，适合「反转盲区」诱导观众二刷回看",
+          "high_end_effect": "1200-1800ms：给足确认时间，确保95%观众看清桌下危机，适配「悬疑俯视」"
+        },
+        {
+          "knob_id": "payoff_delay_sec",
+          "name_zh": "线索兑现延迟",
+          "name_en": "Clue Payoff Delay",
+          "value_type": "continuous_range",
+          "range_or_options": "8s - 45s（1-3分钟单集内）",
+          "unit": "sec",
+          "default_baseline": "20s",
+          "low_end_effect": "8-12s：快节奏短爽剧，立刻收割情绪反馈",
+          "high_end_effect": "30-45s：压足焦灼蓄势，适合悬疑与智斗长段落"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "在看似和谐的对话开场前，插入一镜仅展示局部危机道具或异常物理痕迹的特写",
+        "随后主镜头中角色不知情地伸手靠近该危险点，镜头借前景虚化将线索物持续留在画幅边缘",
+        "线索揭晓瞬间无需长篇台词解释，仅用1帧0.5秒闪回对照即让观众瞬间恍然大悟"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏利用上下分层实现同框信息差：画面下半部暗角清楚露出桌下上膛短弩或滴血衣角，上半部则是两人笑脸拱手寒暄。",
+        "horizontal_16_9": "横屏利用前中后景纵深（如前景门缝倒影、中景交谈两人、背景正在逼近的脚步）在单镜里藏下多层次信息差。"
+      },
+      "when_to_use": [
+        "谈判、鸿门宴、潜入调查、卧底周旋等以对话为主的文戏段落",
+        "希望降低打斗生成预算、靠低成本静态特写和眼神戏撑起高张力时"
+      ],
+      "when_not_to_use": [
+        "节奏已经极快的正面生死肉搏高潮中，强塞复杂隐蔽线索反而打断生理爽感",
+        "伏笔埋下后在本集内完全不碰也不提示，观众早忘了线索长什么样"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D4.1 长焦浅景深与静止机位",
+          "relation": "synergy",
+          "combined_effect": "严格对应总纲RULE-SYN-02：信息差建立后用稳机位浅景深锁死角色手部与表情，把全部焦虑挤压进微观动作。"
+        },
+        {
+          "target_dimension_or_card": "D7.1 声先画后J-cut切镜",
+          "relation": "synergy",
+          "combined_effect": "把揭示信息差的微小异响提前0.5秒切入，画面先拍不知情者的笑容再切危险源，惊悚感翻倍。"
+        },
+        {
+          "target_dimension_or_card": "D1-13 道具状态替代旁白",
+          "relation": "prerequisite",
+          "combined_effect": "信息差必须依托肉眼可见的道具状态（如茶盏边缘白霜、表盘倒走），杜绝靠旁白剧透。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "采用纵深分层构图实现无声信息差：画面[前景/下部明确落位]清晰暴露[被隐瞒的危险或调包证物]，同时[中景/上部]呈现[不知情角色放松寒暄或靠近动作]，光线微妙点亮线索物而不惊动主视觉气氛。",
+        "avoid_words": [
+          "暗藏玄机",
+          "诡异气氛",
+          "观众一眼看出阴谋",
+          "伏笔感"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "用清晰上下或前后景分割构图画出「桌上笑脸迎客 + 桌下暗握短刃」单帧，借一缕窄边光勾出桌下金属冷芒。",
+          "frame_precision_video": "拆成镜1（0.9s极近景给足线索物物理细节）+ 镜2（3s中景平淡日常互动，人物手部逐渐移向陷阱），避免单镜焦距反复拉扯失焦。",
+          "keyframe_control_video": "用首帧锁住前景线索物与背景人物的相对构图，只让背景人物的茶杯或脚步向危险区域缓缓推进。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "茶宴桌下正在渗黑的青瓷壶底",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "asymmetry_polarity": "观众>角色（悬疑俯视）",
+            "clue_dwell_ms": "1100ms",
+            "payoff_delay_sec": "18s"
+          },
+          "director_ir": "9:16竖屏低机位分层构图。柔和暖黄烛光照亮雅室红木方桌上部，干练细墨线配低饱和青灰与暗红平涂。画面上半部，满脸笑意的白衣宾客正优雅举杯准备向对座主家敬茶；画面下半部垂落的暗红桌布缝隙暗影里，主家垂在膝侧的左手食指正悄悄抵住桌底暗栓，随着宾客举杯凑近唇边，桌下暗藏的三枚哑光黑铁蒺藜正沿着木槽无声滑向机括缺口。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "9:16竖屏剖面式上下分层构图，2D精细墨线配低饱和暗红与青灰三阶赛璐珞平涂。画面上半部暖黄烛光温馨，桌面上微笑的白衣年轻侠客双手礼貌举起白瓷茶杯凑近嘴边；红木厚桌板横贯画面中线，下半部深沉阴影里，对面主家宽袖下伸出一只苍白手指悄悄压住桌底木栓，三枚泛冷光的黑铁暗针已滑出半截机括槽。上方松弛与下方杀机形成强烈静默反差。",
+            "prompt_en": "Vertical 9:16 split-level cross-section composition, crisp 2D ink outlines with muted crimson and slate-gray 3-tone cel shading. Upper half glows with warm candlelight as a smiling white-robed guest politely raises a porcelain teacup toward his lips above a thick mahogany table edge cutting horizontally across mid-frame. In the dark shadow beneath the table, the host's pale finger quietly slides a hidden wooden latch, releasing three dark steel darts halfway out of an under-table spring slot. Stark silent contrast between polite calm above and lethal ambush below."
+          },
+          "why_original": "利用9:16天然纵向空间做「桌板上下信息差」，零台词即让观众为举杯宾客揪心。"
+        },
+        {
+          "title": "体检舱外悄悄倒转的记忆清除进度",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "asymmetry_polarity": "双盲第三真相",
+            "clue_dwell_ms": "850ms",
+            "payoff_delay_sec": "25s"
+          },
+          "director_ir": "16:9横屏中景隔窗透视。冷白医院走廊与暖黄病房玻璃反射交织，干净深灰细线配低饱和写实二次元平涂。中景玻璃窗内，刑警与嫌疑人正隔着病床激烈争执谁删掉了监控记录；前景最左侧微虚焦的磨砂玻璃门边，一直温柔站在一旁记录笔录的年轻女护士，悄悄把左手背到身后，指尖在胸牌背面按灭了一枚微弱闪动的幽绿微型蓝牙接收灯。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏纵深中景，冷静细灰蓝线稿配低饱和二阶赛璐珞阴影，医院审讯病房玻璃内外双层景深。0.0-1.5秒，背景病房内两人在窗后激烈争论挥手，画面前景左侧穿淡蓝制服的年轻女护士侧身安静听着，神情柔和专注。1.5-3.0秒，焦点悄悄拉近到她背在身后的左手，指尖稳稳按在白色工牌背面一枚微小幽绿指示灯上，绿灯瞬间熄灭，她面容毫无波澜继续点头记笔记。",
+            "prompt_en": "Horizontal 16:9 deep-focus medium shot, clean cool-gray ink linework with muted 2-tone cel shading looking into a glass-walled hospital inquiry room. 0.0-1.5s: two figures argue intensely behind the background glass while a calm young nurse in pale blue uniform stands quietly in the left foreground taking notes. 1.5-3.0s: focus shifts subtly to her left hand tucked behind her back as her fingertip calmly clicks off a tiny blinking green micro-transceiver hidden on the back of her badge; the green dot goes dark while her gentle attentive face never twitches."
+          },
+          "why_original": "借助前中景焦段转移隐藏「双盲第三人」真相，不用一句反派自白即可引爆评论区推理狂潮。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D1-08-micro_polarity_reversal",
+      "dimension": "D1",
+      "sub_axis": "D1.3",
+      "axioms": [
+        "AX5",
+        "AX4"
+      ],
+      "name_zh": "15-30秒期待违背微翻面",
+      "name_en": "15-30s Expectation-Violation Micro-Reversal",
+      "aliases_deconstructed": [
+        "小反转",
+        "爽点节奏",
+        "先抑后扬",
+        "打脸节拍"
+      ],
+      "one_line_hook": "每15到30秒把当前确立的情绪极性按「压抑蓄斜率→意外证据破局→极性急翻」翻转一次，防止中段滑走。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "大脑多巴胺分泌取决于「实际结果减去心理预期」的预测误差（AX5），而感官愉悦度服从相对增量重置（AX4）。在1-3分钟短剧里，超过30秒不发生极性正负翻转（+变-或-变+），预测误差归零，观众注意力迅速掉线。",
+        "why_it_works": "先用10-15秒稳步把观众推向明确的单一预期（以为必输、以为对方是好人、以为赢定了），再用一个前期埋好或物理合理的具体动作在2秒内打碎预期，就能用最小篇幅打出最大情绪落差。",
+        "failure_mode_if_misunderstood": "一是未建立清晰预期就强行反转（观众根本没来得及信A，转成B毫无波澜）；二是反转纯靠凭空变出外挂而非前期伏笔或智斗借力，透支逻辑信誉。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "reversal_interval_sec",
+          "name_zh": "翻面时间间隔",
+          "name_en": "Reversal Interval",
+          "value_type": "continuous_range",
+          "range_or_options": "12s - 35s",
+          "unit": "sec",
+          "default_baseline": "20s",
+          "low_end_effect": "12-15s：极致高频强压，适合抖音竖屏爽燃与荒诞喜剧",
+          "high_end_effect": "25-35s：给足悬疑压抑蓄势期，适合45-90s横屏微叙事与精品悬疑"
+        },
+        {
+          "knob_id": "polarity_delta_span",
+          "name_zh": "极性跨度落差",
+          "name_en": "Polarity Delta Span",
+          "value_type": "continuous_range",
+          "range_or_options": "4（轻度意外） - 16（-8谷底直冲+8逆袭）",
+          "unit": "delta",
+          "default_baseline": "10",
+          "low_end_effect": "4-6：温润细腻的日常误会化解或情报小突破",
+          "high_end_effect": "12-16：大起大落的生死反杀与身份颠覆，适合单集核心高潮"
+        },
+        {
+          "knob_id": "turn_mechanism_type",
+          "name_zh": "翻面触发器类型",
+          "name_en": "Reversal Trigger Mechanism",
+          "value_type": "discrete_levels",
+          "range_or_options": "借力反噬 / 道具真伪揭露 / 规则字面漏洞 / 身份错位破功",
+          "unit": "type",
+          "default_baseline": "道具真伪揭露",
+          "low_end_effect": "身份错位破功：最适合反差喜剧，零暴力也能拉满笑果",
+          "high_end_effect": "借力反噬与规则漏洞：最显角色智商，评论区夸赞率最高"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "翻面前3-5秒画面色温或构图明显向劣势方倾斜，占据上风者露出笃定神情",
+        "翻面触发帧有清晰物理声响节点（碎裂、逆转启动、轻敲桌面），伴随背景音短暂抽空0.2秒",
+        "翻面后2秒内，原本占据优势者的表情由松弛得意瞬间崩塌为僵硬失色"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "翻面瞬间优先采用「极端正反打近景特写」（优势者嘴角僵住 → 触发道具特写 → 弱势者微抬眼皮），最大化手机屏情绪冲击。",
+        "horizontal_16_9": "可在同一中景内借灯光色温翻转或机位180度半环绕，直观呈现场内主客地位瞬间易手。"
+      },
+      "when_to_use": [
+        "1-3分钟漫剧的第15秒、第45秒与第80秒三大黄金留存节点",
+        "防止单集中段出现「平铺直叙推进任务」的掉粉凹陷区"
+      ],
+      "when_not_to_use": [
+        "5秒内连续塞进三次莫名其妙的反转，让观众彻底失去情感锚点变成儿戏",
+        "本集只剩最后3秒该收尾断章时，还去强塞一次草率小翻面冲淡主悬念"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D3.3 单集色彩剧本色温切换",
+          "relation": "synergy",
+          "combined_effect": "把压抑负势能段锁在冷灰蓝低饱和，翻面触发帧亮起暖橙或高纯刺点色接管画面，视听情绪同步翻盘。"
+        },
+        {
+          "target_dimension_or_card": "D6.1 情绪掩饰与失守微演",
+          "relation": "synergy",
+          "combined_effect": "反转高潮不急着拍主角吹牛，先切给对手1.5秒从得意冷笑到瞳孔骤缩僵住的失守微表情，爽感成倍放大。"
+        },
+        {
+          "target_dimension_or_card": "D1-10 锯齿波张力节拍",
+          "relation": "prerequisite",
+          "combined_effect": "多次微翻面必须交替正负方向（先扬后抑或先抑后扬），切忌全是单向叠加顺风局。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "两镜完成期待违背：镜1确立单一预期（[优势者压制/危机看似无可挽回]），镜2于[翻面时间点]由[具体伏笔道具或借力动作]打破平衡，紧接[原优势者表情瞬间凝固+环境状态逆转]。",
+        "avoid_words": [
+          "惊天大反转",
+          "打脸爽感",
+          "意想不到的转折",
+          "霸气逆袭"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "在3.5秒单镜内清晰分段：0.0-1.2s呈现看似绝境屈服的动作假象，1.2-2.0s亮出反制核心物理动作，2.0-3.5s定格状态逆转后的反差冷峻神情。",
+          "cinematic_physics_video": "强化逆转瞬间的物理反作用力（如企业控制平板炸出火花、军靴电磁锁死冒烟），把心理翻盘拍成看得见的机械与物理崩毁。",
+          "audio_synthesis": "在翻面触发前100ms截断原本压迫的低沉悬疑铺底乐，触发帧落入清脆物理击破音，随后切换节拍利落的反击主题动机。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "被锁义体少女拔线反插军靴电源",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "reversal_interval_sec": "15s",
+            "polarity_delta_span": "16（-8直冲+8）",
+            "turn_mechanism_type": "借力反噬"
+          },
+          "director_ir": "9:16竖屏低机位跟拍。冷青车间灯光对撞橘红高压电火花，硬边闭合黑线与二阶金属反光。0.0-1.3s，跪地维修少女颈侧能量环红闪跌至03%，她被公司远程锁死的机械右臂正死掐自己咽喉，左手拼力掰扯却纹丝不动，看似必死；1.3-2.5s，她左手突然放弃掰臂，反手猛拽断自己颈后漆黑能源插头，贴地狠狠捅进身旁督察踩在金属地板上的制式军靴侧充电口；2.5-3.5s，蓝白高压电弧瞬间顺着军靴反冲炸毁督察手中控制平板，机械右臂瞬间失电垂落。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "9:16竖屏低机位紧凑跟拍，硬边黑线与高反差赛璐珞光影，昏暗冷青金属车间。跪地白发维修少女机械右臂正反拧掐住自己脖子，她左手原本徒劳拉扯机械指节，骤然松手反抽拔出颈后带蓝光的黑缆插头，贴地疾刺入近旁黑色高筒军靴侧面的金属接口。瞬时一簇刺眼蓝白电弧猛烈炸开向上蔓延，机械右臂咔哒失电松开垂下，火花飞溅满地。",
+            "prompt_en": "Vertical 9:16 tight low-angle tracking shot, sharp closed black ink outlines with high-contrast cel shading inside a dim cyan industrial bay. A kneeling white-haired mechanic whose hijacked robotic right arm chokes her own throat suddenly stops prying at its fingers, rips a glowing black power plug from the back of her neck, and jams it straight into the charging port on the side of an officer's heavy black boot inches away. Violent blue-white electrical arcs erupt upward instantly, snapping the robotic arm limp as sparks shower the metal floor."
+          },
+          "why_original": "用「放弃硬掰→拔自供能插头反烧控制端」完成15秒内的智斗物理借力翻面，零外挂且爽感干脆。"
+        },
+        {
+          "title": "假魔尊震怒走近刺客只为盘问老鸭汤",
+          "genre": "comedy_parody",
+          "knob_settings": {
+            "reversal_interval_sec": "15s",
+            "polarity_delta_span": "14（高压恐惧骤翻荒诞爆笑）",
+            "turn_mechanism_type": "身份错位破功"
+          },
+          "director_ir": "16:9横屏中近景切大特写。暗红冷黑极高对比压迫殿堂突然在翻面帧转为平光惨白喜剧线条。0.0-1.5s，身披庞大暗红黑袍、戴冷铁半面的魁梧魔尊步步逼近抖如筛糠的刺客，漆黑护甲指尖缓缓探向对方咽喉，杀意凝固；1.5-3.0s，指尖精准绕过咽喉，小心翼翼拈起刺客黑领子上粘着的一根翠绿细葱丝举到眼前，背景恐怖黑雾瞬间散成一片空白，铁面后两只眼睛骤然变成惊恐瞪圆的简笔漫画圆眼。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏中近景，高反差暗红黑影2D动漫风格。0.0-1.4秒，戴冷铁面具的黑袍魔尊阴影笼罩发抖的黑衣刺客，覆甲手指缓慢逼近对方颈侧，气氛森冷窒息。1.4-2.2秒，铁指精准避开咽喉，轻轻捏起刺客领口一根翠绿细葱丝举至眼前细看。2.2-3.2秒，背景翻涌黑雾瞬间退散成浅白亮底，魔尊面具眼孔里的锐利红眸骤变成夸张圆瞪的漫画惊愕眼神，高冷压迫瞬间崩塌。",
+            "prompt_en": "Horizontal 16:9 medium close-up, high-contrast crimson-and-black dramatic 2D anime shading. 0.0-1.4s: an imposing masked dark lord looms over a trembling black-clad assassin, armored fingers inching coldly toward the assassin's throat amid swirling black shadows. 1.4-2.2s: the iron fingertips delicately bypass the neck to pinch a single bright green chopped scallion clinging to the assassin's collar and lift it closer. 2.2-3.2s: the ominous dark mist abruptly vanishes into a bright flat comedic backdrop as the lord's menacing slit eyes snap into huge round shocked comic circles."
+          },
+          "why_original": "用光色与画风夸张度同步执行「高压压迫→荒诞碎琐」的预期违背，零暴力呈现爆笑翻面。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D1-09-status_inversion_snap",
+      "dimension": "D1",
+      "sub_axis": "D1.3",
+      "axioms": [
+        "AX5",
+        "AX3",
+        "AX4"
+      ],
+      "name_zh": "权力位阶瞬间倒置",
+      "name_en": "Instant Status Inversion Snap",
+      "aliases_deconstructed": [
+        "上下位反转",
+        "主客易位",
+        "降维压制",
+        "反转爽感"
+      ],
+      "one_line_hook": "通过空间高低位、机位仰俯与核心控制权道具的瞬间易手，在2秒内可视化「强者跌落、弱者掌局」。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "motion_i2v"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "人类灵长类视觉本能把「高度、居中占据、主动施压姿势与掌控关键物体」直接解码为社会与生存位阶（AX3/AX5）。当原本处于高仰角压迫者的位置与视角在一次干脆动作中180度互换，情绪释放效率远高于口头争吵。",
+        "why_it_works": "「位阶倒置」不需要靠角色长篇宣讲「现在轮到我说了算」，只要机位从仰拍对手翻转成俯拍对手、或让原本高坐者被迫弯腰低头，观众生物本能瞬间完成爽感结算。",
+        "failure_mode_if_misunderstood": "反转后镜头依旧保持平视静止不动，双方站姿高度毫无变化，只靠主角提高嗓门放狠话，导致视觉位阶根本没翻转过来。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "elevation_flip_angle",
+          "name_zh": "机位仰俯翻转幅度",
+          "name_en": "Camera Pitch Flip Angle",
+          "value_type": "directional_vector",
+          "range_or_options": "仰拍+25° → 俯拍-25°（总跨度 30°-60°）",
+          "unit": "deg",
+          "default_baseline": "仰拍+20°切俯拍-20°",
+          "low_end_effect": "±15°微倾：克制冷峻的职场与悬疑话语权夺回",
+          "high_end_effect": "±30°大幅翻转：热血武侠与奇幻的彻底碾压式翻盘"
+        },
+        {
+          "knob_id": "control_token_transfer",
+          "name_zh": "权杖物件易手方式",
+          "name_en": "Control Token Transfer",
+          "value_type": "discrete_levels",
+          "range_or_options": "静默接管 / 物理夺取 / 反向借用对手规则",
+          "unit": "mode",
+          "default_baseline": "物理夺取",
+          "low_end_effect": "静默接管（如把对方推来的合同反手盖上自己的印章）：冷静高级",
+          "high_end_effect": "物理夺取（如徒手按停对方兵刃反压向其肩头）：直接爽脆"
+        },
+        {
+          "knob_id": "status_snap_duration_sec",
+          "name_zh": "位阶倒置完成时长",
+          "name_en": "Inversion Snap Duration",
+          "value_type": "continuous_range",
+          "range_or_options": "0.8s - 3.0s",
+          "unit": "sec",
+          "default_baseline": "1.5s",
+          "low_end_effect": "0.8-1.2s：凌厉硬切或瞬间反制，爽感干脆无拖泥带水",
+          "high_end_effect": "2.5-3.0s：缓慢起身迫使高傲者一步步倒退跪坐，羞辱与压迫拉长"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "倒置前：上位者占画幅上方/前景、受光面大、居高俯视；下位者缩在下方暗角",
+        "倒置后：两者屏幕高低坐标与机位仰俯彻底互换，原本站着或坐高椅者被迫后退、低头或落入阴影",
+        "象征支配权的单一物件（印章、武器、遥控器、座位）物理落入原弱势方手中"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏上下高差极夸张，是最适合演「位阶倒置」的画幅：倒置前压迫者在顶三分之一、弱者在底三分之一，倒置后弱者站起直接填满上三分之二投下浓重阴影盖住对方。",
+        "horizontal_16_9": "借助从左至右的水平推进与高背椅/长桌中轴易位，让原本居于画幅中央稳坐者被逼退到边缘阴影区。"
+      },
+      "when_to_use": [
+        "谈判博弈、宗门对峙、反派审讯或职场栽赃戏的高潮翻盘节点",
+        "需要用纯视觉空间语言替代浮夸放狠话台词来兑现高潮爽感时"
+      ],
+      "when_not_to_use": [
+        "双方势均力敌、需要保持拉锯胶着感的苦战中段",
+        "主角反杀过于轻易导致前文铺垫的强敌瞬间沦为滑稽小丑"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D4.1 广角低仰拍压迫",
+          "relation": "synergy",
+          "combined_effect": "位阶翻转后立刻把主角切到24mm微广角低机位仰拍、对手切到俯拍窄框，几何透视直接把翻盘感钉进视网膜。"
+        },
+        {
+          "target_dimension_or_card": "D3.1 主光源归属易主",
+          "relation": "synergy",
+          "combined_effect": "原本照在权贵身上的高光随着主角迈步上前遮挡光源，直接反投成一片阴影压在权贵脸上。"
+        },
+        {
+          "target_dimension_or_card": "D6.3 写实克制冷笑微演",
+          "relation": "contrast_tension",
+          "combined_effect": "掌局者翻盘后越是不吼叫、仅低头平淡掸灰或轻放茶杯，反差压迫感越比狂笑高出三个层级。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "设计前后对照双空间位阶：前态[原上位者高处俯压+掌控权杖]，经[具体反制或夺权动作]后，摄影机俯仰角反转[角度差]，呈现[原弱者起身遮光占领高位+原上位者失衡后退落入阴影]。",
+        "avoid_words": [
+          "王者归来",
+          "霸气侧漏",
+          "气场全开",
+          "秒杀碾压"
+        ],
+        "model_adaptations": {
+          "cinematic_physics_video": "用连续升起或下压的摄影机轨迹驱动位阶感（例如镜头贴着站起的主角肩背一路升至高于坐椅对手半头，从俯视角压下去看对手惊慌抬头）。",
+          "keyframe_control_video": "首帧固定主角低姿受压、尾帧固定主角高姿遮光俯视对手，靠首尾帧空间高低翻转锁死视觉倒置。",
+          "stylized_image_t2i": "用明确的斜向阴影投射方向强化地位差：让胜利者的巨大暗影斜压在失败者半张苍白脸上。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "当铺伙计起身遮灯阴影罩住贪婪掌柜",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "elevation_flip_angle": "仰拍+20°切俯拍-20°",
+            "control_token_transfer": "静默接管",
+            "status_snap_duration_sec": "1.8s"
+          },
+          "director_ir": "9:16竖屏跟升机位。老旧典当行狭长铁栏柜台，顶部唯一暖黄吊灯洒下硬边圆锥光，干练冷黑墨线与深褐暗灰二阶赛璐珞阴影。0.0-1.0s，原本弯腰站在柜台低处的瘦高年轻人把一叠按着红手印的原始账页稳稳按在柜台中央；1.0-2.6s，他缓缓直起腰身前倾越过铁栏，身躯瞬间截断头顶吊灯光束，一片浓重笔直的阴影向下严严实实盖住后仰跌回太师椅、脸色惨白的肥硕掌柜，镜头随年轻人同步升高转为居高俯视掌柜发抖的双手。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "9:16竖屏平滑升机位跟拍，硬边墨线与强反差暗褐赛璐珞光影，狭小旧当铺唯一顶灯照亮木柜台。原本低头站在阴影里的瘦高青年把一叠泛黄账页按上桌面，随即沉稳起身向前跨出半步，肩膀直接挡住头顶暖黄吊灯，投下一大片尖锐浓黑阴影向下彻底吞没对面后仰瘫坐椅中、惊慌抬头的胖掌柜。镜头同步升至青年肩侧高处俯视下方阴影里的掌柜，空间主客地位瞬间翻转。",
+            "prompt_en": "Vertical 9:16 smooth rising camera shot, crisp ink linework with high-contrast dark umber cel shading inside a cramped vintage pawnshop lit by one overhead hanging lamp. A tall thin young clerk places a stack of stamped ledger sheets firmly onto the counter and rises steadily forward, his shoulders blocking the overhead bulb to cast a sharp heavy shadow completely over the startled plump shopkeeper recoiling back into his chair. The camera rises smoothly to a high over-the-shoulder downward angle looking down at the shadowed shopkeeper, reversing spatial dominance."
+          },
+          "why_original": "靠「起身截断顶光投下物理阴影+机位同步升高转俯拍」实现无暴力的高级位阶倒置。"
+        },
+        {
+          "title": "矿区学徒单手按住领班重扳手反压桌面",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "elevation_flip_angle": "仰拍+25°切俯拍-25°",
+            "control_token_transfer": "物理夺取",
+            "status_snap_duration_sec": "1.2s"
+          },
+          "director_ir": "16:9横屏平视急切低仰。粗粝干笔墨线配低饱和灰石岩彩，高纯冷青矿石微光作为情绪刺点。0.0-0.8s，高大矿场领班满脸横肉居高挥下包铁重尺砸向桌面矿石；0.8-2.0s，坐在下首的灰衣少年甚至没起身，单手举起两指精准夹停包铁重尺，随即手腕微翻借力一压，木桌咔嚓崩出裂纹，高大领班被迫双膝一软弯腰贴近桌面，镜头瞬间翻转至少年身侧微低仰拍，少年垂眸俯视领班额角冷汗。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "16:9横屏动画镜头，粗粝干墨线配灰石岩彩三阶平涂，冷青矿灯微光。起幅高大凶狠领班站立高位将黑铁重尺猛砸向木桌；中段坐着的瘦削灰衣少年单手稳稳扣住尺背并向下猛力一压，厚木桌面炸出蛛网裂纹与木屑，强壮领班整条手臂连带上半身被硬生生压弯贴近桌沿，镜头低角度转回少年上方俯压视角，两人原本上下高低瞬间彻底颠倒。",
+            "prompt_en": "Horizontal 16:9 anime action shot, gritty dry-ink outlines with muted stone-gray 3-tone mineral cel shading lit by pale cyan mine lanterns. Starting with a towering burly foreman slamming a heavy iron-bound ruler downward onto a wooden table, a slender gray-robed apprentice catches the blade cleanly with one hand and presses downward; the tabletop cracks with flying splinters as the muscular foreman is forced to bend low across the desk while the framing pivots into a commanding downward perspective over the sweating foreman, snapping power hierarchy completely upside down."
+          },
+          "why_original": "利用物理受力反压把站立强者硬生生按成弯腰低姿，用纯动作几何呈现修为与地位瞬间易主。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D1-10-tension_sawtooth_cadence",
+      "dimension": "D1",
+      "sub_axis": "D1.4",
+      "axioms": [
+        "AX4",
+        "AX5"
+      ],
+      "name_zh": "锯齿波张力节拍防麻木曲线",
+      "name_en": "Tension Sawtooth Cadence Curve",
+      "aliases_deconstructed": [
+        "节奏把控",
+        "张弛有度",
+        "防审美疲劳",
+        "高潮蓄力"
+      ],
+      "one_line_hook": "用「15秒高能冲刺+5秒呼吸静默低谷」的锯齿波排布单集节拍，强制重置感官阈值，保住终极高潮的痛感。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "神经感官遵循韦伯-费希纳相对增量律与习惯化适应（AX4）：持续满音量重低音、全程1秒碎切与连续呐喊会在15秒内把听觉与视觉受体推入饱和麻木区（对应总纲RULE-CON-04）；唯有刻意插入4到8秒低刺激呼吸谷底，下一个高峰才会显得陡峭惊人。",
+        "why_it_works": "很多漫剧作者怕观众划走，于是整整两分钟都在疯狂炸特效吼台词，结果观众看着看着反而犯困。锯齿波里的「静默谷底」不是拖戏，而是用悬疑细节和微动作把弹簧重新压紧。",
+        "failure_mode_if_misunderstood": "把「呼吸低谷」错写成「无聊灌水闲聊」；正确的低谷虽降低了声音分贝和切镜频率，但信息差与情绪压迫反而处于最高蓄势态（静水深流）。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "high_energy_run_cap_sec",
+          "name_zh": "连续高能封顶时长",
+          "name_en": "Consecutive High-Intensity Cap",
+          "value_type": "continuous_range",
+          "range_or_options": "8s - 18s",
+          "unit": "sec",
+          "default_baseline": "14s",
+          "low_end_effect": "8-10s：快切短脉冲，适合悬疑潜入与智斗交替",
+          "high_end_effect": "15-18s：硬核打戏连续爆发极限，再长必然出现观众听觉视觉麻木"
+        },
+        {
+          "knob_id": "valley_breather_sec",
+          "name_zh": "呼吸低谷重置时长",
+          "name_en": "Breather Valley Duration",
+          "value_type": "continuous_range",
+          "range_or_options": "3.0s - 8.0s",
+          "unit": "sec",
+          "default_baseline": "5.0s",
+          "low_end_effect": "3.0-4.0s：竖屏短剧极简换气（1镜稳特写+环境滴水/呼吸声）",
+          "high_end_effect": "6.0-8.0s：横屏番剧级大战前暴风雨宁静，极大抬高随后爆发冲击倍率"
+        },
+        {
+          "knob_id": "valley_tension_retention",
+          "name_zh": "谷底隐性张力锚",
+          "name_en": "Valley Hidden Tension Anchor",
+          "value_type": "discrete_levels",
+          "range_or_options": "未明伤口渗血 / 视线对峙 / 关键道具异常异动",
+          "unit": "anchor",
+          "default_baseline": "视线对峙",
+          "low_end_effect": "无隐性张力锚的纯空镜放松：会导致竖屏流失率飙升",
+          "high_end_effect": "带渗血或异常异动的安静稳镜：安静不无聊，牢牢锁住观众眼睛"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "单集时间轴上镜头平均时长呈现清晰的「密（1.2s）→疏（4.0s）→极密（0.9s）」波浪交替",
+        "高潮来临前的4-6秒，配乐主动减轨至仅剩单乐器或彻底静音，画面改为固定或极缓推镜",
+        "呼吸谷底虽无大动作，画面中心必有一处承载悬念的微观动态（血滴滑落、瞳孔收缩、引信暗闪）"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏呼吸谷底不可超过4-5秒，且严禁给空旷大远景，必须用近景微表情或道具滴血特写维持高视觉占有率。",
+        "horizontal_16_9": "横屏可大胆给6-8秒宽银幕静默对峙中远景（人物分立画幅左右两极、中间留大面积风沙或雨幕负空间），电影呼吸感极强。"
+      },
+      "when_to_use": [
+        "单集时长超过45秒、包含两轮以上交锋或打戏的动作、奇幻与科幻漫剧",
+        "发现样片明明每镜都很燃，连起来看却觉得吵闹乏味、高潮没有爆点时"
+      ],
+      "when_not_to_use": [
+        "总长不足15秒的单一极限反转短视频，没有余地展开多轮波峰波谷",
+        "呼吸谷底缺乏悬念锚点，变成无意义的走路或寒暄"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D7.2 张力呼吸波形剪辑",
+          "relation": "synergy",
+          "combined_effect": "剧本节拍波形直接映射到后期时间线上的镜头长度分布与音频动态包络，彻底杜绝一条直线平推到底。"
+        },
+        {
+          "target_dimension_or_card": "D7.4 配乐减轨与骤停节点",
+          "relation": "synergy",
+          "combined_effect": "在波谷处抽掉鼓点与贝斯只留高音弦乐细丝或风声，波峰爆发瞬间全频段轰入，爽感放大倍增。"
+        },
+        {
+          "target_dimension_or_card": "D5.1 高频连续爆发",
+          "relation": "conflict_avoid",
+          "combined_effect": "若连续两个15秒高能段落间不插入至少3.5秒呼吸低谷，第二段再昂贵的特效也会被感官当成重复噪音。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "在两段高动态打斗或冲突之间强制插入[4-6秒呼吸低谷镜]：摄影机锁止或极慢推近，配乐抽空仅留[单一细微环境音]，画面聚焦[伤痕渗血/喘息白雾/武器微颤]等静默高张力细节，为下一镜骤然爆发重置感官。",
+        "avoid_words": [
+          "紧张又放松",
+          "节奏感强",
+          "暴风雨前的宁静氛围",
+          "电影节奏"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "专写一条4秒低动态呼吸镜：明确「镜头完全固定，主体胸口微伏喘息，额角血珠沿颧骨缓慢滑落三厘米，周围灰尘在逆光里极慢漂浮」，给视频模型最高画质与零畸变红利。",
+          "cinematic_physics_video": "用极缓慢匀速横移搭配微风拂动破损衣摆与停滞灰尘，刻意把运动速度压到正常打斗的1/10，制造强烈速度反差。",
+          "audio_synthesis": "呼吸低谷段整体响度下压6-8dB，剥离打击乐与低频，仅留干涩呼吸、风掠破布或武器冷却咔嗒声，并在出镜前0.1秒全静迎接下镜爆裂。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "废墟乱战间隙仅剩滴血铁剑与缓落灰烬",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "high_energy_run_cap_sec": "14s",
+            "valley_breather_sec": "4.5s",
+            "valley_tension_retention": "未明伤口渗血"
+          },
+          "director_ir": "16:9横屏固定近景（紧接14秒激烈斩杀快剪后的4.5秒呼吸谷底）。暗灰碎石残垣逆光剪影，粗墨线配几乎去饱和的灰褐底色，唯独剑槽暗红血线高饱和醒目。画面与配乐瞬间抽空轰鸣，镜头纹丝不动：持剑女骑士低垂的宽刃铁剑停在画幅右侧三分线，一滴浓稠暗红血珠沿刻痕缓缓滑至剑尖悬停微颤，背景虚焦处废墟烟尘缓慢飘升，黑暗尽头两道暗金兽瞳在4.0秒处骤然亮起。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏完全固定机位近景，粗粝手绘黑线与低饱和灰褐二阶平涂，仅血迹保留深红。前序激战骤停后的静谧蓄势镜。0.0-2.5秒，画幅右侧一只带裂口的旧铁阔剑垂直斜垂，一滴深红血珠沿血槽极缓慢滑向剑尖，背景昏暗废墟里细碎灰烬静静上浮，全程无大动作。2.5-4.5秒，血珠离开剑尖无声下坠，远景漆黑烟尘深处两只细窄亮金兽眼缓缓睁开亮起。声音：仅剩微弱风声与极清脆一声血滴落石。",
+            "prompt_en": "Horizontal 16:9 completely locked close-up, gritty ink outlines with near-monochrome slate-brown 2-tone cel shading, reserving deep crimson strictly for blood. Quiet breather shot immediately following fierce combat. 0.0-2.5s: a chipped iron broadsword hangs diagonally on the right third as a single thick crimson drop creeps slowly down the fuller toward the tip while ash drifts lazily upward in the blurred ruins behind. 2.5-4.5s: the drop falls silently as two narrow bright gold beast eyes slowly open inside the deep dark smoke far behind. Audio: faint wind and one crisp drop impact."
+          },
+          "why_original": "用极低算力消耗的4.5秒稳镜彻底重置观众疲惫的感官，同时用远景亮起的金瞳把安静变成更大风暴的引信。"
+        },
+        {
+          "title": "激烈赛博追车后死寂地下管道的呼吸白雾",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "high_energy_run_cap_sec": "12s",
+            "valley_breather_sec": "4.0s",
+            "valley_tension_retention": "关键道具异常异动"
+          },
+          "director_ir": "9:16竖屏平视固定近景（接12秒霓虹高架追逃爆裂快切后）。昏暗潮湿地下排水管壁，极暗冷青微光配清晰闭合细线。0.0-4.0s，满脸油污的逃亡少女紧贴冰冷管壁捂住口鼻不敢出声，唯一运动是她指缝间渗出的淡白冷气与胸前失灵探测仪屏幕缓慢跳动的一条孤立微弱波纹；第3.2秒，头顶上方混凝土突然震落三粒细小灰渣，探测仪波纹骤然拉成刺耳红线。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "9:16竖屏完全固定近景，干净细黑线与幽暗冷青赛璐珞暗调阴影。0.0-2.8秒，沾灰短发少女背贴潮湿水泥管壁，双手紧捂口鼻屏住呼吸，只有极轻白气从指缝逸出，胸前挂着的巴掌大黑匣探测仪仅亮着一条平缓暗绿横线。2.8-4.0秒，上方管顶无声抖落几粒细碎水泥灰砸在她的肩头，探测仪绿线骤然炸成剧烈跳动的刺红锯齿波，她瞳孔瞬间收紧上瞥。声音：前3秒仅剩极细水滴回响，末尾突响一声沉闷巨兽铁足踏地闷震。",
+            "prompt_en": "Vertical 9:16 completely locked close-up, crisp clean ink linework with dark cyan shadow-heavy cel shading. 0.0-2.8s: a grime-streaked girl presses flat against a damp concrete storm pipe covering her mouth to hold her breath, faint white mist slipping past her fingers while a small black scanner strapped to her chest shows one calm flat green line. 2.8-4.0s: tiny concrete dust pellets silently trickle down from above onto her shoulder as the green line spikes violently into flashing crimson peaks, her pupils snapping upward. Audio: sparse water drips broken by a heavy muffled metallic thud overhead."
+          },
+          "why_original": "在高速赛博追逃之间硬切4秒屏息稳镜，既省去昂贵连续高速运镜抽卡，又把下轮追杀压迫感倍增。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D1-11-zeigarnik_action_cliffhanger",
+      "dimension": "D1",
+      "sub_axis": "D1.4",
+      "axioms": [
+        "AX5",
+        "AX4"
+      ],
+      "name_zh": "未完成动作与证据卡点断章",
+      "name_en": "Zeigarnik Action & Evidence Cliffhanger",
+      "aliases_deconstructed": [
+        "卡点断章",
+        "集尾钩子",
+        "追更悬念"
+      ],
+      "one_line_hook": "在旧账结清后把新危机精准斩断在物理接触前0.2秒或证物半露帧，借未完成张力强迫点击下一集。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "蔡格尼克效应指出，人类工作记忆会迅速释放已完结事件，却会对「差临门一脚被强行截断的未完成物理因果或半截核心证据」保持高频后台占用（AX5），配合干脆硬切黑屏与余音截断（AX4），转化为极强的追更点击冲动。",
+        "why_it_works": "相比老套的「反派说完狠话慢慢黑屏」，在刀刃距锁链差半寸、或半枚颠覆前文认知的私印刚滑出怀中的瞬间硬切黑屏，能把大脑的预测引擎直接卡在峰值。",
+        "failure_mode_if_misunderstood": "整集前90%没兑现任何小爽点或小谜底，最后强行切黑装深沉（诈骗式断章），直接引发观众取关与差评。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "pre_cutoff_payoff_ratio",
+          "name_zh": "断章前旧账兑现度",
+          "name_en": "Pre-Cutoff Payoff Ratio",
+          "value_type": "ratio",
+          "range_or_options": "70% - 100%（本集既有小冲突必须先给痛快结算）",
+          "unit": "ratio",
+          "default_baseline": "85%",
+          "low_end_effect": "低于50%：观众感到被骗水时长，次集转化率暴跌",
+          "high_end_effect": "85%-100%：旧账已爽快结清，新钩子顺理成章升维，口碑与追更双赢"
+        },
+        {
+          "knob_id": "cutoff_lead_time_ms",
+          "name_zh": "临界斩断提前量",
+          "name_en": "Pre-Impact Cutoff Lead Time",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "100ms - 600ms（物理接触前或信息完全读懂后半拍）",
+          "unit": "ms",
+          "default_baseline": "250ms",
+          "low_end_effect": "100-200ms：动作悬崖式截断，适合兵器将触、闸门将合的生理悬停",
+          "high_end_effect": "400-600ms：半露证物或身份揭晓，必须留够观众看清印章或半张脸的识别窗再硬切黑屏"
+        },
+        {
+          "knob_id": "audio_tail_cut_style",
+          "name_zh": "断章尾音截断方式",
+          "name_en": "Cliffhanger Audio Tail Mode",
+          "value_type": "discrete_levels",
+          "range_or_options": "绝对硬切静音 / 黑屏留单一余响 / 低频骤砸黑屏",
+          "unit": "mode",
+          "default_baseline": "黑屏留单一余响",
+          "low_end_effect": "绝对硬切静音：彻底冷峻错愕，适合心理惊悚与突袭",
+          "high_end_effect": "黑屏留单一余响（如黑屏后响起一声脆响或极轻门锁开启声）：用声音继续把脑补拉到满格"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "集尾前10秒先完成本集主要对手或小目标的明确结算",
+        "最后2-3秒镜头聚焦一处打破安稳的新物体、半张脸或逼近临界点的物理接触",
+        "在因果差一步落定或证物刚刚露出一半识别特征的帧硬切纯黑，不拖泥带水做慢淡出"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏连载单集断章切黑后直接停在0.8秒内出下一集引导，切忌加5秒冗长片尾演职员表冲走点击冲动。",
+        "horizontal_16_9": "横屏番剧可在黑屏硬切后延迟0.4秒放出单声关键拟音（如刀出鞘或电话接通嘟声），再压极简3秒片尾曲。"
+      },
+      "when_to_use": [
+        "红果、抖音、B站、YouTube连续剧集（EP01至EPN-1）的每一集最后5秒",
+        "上下篇拆分的双集高潮节点，用来保证跨集留存率"
+      ],
+      "when_not_to_use": [
+        "单集完结、明确没有后续的独立60秒微电影，未完成悬念只会让人觉得烂尾",
+        "前文一直在铺垫对话毫无收获，企图靠硬切黑屏掩盖本集没讲故事"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D7.1 情绪临界硬切",
+          "relation": "synergy",
+          "combined_effect": "硬切必须卡在角色瞳孔刚放大到极值或证物刚刚清晰聚焦后的第10帧，绝不使用温柔叠化淡出。"
+        },
+        {
+          "target_dimension_or_card": "D1-12 假胜利真危机二段断章",
+          "relation": "synergy",
+          "combined_effect": "先给5秒小胜松气，再用临界动作或半露证物打断喜悦，情绪落差比平白无故出悬念高两倍。"
+        },
+        {
+          "target_dimension_or_card": "D1-02 因果倒置开局（用于下一集）",
+          "relation": "synergy",
+          "combined_effect": "本集断章画面可直接无缝接续下一集第0秒后果，构成跨集零摩擦的连续追看体验。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "最后3秒特写缓慢推近[颠覆认知的半露证物或即将触发的临界物理接触]，在画面[焦点刚锁清关键局部或距离撞击差最后一寸]的极值状态保持紧绷，留给剪辑在末帧前0.2秒执行干脆硬切黑屏。",
+        "avoid_words": [
+          "留白悬念",
+          "欲知后事如何",
+          "震撼结局",
+          "戛然而止的感觉"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "按0.0-1.5s主角松懈翻看战利品/滑落怀中物件、1.5-2.8s特写推近物件翻面露出致命识别徽记、2.8-3.2s主角手指骤僵收紧来写，末帧不给松懈收尾。",
+          "stylized_image_t2i": "为半露证物单绘一张极高清、符号轮廓清晰无乱码的首帧特写图（避免AI在动态中把关键图腾糊成一团），再用极微推镜I2V呈现2.5秒。",
+          "audio_synthesis": "在画面硬切黑屏前0.1秒截断全部环境声与背景音乐，黑屏瞬间落入一声低沉金属低频闷响或干脆心跳停搏音效。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "斩杀黑衣内鬼后滑出父亲失踪私印",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "pre_cutoff_payoff_ratio": "90%",
+            "cutoff_lead_time_ms": "500ms",
+            "audio_tail_cut_style": "黑屏留单一余响"
+          },
+          "director_ir": "9:16竖屏俯拍缓推大特写。暴雨渐歇的青石院落，冷灰暗调三阶岩彩平涂，唯独青玉私印浸在暗红雨水中泛着微弱温润青光。0.0-1.4s，刚赢下生死局的少年弯腰从倒地黑衣死士散开的衣襟捡起一枚跌落水洼的半截青玉私印；1.4-2.8s，少年拇指抹去玉面泥水，清晰露出内侧那道唯有他失踪十年的父亲才刻有的「缺角双鱼」深痕，少年沾雨的指尖瞬间僵死发抖，镜头在玉痕全清后的0.5秒骤然硬切纯黑。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "9:16竖屏俯拍缓慢推近大特写，干练粗墨线与冷灰雨夜三阶岩彩平涂。0.0-1.3秒，沾满泥血的少年右手从暗湿青石水洼里拾起半块沾泥的青灰玉佩，雨水细密落溅水面。1.3-2.8秒，大拇指缓缓擦净玉面黑泥，清晰露出一道锋利凹刻的缺角双鱼纹路，玉面微光映在潮湿指腹上，少年整只手猛然停顿微微发颤。声音：淅沥雨声在擦净玉纹瞬间骤降，末帧硬切黑屏配一声沉闷低频心跳。",
+            "prompt_en": "Vertical 9:16 overhead slow push-in extreme close-up, crisp ink linework with cold rain-soaked gray 3-tone mineral cel shading. 0.0-1.3s: a mud-and-blood-stained hand picks up a broken pale jade seal from a dark cobblestone puddle as rain ripples around it. 1.3-2.8s: the thumb wipes dark mud cleanly off the jade face, revealing a distinct deeply carved chipped twin-fish emblem; the hand abruptly freezes and begins to tremble tightly around the stone. Audio: rain patter drops out sharply upon reveal, cutting hard to black on a single low muted heartbeat."
+          },
+          "why_original": "先让少年干脆利落赢下本集恶战，再用擦净半枚私印瞬间推翻整段复仇归因，逼人立刻点下一集。"
+        },
+        {
+          "title": "逃生铁门合拢前最后两寸伸入机械指尖",
+          "genre": "dark_fantasy",
+          "knob_settings": {
+            "pre_cutoff_payoff_ratio": "85%",
+            "cutoff_lead_time_ms": "200ms",
+            "audio_tail_cut_style": "绝对硬切静音"
+          },
+          "director_ir": "16:9横屏贴地低机位特写。昏暗潮湿地下掩体厚重锈铁闸门，冷白门缝强光切开浓重黑暗，锐利高反差黑线与硬边二阶阴影。0.0-1.6s，逃出生天的女队员靠在门内大口喘息，头顶沉重锈铁闸门伴随轰鸣加速下落，距地面铁槽仅剩十厘米，缝隙光带迅速压成一条刺眼细线；1.6-2.4s，闸门离彻底咬死只差最后五厘米瞬间，五根漆黑细长、滴落黏液的苍白畸变指节猛然从门外暗影横插进细缝死死卡住铁门边缘，铁门剧烈震出火星，下一帧0.2秒内硬切纯黑绝对静音。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏贴地极近景，锐利黑线与极高反差冷白黑影二阶赛璐珞风格。厚重锈蚀钢铁闸门正轰隆高速砸向地面铁槽，门外涌入的刺目冷白光缝被迅速压缩成狭窄光带；就在铁门距地只差几厘米即将彻底锁死的刹那，一只惨白修长、指节反折的诡异手掌猛地从门外光缝狠狠插进来死死抠住铁门底沿，门体猛然急停震颤迸出一排炽白火星。高度紧绷瞬间留给硬切黑屏。",
+            "prompt_en": "Horizontal 16:9 floor-level extreme close-up, sharp black ink outlines with stark cold-white and pitch-black 2-tone cel contrast. A massive rusted steel blast door slams rapidly down toward the floor track, squeezing the harsh white corridor light from outside into a razor-thin slit; mere inches before sealing shut, five unnaturally long pale gnarled fingers violently thrust under the descending edge and lock the heavy slab mid-drop, sending a violent shower of bright sparks along the metal rim. Cut hard to black at peak tension."
+          },
+          "why_original": "把脱险后的安稳预期在闸门合拢前最后两寸骤然截断，纯物理临界卡点不费一字即制造窒息追更欲。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D1-12-escalation_false_victory",
+      "dimension": "D1",
+      "sub_axis": "D1.4",
+      "axioms": [
+        "AX5",
+        "AX4"
+      ],
+      "name_zh": "假胜利真危机二段断章",
+      "name_en": "False-Victory Escalation Cutoff",
+      "aliases_deconstructed": [
+        "二段反转",
+        "螳螂捕蝉",
+        "更大BOSS登场",
+        "绝望尾声"
+      ],
+      "one_line_hook": "先给3秒「大功告成、全员松气」的完整爽感兑现，随即在放松瞬间降下更高一级的致命代价或新局。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "concept_script",
+        "storyboard",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "情绪落差感受取决于起跳高度与坠落深度的总振幅（AX4/AX5）。当角色刚刚耗尽底牌打赢强敌、观众戒备心完全撤防并沉浸在+9爽感中时，立刻引爆一个原本被胜利掩盖的更高维威胁，能瞬间制造从+9直跌-8的17级过山车跌幅。",
+        "why_it_works": "一举解决连载漫剧两个最棘手的矛盾：既兑现了本集应有的胜利爽感（观众不会骂憋屈），又立刻把整个故事抬升到下一季/下一集的更大冲突维度。",
+        "failure_mode_if_misunderstood": "一是新危机显得像编剧生硬套娃（打完小怪来个长得一模一样只是颜色不同的大怪）；二是没留出那2-3秒「松气撤防」的真实放松态，直接无缝接打戏，导致缺乏从安全跌回深渊的失重感。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "relief_breath_sec",
+          "name_zh": "胜利松气撤防时长",
+          "name_en": "False Relief Window",
+          "value_type": "continuous_range",
+          "range_or_options": "2.0s - 5.0s",
+          "unit": "sec",
+          "default_baseline": "3.0s",
+          "low_end_effect": "2.0s：刚露出一丝微笑或放下武器就遭突袭，惊悚急迫",
+          "high_end_effect": "4.0-5.0s：给足暖光与欢呼、甚至开始包扎伤口，随后陡转冷色调，坠落痛感最狠"
+        },
+        {
+          "knob_id": "escalation_axis",
+          "name_zh": "危机升维轴向",
+          "name_en": "Threat Escalation Axis",
+          "value_type": "discrete_levels",
+          "range_or_options": "数量压倒性倍增 / 胜利本身触发陷阱 / 内部亲信露出背叛",
+          "unit": "axis",
+          "default_baseline": "胜利本身触发陷阱",
+          "low_end_effect": "数量倍增（如击落1架后云层露出12架）：直观震撼但偏传统动作",
+          "high_end_effect": "胜利本身触发陷阱或盟友背叛（如打碎的封印正是敌人想借主角手开的锁）：智商与绝望感双双拉满"
+        },
+        {
+          "knob_id": "resource_depletion_marker",
+          "name_zh": "底牌耗尽视觉标记",
+          "name_en": "Depleted Resource Visual Marker",
+          "value_type": "discrete_levels",
+          "range_or_options": "武器崩断 / 能源归零 / 体力透支坐倒",
+          "unit": "marker",
+          "default_baseline": "武器崩断",
+          "low_end_effect": "主角仍满血满装备面对新敌人：威胁感大打折扣",
+          "high_end_effect": "刚展示完武器碎裂或电量0%后新危机降临：绝望与悬念翻倍"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "先出现明确的放松动作（收刀、苦笑坐地、关掉警报、暖光洒下）叠加武器耗尽/空弹匣视觉提示",
+        "紧接着环境色温、声场或仪表读数发生毫无征兆的骤变（暖转冷、轻快音乐骤停为低频蜂鸣）",
+        "结尾停在主角笑容冻结或屏幕/远景显现压倒性新威胁的宏大比例差上"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏适合「由近及远竖向仰拍揭示」：主角疲惫蹲在底端微笑擦汗，镜头迅速上摇或拉远，头顶遮天蔽日的巨型阴影或成排红点填满上方三分之二画幅。",
+        "horizontal_16_9": "横屏适合「大远景左右纵深或雷达/走廊背影」：前景主角与同伴松气击掌，远景或走廊转角处悄然浮现背叛细节或整支舰队轮廓。"
+      },
+      "when_to_use": [
+        "连续剧每3-5集的小高潮结账集末尾，用来把观众稳稳拽进下一个大篇章",
+        "单集反杀成功后不想让观众产生「大结局了可以退出了」的完结错觉时"
+      ],
+      "when_not_to_use": [
+        "主角刚刚打赢一场憋屈许久的长期复仇、观众急需纯粹痛快宣泄的收官集",
+        "每一集结尾都无休止套娃来个更强反派，消耗观众情绪耐心"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D3.3 暖调骤切冷调色温翻面",
+          "relation": "synergy",
+          "combined_effect": "假胜利3秒给温暖日落或暖白灯，危机降临瞬间用冷红警报光或遮日乌云吞掉暖色，生理失重感立现。"
+        },
+        {
+          "target_dimension_or_card": "D1-11 未完成动作卡点断章",
+          "relation": "synergy",
+          "combined_effect": "二段危机亮出形态后不展开新战斗，在0.5秒震撼识别窗后立刻硬切纯黑。"
+        },
+        {
+          "target_dimension_or_card": "D6.2 笑容凝固微表情",
+          "relation": "synergy",
+          "combined_effect": "特写角色嘴角弧度还没完全落下、瞳孔却先倒映出刺眼红光骤缩，是最省钱也最抓人的二段反转落点。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "分两段构筑失重跌幅：前段[2-3s暖调松气+展示底牌耗尽状态]，后段在[转折秒数]突入[冷峻警报光/背叛微动作/更高维压迫阴影]，捕捉角色笑容骤僵或背影异动，随即硬切收尾。",
+        "avoid_words": [
+          "更大的阴谋才刚刚开始",
+          "山雨欲来",
+          "绝望降临",
+          "螳螂捕蝉"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "按0.0-1.8s放松吐气并放下碎裂武器、1.8-2.2s仪表盘或环境光骤变刺红、2.2-3.5s人物僵住抬头倒映漫天红点来精准切分动作轴。",
+          "cinematic_physics_video": "利用一镜缓慢拉远或急升摇镜头，从微笑喘息的主角近景一路拉出头顶笼罩整片天空的十二座巨型黑影轮廓，靠尺度落差制造寒意。",
+          "audio_synthesis": "前2秒给舒缓温暖的弦乐尾音与轻笑喘息，转折帧由刺耳高频雷达连续报警声（或冰冷玻璃门锁合声）直接粗暴切断配乐。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "耗尽电池击毁追猎机后雷达亮起十二红点",
+          "genre": "mecha_action",
+          "knob_settings": {
+            "relief_breath_sec": "2.8s",
+            "escalation_axis": "数量压倒性倍增",
+            "resource_depletion_marker": "能源归零"
+          },
+          "director_ir": "16:9横屏中近景转俯视仪表特写。昏暗狭小驾驶舱内，刚才爆炸的暖橙余光正退去，主屏亮着刺目「能源00%」灰字，锐利闭合细线与二阶硬影。0.0-2.4s，满额血汗的少女机师靠回座椅长吐一口白气，疲惫扯出一个如释重负的笑，松手任由滚烫的过载操纵杆冒着轻烟停摆；2.4-3.8s，原本沉寂的圆形暗绿雷达屏幕突然「滴、滴、滴」连续炸亮十二个成扇形合围而来的猩红光点，整片猩红反光瞬间淹没她尚未收起的笑脸，双眸骤然僵直。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "16:9横屏近景，干净闭合黑线与高反差赛璐珞光影，破损昏暗机甲驾驶舱内。0.0-2.0秒，精疲力竭的短发少女机师靠在椅背长长吐气，露出一抹如释重负的浅笑，旁侧熄灭的主控仪表闪着微弱00%灰光，操纵杆冒着一缕残烟。2.0-3.8秒，前方原本暗绿的雷达屏骤然连续闪烁亮起十二枚密集猩红光点，一片浓烈红光猛地铺满她半张面庞，她唇边笑意彻底凝固，瞳孔急剧收紧。声音：舒缓排气声被一连串急促刺耳的电子锁定警报硬生生打断。",
+            "prompt_en": "Horizontal 16:9 close-up inside a battered dim mecha cockpit, crisp closed black ink outlines with sharp cel lighting. 0.0-2.0s: an exhausted short-haired pilot leans back exhaling a long relieved breath with a faint weary smile as a dead power gauge shows 00% and wisps of smoke curl off her overheated control stick. 2.0-3.8s: the dark green radar screen ahead erupts with twelve synchronized crimson blips closing in formation, washing a harsh red glare across her face as her smile freezes solid and her pupils contract sharply. Audio: gentle exhaust hiss violently cut off by rapid shrill lock-on pings."
+          },
+          "why_original": "用「00%耗尽电量+松气浅笑」对撞「十二枚合围猩红光点洗脸」，两秒内完成从+9到-8的极速失重坠落。"
+        },
+        {
+          "title": "脱险欢庆后队友转身私藏带血纱布",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "relief_breath_sec": "3.2s",
+            "escalation_axis": "内部亲信露出背叛",
+            "resource_depletion_marker": "体力透支坐倒"
+          },
+          "director_ir": "9:16竖屏跟拍中近景转手部特写。医院走廊暖白柔和荧光灯，细腻写实二次元细线配低饱和暖灰三阶平涂。0.0-2.5s，刚帮主角包扎完手臂的眼镜男同伴满脸关切地挥手告别，带上门转身走向安静的走廊拐角，暖意融融；2.5-4.0s，他刚拐过墙角踏入冷青阴影区，脸上的温和笑意一瞬间彻底褪成冰冷漠然，左手顺势将刚才替主角擦完伤口的那团带血白纱布，精准塞进白大褂内袋一支贴着冷蓝标签的密封玻璃管中并拧死金属盖。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "9:16竖屏流畅跟拍中近景，精细干净彩线配低饱和三阶赛璐珞平涂。医院明亮暖白走廊里，戴细框眼镜的温和年轻男同伴微笑着合上病房门转身缓步走向拐角；踏入拐角冷青阴影的瞬间，他眉眼笑意彻底消失变成毫无温度的冷漠，右手动作利落地将指间捏着的一小团染血白纱布塞进衣袋掏出的透明密封玻璃管内，干脆拧紧银色瓶盖收入怀中。镜头随他步伐由暖光自然滑入冷青阴影，气氛瞬间坠入冰窖。",
+            "prompt_en": "Vertical 9:16 smooth tracking medium close-up, fine clean ink linework with muted 3-tone cel shading along a bright warm-white hospital corridor. A gentle young man in thin glasses smiles warmly as he closes a ward door and strolls toward the corner; the instant he steps into the cold cyan shadow around the bend, every trace of warmth vanishes from his face into icy blankness as his fingers deftly tuck a blood-stained gauze pad into a sealed glass vial and twist the silver cap shut before slipping it into his coat. Lighting transitions cleanly from warm relief to cold dread."
+          },
+          "why_original": "不靠凭空刷出更强反派，仅借穿过走廊拐角明暗交界线的一秒变脸与藏血样本动作，直接把温情脱险扭转为细思极恐的背叛长线。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D1-13-show_dont_tell_prop_state",
+      "dimension": "D1",
+      "sub_axis": "D1.5",
+      "axioms": [
+        "AX3",
+        "AX5",
+        "AX6"
+      ],
+      "name_zh": "道具状态替代解释性旁白",
+      "name_en": "Prop-State Narrative Substitution",
+      "aliases_deconstructed": [
+        "用画面讲故事",
+        "Show Don't Tell",
+        "去旁白",
+        "道具叙事"
+      ],
+      "one_line_hook": "把世界观规则、伤势残量、人物身世与情感裂痕编码进单一具象道具的物理状态变化，彻底砍掉嘴炮与旁白。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "concept_script",
+        "visual_dev",
+        "storyboard",
+        "keyframe_t2i"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "观众对「亲眼看见并自己推出来的事实」信任度与情绪共鸣远高于「被角色或旁白塞进耳朵的结论」（AX3/AX5）；同时减少无意义说话镜头、转为静态或微动道具特写，能大幅避开AI视频模型最薄弱的长对口型与换脸雷区（AX6）。",
+        "why_it_works": "一件精心设计的物理道具（生裂的兵刃、停摆的旧表、褪色的通行证）能在1.5秒内无声携带五层背景信息，同时成为串联全剧的跨镜视觉锚点。",
+        "failure_mode_if_misunderstood": "选了含义模糊或观众看不清的微缩道具（例如远景里一枚米粒大的戒指），结果观众没看懂隐喻，信息直接丢失。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "state_transition_visibility",
+          "name_zh": "状态变化显眼度",
+          "name_en": "State Change Visibility",
+          "value_type": "discrete_levels",
+          "range_or_options": "细微裂纹/褪色 / 明显变形/断折 / 剧烈发光/焚毁",
+          "unit": "level",
+          "default_baseline": "明显变形/断折",
+          "low_end_effect": "细微裂纹或褪色：适合特写慢镜头与高审美观影人群",
+          "high_end_effect": "明显断折或焚毁：缩到手机竖屏也能0.3秒一眼读懂因果结果"
+        },
+        {
+          "knob_id": "prop_frame_occupancy",
+          "name_zh": "道具画幅占比",
+          "name_en": "Prop Frame Occupancy",
+          "value_type": "continuous_range",
+          "range_or_options": "15% - 60% 画幅面积",
+          "unit": "%_frame",
+          "default_baseline": "35%",
+          "low_end_effect": "15%-20%：藏在人物手持中景里作为环境注脚",
+          "high_end_effect": "40%-60%：独占大特写，正式承担一整段被删掉的旁白职责"
+        },
+        {
+          "knob_id": "exposition_cut_ratio",
+          "name_zh": "替代解释台词比例",
+          "name_en": "Exposition Replacement Ratio",
+          "value_type": "ratio",
+          "range_or_options": "50%（辅以短句潜台词）至 100%（完全零台词）",
+          "unit": "ratio",
+          "default_baseline": "100%",
+          "low_end_effect": "50%：道具演事实，台词说反话形成双层潜台词张力",
+          "high_end_effect": "100%：彻底闭嘴让道具自己说话，最省配音对口型成本"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "原本需要20字台词交代的「实力耗尽/关系破裂/规则残酷」，被压缩成一个1.5-2.5秒的道具物理特写",
+        "道具表面带有可肉眼辨识的时间或受力痕迹（裂纹延伸、指针卡死、油漆剥落、水汽蒸发）",
+        "配以极清脆的物理材质拟音（裂瓷声、断弦声、表针停摆咔哒声）替代人物喊叫"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏把道具摆在画面中轴偏上，占满宽度40%以上，背景虚化彻底，确保小屏扫一眼即读出裂痕或刻度读数。",
+        "horizontal_16_9": "横屏可把道具放在前景一侧三分线（实焦），把做出反应的人物模糊留在背景另一侧（虚焦），单镜完成「物态+人情」双层叙事。"
+      },
+      "when_to_use": [
+        "删改网文大段心理描写、实力境界科普与回忆背景旁白时",
+        "任何想省去冗余对口型镜头、同时拉高画面高级感的文戏与战前过渡"
+      ],
+      "when_not_to_use": [
+        "涉及高度复杂的金融/法则契约条文且没有对应直观实物，硬做隐喻会让观众彻底迷糊",
+        "同一道具前后两镜外观没用资产图锁死，导致AI把它画变形让观众以为换了东西"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D2.5 核心道具资产设定卡",
+          "relation": "prerequisite",
+          "combined_effect": "承担叙事重任的道具必须提前画定「完好态 / 受损态」参考图，防止AI跨镜把关键裂纹画没了。"
+        },
+        {
+          "target_dimension_or_card": "D1-14 十字段潜台词对白压缩",
+          "relation": "synergy",
+          "combined_effect": "道具负责说出残酷真相（如裂成两半的剑柄），台词负责嘴硬掩饰（「还能再撑一局」），情绪拉扯立竿见影。"
+        },
+        {
+          "target_dimension_or_card": "D7.3 孤立材质拟音特写",
+          "relation": "synergy",
+          "combined_effect": "极细微的陶瓷崩裂声或表壳合拢声，能在听觉上把道具状态变化直接敲进观众心里。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "删除所有解释性台词，给[具体核心道具]一个[40%画幅占比]的稳定特写，直观演绎其从[旧物理状态]向[新受损或变化状态]的瞬间过渡，并用材质细节与精准拟音替观众完成背景推断。",
+        "avoid_words": [
+          "充满沧桑感",
+          "象征着破碎的友谊",
+          "寓意深刻",
+          "暗示主角很弱"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "用微距特写定死道具表面磨损、刻度、修补缠布或裂缝走向，配合硬边高光让状态特征清晰可读。",
+          "frame_precision_video": "专拍2秒道具状态演变特写（如一道细裂纹从剑脊向护手蔓延、震落两片锈铁屑），手部与背景保持稳态不晃动。",
+          "keyframe_control_video": "首帧给「完好或微损道具」，尾帧给「彻底裂开或燃尽道具」，精准可控且零逻辑乱编。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "旧布死缠开裂剑柄替代战损口播",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "state_transition_visibility": "明显变形/断折",
+            "prop_frame_occupancy": "45%",
+            "exposition_cut_ratio": "100%"
+          },
+          "director_ir": "9:16竖屏固定大特写。暗雨夜灰青背景虚化，粗粝墨线配低饱和灰褐三阶平涂，火把暖光斜擦过金属剑身。全镜零台词：0.0-1.2s，刚架开重击的长剑剑身剧烈微颤，一道细黑裂纹从剑脊中部发出清脆崩响向下裂至剑格，抖落两小片暗锈铁屑；1.2-2.8s，一只满是茧子与新血口的手迅速扯下撕裂的灰布袖条，一圈接一圈死死将松动剑柄与自己流血掌心勒紧绑在一起。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "9:16竖屏固定大特写，干练粗墨线配暗褐灰青三阶岩彩平涂，侧面暖火光打亮潮湿金属边缘。0.0-1.1秒，一只颤抖的旧铁长剑斜横画面中央，剑脊处一道清晰黑裂纹瞬间向下延伸并震落两片微小铁屑。1.1-2.8秒，沾血粗糙右手果断拉过粗糙灰麻布条，紧绷用力一圈圈将开裂的剑柄死死捆绑在掌心，布面渗出点点暗红血痕。声音：一声刺耳金属崩裂清响，接粗糙布条狠狠勒紧的摩擦声，零台词。",
+            "prompt_en": "Vertical 9:16 locked extreme close-up, gritty bold ink outlines with dark slate and umber 3-tone mineral cel shading, warm side firelight grazing wet steel. 0.0-1.1s: a worn iron sword trembles diagonally across frame as a sharp dark fracture snaps downward along the fuller, shaking loose two tiny flakes of rust. 1.1-2.8s: a scarred bleeding hand swiftly pulls a torn strip of coarse gray linen tight, binding the cracked hilt firmly to the palm as faint crimson soaks through the cloth. Audio: crisp steel crack followed by taut cloth binding, zero dialogue."
+          },
+          "why_original": "用2.8秒「剑裂+麻布死绑掌心」彻底替代「这把剑快断了我已经到达极限」的廉价台词，悲壮决绝翻倍且零口型成本。"
+        },
+        {
+          "title": "过载散热片变红滴落冷却蓝液揭示义体极限",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "state_transition_visibility": "剧烈发光/焚毁",
+            "prop_frame_occupancy": "40%",
+            "exposition_cut_ratio": "100%"
+          },
+          "director_ir": "16:9横屏侧背特写稳机位。昏暗冷灰雨水后巷，干净锐利深黑闭合线与高反差赛璐珞硬影。镜头紧贴主角后颈裸露的三片金属机械散热鳍片（替代所有「我的义体过热快烧毁了」的台词）：0.0-2.5s，三片深灰金属鳍片由暗转作刺目炽橙色猛然张开，雨水落在炽热铁片上嘶嘶化作急促白汽，最下方一片散热缝隙渗出一滴粘稠发光的淡蓝冷却液，沿着湿润后颈皮肤滑落衣领。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏稳定后颈大特写，锐利闭合黑线与硬边赛璐珞光影，昏暗冷蓝雨夜后巷。主角后颈皮肤嵌入的三片深灰金属散热鳍片骤然向外弹开并由暗红烧至炽亮橙红，冰冷雨滴砸在滚烫金属片上瞬间炸出一团团急促白雾；底部接缝渗出一滴微光幽蓝冷却液，缓缓顺着潮湿皮肤滑落进深色竖领。零台词，仅留滚烫金属遇雨嘶嘶声与细微机械过热高频嗡鸣。",
+            "prompt_en": "Horizontal 16:9 steady macro close-up of the back of a neck in a dark rain-soaked alley, crisp closed black ink lines with sharp hard-edged cel shading. Three matte-gray cybernetic heat-sink fins embedded along the nape snap open and glow fiercely from dull red to incandescent orange; cold raindrops strike the scorching metal and flash instantly into hissing white steam while a single viscous drop of glowing pale-blue coolant leaks from the bottom seam and trails down wet skin into a dark collar. Zero dialogue, sharp steam hiss and high electronic whine."
+          },
+          "why_original": "把枯燥的「义体过热警告」科幻旁白转化为极具触觉痛感的雨水嘶鸣与冷却液渗漏特写。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D1-14-subtext_dialogue_compression",
+      "dimension": "D1",
+      "sub_axis": "D1.5",
+      "axioms": [
+        "AX5",
+        "AX6",
+        "AX4"
+      ],
+      "name_zh": "十字段潜台词对白压缩",
+      "name_en": "Ten-Character Subtext Dialogue Compression",
+      "aliases_deconstructed": [
+        "短台词",
+        "潜台词",
+        "反着说",
+        "防AI口型崩坏"
+      ],
+      "one_line_hook": "把单镜台词死压在10字以内并让字面意思与动作情绪错位，同时斩杀廉价嘴炮与AI长句口型翻车。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "concept_script",
+        "acting_lipsync",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "真实人类在高压或羞耻状态下极少直白播报内心，台词是用来掩饰、试探或刺痛对方的工具（AX5潜台词）；同时2026年主流视频生成模型在单镜说超过10-12个汉字时唇形漂移与吐字怪腔概率陡增（AX6），短句配充足前后气口（AX4）能同时提升戏剧厚度与生成可用率。",
+        "why_it_works": "「动作暴露真实，台词维持体面」产生的语义错位会迫使观众自己读出弦外之音，1句4个字的反话远比30字歇斯底里演讲更有穿透力。",
+        "failure_mode_if_misunderstood": "一是写成不知所云的装酷谜语（脱离前文语境谁也听不懂）；二是没在镜头内写清说话起止秒数与闭嘴收尾，导致模型整条5秒都在乱张嘴。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "syllable_cap_per_shot",
+          "name_zh": "单镜字数硬上限",
+          "name_en": "Per-Shot Syllable Cap",
+          "value_type": "continuous_range",
+          "range_or_options": "2 - 10 个汉字（英文 2 - 8 词）",
+          "unit": "chars",
+          "default_baseline": "6 个汉字",
+          "low_end_effect": "2-4字：冷峻重击、决裂或极致克制，口型几乎零出错",
+          "high_end_effect": "8-10字：信息交代极限，超过10字必须拆镜或把后半句切给听者反打"
+        },
+        {
+          "knob_id": "subtext_divergence_degree",
+          "name_zh": "言行错位度",
+          "name_en": "Word-Action Divergence",
+          "value_type": "discrete_levels",
+          "range_or_options": "轻度借物代指 / 礼貌壳裹杀机 / 完全反话嘴硬",
+          "unit": "level",
+          "default_baseline": "轻度借物代指",
+          "low_end_effect": "借物代指（如推回旧表说「表早停了」）：易懂且余韵悠长",
+          "high_end_effect": "礼貌壳裹杀机（如擦着染血袖口轻问「茶凉了吧」）：极强压迫感与人物魅力"
+        },
+        {
+          "knob_id": "pre_post_breath_sec",
+          "name_zh": "开口前后留白气口",
+          "name_en": "Pre & Post Speech Breath Buffer",
+          "value_type": "continuous_range",
+          "range_or_options": "0.5s - 1.5s",
+          "unit": "sec",
+          "default_baseline": "0.8s",
+          "low_end_effect": "低于0.3s：台词抢帧切碎，AI视频首尾帧易出现半张嘴鬼畜",
+          "high_end_effect": "0.8-1.2s：开口前有眼神压迫，说完闭嘴有反应余味，后期剪辑容错率极高"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "单镜仅有一句极短对白，字面平淡或聊具体小事，但与手中动作或对方反应构成尖锐情感冲突",
+        "开口前有0.6秒以上静默停顿（吸气、移目、放杯），说完瞬间嘴唇清晰闭合不拖泥带水",
+        "长句必然拆分为「说话者短起手 + 切听者反应镜听完后半句」，避免单人呆站对口型超4秒"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏字幕一行不超过10字，短潜台词天然一行排满、不折行、不遮脸，手机扫读效率达到顶峰。",
+        "horizontal_16_9": "横屏可把说话者留在前景失焦侧后脑、实焦给对面听者微表情，用过肩构图彻底省掉说话者正面口型负担。"
+      },
+      "when_to_use": [
+        "所有需要角色开口的AI漫剧对话戏（尤其是原生音频视频模型或后期TTS对口型管线）",
+        "把网文里冗长直白的「表白、威胁、宣战、诀别」改写成高级影视对白时"
+      ],
+      "when_not_to_use": [
+        "必须迅速准确报出客观数字或关键逃生指令的紧急调度瞬间（如「拉下三号闸」就不必绕弯子）",
+        "连载给低龄儿童观众看的直白科普动画"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D6.5 对白气口与反打听者镜",
+          "relation": "synergy",
+          "combined_effect": "把不得不超过10字的对白后半段铺在听者瞳孔颤动的反应镜上，既保戏剧深度又让AI零穿帮。"
+        },
+        {
+          "target_dimension_or_card": "D6.1 五阶段情绪掩饰链",
+          "relation": "synergy",
+          "combined_effect": "台词负责执行「藏住装没事」，手部与眼部负责「漏出真实破绽」，演出真人电影级演技密度。"
+        },
+        {
+          "target_dimension_or_card": "D1-03 认知负荷闸门",
+          "relation": "prerequisite",
+          "combined_effect": "短台词必须和画面动作共享同一戏剧焦点，绝不边说一件无关琐事边演另一件复杂动作。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "保留[0.8s沉默前置动作] → 在[明确起止秒数]仅吐出[≤10字且与动作反差的短句] → 随即写死[嘴唇闭合、视线落位与0.8s余韵收尾]；超长台词拆给听者反应镜或画外音处理。",
+        "avoid_words": [
+          "深情表白",
+          "霸气宣言",
+          "长篇大论愤怒控诉",
+          "嘴里不停说着"
+        ],
+        "model_adaptations": {
+          "frame_precision_video": "按秒严格框死开口窗口：「0.0-1.0s闭嘴低头推回旧表；1.0-2.2s轻声只说一句『表早停了』，唇形简练克制；2.2-3.5s嘴唇完全闭合并抬眼静视，不再出声」。",
+          "cinematic_physics_video": "若视频模型原生中文咬字不稳，镜头改为过肩拍听者反应或背面推杯特写，让台词以画外音方式走后期高情绪TTS（IndexTTS/ElevenLabs）贴轨。",
+          "audio_synthesis": "在TTS指令中标明低沉克制、略带停顿气口（如先吸轻气0.3s再平淡吐出四字），严禁播音腔或过度浮夸喊叫。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "旧怀表推过桌沿只吐四字诀别",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "syllable_cap_per_shot": "4 个汉字",
+            "subtext_divergence_degree": "轻度借物代指",
+            "pre_post_breath_sec": "1.0s"
+          },
+          "director_ir": "9:16竖屏平视近景固定机位。深夜雨打窗格的昏暗咖啡卡座，暖黄桌面小灯照亮人物下颌与双手，细腻干练彩线配低饱和灰蓝暖橙平涂。0.0-1.2s，女子始终闭着嘴低垂眼帘，修长手指把一只玻璃裂纹停在三点整的旧铜怀表轻轻合盖，平稳推过木桌中线；1.2-2.2s，她手指缩回膝侧，极轻平淡地说出四字「表早停了」；2.2-3.5s，她嘴唇干脆闭合，缓缓抬眼直视镜头，眼眶微红却无一滴泪落下。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "9:16竖屏完全固定近景，细腻手绘彩线配低饱和暗蓝暖黄赛璐珞阴影，深夜安静雨窗卡座。0.0-1.2秒，黑长发女子低垂双眼，沉默闭嘴，手指轻轻盖上一只老旧铜怀表并平稳推向桌前。1.2-2.2秒，她收回手，神情平静极轻开口只说四字：「表早停了」，唇形自然克制。2.2-3.5秒，她说完立刻闭紧嘴唇不再发声，缓缓抬眼平静看向镜头，只有下睫毛微颤。声音：细密雨敲玻璃声、怀表轻滑木桌摩擦声、克制低哑四字女声，无播音腔。",
+            "prompt_en": "Vertical 9:16 locked close-up, delicate clean ink lines with muted cool-blue and warm-amber cel shading inside a quiet rainy night diner booth. 0.0-1.2s: a dark-haired woman keeps her eyes lowered and lips closed, gently snapping shut a tarnished brass pocket watch and sliding it smoothly across the wooden table. 1.2-2.2s: withdrawing her hand, she speaks calmly and softly four short syllables ('It stopped years ago') with minimal restrained mouth motion. 2.2-3.5s: her lips close cleanly with no further speech as she slowly lifts her dry reddened eyes to meet the camera. Audio: soft rain, watch sliding on wood, quiet subdued voice."
+          },
+          "why_original": "把几百字分手控诉压缩为「合表推桌+四字潜台词」，情绪余味拉满且完美避开AI长句对口型崩坏。"
+        },
+        {
+          "title": "擦净刀刃血痕轻问茶是否凉了",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "syllable_cap_per_shot": "5 个汉字",
+            "subtext_divergence_degree": "礼貌壳裹杀机",
+            "pre_post_breath_sec": "0.9s"
+          },
+          "director_ir": "16:9横屏过肩构图（前景虚化为抖成筛子的权贵肩头，实焦落在对面平静擦刀的白衣剑客）。破败客栈残灯暖橙逆光，粗细变化干墨线配暗褐三阶岩彩。0.0-1.0s，剑客闭口低头用白色方帕慢条斯理擦净窄刃最后一道血线，还刀入鞘发出一声清脆「咔哒」；1.0-2.2s，他端起旁边粗瓷杯轻吹热气，语气温润如常问出五字「茶还热着吗」；2.2-3.2s，他闭口微笑不动，前景权贵肩头剧烈一抖。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏过肩稳机位中近景，前景虚化为瑟瑟发抖的锦衣肩背，中景清晰对焦坐在木桌对面的白衣青年剑客，干墨线配暗褐暖烛三阶岩彩。剑客垂眸安静用白绢帕擦净短刀最后一缕暗红，干脆收刀入鞘发出一声清响，随即温和微笑端起瓷杯，轻声从容只问一句「茶还热着吗」，说完闭口静静抿茶，而前景锦衣人肩膀骤然剧烈一抖。镜头纹丝不动，温文尔雅与森冷杀意形成强烈张力。",
+            "prompt_en": "Horizontal 16:9 steady over-the-shoulder medium close-up, blurred trembling brocade shoulder in foreground framing a composed white-robed swordsman across an inn table in warm candlelight, crisp dry-ink linework with muted dark-umber 3-tone cel shading. The swordsman quietly wipes the last crimson streak off his narrow blade with a white cloth, sheaths it with a crisp click, lifts a teacup politely and asks gently in five soft words ('Is the tea still warm?'), closing his mouth calmly to sip while the foreground shoulder flinches violently. Unmoving camera heightening polite dread."
+          },
+          "why_original": "通过「收血刀+温柔问茶」的极端言行反差，用五个日常汉字打出远超怒吼威胁的高级威压感。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    },
+    {
+      "id": "D1-15-silent_cross_cultural_storytelling",
+      "dimension": "D1",
+      "sub_axis": "D1.5",
+      "axioms": [
+        "AX3",
+        "AX5",
+        "AX4"
+      ],
+      "name_zh": "零台词跨文化视听叙事",
+      "name_en": "Zero-Dialogue Cross-Cultural Visual Narrative",
+      "aliases_deconstructed": [
+        "无声动画",
+        "默剧叙事",
+        "全球通吃短片",
+        "一条片子全平台发"
+      ],
+      "one_line_hook": "彻底剥离对白与文化梗，用全人类通用的物理目标、肢体剪影与拟音通感构建45-90秒全球通吃微叙事。",
+      "difficulty": "advanced",
+      "production_stages": [
+        "concept_script",
+        "visual_dev",
+        "storyboard",
+        "motion_i2v",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "语言与文化专有梗会天然把受众切碎；而物理得失、体格反差、视线追踪、食物/钥匙/光热等基础生存欲望及拟音情绪（AX3/AX4/AX5）是跨语种通用底层协议。同时零对白直接消除了AI漫剧最大的技术短板（多语种口型与翻译腔配音）。",
+        "why_it_works": "结合本库行业调研实测数据，45-90秒高完成度无台词动画微叙事在X英推、YouTube、中推与短视频平台可一鱼多吃，同时吃到高蓝V池泛流量与极高赞播比。",
+        "failure_mode_if_misunderstood": "仅仅把有台词剧本的台词删掉却不重构画面因果，导致人物对着镜头尬演、观众完全看不懂他们为什么争抢或难过。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "universal_desire_anchor",
+          "name_zh": "跨文化通用欲望锚",
+          "name_en": "Universal Desire Anchor",
+          "value_type": "discrete_levels",
+          "range_or_options": "温热食物 / 唯一光热火种 / 残缺珍爱物件 / 归家阻隔",
+          "unit": "archetype",
+          "default_baseline": "唯一光热火种",
+          "low_end_effect": "温热食物或搞笑争夺：最适配轻喜剧与高完播动物/萌系主角",
+          "high_end_effect": "唯一光热火种或残缺珍爱物件：跨文化瞬间共情，情感穿透力最强"
+        },
+        {
+          "knob_id": "pantomime_readability_scale",
+          "name_zh": "肢体剪影表意放大度",
+          "name_en": "Pantomime Silhouette Scale",
+          "value_type": "continuous_range",
+          "range_or_options": "1（微表情主导） - 5（鲜明重心倾仰与夸张剪影）",
+          "unit": "scale",
+          "default_baseline": "3.5",
+          "low_end_effect": "1-2：依赖特写眼神交汇，适合静谧伤感短片",
+          "high_end_effect": "4-5：远景剪影即可一眼看懂畏缩、炫耀、惊喜与暴怒，最适合全球喜剧微叙事"
+        },
+        {
+          "knob_id": "visual_beat_interval_sec",
+          "name_zh": "纯视觉小反转节拍",
+          "name_en": "Visual-Only Beat Interval",
+          "value_type": "continuous_range",
+          "range_or_options": "8s - 15s",
+          "unit": "sec",
+          "default_baseline": "12s",
+          "low_end_effect": "8-10s：高频物理喜剧包袱，零秒冷场",
+          "high_end_effect": "12-15s：留足情感升温与环境烘托，适配60-90秒完整起承转合微电影"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "整条45-90秒成片0句对白、0行硬字幕，任何母语观众关掉翻译也能100%复述完整剧情",
+        "每个关键因果节点都由「视线看向某物 → 靠近尝试 → 物理受阻/错位 → 创意破局」四步可视化链条组成",
+        "声音全由富有情绪节奏的拟音（喘息、脚步、物件脆响）与贴合情绪弧线的纯音乐驱动"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏零台词版把视觉互动重心压在人物上半身与核心实物同框的特写/中近景，保证小屏看清每一次眼神与动作包袱。",
+        "horizontal_16_9": "16:9是无台词跨文化微叙事发X英推与YouTube的最优画幅（中位曝光显著高于竖屏），利用左右空间落差和环境比例差讲完完整微电影。"
+      },
+      "when_to_use": [
+        "打算一条高质量45-90秒动画同时分发英推、中推、YouTube Shorts、B站与抖音一鱼多吃时",
+        "想彻底规避AI口型僵硬、多语种配音成本与文化翻译折损时"
+      ],
+      "when_not_to_use": [
+        "高度依赖严密逻辑推理辩论、律政法庭交锋或网文系统数值弹窗的强语言题材",
+        "缺乏明确视觉目标物、人物只能靠大眼瞪小眼传达复杂阴谋的场景"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D2.1 几何原型与强剪影识别",
+          "relation": "prerequisite",
+          "combined_effect": "零台词剧必须靠圆/方/三角强烈体格与轮廓差异让观众0.3秒看清谁笨拙善良、谁霸道精明。"
+        },
+        {
+          "target_dimension_or_card": "D6.3 动漫夸张表现力与次级衣发动态",
+          "relation": "synergy",
+          "combined_effect": "用夸张的重心倾倒、耳尖/帽檐垂落与发丝炸起接管原本由台词承担的情绪读数。"
+        },
+        {
+          "target_dimension_or_card": "D7.4 情绪弧线纯器乐配乐与拟音",
+          "relation": "synergy",
+          "combined_effect": "用拟音卡点演喜剧节奏、用纯音乐（如钢琴转弦乐）带情绪起落，彻底替代旁白引导。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "剥离全部语言与文字标识，锁定全人类一眼读懂的[单一发光/温暖/美味目标物]，通过[清晰视线引导 + 鲜明体格剪影对比 + 物理受阻与巧思化解]串联完整因果，音频仅配置[精准物理拟音+情绪纯器乐]。",
+        "avoid_words": [
+          "无声胜有声",
+          "感人至深",
+          "国际化质感",
+          "像某知名3D动画工作室一样"
+        ],
+        "model_adaptations": {
+          "cinematic_physics_video": "高度适配45-90s横屏微叙事：重点描写角色重心转移、伸手够物打滑、物体翻滚碰撞与微弱暖光映亮脸庞的物理交互，完全免去对口型风险。",
+          "frame_precision_video": "按「视线发现(0-1.2s)→小步试探被阻(1.2-2.6s)→换个笨拙却温暖的小动作化解(2.6-4.0s)」编排清晰默剧节拍。",
+          "audio_synthesis": "绝对禁止人声与歌词；用Udio或Flow Music生成随剧情由孤单单钢琴渐变为温暖大提琴的纯器乐，叠加极细腻的雪地踩踏、铁皮轻响与火苗噼啪拟音。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "暴雪天旧报亭生锈机器狗护住最后半根炭火",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "universal_desire_anchor": "唯一光热火种",
+            "pantomime_readability_scale": "4",
+            "visual_beat_interval_sec": "12s"
+          },
+          "director_ir": "16:9横屏中景固定微推。暴雪深蓝寒夜废弃街角，粗暖质感笔触配低饱和蓝灰底色，唯有纸箱里一截微弱跳动的橙红炭火提供全部暖光。0.0-2.0s，一只左耳断掉、铁壳斑驳的小型方形旧维修机器人蜷缩在漏风纸箱口，猛烈寒风骤然刮入吹得橙红炭火明暗摇曳即将熄灭；2.0-4.2s，铁皮小狗僵硬抬头看了一眼躲在箱底发抖的瘦小流浪幼猫，毫不犹豫拆下自己胸口唯一完好的防风弧形铁盖板，笨拙却稳稳卡在箱口挡住风雪，自身暴露在暴雪里的铁背很快覆上一层白霜，单只蓝灯眼却温柔暗成暖黄。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9横屏电影中景缓慢微推，温暖手绘粗颗粒质感与低饱和冷蓝暴雪对撞单一暖橙炭火光。废弃街角漏风纸箱里，一小段烧红炭火在狂风飞雪中剧烈摇晃眼看熄灭，纸箱深处蜷缩着一只发抖的小流浪猫。箱口一只锈迹斑斑、缺了半边铁耳的小巧方形旧机器人低头看了一眼炭火与小猫，笨拙地用机械爪拧下自己胸前弧形铁盖板，稳稳插在纸箱缺口挡住风雪；纸箱内暖橙火苗立刻重新安稳燃起，而机器人裸露在狂风里的机械后背迅速落满白雪。全程零台词，仅留狂风呼啸、铁片咔哒卡位声与温暖轻柔的孤单钢琴单音。",
+            "prompt_en": "Horizontal 16:9 gentle push-in medium shot, textured hand-drawn painterly animation aesthetic contrasting cold slate-blue blizzard snow against a single warm glowing ember inside a battered cardboard box on an abandoned street corner. As a harsh gust nearly snuffs the tiny ember warming a shivering stray kitten tucked inside, a small boxy rusted maintenance robot with one broken ear glances back at the kitten, clumsily unbolts the curved protective metal plate from its own chest, and wedges it firmly across the box opening to block the wind. The ember steadies warmly inside while snow quickly piles onto the robot's exposed inner frame. Zero dialogue, howling wind, metallic clicks, and sparse warm piano notes."
+          },
+          "why_original": "用「拆己胸甲挡风雪护火种与小猫」全人类零门槛情感原型，零台词零字幕即可同步通杀中英日推与全球短视频。"
+        },
+        {
+          "title": "矮个学徒垫三块青砖偷换高架上的甜桂花糕",
+          "genre": "comedy_parody",
+          "knob_settings": {
+            "universal_desire_anchor": "温热食物",
+            "pantomime_readability_scale": "4.5",
+            "visual_beat_interval_sec": "10s"
+          },
+          "director_ir": "9:16竖屏低机位平视中景。明快暖黄清晨古厨灶房，清晰富弹性粗细黑线与透亮三阶暖彩平涂。高高在上的木架顶端摆着一盘冒着金黄热气的桂花糕，前景侧边沉睡打鼾的圆胖大师傅手握木勺纹丝不动。0.0-1.8s，戴大号厨帽的矮个圆脸小学徒踮脚踩在摇摇晃晃的三块摞起青砖上，拼命伸长手臂指尖刚够到盘沿；1.8-3.5s，身下最底块青砖突然打滑倾斜，小学徒整个人在空中手舞足蹈惊恐保持平衡，大师傅翻身哼了一声，学徒顺势把一团提前捏好的白面团精准塞进盘里空位，借着青砖倒塌稳稳抱糕滚进柴草堆，只留冒热气的假面团稳稳留在高架上。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "9:16竖屏固定中景，明快富有弹性的2D漫画黑线与温暖明亮三阶赛璐珞平涂，清晨阳光洒入古风木厨房。0.0-1.5秒，戴过大白帽的矮胖小学徒战战兢兢踩在摇晃的三块摞叠青砖上，拼命踮脚向上伸手抓向高木架顶冒热气的金黄糕点盘，下方打盹的胖厨师怀抱木勺鼾声起伏。1.5-3.2秒，脚下青砖猛然一歪，学徒在失衡倾倒的电光石火间一手飞快抓走真糕点、另一手顺势把白面团精准补回盘中，整个人利落翻滚落进右侧软草堆，木架上的盘子纹丝未晃。零台词，靠滑稽砖块摩擦、轻快拨弦与利落落地噗通声推进喜感。",
+            "prompt_en": "Vertical 9:16 locked medium shot, bouncy expressive 2D ink linework with bright warm 3-tone cel shading in a sunlit antique timber kitchen. 0.0-1.5s: a short round apprentice wearing an oversized chef hat balances precariously atop three wobbling gray bricks, stretching on tiptoe toward a steaming plate of golden pastries on a high wooden shelf while a plump master chef snores below clutching a ladle. 1.5-3.2s: the bottom brick slips sharply; mid-tumble, the apprentice deftly snatches the real pastry with one hand while slotting a decoy dough ball seamlessly onto the plate with the other, rolling silently into a hay pile as the shelf stays undisturbed. Zero dialogue, lively pizzicato strings and comic foley."
+          },
+          "why_original": "纯靠「高低体格差+摇晃砖塔+失衡顺手调包」物理默剧节奏，不靠任何方言台词就能在10秒内制造全球通用喜剧高潮。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      }
+    }
+  ]
+}
