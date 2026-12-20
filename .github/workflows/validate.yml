@@ -20,8 +20,22 @@ jobs:
       - name: Zero-dependency stdlib validation (before installing third-party packages)
         run: python3 10-无限组合引擎与速查词卡/validate_cards.py --force-stdlib
 
-      - name: Verify byte-identical offline & GitHub Pages HTML mirrors
-        run: cmp -s "10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html" "docs/index.html"
+      - name: Verify byte-identical offline & GitHub Pages HTML mirrors + 116 mirrored thumbnails
+        run: |
+          cmp -s "10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html" "docs/index.html"
+          python3 -c '
+          import hashlib, json
+          from pathlib import Path
+          cards = json.load(open("10-无限组合引擎与速查词卡/all-cards.json"))["cards"]
+          d1 = Path("docs/thumbs")
+          d2 = Path("10-无限组合引擎与速查词卡/thumbs")
+          f1 = sorted(p.name for p in d1.glob("*.jpg"))
+          f2 = sorted(p.name for p in d2.glob("*.jpg"))
+          assert f1 == f2 and len(f1) == len(cards), f"Thumb mirror mismatch: {len(f1)} vs {len(f2)} vs {len(cards)} cards"
+          for name in f1:
+              assert hashlib.sha256((d1 / name).read_bytes()).digest() == hashlib.sha256((d2 / name).read_bytes()).digest(), name
+          print(f"Verified {len(f1)}/{len(cards)} byte-identical mirrored thumbnails")
+          '
 
       - name: Zero-dependency CLI coupling, triage, and strict-argument assertions
         run: |
@@ -42,6 +56,15 @@ jobs:
           d = json.load(sys.stdin)
           assert d['coupling_summary']['has_conflict'] is True, f'Expected conflict for D1-01+D4-06: {d}'
           assert any(a['severity'] == 'conflict' for a in d['coupling_alerts'])
+          "
+
+          # Assert curated 5-card radar demo mix triggers both red conflict & green RULE-SYN-01 synergy
+          python3 skills/manju-director/scripts/query_library.py --mix D3-06,D4-06,D5-01,D6-01,D7-07 --json | python3 -c "
+          import json, sys
+          d = json.load(sys.stdin)
+          s = d['coupling_summary']
+          assert s['conflicts'] == 2 and s['synergies'] == 3, f'Unexpected summary: {s}'
+          assert any(a['id'] == 'RULE-SYN-01' and a['severity'] == 'synergy' for a in d['coupling_alerts'])
           "
 
           # Assert --random --dims D1,D4 --count 2 --seed 399 avoids conflict cleanly

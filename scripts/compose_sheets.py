@@ -7,14 +7,18 @@ Usage:
   python3 scripts/compose_sheets.py --only-arch       # Render assets/architecture-pipeline.png
   python3 scripts/compose_sheets.py --sheets          # Render all 5 flagship PNGs
   python3 scripts/compose_sheets.py --thumbs          # Generate 24x 640px JPEG thumbs
+  python3 scripts/compose_sheets.py --card-thumbs     # Compress assets/card_art/* to 640px EXIF-free JPEG thumbs
   python3 scripts/compose_sheets.py --screenshots     # Capture 3x 2x-Retina workbench screenshots
-  python3 scripts/compose_sheets.py --all             # Run sheets + thumbs + screenshots
+  python3 scripts/compose_sheets.py --all             # Run sheets + thumbs (+ card-thumbs) + screenshots
 """
 
 from __future__ import annotations
 
 import argparse
 import html
+import io
+import os
+import re
 import struct
 import sys
 import tempfile
@@ -24,8 +28,21 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = REPO_ROOT / "assets"
 PANELS_DIR = ASSETS_DIR / "panels"
+CARD_ART_DIR = ASSETS_DIR / "card_art"
 DOCS_DIR = REPO_ROOT / "docs"
 ENGINE_DIR = REPO_ROOT / "10-无限组合引擎与速查词卡"
+
+ORIGINAL_24_CARD_IDS = {
+    "D2-03", "D2-04", "D2-05", "D2-06", "D2-07", "D2-08", "D2-09", "D2-10", "D2-13",
+    "D3-05", "D3-07",
+    "D4-01", "D4-13",
+    "D5-01", "D5-07", "D5-09", "D5-10", "D5-13", "D5-14", "D5-15", "D5-16", "D5-19",
+    "D6-01", "D6-07",
+}
+CARD_ART_FILE_RE = re.compile(
+    r"^(card_)?(d[1-8]_[0-9]{2})\.(png|webp|jpe?g)$",
+    re.IGNORECASE,
+)
 
 FONT_SANS = (
     "'PingFang SC', 'Hiragino Sans GB', 'SF Pro Display', 'SF Pro Text', "
@@ -243,10 +260,10 @@ SHEET_03_CARDS = [
 ]
 
 
-def require_pillow() -> Any:
-    """Lazily import Pillow Image module with clear installation instructions."""
+def require_pillow() -> tuple[Any, Any]:
+    """Lazily import Pillow Image & ImageOps modules with clear installation instructions."""
     try:
-        from PIL import Image  # type: ignore[import-not-found]
+        from PIL import Image, ImageOps  # type: ignore[import-not-found]
     except ModuleNotFoundError:
         print(
             "[ERROR] 缺少 Pillow 依赖，无法生成缩略图。请先运行:\n"
@@ -254,7 +271,7 @@ def require_pillow() -> Any:
             file=sys.stderr,
         )
         raise SystemExit(2)
-    return Image
+    return Image, ImageOps
 
 
 def require_playwright() -> Any:
@@ -1515,33 +1532,239 @@ def generate_sheets(browser: Any) -> None:
     generate_architecture(browser)
 
 
+def encode_clean_jpeg_bytes(
+    src: Path,
+    target_width: int,
+    quality: int,
+    Image: Any,
+    ImageOps: Any,
+) -> bytes:
+    """Resize to target_width, bake EXIF orientation, and strip 100% of EXIF/XMP/ICC metadata."""
+    with Image.open(src) as im:
+        im = ImageOps.exif_transpose(im)
+        rgb = im.convert("RGB")
+        w, h = rgb.size
+        if w > target_width:
+            new_h = max(1, round(h * (target_width / w)))
+            resized = rgb.resize((target_width, new_h), Image.Resampling.LANCZOS)
+        else:
+            resized = rgb
+        # Rebuild fresh RGB image from raw pixel bytes so zero EXIF/XMP/IPTC/ICC metadata survives
+        clean = Image.frombytes("RGB", resized.size, resized.tobytes())
+        buf = io.BytesIO()
+        clean.save(buf, format="JPEG", quality=quality, optimize=True, progressive=True)
+        return buf.getvalue()
+
+
+def _safe_label(path: Path) -> str:
+    try:
+        return str(path.relative_to(REPO_ROOT))
+    except ValueError:
+        return path.name
+
+
+def assert_no_symlink_in_chain(path: Path, anchor: Path | None = None) -> None:
+    """Reject any symlink anywhere along the ancestor chain from REPO_ROOT (or anchor) down to path."""
+    base = anchor
+    if base is None:
+        try:
+            path.relative_to(REPO_ROOT)
+            base = REPO_ROOT
+        except ValueError:
+            base = None
+
+    if base is not None:
+        cur = base
+        if cur.is_symlink():
+            raise RuntimeError(f"Refusing symlink in path chain: {_safe_label(cur)}")
+        for part in path.relative_to(base).parts:
+            cur = cur / part
+            if cur.is_symlink():
+                raise RuntimeError(f"Refusing symlink in path chain: {_safe_label(cur)}")
+        return
+
+    # Fallback for external temp directories outside REPO_ROOT (avoid false positives on macOS /var -> /private/var)
+    cur = path
+    for _ in range(4):
+        if cur in (Path("/"), Path("/var"), Path("/tmp"), Path("/private"), Path("/private/var")):
+            break
+        if cur.is_symlink():
+            raise RuntimeError(f"Refusing symlink in path chain: {_safe_label(cur)}")
+        if cur.parent == cur:
+            break
+        cur = cur.parent
+
+
+def ensure_safe_directory(target_dir: Path) -> None:
+    """Reject symlink target directories or any symlink parent in chain before creating/writing."""
+    assert_no_symlink_in_chain(target_dir)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    assert_no_symlink_in_chain(target_dir)
+
+
+def _stage_temp_file(target: Path, payload: bytes) -> Path:
+    assert_no_symlink_in_chain(target)
+    fd, tmp_name = tempfile.mkstemp(
+        prefix=f".{target.name}.",
+        suffix=".tmp",
+        dir=str(target.parent),
+    )
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(payload)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.chmod(tmp_path, 0o644)
+        return tmp_path
+    except BaseException:
+        try:
+            tmp_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
+
+
+def atomic_write_mirror_group(writes: list[tuple[Path, bytes]]) -> None:
+    """Stage all mirrored files via temp+fsync, reject symlinks in full chain, then os.replace with full rollback."""
+    seen_dirs: set[Path] = set()
+    for target, _ in writes:
+        if target.parent not in seen_dirs:
+            ensure_safe_directory(target.parent)
+            seen_dirs.add(target.parent)
+        assert_no_symlink_in_chain(target)
+
+    backups: dict[Path, bytes | None] = {}
+    staged: list[tuple[Path, Path]] = []
+    replaced: list[Path] = []
+
+    try:
+        for target, payload in writes:
+            backups[target] = target.read_bytes() if target.exists() else None
+            tmp_path = _stage_temp_file(target, payload)
+            staged.append((target, tmp_path))
+
+        for target, tmp_path in staged:
+            os.replace(tmp_path, target)
+            replaced.append(target)
+    except BaseException as exc:
+        cleanup_errors: list[str] = []
+        for target, tmp_path in staged:
+            if target not in replaced:
+                try:
+                    tmp_path.unlink(missing_ok=True)
+                except OSError as rm_exc:
+                    cleanup_errors.append(f"unlink {tmp_path.name}: {rm_exc}")
+        rollback_errors: list[str] = []
+        for target in reversed(replaced):
+            orig = backups.get(target)
+            try:
+                if orig is None:
+                    target.unlink(missing_ok=True)
+                else:
+                    rb_tmp = _stage_temp_file(target, orig)
+                    os.replace(rb_tmp, target)
+            except BaseException as rb_exc:
+                rollback_errors.append(f"{target.name}: {rb_exc}")
+        all_rb_errs = cleanup_errors + rollback_errors
+        if all_rb_errs:
+            raise RuntimeError(
+                f"Mirror write failed ({exc}) with rollback/cleanup errors: {'; '.join(all_rb_errs)}"
+            ) from exc
+        raise RuntimeError(f"Mirror write failed and rolled back cleanly: {exc}") from exc
+
+
 def generate_thumbs(target_width: int = 640, quality: int = 86) -> None:
-    Image = require_pillow()
+    Image, ImageOps = require_pillow()
+    assert_no_symlink_in_chain(PANELS_DIR)
     targets = [DOCS_DIR / "thumbs"]
     if ENGINE_DIR.exists():
         targets.append(ENGINE_DIR / "thumbs")
-    for tdir in targets:
-        tdir.mkdir(parents=True, exist_ok=True)
 
+    writes: list[tuple[Path, bytes]] = []
     count = 0
     total_kb = 0.0
     for stem in PANEL_THUMB_NAMES:
         src = PANELS_DIR / f"{stem}.png"
+        assert_no_symlink_in_chain(src)
         if not src.exists():
-            raise FileNotFoundError(f"Missing source panel for thumb: {src}")
-        with Image.open(src) as im:
-            rgb = im.convert("RGB")
-            w, h = rgb.size
-            new_h = round(h * (target_width / w))
-            resized = rgb.resize((target_width, new_h), Image.Resampling.LANCZOS)
-            for idx, tdir in enumerate(targets):
-                dst = tdir / f"{stem}.jpg"
-                resized.save(dst, format="JPEG", quality=quality, optimize=True, progressive=True)
-                if idx == 0:
-                    total_kb += dst.stat().st_size / 1024
+            raise FileNotFoundError(f"Missing source panel for thumb: {_safe_label(src)}")
+        payload = encode_clean_jpeg_bytes(src, target_width, quality, Image, ImageOps)
+        total_kb += len(payload) / 1024
+        for tdir in targets:
+            writes.append((tdir / f"{stem}.jpg", payload))
         count += 1
-    dest_str = ", ".join(str(d.relative_to(REPO_ROOT)) for d in targets)
-    print(f"[THUMBS] Generated {count} thumbnails ({target_width}px JPEG, total {total_kb:.0f} KB) -> {dest_str}")
+
+    atomic_write_mirror_group(writes)
+    dest_str = ", ".join(_safe_label(d) for d in targets)
+    print(f"[THUMBS] Generated {count} thumbnails ({target_width}px JPEG, EXIF stripped, total {total_kb:.0f} KB) -> {dest_str}")
+
+
+def generate_card_thumbs(target_width: int = 640, quality: int = 82) -> int:
+    """Compress assets/card_art/card_*.{jpg,png} (and unprefixed d*_*.{jpg,png}) atomically into both thumbs/ dirs."""
+    Image, ImageOps = require_pillow()
+    assert_no_symlink_in_chain(CARD_ART_DIR)
+    if not CARD_ART_DIR.is_dir():
+        raise FileNotFoundError(f"Missing card artwork directory: {_safe_label(CARD_ART_DIR)}")
+
+    ext_rank = {"png": 0, "webp": 1, "jpg": 2, "jpeg": 3}
+    selected: dict[str, tuple[tuple[int, int], Path]] = {}
+    skipped_orig = 0
+
+    for path in sorted(CARD_ART_DIR.iterdir()):
+        if path.name.startswith("."):
+            continue
+        assert_no_symlink_in_chain(path)
+        if not path.is_file():
+            continue
+        m = CARD_ART_FILE_RE.match(path.name)
+        if not m:
+            continue
+        has_prefix = bool(m.group(1))
+        card_key = m.group(2).lower()  # e.g. d1_01
+        ext = m.group(3).lower()
+        short_id = card_key.upper().replace("_", "-")  # e.g. D1-01
+
+        if not has_prefix and short_id in ORIGINAL_24_CARD_IDS:
+            skipped_orig += 1
+            continue
+
+        out_stem = f"card_{card_key}"
+        priority = (0 if has_prefix else 1, ext_rank.get(ext, 9))
+        prev = selected.get(out_stem)
+        if prev is None or priority < prev[0]:
+            selected[out_stem] = (priority, path)
+
+    if not selected:
+        raise RuntimeError(
+            f"No matching card artwork files (card_d*_*.jpg/png or d*_*.jpg/png) found in "
+            f"{_safe_label(CARD_ART_DIR)}"
+        )
+
+    targets = [DOCS_DIR / "thumbs"]
+    if ENGINE_DIR.exists():
+        targets.append(ENGINE_DIR / "thumbs")
+
+    writes: list[tuple[Path, bytes]] = []
+    count = 0
+    total_kb = 0.0
+    for out_stem in sorted(selected.keys()):
+        _, src = selected[out_stem]
+        payload = encode_clean_jpeg_bytes(src, target_width, quality, Image, ImageOps)
+        total_kb += len(payload) / 1024
+        for tdir in targets:
+            writes.append((tdir / f"{out_stem}.jpg", payload))
+        count += 1
+
+    atomic_write_mirror_group(writes)
+
+    dest_str = ", ".join(_safe_label(d) for d in targets)
+    extra_note = f" (preserved {skipped_orig} existing original-24 slots)" if skipped_orig else ""
+    print(
+        f"[CARD-THUMBS] Generated {count} card thumbnails "
+        f"({target_width}px progressive JPEG q={quality}, EXIF stripped, total {total_kb:.0f} KB){extra_note} -> {dest_str}"
+    )
+    return count
 
 
 def capture_workbench_screenshots(browser: Any) -> None:
@@ -1586,11 +1809,38 @@ def capture_workbench_screenshots(browser: Any) -> None:
         page.wait_for_timeout(150)
         return stats
 
-    # 1. Tab 1: Atlas (filter to illustrated 24 cards so original artworks shine)
-    visual_chip = page.locator("#onlyVisualChip")
-    if visual_chip.count() > 0:
-        visual_chip.click()
-        page.wait_for_timeout(250)
+    # Verify zero horizontal overflow & zero topbar clipping across desktop + mobile widths
+    for vw, vh in [(1280, 800), (390, 844), (1440, 960)]:
+        page.set_viewport_size({"width": vw, "height": vh})
+        page.wait_for_timeout(120)
+        layout_chk = page.evaluate(
+            """() => {
+                const iw = window.innerWidth;
+                const sw = document.documentElement.scrollWidth;
+                const h1 = document.querySelector(".brand h1");
+                const tabs = Array.from(document.querySelectorAll(".tab-btn"));
+                const h1r = h1 ? h1.getBoundingClientRect() : null;
+                const clippedTabs = tabs
+                    .map(t => ({ text: t.textContent, r: t.getBoundingClientRect() }))
+                    .filter(x => x.r.left < -0.5 || x.r.right > iw + 0.5);
+                return {
+                    iw,
+                    sw,
+                    h1Left: h1r ? h1r.left : 0,
+                    h1Right: h1r ? h1r.right : 0,
+                    clippedTabsCount: clippedTabs.length
+                };
+            }"""
+        )
+        if layout_chk["sw"] > layout_chk["iw"] + 1:
+            raise RuntimeError(f"Horizontal overflow at {vw}px: scrollWidth={layout_chk['sw']} > innerWidth={layout_chk['iw']}")
+        if layout_chk["h1Left"] < -0.5 or layout_chk["h1Right"] > layout_chk["iw"] + 0.5:
+            raise RuntimeError(f"Topbar brand clipped at {vw}px: left={layout_chk['h1Left']}, right={layout_chk['h1Right']}")
+        if layout_chk["clippedTabsCount"] > 0:
+            raise RuntimeError(f"Topbar tabs clipped at {vw}px: count={layout_chk['clippedTabsCount']}")
+
+    # 1. Tab 1: Atlas (default landing view showcasing 3-second showcase banner + full 116 illustrated cards)
+    page.wait_for_timeout(200)
     atlas_stats = wait_images()
     if atlas_stats["broken"] > 0:
         raise RuntimeError(f"Atlas view has {atlas_stats['broken']} broken visible images!")
@@ -1646,13 +1896,14 @@ def capture_workbench_screenshots(browser: Any) -> None:
     page.screenshot(path=str(studio_out), full_page=True, type="png")
     print(f"[SHOT] {studio_out.relative_to(REPO_ROOT)} (visible imgs: {studio_stats['total']}, broken: 0)")
 
-    # Also smoke-check Preset #1 (9 original D2 6-knob style artworks)
-    page.locator("#posterPresetSelect").select_option("1")
-    page.wait_for_timeout(250)
-    style_stats = wait_images()
-    if style_stats["broken"] > 0:
-        raise RuntimeError(f"Studio Preset #1 has {style_stats['broken']} broken images!")
-    print(f"[CHECK] Studio Preset #1 (6-knob styles) verified: {style_stats['total']} visible imgs, 0 broken")
+    # Also smoke-check Preset #1 (9 original D2 6-knob style artworks) & Preset #2 (D1 9 cards)
+    for preset_idx, preset_name in [(1, "6-knob styles"), (2, "D1 retention hooks")]:
+        page.locator("#posterPresetSelect").select_option(str(preset_idx))
+        page.wait_for_timeout(250)
+        p_stats = wait_images()
+        if p_stats["broken"] > 0:
+            raise RuntimeError(f"Studio Preset #{preset_idx} ({preset_name}) has {p_stats['broken']} broken images!")
+        print(f"[CHECK] Studio Preset #{preset_idx} ({preset_name}) verified: {p_stats['total']} visible imgs, 0 broken")
 
     context.close()
     if console_errors:
@@ -1663,22 +1914,30 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Compose manju-first-principles visual assets.")
     parser.add_argument("--only-arch", action="store_true", help="Render assets/architecture-pipeline.png only")
     parser.add_argument("--sheets", action="store_true", help="Render all 5 flagship PNG assets")
-    parser.add_argument("--thumbs", action="store_true", help="Generate 24x 640px JPEG thumbnails")
+    parser.add_argument("--thumbs", action="store_true", help="Generate 24x 640px JPEG thumbnails from assets/panels/")
+    parser.add_argument(
+        "--card-thumbs",
+        action="store_true",
+        help="Compress assets/card_art/* to 640px EXIF-free progressive JPEG into both thumbs/ dirs",
+    )
     parser.add_argument("--screenshots", action="store_true", help="Capture 3x 2x-Retina workbench screenshots")
-    parser.add_argument("--all", action="store_true", help="Run --sheets, --thumbs, and --screenshots")
+    parser.add_argument("--all", action="store_true", help="Run --sheets, --thumbs (+ --card-thumbs if present), and --screenshots")
     args = parser.parse_args()
 
-    if not any([args.only_arch, args.sheets, args.thumbs, args.screenshots, args.all]):
+    if not any([args.only_arch, args.sheets, args.thumbs, args.card_thumbs, args.screenshots, args.all]):
         parser.print_help()
         return 1
 
     run_arch = args.only_arch and not (args.sheets or args.all)
     run_sheets = args.sheets or args.all
     run_thumbs = args.thumbs or args.all
+    run_card_thumbs = args.card_thumbs or (args.all and CARD_ART_DIR.is_dir())
     run_shots = args.screenshots or args.all
 
     if run_thumbs:
         generate_thumbs()
+    if run_card_thumbs:
+        generate_card_thumbs()
 
     if run_arch or run_sheets or run_shots:
         sync_playwright = require_playwright()

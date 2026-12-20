@@ -1,11 +1,11 @@
 # manju-first-principles
 
-> A First-Principles Full-Stack Creation Engine for AI Anime & Manju: **6 Physical/Cognitive Axioms × 8 Orthogonal Dimensions × 38 Sub-axes × 116 Tunable Principle Cards × 11 Cross-Dimension Coupling Laws × 7-Slot Director IR** to replace brittle prompt lists and copyrighted studio-name crutches.
+> Stop memorizing 3×3 buzzword lists and copyrighted studio names: dial **116 fully illustrated physics & directing principle cards × 11 live anti-failure coupling laws × 1 model-agnostic 7-slot Director IR** to invent original anime styles and impact mechanics nobody has seen before.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](./LICENSE)
-[![Principle Cards](https://img.shields.io/badge/Principle%20Cards-116%20Cards-111827.svg)](#11-module-library-map)
+[![Principle Cards](https://img.shields.io/badge/Illustrated%20Cards-116%20Cards-111827.svg)](#11-module-library-map)
 [![Sub-axes](https://img.shields.io/badge/Taxonomy-38%20Sub--axes-2563EB.svg)](#architecture-decoupling-principles-from-model-dialects)
-[![Workbench](https://img.shields.io/badge/Workbench-Offline%20HTML%20%2B%20Pages-0EA5E9.svg)](#path-1-open-the-online-or-offline-interactive-workbench)
+[![Workbench](https://img.shields.io/badge/Live%20Workbench-116%20Visual%20Cards-0EA5E9.svg)](https://li-evan.github.io/manju-first-principles/)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-manju--director-7C3AED.svg)](#path-2-install-the-open-source-agent-skill)
 [![X](https://img.shields.io/badge/X-@LiEvancool-000000.svg?logo=x)](https://x.com/LiEvancool)
 
@@ -15,17 +15,23 @@
 
 ---
 
-## Why This Repository Exists
+## See Why This Stands Out in 3 Seconds
 
-Most AI anime and short-drama prompt sheets teach creators to memorize two dead ends: static 3×3 buzzword grids or twenty copyrighted studio and director names. That works for a single viral clip, then breaks down fast in serialized production:
+Most AI anime prompt sheets teach you to memorize **static move tables** and **copyrighted studio names**. Copy them and every clip blurs into the same generic plastic anime, and the next model release breaks your entire prompt library.
 
-1. **Dimensional collapse**: True impact feel is not a keyword. It is the product of counter-vector anticipation, frame cadence stepping (`1s/2s/3s`), contact hitstop, retinal contrast-break flash, material reaction, and an 80ms pre-impact psychoacoustic vacuum drop. Memorizing surface move labels collapses the moment you switch from shonen combat to mystery, wuxia, or silent micro-narratives.
-2. **Copyright crutches and training-set mean collapse**: Typing popular studio names traps your show in the most crowded average of the training distribution, killing IP distinctiveness while creating commercial rights risk.
-3. **Six-month model churn destroys hardcoded prompts**: Frame-precision models (Muse Video 2) respond to second-by-second cadence and brushwork texture; macro physics models (Kling 4.5, Sora 2) respond to camera trajectories and momentum chains; multi-reference engines (Seedance 2.5, Vidu Q3, Veo 3.1) demand strict separation between image identity anchors and motion text; open node graphs (Wan 2.2 VACE, ComfyUI) lock endpoints mathematically. Mixing directing intent with one engine's dialect makes your library obsolete every half-year.
+This repository flips the stack: **116 fully illustrated physics & directing principle cards you dial like a mixing console to synthesize brand-new IP art styles and combat impact mechanics on demand.**
 
-This repository flips the stack: **trace every technique back to 6 axioms (`AX1`–`AX6`), factor the craft into 8 orthogonal dimensions (`D1`–`D8`) with continuous tunable knobs, express shots in a model-agnostic 7-slot Director IR, and compile cleanly to 6 model families.**
+| Static Prompt Sheets | How `manju-first-principles` Works Instead | See It Live |
+|---|---|---|
+| Typing popular studio names -> look-alike clips & commercial rights risk | **1 bridge, 0 studio names -> 9 distinct IP-safe art styles**: dial 6 physical knobs (line closure, cel steps, shadow edge, substrate, chroma, specular) | [9-Style Proof Matrix](#2-zero-studio-names--6-knob-original-style-matrix-d2) |
+| Spamming "epic explosion / slash" -> weightless skating puppets | **Unlock 6 impact knobs -> invent new combat mechanics**: combine hitstop, contactless pressure collapse, silent ink-break, and 1-frame retinal flash | [9-Card Impact Proof](#1-impact-feel--energy-physics-mechanics-d5-original-33-sheet) |
+| Burning 50 rerolls before noticing camera & linework clash | **Built-in red-light anti-failure radar**: 11 physics coupling laws flag clashes instantly (e.g. whip-pan wiping out micro-acting) and highlight synergies | [Try the Live Mixer](https://li-evan.github.io/manju-first-principles/) |
+| Video models refresh every 6 months and obsolete old prompts | **Write one 7-slot Director IR, compile to 6 model families** (Muse / Kling / Seedance / Vidu / Sora / Wan) | [Compiler Pipeline](#architecture-decoupling-principles-from-model-dialects) |
+| Massive text guides nobody checks mid-production | **116-card full-visual offline workbench + 1-command Agent Skill** for Claude Code, Codex, and Cursor | [3 Ways to Start](#three-ways-to-start) |
 
-Library footprint: **11 structured directories · 25 engineering guides · 116 Draft 2020-12 Schema-validated Principle Cards (38/38 sub-axes covered, 232 original bilingual EN/ZH scene examples) · 11 automated coupling laws · 1 zero-dependency offline HTML workbench · 1 installable Agent Skill (`manju-director`) + stdlib Python CLI**.
+> **Try it right now**: Launch the [**116-Card Illustrated Live Workbench (with Anti-Failure Radar)**](https://li-evan.github.io/manju-first-principles/), or install into your coding/creative agent in one line: `npx skills add Li-Evan/manju-first-principles`
+
+Library footprint: **11 structured directories · 25 engineering guides · 116 fully illustrated Draft 2020-12 Schema-validated Principle Cards (38/38 sub-axes, 232 original bilingual EN/ZH scene examples) · 11 automated coupling laws · 1 zero-dependency offline HTML workbench · 1 installable Agent Skill (`manju-director`) + stdlib Python CLI**.
 
 ---
 
@@ -52,7 +58,7 @@ Three-tier value separation, 80:20 color-temperature dominance, 14mm near-field 
 ![Lighting, Camera Closure, and Anime Acting Spectrum 2x3 Sheet](./assets/sheet-03-light-camera-acting.png)
 
 <details>
-<summary>Expand full gallery: all 24 high-resolution original panels</summary>
+<summary>Expand gallery: 24 high-resolution flagship sheet panels (all 116 original card artworks: 24 flagship panels in `assets/panels/` + 92 card artworks in `assets/card_art/`)</summary>
 
 #### D5 Impact & Energy Physics (9 Panels)
 
@@ -76,7 +82,7 @@ Three-tier value separation, 80:20 color-temperature dominance, 14mm near-field 
 |---|---|---|---|
 | `D3-05` Three-Tier Value Plane Separation | ![d3_01](./assets/panels/d3_01.png) | `D3-07` 80:20 Color-Temperature Dominance | ![d3_02](./assets/panels/d3_02.png) |
 | `D4-01` / `D4-02` 14mm Pressure vs 135mm Compression | ![d4_01](./assets/panels/d4_01.png) | `D4-13` Comic Gutter Closure & Dynamic Frame-Break | ![d4_02](./assets/panels/d4_02.png) |
-| `D6-01` L0 Restrained Subtext Micro-Acting | ![d6_01](./assets/panels/d6_01.png) | `D6-08` L3/L4 Extreme Manga Symbol Collapse | ![d6_02](./assets/panels/d6_02.png) |
+| `D6-01` L0 Restrained Subtext Micro-Acting | ![d6_01](./assets/panels/d6_01.png) | `D6-07` L3/L4 Extreme Manga Symbol Collapse | ![d6_02](./assets/panels/d6_02.png) |
 
 </details>
 
@@ -86,9 +92,9 @@ Three-tier value separation, 80:20 color-temperature dominance, 14mm near-field 
 
 ![6 Axioms to 8 Dimensions, 11 Coupling Rules, 7-Slot Director IR, and 6 Model Families Architecture](./assets/architecture-pipeline.png)
 
-### Single-File Offline Interactive Workbench (Zero Server / Zero CDN)
+### Offline Interactive Workbench (116 Illustrated Cards · Zero Server / Zero CDN)
 
-All 116 validated principle cards are inlined into a self-contained HTML application (`docs/index.html` for GitHub Pages and `10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html` for double-click offline `file://` use). It ships four workspaces: Card Atlas, Orthogonal Mixer with 11-rule coupling alerts, 3×3 Visual Sheet Studio (PNG export), and 10-Symptom Fault Triage.
+All **116 validated principle cards ship with custom 100% original artwork** (structured card data is inlined into the HTML, while all 116 thumbnails live in the sibling `thumbs/` folder). Open it live on GitHub Pages or double-click offline via `file://` by cloning/downloading the full repository or directory so the HTML stays next to its sibling `thumbs/` folder (downloading a lone HTML file without `thumbs/` omits local card artwork). It ships four workspaces: 3-Second Visual Showcase & 116-Card Atlas, Orthogonal Mixer with Live 11-Rule Anti-Failure Radar, 15-Preset 3×3 Visual Sheet Studio (PNG export), and 10-Symptom Fault Triage.
 
 | Principle Card Atlas | Orthogonal Mixer & Coupling Guard | 3×3 Visual Card Studio |
 |---|---|---|
@@ -101,7 +107,7 @@ All 116 validated principle cards are inlined into a self-contained HTML applica
 ### Path 1: Open the Online or Offline Interactive Workbench
 
 - **GitHub Pages**: Open `https://li-evan.github.io/manju-first-principles/` once Pages is enabled (served from [`docs/index.html`](./docs/index.html)).
-- **Local Offline**: Clone the repo and open [`docs/index.html`](./docs/index.html) or [`10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html`](./10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html) directly in any browser. Zero backend, zero CDN, zero CORS issues.
+- **Local Offline**: Clone or download the full repo/directory (keeping the HTML alongside its sibling `thumbs/` folder; downloading only a single HTML file omits local artwork) and open [`docs/index.html`](./docs/index.html) or [`10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html`](./10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html) directly in any browser for full 116-card visual offline mode. Zero backend, zero CDN, zero CORS issues.
 
 ### Path 2: Install the Open-Source Agent Skill
 
@@ -186,7 +192,7 @@ Six originality rules (`ORIG-01`–`ORIG-06`) are enforced deterministically by 
 - **Dual-Engine JSON Schema Validation**: Full `Draft202012Validator` plus a zero-dependency `--force-stdlib` recursive validator (strictly distinguishing `bool` from `int/number`).
 - **Complete Graph Integrity**: Verifies all 8 dimensions, 38/38 sub-axes, unique card IDs, `knob_settings` key coverage, and 300+ cross-card `composable_pairs` references.
 - **Zero Copyright Style Crutches & Purity Gate**: Recursively inspects decoded JSON prompt fields to reject copyrighted studio/artist names, while blocking local filesystem paths, personal emails, and banned filler tokens across all docs, data, and scripts.
-- **Atomic Build Pipeline**: `--build` validates everything first, then atomically rewrites `all-cards.json` and safely injects updated inline data into both `10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html` and `docs/index.html`.
+- **Atomic Build & Full 116-Card Thumbnail Mirror Gate**: `--build` validates everything first, dynamically verifies all 116/116 referenced card thumbnails exist with identical SHA-256 hashes across `docs/thumbs/` and `10-.../thumbs/`, then atomically rewrites `all-cards.json` and safely injects updated inline data into both `10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html` and `docs/index.html`.
 
 Run locally after any edit:
 

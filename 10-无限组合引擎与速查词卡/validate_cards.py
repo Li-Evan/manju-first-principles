@@ -35,6 +35,7 @@ import os
 import re
 import sys
 import tempfile
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
@@ -48,6 +49,7 @@ DOCS_INDEX_HTML_PATH = LIBRARY_ROOT / "docs" / "index.html"
 WORKBENCH_THUMBS_DIR = SCRIPT_DIR / "thumbs"
 DOCS_THUMBS_DIR = LIBRARY_ROOT / "docs" / "thumbs"
 EXPECTED_MIN_THUMBS = 24
+STRICT_THUMB_PATH_RE = re.compile(r"^thumbs/[a-z0-9_]+\.jpg$")
 
 DATA_START_MARKER = "/*__LIBRARY_DATA_START__*/"
 DATA_END_MARKER = "/*__LIBRARY_DATA_END__*/"
@@ -453,13 +455,376 @@ def file_sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def _skip_js_ws_and_comments(text: str, pos: int) -> int:
+    n = len(text)
+    while pos < n:
+        ch = text[pos]
+        if ch in " \t\r\n":
+            pos += 1
+        elif ch == "/" and pos + 1 < n and text[pos + 1] == "/":
+            nl = text.find("\n", pos + 2)
+            pos = n if nl == -1 else nl + 1
+        elif ch == "/" and pos + 1 < n and text[pos + 1] == "*":
+            end = text.find("*/", pos + 2)
+            if end == -1:
+                raise ValueError("Unterminated block comment in CARD_VISUALS")
+            pos = end + 2
+        else:
+            break
+    return pos
+
+
+def _parse_js_string(text: str, pos: int) -> tuple[str, int]:
+    """Parse a JSON-compatible double-quoted JS string literal strictly."""
+    if pos >= len(text) or text[pos] != '"':
+        raise ValueError(f"Expected string literal at offset {pos}")
+    decoder = json.JSONDecoder()
+    val, end = decoder.raw_decode(text, pos)
+    if not isinstance(val, str):
+        raise ValueError(f"Expected string at offset {pos}")
+    return val, end
+
+
+def _parse_js_object(text: str, pos: int) -> tuple[dict[str, Any], int]:
+    """Strictly parse a JS object literal with quoted or bare identifier keys and string/object values."""
+    n = len(text)
+    if pos >= n or text[pos] != "{":
+        raise ValueError(f"Expected '{{' at offset {pos}")
+    pos = _skip_js_ws_and_comments(text, pos + 1)
+    out: dict[str, Any] = {}
+    if pos < n and text[pos] == "}":
+        return out, pos + 1
+
+    while True:
+        pos = _skip_js_ws_and_comments(text, pos)
+        if pos >= n:
+            raise ValueError("Unexpected EOF inside CARD_VISUALS object")
+        if text[pos] == '"':
+            key, pos = _parse_js_string(text, pos)
+        else:
+            m_id = re.match(r"[A-Za-z_$][A-Za-z0-9_$]*", text[pos:])
+            if not m_id:
+                raise ValueError(f"Invalid object key at offset {pos}")
+            key = m_id.group(0)
+            pos += len(key)
+
+        if key in out:
+            raise ValueError(f"Duplicate key {key!r} in CARD_VISUALS")
+
+        pos = _skip_js_ws_and_comments(text, pos)
+        if pos >= n or text[pos] != ":":
+            raise ValueError(f"Expected ':' after key {key!r} at offset {pos}")
+        pos = _skip_js_ws_and_comments(text, pos + 1)
+        if pos >= n:
+            raise ValueError(f"Unexpected EOF reading value for {key!r}")
+
+        if text[pos] == "{":
+            val, pos = _parse_js_object(text, pos)
+        elif text[pos] == '"':
+            val, pos = _parse_js_string(text, pos)
+        else:
+            raise ValueError(f"Unsupported value type for {key!r} at offset {pos}")
+
+        out[key] = val
+        pos = _skip_js_ws_and_comments(text, pos)
+        if pos >= n:
+            raise ValueError("Unexpected EOF waiting for ',' or '}'")
+        if text[pos] == ",":
+            pos = _skip_js_ws_and_comments(text, pos + 1)
+            if pos < n and text[pos] == "}":
+                return out, pos + 1
+            continue
+        if text[pos] == "}":
+            return out, pos + 1
+        raise ValueError(f"Expected ',' or '}}' at offset {pos}")
+
+
+class _WorkbenchHtmlParser(HTMLParser):
+    """Stdlib HTMLParser extracting real static <img src=...> values and <script> code blocks."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.static_img_srcs: list[str] = []
+        self.script_blocks: list[str] = []
+        self._in_script = False
+        self._script_buf: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        t = tag.lower()
+        if t == "script":
+            self._in_script = True
+            self._script_buf = []
+            return
+        if t == "img" and not self._in_script:
+            for k, v in attrs:
+                if k.lower() == "src":
+                    self.static_img_srcs.append("" if v is None else v)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        t = tag.lower()
+        if t == "img" and not self._in_script:
+            for k, v in attrs:
+                if k.lower() == "src":
+                    self.static_img_srcs.append("" if v is None else v)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "script" and self._in_script:
+            self.script_blocks.append("".join(self._script_buf))
+            self._in_script = False
+            self._script_buf = []
+
+    def handle_data(self, data: str) -> None:
+        if self._in_script:
+            self._script_buf.append(data)
+
+
+_JS_REGEX_PREV_KEYWORDS = {
+    "return",
+    "case",
+    "throw",
+    "in",
+    "of",
+    "typeof",
+    "void",
+    "delete",
+    "else",
+    "do",
+    "yield",
+    "await",
+    "new",
+}
+_JS_REGEX_PREV_PUNCT = set("(=,:![!&|?{};\n~+-*%^<>")
+
+
+def _skip_js_quoted_string(text: str, pos: int, quote: str) -> int:
+    n = len(text)
+    pos += 1
+    while pos < n:
+        ch = text[pos]
+        if ch == "\\":
+            pos += 2
+            continue
+        if ch == quote:
+            return pos + 1
+        pos += 1
+    raise ValueError(f"Unterminated JS string literal ({quote})")
+
+
+def _skip_js_regex_literal(text: str, pos: int) -> int:
+    n = len(text)
+    pos += 1  # past opening '/'
+    in_class = False
+    while pos < n:
+        ch = text[pos]
+        if ch == "\\":
+            pos += 2
+            continue
+        if ch == "[":
+            in_class = True
+        elif ch == "]" and in_class:
+            in_class = False
+        elif ch == "/" and not in_class:
+            pos += 1
+            while pos < n and text[pos].isalpha():
+                pos += 1
+            return pos
+        elif ch == "\n":
+            raise ValueError("Unterminated JS regex literal")
+        pos += 1
+    raise ValueError("Unterminated JS regex literal")
+
+
+def _skip_js_template_literal(text: str, pos: int) -> int:
+    n = len(text)
+    pos += 1  # past opening '`'
+    while pos < n:
+        ch = text[pos]
+        if ch == "\\":
+            pos += 2
+            continue
+        if ch == "`":
+            return pos + 1
+        if ch == "$" and pos + 1 < n and text[pos + 1] == "{":
+            pos = _skip_js_balanced_expr(text, pos + 2)
+            continue
+        pos += 1
+    raise ValueError("Unterminated JS template literal")
+
+
+def _skip_js_balanced_expr(text: str, pos: int) -> int:
+    """Skip inside a template literal's ${ ... } until its matching '}'."""
+    n = len(text)
+    depth = 1
+    prev_tok = "{"
+    while pos < n and depth > 0:
+        ch = text[pos]
+        if ch in " \t\r\n":
+            pos += 1
+            continue
+        if ch == "/" and pos + 1 < n and text[pos + 1] == "/":
+            nl = text.find("\n", pos + 2)
+            pos = n if nl == -1 else nl + 1
+            continue
+        if ch == "/" and pos + 1 < n and text[pos + 1] == "*":
+            end = text.find("*/", pos + 2)
+            if end == -1:
+                raise ValueError("Unterminated block comment in template expression")
+            pos = end + 2
+            continue
+        if ch in ("'", '"'):
+            pos = _skip_js_quoted_string(text, pos, ch)
+            prev_tok = "STRING"
+            continue
+        if ch == "`":
+            pos = _skip_js_template_literal(text, pos)
+            prev_tok = "STRING"
+            continue
+        if ch == "/" and (prev_tok in _JS_REGEX_PREV_PUNCT or prev_tok in _JS_REGEX_PREV_KEYWORDS):
+            pos = _skip_js_regex_literal(text, pos)
+            prev_tok = "REGEX"
+            continue
+        if ch == "{":
+            depth += 1
+            prev_tok = "{"
+            pos += 1
+            continue
+        if ch == "}":
+            depth -= 1
+            prev_tok = "}"
+            pos += 1
+            continue
+        if ch.isalpha() or ch in "_$":
+            end = pos + 1
+            while end < n and (text[end].isalnum() or text[end] in "_$"):
+                end += 1
+            prev_tok = text[pos:end]
+            pos = end
+            continue
+        prev_tok = ch
+        pos += 1
+    if depth != 0:
+        raise ValueError("Unterminated template expression '${...}'")
+    return pos
+
+
+def _find_card_visuals_braces(js_text: str) -> list[int]:
+    """Lexically scan JS (skipping comments, strings, templates, regexes) for real `const CARD_VISUALS = {`."""
+    n = len(js_text)
+    pos = 0
+    prev_tok = ";"
+    brace_offsets: list[int] = []
+
+    while pos < n:
+        ch = js_text[pos]
+        if ch in " \t\r\n":
+            pos += 1
+            continue
+        if ch == "/" and pos + 1 < n and js_text[pos + 1] == "/":
+            nl = js_text.find("\n", pos + 2)
+            pos = n if nl == -1 else nl + 1
+            continue
+        if ch == "/" and pos + 1 < n and js_text[pos + 1] == "*":
+            end = js_text.find("*/", pos + 2)
+            if end == -1:
+                raise ValueError("Unterminated JS block comment")
+            pos = end + 2
+            continue
+        if ch in ("'", '"'):
+            pos = _skip_js_quoted_string(js_text, pos, ch)
+            prev_tok = "STRING"
+            continue
+        if ch == "`":
+            pos = _skip_js_template_literal(js_text, pos)
+            prev_tok = "STRING"
+            continue
+        if ch == "/" and (prev_tok in _JS_REGEX_PREV_PUNCT or prev_tok in _JS_REGEX_PREV_KEYWORDS):
+            pos = _skip_js_regex_literal(js_text, pos)
+            prev_tok = "REGEX"
+            continue
+
+        if ch.isalpha() or ch in "_$":
+            end = pos + 1
+            while end < n and (js_text[end].isalnum() or js_text[end] in "_$"):
+                end += 1
+            ident = js_text[pos:end]
+            if ident == "const":
+                p1 = _skip_js_ws_and_comments(js_text, end)
+                if js_text.startswith("CARD_VISUALS", p1):
+                    p2 = p1 + len("CARD_VISUALS")
+                    if p2 >= n or not (js_text[p2].isalnum() or js_text[p2] in "_$"):
+                        p3 = _skip_js_ws_and_comments(js_text, p2)
+                        if p3 < n and js_text[p3] == "=":
+                            p4 = _skip_js_ws_and_comments(js_text, p3 + 1)
+                            if p4 < n and js_text[p4] == "{":
+                                brace_offsets.append(p4)
+            prev_tok = ident
+            pos = end
+            continue
+
+        prev_tok = ch
+        pos += 1
+
+    return brace_offsets
+
+
+def extract_workbench_visual_refs(
+    html_path: Path,
+) -> tuple[dict[str, Any] | None, list[str], list[str]]:
+    """Strictly parse CARD_VISUALS dict (lexically) and all real static <img src=...> via stdlib HTMLParser."""
+    parse_errors: list[str] = []
+    if not html_path.is_file():
+        return None, [], [f"[缩略图引用] 缺少工作台 HTML 源码: {html_path.relative_to(LIBRARY_ROOT)}"]
+    try:
+        raw = html_path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        return None, [], [f"[缩略图引用] 读取工作台 HTML 失败: {exc}"]
+
+    if DATA_START_MARKER in raw and DATA_END_MARKER in raw:
+        s_idx = raw.find(DATA_START_MARKER)
+        e_idx = raw.find(DATA_END_MARKER)
+        if 0 <= s_idx < e_idx:
+            raw = raw[:s_idx] + raw[e_idx + len(DATA_END_MARKER) :]
+
+    parser = _WorkbenchHtmlParser()
+    parser.feed(raw)
+    parser.close()
+
+    found_decls: list[tuple[str, int]] = []
+    for sb in parser.script_blocks:
+        try:
+            for brace_idx in _find_card_visuals_braces(sb):
+                found_decls.append((sb, brace_idx))
+        except ValueError as exc:
+            parse_errors.append(f"[缩略图引用] 扫描工作台脚本词法失败: {exc}")
+
+    card_visuals: dict[str, Any] | None = None
+    if len(found_decls) != 1:
+        parse_errors.append(
+            f"[缩略图引用] 工作台 HTML 中 const CARD_VISUALS 定义必须恰好出现 1 次，实为 {len(found_decls)} 次"
+        )
+    else:
+        script_src, open_brace = found_decls[0]
+        try:
+            card_visuals, end_pos = _parse_js_object(script_src, open_brace)
+            tail_pos = _skip_js_ws_and_comments(script_src, end_pos)
+            if tail_pos >= len(script_src) or script_src[tail_pos] != ";":
+                parse_errors.append("[缩略图引用] CARD_VISUALS 定义末尾缺少分号 ';'")
+        except ValueError as exc:
+            parse_errors.append(f"[缩略图引用] 解析 CARD_VISUALS 失败: {exc}")
+
+    return card_visuals, parser.static_img_srcs, parse_errors
+
+
 def check_artifact_consistency(
     will_build: bool,
     allow_missing_assets: bool,
+    allow_partial: bool,
+    valid_short_ids: set[str],
     errors: list[str],
     warnings: list[str],
-) -> None:
-    """Verify byte-for-byte parity of offline & Pages HTML and mirrored thumbnail sets."""
+) -> dict[str, int]:
+    """Verify byte-for-byte HTML parity, strict CARD_VISUALS + showcase refs, and full mirrored thumbs."""
+    stats = {"mirrored": 0, "referenced": 0}
     if not will_build:
         if not WORKBENCH_HTML_PATH.exists():
             errors.append(f"[产物一致性] 缺少离线交互工作台 HTML: {WORKBENCH_HTML_PATH.relative_to(LIBRARY_ROOT)}")
@@ -476,7 +841,67 @@ def check_artifact_consistency(
                     "未逐字节一致，请运行 python3 10-无限组合引擎与速查词卡/validate_cards.py --build 同步构建"
                 )
 
-    # Thumbnail parity check (docs/thumbs vs 10-.../thumbs)
+    card_visuals, static_img_srcs, parse_errors = extract_workbench_visual_refs(WORKBENCH_HTML_PATH)
+    errors.extend(parse_errors)
+
+    valid_referenced_files: set[str] = set()
+
+    if card_visuals is not None:
+        cv_keys = set(card_visuals.keys())
+        # (a) Exact short card ID set parity
+        if not allow_missing_assets:
+            missing_cards = sorted(valid_short_ids - cv_keys)
+            if missing_cards:
+                errors.append(
+                    f"[缩略图覆盖率] CARD_VISUALS 缺少以下卡片映射（共 {len(missing_cards)} 张）: {missing_cards[:10]}"
+                )
+            if not allow_partial:
+                extra_cards = sorted(cv_keys - valid_short_ids)
+                if extra_cards:
+                    errors.append(
+                        f"[缩略图覆盖率] CARD_VISUALS 存在库中不存在的多余卡片映射（共 {len(extra_cards)} 张）: {extra_cards[:10]}"
+                    )
+
+        # (b) Strict full-string path regex & (c) 1:1 uniqueness across all CARD_VISUALS entries
+        src_to_cards: dict[str, list[str]] = {}
+        for short_id in sorted(card_visuals.keys()):
+            entry = card_visuals[short_id]
+            if not isinstance(entry, dict) or not isinstance(entry.get("src"), str):
+                errors.append(f"[缩略图引用] CARD_VISUALS[{short_id!r}] 缺少合法的字符串字段 src")
+                continue
+            src_val = entry["src"]
+            if not STRICT_THUMB_PATH_RE.fullmatch(src_val):
+                errors.append(
+                    f"[缩略图路径非法] CARD_VISUALS[{short_id!r}].src={src_val!r} "
+                    f"必须严格整串匹配 ^thumbs/[a-z0-9_]+\\.jpg$"
+                )
+                continue
+            src_to_cards.setdefault(src_val, []).append(short_id)
+            valid_referenced_files.add(src_val.split("/", 1)[1])
+
+        for dup_src, dup_cards in sorted(src_to_cards.items()):
+            if len(dup_cards) > 1:
+                errors.append(
+                    f"[缩略图唯一性] CARD_VISUALS 中多张卡片复用了同一缩略图 {dup_src!r}: {dup_cards}"
+                )
+
+    # Strict full-string path regex for all static HTML showcase <img> src attributes
+    for idx, src_val in enumerate(static_img_srcs, 1):
+        if not STRICT_THUMB_PATH_RE.fullmatch(src_val):
+            errors.append(
+                f"[导览图路径非法] 工作台静态 <img> #{idx} src={src_val!r} "
+                f"必须严格整串匹配 ^thumbs/[a-z0-9_]+\\.jpg$"
+            )
+        else:
+            valid_referenced_files.add(src_val.split("/", 1)[1])
+
+    stats["referenced"] = len(valid_referenced_files)
+
+    # (d) Thumbnail mirror check (docs/thumbs vs 10-.../thumbs): presence, non-empty, no symlinks, SHA-256 parity
+    if WORKBENCH_THUMBS_DIR.is_symlink() or DOCS_THUMBS_DIR.is_symlink():
+        errors.append("[缩略图一致性] 拒绝符号链接缩略图目录（10/thumbs 或 docs/thumbs）")
+        return stats
+
     wb_exists = WORKBENCH_THUMBS_DIR.is_dir()
     docs_exists = DOCS_THUMBS_DIR.is_dir()
     if not wb_exists or not docs_exists:
@@ -488,10 +913,16 @@ def check_artifact_consistency(
             warnings.append(msg)
         else:
             errors.append(msg)
-        return
+        return stats
 
-    wb_files = sorted(p.name for p in WORKBENCH_THUMBS_DIR.iterdir() if p.is_file() and not p.name.startswith("."))
-    docs_files = sorted(p.name for p in DOCS_THUMBS_DIR.iterdir() if p.is_file() and not p.name.startswith("."))
+    wb_entries = sorted(p for p in WORKBENCH_THUMBS_DIR.iterdir() if not p.name.startswith("."))
+    docs_entries = sorted(p for p in DOCS_THUMBS_DIR.iterdir() if not p.name.startswith("."))
+    for p in wb_entries + docs_entries:
+        if p.is_symlink():
+            errors.append(f"[缩略图一致性] 拒绝符号链接缩略图文件: {p.relative_to(LIBRARY_ROOT)}")
+
+    wb_files = sorted(p.name for p in wb_entries if p.is_file() and not p.is_symlink())
+    docs_files = sorted(p.name for p in docs_entries if p.is_file() and not p.is_symlink())
 
     if wb_files != docs_files:
         only_wb = sorted(set(wb_files) - set(docs_files))
@@ -499,9 +930,10 @@ def check_artifact_consistency(
         errors.append(
             f"[缩略图一致性] 两处 thumbs/ 文件集合不一致：仅在 10/thumbs={only_wb}，仅在 docs/thumbs={only_docs}"
         )
-        return
+        return stats
 
     jpg_files = [name for name in wb_files if name.lower().endswith(".jpg")]
+    stats["mirrored"] = len(jpg_files)
     if len(jpg_files) < EXPECTED_MIN_THUMBS:
         msg = f"[缩略图一致性] thumbs/ 中 .jpg 缩略图数量不足 {EXPECTED_MIN_THUMBS} 张，实为 {len(jpg_files)} 张"
         if allow_missing_assets:
@@ -509,12 +941,34 @@ def check_artifact_consistency(
         else:
             errors.append(msg)
 
+    if valid_referenced_files:
+        present_set = set(wb_files)
+        missing_refs = sorted(valid_referenced_files - present_set)
+        if missing_refs:
+            preview = ", ".join(missing_refs[:8])
+            suffix = f" 等共 {len(missing_refs)} 张" if len(missing_refs) > 8 else f"（共 {len(missing_refs)} 张）"
+            msg = f"[缩略图覆盖率] 工作台 HTML 引用的缩略图尚未落位: {preview}{suffix}"
+            if allow_missing_assets:
+                warnings.append(msg)
+            else:
+                errors.append(msg)
+
+    empty_files: list[str] = []
     mismatched: list[str] = []
     for name in wb_files:
-        if file_sha256(WORKBENCH_THUMBS_DIR / name) != file_sha256(DOCS_THUMBS_DIR / name):
+        p_wb = WORKBENCH_THUMBS_DIR / name
+        p_docs = DOCS_THUMBS_DIR / name
+        if p_wb.stat().st_size == 0 or p_docs.stat().st_size == 0:
+            empty_files.append(name)
+            continue
+        if file_sha256(p_wb) != file_sha256(p_docs):
             mismatched.append(name)
+    if empty_files:
+        errors.append(f"[缩略图一致性] 检测到 0 字节空缩略图文件: {empty_files}")
     if mismatched:
         errors.append(f"[缩略图一致性] 以下缩略图在 10/thumbs/ 与 docs/thumbs/ 中内容不一致: {mismatched}")
+
+    return stats
 
 
 def validate_all(
@@ -837,10 +1291,12 @@ def validate_all(
             else:
                 check_json_decoded_purity(parsed_extra, rel_extra, errors)
 
-    # 5. Artifact consistency checks (byte-identical HTML mirrors + thumbnail set & content parity)
-    check_artifact_consistency(
+    # 5. Artifact consistency checks (byte-identical HTML mirrors + strict CARD_VISUALS & full thumb mirror)
+    thumb_stats = check_artifact_consistency(
         will_build=will_build,
         allow_missing_assets=allow_missing_assets,
+        allow_partial=allow_partial,
+        valid_short_ids=valid_short_ids,
         errors=errors,
         warnings=warnings,
     )
@@ -873,6 +1329,8 @@ def validate_all(
             "total_sub_axes": len(all_sub_axes),
             "covered_sub_axes": len(covered_sub_axes),
             "total_md_files": len(md_files),
+            "mirrored_thumbs": thumb_stats["mirrored"],
+            "referenced_thumbs": thumb_stats["referenced"],
         },
         "axioms": schema_doc["axioms"],
         "dimensions": dims_with_counts,
@@ -1051,6 +1509,7 @@ def main() -> int:
         f"模块加载: {len(meta.get('loaded_dimensions', []))}/{meta.get('total_dimensions', 8)} | "
         f"词卡总数: {meta.get('total_cards', 0)} | "
         f"子轴覆盖: {meta.get('covered_sub_axes', 0)}/{meta.get('total_sub_axes', 38)} | "
+        f"缩略图镜像: {meta.get('mirrored_thumbs', 0)}/{meta.get('referenced_thumbs', 0)} | "
         f"Markdown 扫描: {meta.get('total_md_files', 0)} 篇"
     )
 

@@ -6,7 +6,7 @@
     "language": "zh-CN",
     "design_principle": "拒绝表层标签枚举与版权风格借壳，从 6 条物理、感知、戏剧与模型控制公理出发，构建 8 个正交创作维度与 38 条子轴，通过连续可调旋钮与模型无关导演中间表达（IR）实现无限原创组合与跨模型无损编译。",
     "single_source_of_truth": "01-本质公理与生成引擎/schema-and-taxonomy.json",
-    "built_at": "2026-12-20T05:33:46Z",
+    "built_at": "2026-12-20T09:49:43Z",
     "validator_engine": "jsonschema.Draft202012Validator",
     "total_cards": 116,
     "total_dimensions": 8,
@@ -22,7 +22,9 @@
     ],
     "total_sub_axes": 38,
     "covered_sub_axes": 38,
-    "total_md_files": 29
+    "total_md_files": 29,
+    "mirrored_thumbs": 116,
+    "referenced_thumbs": 116
   },
   "axioms": [
     {

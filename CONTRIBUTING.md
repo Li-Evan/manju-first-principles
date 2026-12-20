@@ -48,7 +48,7 @@ python3 skills/manju-director/scripts/query_library.py --search "顿帧"
 python3 skills/manju-director/scripts/query_library.py --mix D1-01,D5-01,D7-07
 ```
 
-`validate_cards.py` 会自动执行 JSON Schema Draft 2020-12 校验、38 子轴覆盖检查、跨卡引用完整性检查、版权拐杖词扫描、禁用标点/包装词扫描、开源纯净度门禁、Mermaid 安全检查以及本地相对链接核验。
+`validate_cards.py` 会自动执行 JSON Schema Draft 2020-12 校验、38 子轴覆盖检查、跨卡引用完整性检查、版权拐杖词扫描、禁用标点/包装词扫描、开源纯净度门禁、Mermaid 安全检查、本地相对链接核验，以及 116/116 全量缩略图镜像 SHA-256 与两份 HTML 逐字节一致性检查（新增原理卡配图请放入 `assets/card_art/` 并运行 `python3 scripts/compose_sheets.py --card-thumbs` 同步）。
 
 ---
 

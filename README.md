@@ -1,11 +1,11 @@
 # manju-first-principles
 
-> AI 漫剧第一性原理全栈创作库：用 **6 条底层公理 × 8 个正交维度 × 38 条子轴 × 116 张可调旋钮原理卡 × 11 条跨维耦合定律 × 7 槽位 Director IR**，彻底替代市面上的死词表与版权工作室画风拐杖。
+> 别再死背 9 格提示词和版权工作室名了：用 **116 张带实图的物理与导演原理解构卡 × 11 条防翻车耦合雷达 × 7 槽位模型无关底稿**，直接捏出全网没见过的新画风与新打击感。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](./LICENSE)
-[![Principle Cards](https://img.shields.io/badge/Principle%20Cards-116%20Cards-111827.svg)](#全库-11-模块导航)
+[![Principle Cards](https://img.shields.io/badge/Illustrated%20Cards-116%20Cards-111827.svg)](#全库-11-模块导航)
 [![Sub-axes](https://img.shields.io/badge/Taxonomy-38%20Sub--axes-2563EB.svg)](#整体架构原理与编译解耦)
-[![Workbench](https://img.shields.io/badge/Workbench-Offline%20HTML%20%2B%20Pages-0EA5E9.svg)](#路径-1直接打开在线或离线交互工作台)
+[![Workbench](https://img.shields.io/badge/Live%20Workbench-116%20Visual%20Cards-0EA5E9.svg)](https://li-evan.github.io/manju-first-principles/)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-manju--director-7C3AED.svg)](#路径-2一行命令安装开源-agent-skill)
 [![X](https://img.shields.io/badge/X-@LiEvancool-000000.svg?logo=x)](https://x.com/LiEvancool)
 
@@ -15,17 +15,23 @@
 
 ---
 
-## 为什么要做这个仓库
+## 3 秒看懂这东西到底强在哪
 
-市面上九成以上的 AI 漫剧与动画提示词库，都在让创作者背两样东西：九宫格离散招式表，或者二十个动画工作室与导演的名字。短期能抄出几张图，一旦进入真实连载生产，就会撞死在三堵墙上：
+市面上九成以上的 AI 漫剧提示词库，都在让你背**死词卡**和**热门工作室名**。抄的人一多，画面全塌成撞脸塑料网红漫；模型半年换一代，整套提示词直接报废。
 
-1. **维度坍缩，拿到影子没拿到光源**：所谓「顶级打击感」，本质上是反向蓄力压缩、抽帧阶跃、接触顿帧、视网膜对比度闪断、环境介质反作用与撞击前 80ms 预真空静音的乘积。只背成品标签名，换到悬疑、古风或无台词微叙事立刻失灵。
-2. **版权借壳与训练集均值坑**：成千上万人把同一批工作室名塞进提示词，模型只能吐出训练集里最拥挤的塑料网红漫，账号既无辨识度，商用确权又埋满雷区。
-3. **模型每半年洗牌，死提示词全线报废**：Meta Muse Video 2 吃精确帧窗与笔触微控，Kling 4.5 / Sora 2 吃宏观运镜与物理因果链，Seedance 2.5 / Vidu Q3 吃多参考槽位与「图管外貌、文管运动」，Wan 2.2 VACE 吃首尾帧夹逼。把导演意图和单一模型方言焊死在一起，模型换代整库即废。
+这个仓库反过来干：**把漫剧创作拆成 116 张带实图的物理与导演原理解构卡，像调音台一样拧旋钮，直接捏出全网没见过的新画风与新打击感。**
 
-这个仓库走一条工程化的相反路径：**先还原到物理、光学、视知觉、时间感知、戏剧冲突与生成模型控制规律 6 条公理（`AX1`–`AX6`），拆成 8 个正交维度（`D1`–`D8`）与连续可调旋钮，再输出模型无关的 7 槽位 Director IR，最后按 6 大模型家族编译交付。**
+| 传统背词表玩法 | 用 `manju-first-principles` 直接怎么玩 | 一眼看实证 |
+|---|---|---|
+| 套热门工作室名，全网撞脸还埋商用侵权雷区 | **同一座桥，0 工作室名变出 9 种独立 IP 画风**：只拧线宽、色阶、阴影硬度、纸墨基底 6 枚旋钮 | [看 9 画风实图矩阵](#2-零版权工作室名--6-旋钮原创画风拼装矩阵d2) |
+| 死背「爆炸 / 刀光 / 史诗打斗」，动起来像滑冰木偶 | **拆开打击感 6 枚旋钮，长出全网没见过的新招式**：顿帧、负压回吸、干笔墨断、1 帧闪断自由拼 | [看打击感 9 格实图](#1-打击感--能量物理力学d5-原创-33-词卡) |
+| 提示词越堆越糊，抽 50 次卡才发现运镜和画风打架 | **自带红灯防翻车雷达**：11 条物理耦合定律自动检核，高速甩镜撞微表情当场亮红灯拦截 | [在线试跑混配台](https://li-evan.github.io/manju-first-principles/) |
+| 模型每半年洗牌，死提示词换个引擎就失效 | **一次写清 7 槽导演底稿，一键翻译给 6 类模型**（Muse / Kling / Seedance / Vidu / Sora / Wan） | [看跨模型编译架构](#整体架构原理与编译解耦) |
+| 几万字长文档翻不到头，实战卡点还是靠猜 | **116 张全实图在线工作台 + 一行装给 AI Agent**（支持 Claude Code / Codex / Cursor） | [30 秒上手路径](#三种上手路径) |
 
-全库规模与硬规格：**11 大目录 · 25 篇深度工程指南 · 116 张 JSON Schema 校验通过的原理解构卡（38/38 子轴 100% 覆盖、232 个原创双语场景案例） · 11 条自动检测的跨维耦合定律 · 离线单文件交互工作台 · 可一键安装的开源 Agent Skill 与零依赖 Python CLI**。
+> **现在就能玩**：打开 [**116 张全实图在线工作台（含红灯防翻车混配器）**](https://li-evan.github.io/manju-first-principles/)，或一行装进你的 AI Agent：`npx skills add Li-Evan/manju-first-principles`
+
+全库硬规格：**11 大目录 · 25 篇一线工程指南 · 116 张全实图原理解构卡（38/38 子轴 100% 覆盖、232 个原创双语场景案例） · 11 条自动检测耦合定律 · 单文件离线工作台 · 开源 Agent Skill & 零依赖 Python CLI**。
 
 ---
 
@@ -52,7 +58,7 @@
 ![光影光学、镜头漫画留白与二次元表演光谱 2×3 图谱](./assets/sheet-03-light-camera-acting.png)
 
 <details>
-<summary>点击展开：查看全套 24 张分格高清原创原画画廊</summary>
+<summary>点击展开：查看 3 套旗舰词卡的 24 张分格高清原画（全量 116 张独立原画分布：`assets/panels/` 存放这 24 张旗舰分格原画，`assets/card_art/` 存放其余 92 张词卡原画）</summary>
 
 #### D5 打击感与能量物理（9 张）
 
@@ -76,7 +82,7 @@
 |---|---|---|---|
 | `D3-05` 前中后三阶明度剪影剥离 | ![d3_01](./assets/panels/d3_01.png) | `D3-07` 80:20 冷暖色温霸权对抗 | ![d3_02](./assets/panels/d3_02.png) |
 | `D4-01` / `D4-02` 14mm 压迫 vs 135mm 长焦压缩 | ![d4_01](./assets/panels/d4_01.png) | `D4-13` 漫画格间留白与动态破框 | ![d4_02](./assets/panels/d4_02.png) |
-| `D6-01` L0 潜台词情绪掩饰微表演 | ![d6_01](./assets/panels/d6_01.png) | `D6-08` L3/L4 二次元极端符号崩盘 | ![d6_02](./assets/panels/d6_02.png) |
+| `D6-01` L0 潜台词情绪掩饰微表演 | ![d6_01](./assets/panels/d6_01.png) | `D6-07` L3/L4 二次元极端符号崩盘 | ![d6_02](./assets/panels/d6_02.png) |
 
 </details>
 
@@ -86,9 +92,9 @@
 
 ![6 公理到 8 维度、11 条耦合定律、7 槽 Director IR 与 6 类模型家族全链路架构](./assets/architecture-pipeline.png)
 
-### 单文件离线交互工作台（零服务器 / 零外网 CDN）
+### 离线交互工作台（116 张全实图图鉴 · 零服务器 / 零外网 CDN）
 
-全库 116 张原理解构卡已编译并内联进离线 HTML 工作台，同时提供在线 GitHub Pages 入口与本地 `file://` 直接双击运行，内置「词卡检索图谱」「跨维无限混配与 11 规则耦合体检」「高清 3×3 视觉词卡海报导出」和「10 大高频翻车症状外科分诊」四个视图：
+全库 **116 张原理解构卡全部配备 100% 原创实图**（结构化数据内联进 HTML，116 张缩略图存放在同级 `thumbs/` 目录），支持在线 GitHub Pages 秒开与本地 `file://` 直接双击运行（离线使用请克隆或下载完整仓库/目录以保留 HTML 与同级 `thumbs/` 目录，避免单下单个 HTML 文件导致缺少本地配图）。内置「3 秒视觉实证导览与 116 全实图图鉴」「跨维无限混配与红灯防翻车雷达」「15 套高清 3×3 词卡工作室」和「10 大高频翻车症状外科分诊」四个视图：
 
 | 词卡检索与原理图谱 | 正交混配器与耦合体检 | 3×3 视觉词卡工作室 |
 |---|---|---|
@@ -101,7 +107,7 @@
 ### 路径 1：直接打开在线或离线交互工作台（零安装）
 
 - **在线体验（GitHub Pages）**：启用 Pages 后直接访问 `https://li-evan.github.io/manju-first-principles/`（源文件即 [`docs/index.html`](./docs/index.html)）。
-- **本地离线秒开**：克隆后直接用浏览器打开 [`10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html`](./10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html) 或 [`docs/index.html`](./docs/index.html)，纯本地单文件运行，无外网依赖、无 CORS 报错。
+- **本地离线秒开**：克隆或下载完整仓库/目录（保留 HTML 与同级 `thumbs/` 目录，勿仅单独下载单个 HTML 文件），直接用浏览器打开 [`10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html`](./10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html) 或 [`docs/index.html`](./docs/index.html)，即可 116 图无断图离线运行，无后端、无外网 CDN、无 CORS 报错。
 
 ### 路径 2：一行命令安装开源 Agent Skill
 
@@ -197,7 +203,7 @@ python3 skills/manju-director/scripts/query_library.py \
 | **JSON Schema 双引擎校验** | 优先使用 `jsonschema.Draft202012Validator`，无外部依赖环境下通过 `--force-stdlib` 严格区分 `bool` 与 `int/number` 递归校验全部 116 张卡 |
 | **本体完整度与跨卡引用** | 强检 8 大维度、38/38 子轴 100% 覆盖、卡片 ID 全局唯一、`knob_settings` 键名定义匹配，以及全部 300+ 条 `composable_pairs` 跨文件引用有效 |
 | **反版权拐杖与语言纯净度** | 递归扫描解析后的 JSON 提示词字段，零容忍版权工作室/画师名拐杖；全库扫描禁用标点、空洞包装词及私人路径/邮箱残留 |
-| **文档与工作台原子构建** | 校验全库 Markdown 本地链接、卡片短号与规则 ID、Mermaid 语法安全；`--build` 原子生成 `all-cards.json` 并同步内联至离线 HTML 与 `docs/index.html` |
+| **文档、缩略图与工作台原子构建** | 校验全库 Markdown 本地链接、卡片短号与规则 ID、Mermaid 语法安全；动态校验全部 116/116 引用缩略图在两处 `thumbs/` 的集合与 SHA-256 一致；`--build` 原子生成 `all-cards.json` 并同步内联至离线 HTML 与 `docs/index.html` |
 
 本地修改词卡或提交 PR 前运行验证：
 
@@ -220,9 +226,10 @@ manju-first-principles/
 ├── README_EN.md                             # English Flagship README
 ├── CONTRIBUTING.md                          # 社区按 ORIG-01..06 贡献原理卡指南
 ├── .github/workflows/validate.yml           # Push & PR 自动质检与 CLI 冒烟 CI
-├── assets/                                  # 封面、架构图、3 套原创视觉词卡、工作台实拍与 24 张分格原画
-├── docs/                                    # GitHub Pages 离线单文件交互台入口与缩略图
-│   └── index.html
+├── assets/                                  # 封面、架构图、3 套原创视觉词卡、工作台实拍、panels/ 与 card_art/ 全套 116 张原理卡原画
+├── docs/                                    # GitHub Pages 离线单文件交互台入口与 116 张全量缩略图
+│   ├── index.html
+│   └── thumbs/                              # 116 张 640px 无 EXIF 缩略图（与 10-.../thumbs/ SHA-256 一致）
 ├── skills/
 │   └── manju-director/                      # 支持 `npx skills add Li-Evan/manju-first-principles`
 │       ├── SKILL.md                         # 面向 AI Agent 的五步导演与跨模型编译指令
