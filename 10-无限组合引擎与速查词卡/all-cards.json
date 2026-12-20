@@ -6,9 +6,9 @@
     "language": "zh-CN",
     "design_principle": "拒绝表层标签枚举与版权风格借壳，从 6 条物理、感知、戏剧与模型控制公理出发，构建 8 个正交创作维度与 38 条子轴，通过连续可调旋钮与模型无关导演中间表达（IR）实现无限原创组合与跨模型无损编译。",
     "single_source_of_truth": "01-本质公理与生成引擎/schema-and-taxonomy.json",
-    "built_at": "2026-12-20T09:49:43Z",
+    "built_at": "2026-12-20T18:58:49Z",
     "validator_engine": "jsonschema.Draft202012Validator",
-    "total_cards": 116,
+    "total_cards": 120,
     "total_dimensions": 8,
     "loaded_dimensions": [
       "D1",
@@ -22,9 +22,9 @@
     ],
     "total_sub_axes": 38,
     "covered_sub_axes": 38,
-    "total_md_files": 29,
-    "mirrored_thumbs": 116,
-    "referenced_thumbs": 116
+    "total_md_files": 30,
+    "mirrored_thumbs": 120,
+    "referenced_thumbs": 120
   },
   "axioms": [
     {
@@ -526,11 +526,12 @@
       "planned_files": [
         "01-六大剪辑切点张力呼吸与漫画式转场.md",
         "02-打击感声学另一半与漫剧全栈声音设计.md",
+        "03-AI漫剧无缝转场第一性原理与链式桥接手册.md",
         "cards.json"
       ],
       "target_card_count": {
         "min": 10,
-        "max": 14
+        "max": 16
       },
       "sub_axes": [
         {
@@ -539,7 +540,7 @@
           "name_zh": "六大剪辑切点与优先级法则",
           "name_en": "Six Cut Triggers & Murch Priority Hierarchy",
           "scope": "动作切、情绪切、视线切、声先画后切、反转切、节拍硬切的触发条件与取舍顺序",
-          "card_count": 3
+          "card_count": 4
         },
         {
           "id": "D7.2",
@@ -547,7 +548,7 @@
           "name_zh": "张力呼吸曲线与漫画式转场",
           "name_en": "Tension Breathing Waveform & Graphic Transitions",
           "scope": "镜头时长疏密波形防疲劳、图形匹配、遮挡擦除、速度线与分格情绪转场",
-          "card_count": 3
+          "card_count": 6
         },
         {
           "id": "D7.3",
@@ -566,7 +567,7 @@
           "card_count": 3
         }
       ],
-      "card_count": 12
+      "card_count": 16
     },
     {
       "id": "D8",
@@ -15961,6 +15962,157 @@
       "_module_dir": "08-剪辑节奏与声画通感设计"
     },
     {
+      "id": "D7-15-eye_trace_axis_light_bridge",
+      "dimension": "D7",
+      "sub_axis": "D7.1",
+      "axioms": [
+        "AX3",
+        "AX2",
+        "AX4"
+      ],
+      "name_zh": "视线锚点坐标锁与光脉冲过桥术",
+      "name_en": "Eye-Trace Coordinate Lock & Light-Flash Bridge",
+      "aliases_deconstructed": [
+        "视线引导转场",
+        "眼动锁区",
+        "闪光过桥",
+        "防跳轴切镜",
+        "自然光过渡"
+      ],
+      "one_line_hook": "把下镜第一眼焦点死锁在上镜尾帧视线坐标 12% 半径内，或借剧情内生灯灭与雷光脉冲做 2-4 帧视网膜重置，消灭跨景别跳切违和感。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX3 眼动追踪机制，人类在硬切瞬间眼球仍停留在上一镜的注视坐标 `(x1, y1)`，若下镜新主体落点偏移过远，大脑需耗费 180-280ms 二次搜寻，主观感受为「画面卡顿、转场生硬」；按 AX2 与视网膜适应机制，2-4 帧剧内光源骤亮或骤暗（灯灭/雷闪/刀芒）能合法清零旧构图残像。",
+        "why_it_works": "无需复杂特效或大范围运镜，仅靠构图坐标对齐与剧情内生光脉冲，就能让跨度极大的景别切镜（如瞳孔特写切天台广角远景、静景切动作）丝滑自然且自带电影高级感。",
+        "failure_mode_if_misunderstood": "在毫无光源依据的晴天平白叠一层 10 帧软件白屏闪光，显得廉价刺眼；或忽略竖屏裁窗微调，任由焦点在画面上下端来回乱跳。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "eye_trace_radius_pct",
+          "name_zh": "跨镜焦点坐标偏差上限",
+          "name_en": "Cross-Cut Eye-Trace Offset Cap",
+          "value_type": "continuous_range",
+          "range_or_options": "0% - 25% 画面短边距离",
+          "unit": "%_short_edge",
+          "default_baseline": "≤12%",
+          "low_end_effect": "0-6%：眼球零移动直接命中新焦点，极具宿命感与催眠顺滑感",
+          "high_end_effect": "18-25%：眼球必须重新扫视，仅用于刻意制造失衡或惊吓"
+        },
+        {
+          "knob_id": "light_bridge_frames",
+          "name_zh": "内生光脉冲重置帧数",
+          "name_en": "Diegetic Light-Bridge Frames",
+          "value_type": "frame_cadence",
+          "range_or_options": "0 - 6 帧（24fps）",
+          "unit": "frames",
+          "default_baseline": "2-3 帧（83-125ms）",
+          "low_end_effect": "0 帧：纯坐标对齐硬切，最干脆利落",
+          "high_end_effect": "5-6 帧：适合强雷电、大爆炸或断电跳闸等明确换场光变"
+        },
+        {
+          "knob_id": "light_bridge_polarity",
+          "name_zh": "光脉冲极性与剧内光源",
+          "name_en": "Light-Bridge Polarity & Source",
+          "value_type": "discrete_levels",
+          "range_or_options": "断电暗场 / 雷电冷白闪 / 刀芒火光暖脉冲",
+          "unit": "mode",
+          "default_baseline": "断电暗场（2 帧低亮）",
+          "low_end_effect": "断电暗场最不伤眼，适合压迫蓄力与悬疑转折",
+          "high_end_effect": "暖脉冲与冷白闪极具爆发力，但须有对应物理发光体触发"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "切镜瞬间观众视线无需移动，上一镜瞳孔或指尖所在位置直接承接下一镜的兵器尖端或关键道具",
+        "光脉冲颜色、方向与画面里的台灯、闪电、火花完全同源，绝无廉价软件白屏感"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏上下拉得很长，务必将相邻镜焦点坐标锁在距顶部 32%-52% 的黄金视觉带内，切忌一镜在顶、一镜在底。",
+        "horizontal_16_9": "横屏可借 2.39:1 裁窗微调水平或垂直构图，把相邻两镜最亮或最锐利的视觉中心精准对齐。"
+      },
+      "when_to_use": [
+        "极近特写必须直接切入广角远景或反打动作，无法靠缓慢推拉完成时",
+        "同场戏突然断电、打雷、开火或切换明暗情绪区间需要视觉基底重置时"
+      ],
+      "when_not_to_use": [
+        "毫无物理光源依据的平稳文戏里乱插白闪或黑闪（显得像播放器故障）",
+        "连贯动作中段本就可以靠动作切直接接顺，无需画蛇添足加光脉冲"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D4-08 切镜视线锚点坐标接力",
+          "relation": "synergy",
+          "combined_effect": "前期分镜按 D4-08 标定 10% 网格坐标，后期按本卡在裁切与光脉冲上精准落帧。"
+        },
+        {
+          "target_dimension_or_card": "D5-10 二值高反差视网膜闪断",
+          "relation": "synergy",
+          "combined_effect": "把高潮处的光脉冲升级为 2 帧手绘黑白负片冲击帧，兼具无缝转场与视觉冲击。"
+        },
+        {
+          "target_dimension_or_card": "D3-03 光位方向心理与实景自发光叙事",
+          "relation": "prerequisite",
+          "combined_effect": "明确剧内物理光源方位与自发光介质，才能保证光脉冲过桥不显突兀假亮。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "在 A 镜分镜写明出点主视觉落位 [X%, Y%]，B 镜首帧将核心触发物置于同坐标 ±10% 范围内；若需光脉冲过桥，在 A 镜末 0.2s 触发剧内 [熄灯/雷光/火花] 并令 B 镜首 0.2s 承接同色温余辉。",
+        "avoid_words": [
+          "炫光闪白转场",
+          "高级滤镜过渡",
+          "眼神大片感"
+        ],
+        "model_adaptations": {
+          "stylized_image_t2i": "生成相邻两镜首帧时明确写出焦点百分比位置（如 'focused eye positioned at center-left 45% height' 与 'gleaming blade tip positioned at the exact same 45% height'）。",
+          "frame_precision_video": "在 A 镜最后 0.2 秒加入明确剧内光源事件（如 'overhead fluorescent tube flickers and snaps dark in the final 0.15s'），方便后期卡死 2 帧暗场落刀。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "灯笼映瞳坐标直锁月夜屋脊刀尖",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "eye_trace_radius_pct": "5%",
+            "light_bridge_frames": "2 帧（灯火掠光）",
+            "light_bridge_polarity": "刀芒火光暖脉冲"
+          },
+          "director_ir": "16:9 横屏视线坐标硬切。A 镜为暗室女子右眼极近特写，瞳孔正中（画面 X=48%, Y=46%）映出一盏晃动暖黄纸灯笼；灯火瞬间拉亮 2 帧硬切入 B 镜月夜瓦脊对峙中景，正对 X=48%, Y=46% 坐标处正是出鞘长刀反射出的一点炽金冷芒，眼球零位移即锁定杀机。",
+          "compiled_prompt_sample": {
+            "target_family": "stylized_image_t2i",
+            "prompt_zh": "16:9 横屏古风动漫关键帧，闭合细墨线与冷青夜色三阶平涂。月夜湿滑青瓦屋脊上两名黑衣剑客对峙，左侧剑客横持出鞘长刀，刀尖精准位于画面中央偏左约 48% 宽度、46% 高度处并闪耀一点锐利暖金反光，周围瓦面与夜云压入深蓝暗调形成清晰剪影。",
+            "prompt_en": "16:9 horizontal anime keyframe, crisp closed ink lineart with 3-tone cool indigo cel shading. Two dark-cloaked swordsmen face off atop wet moonlit clay roof tiles; the left fighter's drawn katana tip sits precisely at 48% width and 46% height catching a sharp warm-gold glint, with dark slate tiles and storm clouds subdued to lock viewer eye trace instantly onto the blade tip."
+          },
+          "why_original": "把特写瞳孔光点与中景屋脊刀尖死锁在同一屏幕坐标，示范零位移眼动过桥。"
+        },
+        {
+          "title": "审讯室日光灯跳闸暗场直切地库追凶",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "eye_trace_radius_pct": "9%",
+            "light_bridge_frames": "3 帧",
+            "light_bridge_polarity": "断电暗场"
+          },
+          "director_ir": "9:16 竖屏剧内暗场过桥。A 镜审讯室顶灯滋啦闪烁并在最后 3 帧彻底熄灭，主角盯着桌面证物袋的位置锁定在 Y=42%；3 帧真实暗场后切入 B 镜阴暗地下车库应急红灯亮起瞬间，同一 Y=42% 位置正是嫌疑人转身掀开车门反光镜的瞬间，伴随日光灯跳闸电流声自然衔接车库嗡鸣。",
+          "compiled_prompt_sample": {
+            "target_family": "frame_precision_video",
+            "prompt_zh": "9:16 竖屏悬疑动漫近景，冷灰绿低饱和硬边赛璐珞质感。昏暗审讯室内人物垂眸紧盯画面中上 42% 高度处的透明证物袋；第 2.6 秒头顶老旧日光灯剧烈闪烁两下后彻底啪地熄灭，整幅画面在最后 0.15 秒沉入近全黑剪影，无文字。",
+            "prompt_en": "Vertical 9:16 suspense anime shot, muted cold slate-green hard cel shading. Inside a dim interrogation room, the detective stares at an evidence bag positioned at 42% frame height; at 2.6s the aging overhead fluorescent tube flickers twice with a sharp buzz and snaps completely dark across the final 0.15s into near-black silhouette, zero text."
+          },
+          "why_original": "用老旧日光灯跳闸制造合法的 3 帧剧内暗场，替代生硬的软件淡黑转场。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      },
+      "_module_dir": "08-剪辑节奏与声画通感设计"
+    },
+    {
       "id": "D7-04-tension_breathing_waveform",
       "dimension": "D7",
       "sub_axis": "D7.2",
@@ -16463,6 +16615,501 @@
             "prompt_en": "16:9 horizontal medium shot, clean thin lines with bright 3-tone school flat shading, classroom in slanted afternoon sunlight. A back-row boy pinches a stub of white chalk between thumb and middle finger, fingers cock back to load then snap forward, the chalk flies in a straight line toward the head of a classmate dozing face-down in the front row; on contact a small puff of chalk dust bursts, the hit student jerks upright and a textbook slides off the desk."
           },
           "why_original": "自创校园粉笔头日常桥段，演示三段变速如何把软绵匀速飞行改成二维抽帧脆感。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      },
+      "_module_dir": "08-剪辑节奏与声画通感设计"
+    },
+    {
+      "id": "D7-13-chain_tail_to_head_bridge",
+      "dimension": "D7",
+      "sub_axis": "D7.2",
+      "axioms": [
+        "AX6",
+        "AX3",
+        "AX1"
+      ],
+      "name_zh": "尾帧接力与首尾帧跨镜桥接转场",
+      "name_en": "Tail-to-Head Chaining & Start-End Frame Bridge",
+      "aliases_deconstructed": [
+        "无缝转场",
+        "首尾帧转场",
+        "尾帧接力",
+        "一镜到底伪装",
+        "丝滑衔接"
+      ],
+      "one_line_hook": "摒弃孤立首帧硬拼，把上镜真实尾帧作为下镜首帧接力，或用首尾双锚夹逼生成连续运镜桥接镜，把多段视频焊成一镜。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "storyboard",
+        "keyframe_t2i",
+        "motion_i2v",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX6，扩散视频模型在多段独立抽卡间没有跨段时空记忆，孤立首帧硬拼必然出现站位、光色与运动向量跳变；按 AX3 与 AX1，只要切点两侧保持连续光流与实体轨迹，大脑会把两段独立推理合并为同一物理镜头。",
+        "why_it_works": "将上段末段最稳的真实干净帧抽出来做下段 Start Frame，或以「A 真实尾帧 + B 目标首帧」双锚约束生成 4-6 秒物理运镜过渡段，并在提示词显式禁溶图、只写运镜旅程，直接把空间与景别跃迁交给模型在连续帧内消化。",
+        "failure_mode_if_misunderstood": "首尾两帧构图、视角与亮暗落差过大且提示词漏写物理运动路径，模型会偷懒退化成廉价的重影溶图或中段五官融化。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "chain_mode",
+          "name_zh": "链式接力形态",
+          "name_en": "Chaining Bridge Mode",
+          "value_type": "discrete_levels",
+          "range_or_options": "同景尾帧接力 / 双帧急拉换景 / 双帧几何变形桥接",
+          "unit": "mode",
+          "default_baseline": "同景尾帧接力",
+          "low_end_effect": "同景尾帧接力最稳，角色身份与光色漂移几乎归零",
+          "high_end_effect": "双帧几何变形桥接可实现跨时空炫技跃迁，但要求两帧共享中心几何锚点"
+        },
+        {
+          "knob_id": "tail_extract_offset_frames",
+          "name_zh": "尾帧抽取回退帧数",
+          "name_en": "Clean Tail-Frame Backoff",
+          "value_type": "frame_cadence",
+          "range_or_options": "1 - 12 帧（24fps）",
+          "unit": "frames",
+          "default_baseline": "3 帧（避开 AI 末帧模糊）",
+          "low_end_effect": "1-2 帧紧贴结尾，适合极稳画面但有末帧残影风险",
+          "high_end_effect": "6-12 帧截掉发呆或漂移尾段，确保接力起手帧锐利干净"
+        },
+        {
+          "knob_id": "bridge_duration_ms",
+          "name_zh": "桥接镜物理时长",
+          "name_en": "Bridge Shot Duration",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "2500ms - 6500ms",
+          "unit": "ms",
+          "default_baseline": "4500ms",
+          "low_end_effect": "2500-3500ms：干脆利落的急推或急拉换景，防止中段漂移",
+          "high_end_effect": "5500-6500ms：舒缓大景深空间穿梭或昼夜光影平滑渐变"
+        },
+        {
+          "knob_id": "frame_delta_budget",
+          "name_zh": "首尾两帧结构落差上限",
+          "name_en": "Start-End Structural Delta Budget",
+          "value_type": "discrete_levels",
+          "range_or_options": "单变量变化 / 双变量联动 / 共享几何锚跨景",
+          "unit": "tier",
+          "default_baseline": "双变量联动（景别+光位）",
+          "low_end_effect": "单变量变化绝对零溶图，适合精细微表演推近",
+          "high_end_effect": "共享几何锚跨景需配合强方向运镜词与零溶图负向约束"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "上一段结尾与下一段起手的人物姿态、光位方向和衣发飘动趋势严丝合缝，看不出重新抽卡的停顿",
+        "桥接镜中段不存在半透明重影叠化，所有景别缩放与空间变化都伴随真实透视位移与前景视差"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏桥接优先走上下纵向升降或沿画面中轴向前急推穿镜，让角色面部始终停在纵向安全带内。",
+        "horizontal_16_9": "横屏纵深与横向余量充足，适合从极近特写极速后拉显露全场环境，或追随抛射物横向贯通多个空间。"
+      },
+      "when_to_use": [
+        "多段 AI 视频直接拼接时出现明显人物瞬移、空间断层或像翻幻灯片时",
+        "需要从特写平滑拉成广角远景、或从道具细节无缝衔接到宏大远景地标时"
+      ],
+      "when_not_to_use": [
+        "剧情明确要求用强反差硬切制造惊吓或喜剧反转（此时顺滑桥接反而泄气）",
+        "首尾两张图的人物、机位、色温与几何结构全部毫无共同点时（强喂只会糊成脏溶图）"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D8-05 首尾帧夹逼与决定性姿态终点锁",
+          "relation": "prerequisite",
+          "combined_effect": "D8-05 提供单镜首尾锁定的工程方法，本卡将其扩展为跨镜连续链式桥接语法。"
+        },
+        {
+          "target_dimension_or_card": "D7-14 镜间速度曲线与动量惯性缝合",
+          "relation": "synergy",
+          "combined_effect": "在尾帧接力切口叠加微幅速度斜坡，能抹平两段生成之间细微的节奏起步差。"
+        },
+        {
+          "target_dimension_or_card": "D7-05 图形匹配与物理遮挡转场",
+          "relation": "synergy",
+          "combined_effect": "两帧共享中心圆形或斜线轮廓时，双帧桥接能在真实透视中完成丝滑的物象跃迁。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "输入 [A 镜干净尾帧] 为 Start Frame、可选 [B 镜目标帧] 为 End Frame → 文本不复述外貌，只写 [单一连续运镜方向 + 主体物理过渡动作 + 环境光照渐次变化] → 末尾显式封堵 crossfade/dissolve/morphing。",
+        "avoid_words": [
+          "丝滑转场",
+          "炫酷一镜到底",
+          "梦幻渐变",
+          "自动平滑过渡"
+        ],
+        "model_adaptations": {
+          "keyframe_control_video": "Veo 3.1 / Kling / Seedance 启用 Start+End Frame 时，写明 'continuous rapid camera pullback with unbroken physical perspective, zero crossfades, zero dissolve'，单段控在 4-6 秒。",
+          "cinematic_physics_video": "单首帧接力时，取上镜倒数第 3 帧干净画面喂入，提示词第一句紧扣上一镜结尾的速度方向继续推演，避免从静止重新起步。",
+          "node_graph_pipeline": "ComfyUI + Wan FLF2V 节点把上段末帧直连 Start Image，下段关键帧连 End Image，并适度提高运动引导权重压住中段重影。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "修表师单镜片特写急拉入暗厢蓄力",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "chain_mode": "双帧急拉换景",
+            "tail_extract_offset_frames": "3 帧",
+            "bridge_duration_ms": "4500ms",
+            "frame_delta_budget": "双变量联动（景别+光位）"
+          },
+          "director_ir": "16:9 横屏双帧桥接。Start Frame 为上一镜 85mm 面部特写干净尾帧，End Frame 为同一地铁车厢熄灯后人物压低重心握表蓄力的广角画面。0.0-4.5s 摄影机自右眼黄铜单镜片急速连续后拉，车厢顶灯自前向后逐排啪地熄灭，人物顺着后拉动势压低双膝踏稳潮湿铁地板，银发与深靛风衣下摆随加速气流扬起，全程严禁叠化溶图。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "连续一镜到底的急速后拉运镜，将首帧面部特写无缝拉开至尾帧暗景低姿蓄力。随着镜头高速直线后撤，地铁车厢顶灯由前至后逐排熄灭陷入深靛暗调，人物顺势压低重心迈步蹲稳，发丝与风衣下摆随惯性扬起，手腕翻开怀表迸出细碎金光。保持 2D 硬边赛璐珞线条连贯，严禁淡入淡出溶图与重影变形。",
+            "prompt_en": "Continuous single-take rapid camera pullback seamlessly expanding from the opening facial close-up into the closing wide crouched stance. As the camera accelerates straight backward, overhead subway lights snap off row by row into deep indigo darkness while the woman smoothly drops her center of gravity onto the wet steel floor, silver hair and dark coat billowing with the momentum as golden sparks flare from her pocket watch. Crisp 2D cel lineart continuity throughout, zero crossfade, zero dissolve, zero ghosting."
+          },
+          "why_original": "用原创地铁修表师跨景别急拉替代生硬大头硬切全身，实战示范双帧防溶图写法。"
+        },
+        {
+          "title": "青铜罗盘尾帧桥接高空观测塔广角远景",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "chain_mode": "双帧几何变形桥接",
+            "tail_extract_offset_frames": "4 帧",
+            "bridge_duration_ms": "5000ms",
+            "frame_delta_budget": "共享几何锚跨景"
+          },
+          "director_ir": "9:16 竖屏双帧桥接。Start Frame 为掌中旋转的圆形青铜星盘特写，End Frame 为雨夜山巅同等圆心位置的巨型石构星象台俯拍。0.0-5.0s 镜头高速垂直拉升并略作顺时针旋转，星盘铜环在高速位移中化作同心金线流光，云雾掠过镜头后无缝落地为石台雨夜俯瞰，圆心坐标偏移小于 6%。",
+          "compiled_prompt_sample": {
+            "target_family": "keyframe_control_video",
+            "prompt_zh": "垂直高速拉升加轻微顺时针旋转的连续运镜，从首帧掌心圆形青铜星盘直接衔接尾帧山巅圆形石象台俯拍。拉升途中薄雾急速掠过镜头，青铜同心圆刻度沿同一圆心向外舒展为巨石观测台轮廓，雨水沿石阶流淌。保持二维国风硬边线稿统一，无模糊重影与廉价叠化。",
+            "prompt_en": "Continuous rapid vertical crane ascent with slight clockwise rotation bridging the opening handheld circular bronze astrolabe directly into the closing top-down view of a circular stone observatory on a rainy peak. Thin mountain mist sweeps past the lens as concentric bronze rings physically expand around the exact same screen center into the monumental wet stone platform. Crisp 2D ink-and-cel continuity, zero crossfade, zero dissolve."
+          },
+          "why_original": "在竖屏古风机关题材里示范共享中心圆锚点的跨尺度首尾帧桥接转场。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      },
+      "_module_dir": "08-剪辑节奏与声画通感设计"
+    },
+    {
+      "id": "D7-14-speed_ramp_momentum_splice",
+      "dimension": "D7",
+      "sub_axis": "D7.2",
+      "axioms": [
+        "AX1",
+        "AX3",
+        "AX4"
+      ],
+      "name_zh": "镜间速度曲线与动量惯性缝合",
+      "name_en": "Speed-Ramp Momentum Splice & Whip Continuity",
+      "aliases_deconstructed": [
+        "速度曲线转场",
+        "曲线变速",
+        "抽帧加速切",
+        "动势衔接",
+        "Speed Ramp"
+      ],
+      "one_line_hook": "在切点前 6-10 帧拉起指数加速斜坡叠定向运动模糊，在速度峰值落刀并让下镜同方向减速落地，用动量惯性直接把两镜焊在一起。",
+      "difficulty": "foundation",
+      "production_stages": [
+        "storyboard",
+        "motion_i2v",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX3 扫视抑制与 AX1 动量守恒直觉，当画面边缘在 200ms 内沿明确矢量急剧加速并产生定向动态模糊时，视觉系统暂时关闭对静态纹理细节的逐像素比对，转而跟踪整幅画面的运动矢量；下镜首帧只要继承同一方向的减速矢量，大脑会自动判定两段画面属于同一股未中断的物理惯性。",
+        "why_it_works": "彻底治好 AI 原片「匀速慢吞吞漂移 → 硬切下一镜」的幻灯片病，不靠外挂花哨特效就能赋予多段独立生成素材统一的摄影机质量与凌厉节奏。",
+        "failure_mode_if_misunderstood": "切点两侧运动方向互相打架（上镜往左甩、下镜往右拉），或在安静文戏里频繁拉 4x 变速导致整片晕眩浮躁。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "ramp_out_peak_speed",
+          "name_zh": "出镜末尾加速峰值",
+          "name_en": "Outgoing Speed-Ramp Peak",
+          "value_type": "ratio",
+          "range_or_options": "1.8x - 6.0x（24fps 切前 6-10 帧）",
+          "unit": "x_speed",
+          "default_baseline": "3.5x",
+          "low_end_effect": "1.8x-2.2x：克制顺滑的节奏收口，适合叙事推进",
+          "high_end_effect": "4.5x-6.0x：极速甩镜与高速破门冲刺，彻底吞没空间跳变"
+        },
+        {
+          "knob_id": "ramp_in_settle_frames",
+          "name_zh": "入镜减速落地帧窗",
+          "name_en": "Incoming Deceleration Window",
+          "value_type": "frame_cadence",
+          "range_or_options": "4 - 12 帧（24fps）",
+          "unit": "frames",
+          "default_baseline": "6 帧（250ms）",
+          "low_end_effect": "4 帧急刹：干净脆猛，适合卡鼓点硬切",
+          "high_end_effect": "10-12 帧长惯性滑停：自带大场面航拍与重型机械重量感"
+        },
+        {
+          "knob_id": "directional_blur_px",
+          "name_zh": "切口定向运动模糊量",
+          "name_en": "Cut-Edge Directional Blur",
+          "value_type": "continuous_range",
+          "range_or_options": "6px - 36px（严格沿运动向量）",
+          "unit": "px",
+          "default_baseline": "18px（仅切点前后各 3 帧）",
+          "low_end_effect": "6-10px：轻微柔边，保住高清晰度线条",
+          "high_end_effect": "24-36px：拉出近乎高速甩镜的流线带，强力遮蔽异源背景切换"
+        },
+        {
+          "knob_id": "whoosh_sync_offset_ms",
+          "name_zh": "气流呼啸音效峰值偏移",
+          "name_en": "Whoosh Peak Offset",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "-60ms 至 +20ms（相对视觉切点）",
+          "unit": "ms",
+          "default_baseline": "-20ms（声峰略早半帧）",
+          "low_end_effect": "-60ms：听觉先拽着眼睛冲过切点，加速感极强",
+          "high_end_effect": "+20ms：落点沉重，适合切入重击或落地刹停"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "切镜前最后 0.3 秒画面自然加速并顺着运镜方向拉出干净流线，切入新镜后在 0.25 秒内丝滑减速定焦",
+        "伴随一段短促高频扫频气流音（Whoosh），观众几乎察觉不到前后两镜来自不同生成批次"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏优先用纵向急推/急拉或由上向下的俯冲速度坡，避免大跨度左右横甩把狭窄主体甩出画外。",
+        "horizontal_16_9": "横屏水平动势行程长，左右同向跟拍加速切与深景深纵深急冲两种速度坡效果最佳。"
+      },
+      "when_to_use": [
+        "两段已生成的动态视频运动方向一致，但原速硬切显得拖沓或有接缝感时",
+        "动作追逐、高速突进、多场景连切蒙太奇需要统一摄影机惯性时"
+      ],
+      "when_not_to_use": [
+        "安静对话、悬疑心理对峙或需要沉稳呼吸长镜的低谷段落",
+        "前后两镜没有任何共同运动方向、纯粹原地静态对拍的画面"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D4-06 高速甩镜动能桥接",
+          "relation": "synergy",
+          "combined_effect": "前期 AI 埋出甩镜起手方向，后期用 3.5x 速度曲线补齐峰值加速度，彻底解决 AI 甩镜不够快的通病。"
+        },
+        {
+          "target_dimension_or_card": "D7-02 最高线速度动作切与回叠帧",
+          "relation": "synergy",
+          "combined_effect": "速度斜坡峰值精准踩在动作最高线速度帧，切镜在视觉暂留中完全隐形。"
+        },
+        {
+          "target_dimension_or_card": "D6-01 五阶段情绪掩饰时间链",
+          "relation": "conflict_avoid",
+          "combined_effect": "切勿把高速速度斜坡直接打在精细微表情演出段上，避免压缩吞没瞳孔与嘴角变化。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "前期生成：A 镜末 1.0s 明确给出 [左/右/前冲/后拉] 单向加速运镜，B 镜首 1.0s 给出同方向减速落稳运镜 → 后期时间线：切前 8 帧拉 1x→3.5x 速度曲线叠定向模糊，切后 6 帧做 3.5x→1x 减速回落并叠 220ms Whoosh。",
+        "avoid_words": [
+          "炫酷卡点变速",
+          "网红鬼畜转场",
+          "极速大片剪辑"
+        ],
+        "model_adaptations": {
+          "cinematic_physics_video": "在 A 镜末尾写 'camera accelerates briskly forward toward the right edge'，在 B 镜开头写 'camera enters at high speed from left and smoothly decelerates onto the subject'，把方向向量预先对齐。",
+          "audio_synthesis": "在切点前 120ms 起铺一条 220ms 扫频带通气流音（300Hz→2.8kHz→600Hz），峰值压在切点前 20ms。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "霓虹通道冲刺速度坡直穿雨夜天台",
+          "genre": "cyberpunk_scifi",
+          "knob_settings": {
+            "ramp_out_peak_speed": "4.0x",
+            "ramp_in_settle_frames": "6 帧",
+            "directional_blur_px": "22px",
+            "whoosh_sync_offset_ms": "-25ms"
+          },
+          "director_ir": "16:9 横屏双镜速度坡缝合。A 镜为湿冷霓虹地下通道内信使向右全力冲刺的横移跟拍，末 8 帧从 1x 拉至 4x 并加水平定向模糊；B 镜首 6 帧以同等向右高速滑入暴雨摩天楼天台，减速落回 1x 时靴底踏碎积水，切点压入 220ms 穿风呼啸声。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9 横屏侧向跟拍，2D 闭合锐利墨线与冷青品红赛璐珞光影。镜头从画面左侧高速向右冲入暴雨中的高楼天台，随后在半秒内顺滑减速锁住向右奔跑的兜帽信使，靴底踏开明亮雨水花，远景高楼闪电划破雨夜。保留起步高速向右动势以便承接前镜横向冲刺。",
+            "prompt_en": "16:9 horizontal lateral tracking shot, crisp 2D closed ink lineart with cold cyan-and-magenta cel lighting. The camera enters rapidly from screen left racing rightward across a rain-drenched skyscraper rooftop, smoothly decelerating within half a second to lock onto a hooded courier mid-sprint as boots splash puddles against distant lightning-lit towers, carrying clean rightward momentum for a speed-ramp splice."
+          },
+          "why_original": "用原创赛博信使跨室内外空间横移示范 4x 加速入切、6 帧减速落地的同向动量缝合。"
+        },
+        {
+          "title": "雪谷俯冲追击纵深速度坡切换",
+          "genre": "xuanhuan_cultivation",
+          "knob_settings": {
+            "ramp_out_peak_speed": "3.2x",
+            "ramp_in_settle_frames": "8 帧",
+            "directional_blur_px": "16px",
+            "whoosh_sync_offset_ms": "-15ms"
+          },
+          "director_ir": "9:16 竖屏纵深俯冲双镜。A 镜机位沿山崖向下高速俯冲，末 7 帧加速至 3.2x 叠径向模糊；B 镜首 8 帧承接向下俯冲速度钻入雾气缭绕的古桥石拱，急刹减速贴近桥面静止剑客背影，寒风呼啸声在切口达到峰值。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "9:16 竖屏高速俯冲跟拍，2D 水墨粗线与低饱和冷灰白雪景平涂。镜头自上方高速向下俯冲穿过白雾弥漫的古石桥洞，半秒内平滑减速刹停在桥面静立的黑袍剑客肩后，飘雪粒子随急停向前滑出惯性弧线。",
+            "prompt_en": "Vertical 9:16 high-speed diving camera shot, 2D bold ink outlines with muted cold grey-white cel shading in a snowy gorge. Camera plunges swiftly downward through a misty ancient stone bridge arch and smoothly decelerates to a steady stop behind a lone dark-robed swordsman on the bridge while snow particles drift forward from inertia."
+          },
+          "why_original": "专门针对 9:16 竖屏设计纵向俯冲速度坡，避开横甩裁切并保留极强空间穿梭感。"
+        }
+      ],
+      "originality_attestation": {
+        "derived_from_axioms": true,
+        "no_copyright_style_names": true,
+        "original_scenarios_verified": true
+      },
+      "_module_dir": "08-剪辑节奏与声画通感设计"
+    },
+    {
+      "id": "D7-16-foreground_wipe_and_sound_bridge",
+      "dimension": "D7",
+      "sub_axis": "D7.2",
+      "axioms": [
+        "AX3",
+        "AX4",
+        "AX1"
+      ],
+      "name_zh": "前景实体擦屏与跨镜声桥缝合",
+      "name_en": "Physical Foreground Wipe & Pre-Lap Audio Bridge",
+      "aliases_deconstructed": [
+        "遮挡擦除转场",
+        "烟雾遮挡切景",
+        "伪一镜到底",
+        "声音过桥",
+        "Hidden Cut"
+      ],
+      "one_line_hook": "在镜尾借掠过镜头的暗色衣袖、碎门板或浓烟占满 85% 以上画幅物理擦除旧场景，同时把下镜环境声提前 0.5 秒渗入，用声画错位锁死无痕换场。",
+      "difficulty": "intermediate",
+      "production_stages": [
+        "storyboard",
+        "motion_i2v",
+        "editing_audio"
+      ],
+      "essence_mechanism": {
+        "physical_or_cognitive_law": "按 AX3，当近景实体（披风、车辆、浓烟、飞门）贴近镜头形成 3-6 帧的高占比暗/烟遮挡时，背景空间信息被自然清零，大脑不会把它解读为剪辑中断，而是解读为「物体挡住了视线」；按 AX4，听觉连续性比视觉更早触发空间定位，提前渗入 400-800ms 的下一镜环境声（J-Cut）与延后 350-600ms 的前镜尾音（L-Cut）会直接将两个世界焊接成连贯现实。",
+        "why_it_works": "双轨异步缝合彻底消除「画面一换、声音也一刀切死」的电子拼接感，是从高燃爆炸丝滑落回静默暴雨或跨时空换场的顶级电影手法。",
+        "failure_mode_if_misunderstood": "A 镜遮挡物还没占满半屏就急着硬切，露出明显拼接断层；或前镜爆音和画面在同一毫秒被剪刀齐齐斩断，听起来像播放器掉线。"
+      },
+      "control_knobs": [
+        {
+          "knob_id": "occluder_coverage_pct",
+          "name_zh": "前景实体最大遮屏占比",
+          "name_en": "Peak Foreground Occlusion Coverage",
+          "value_type": "continuous_range",
+          "range_or_options": "70% - 100% 画面面积",
+          "unit": "%_frame_area",
+          "default_baseline": "≥88%",
+          "low_end_effect": "70%-80%：需配合后期羽化斜线蒙版顺着物体边缘擦除 3-4 帧",
+          "high_end_effect": "90%-100%：天然全屏物理暗幕或浓烟吞屏，无需复杂抠像即可零痕切换"
+        },
+        {
+          "knob_id": "occlusion_hold_frames",
+          "name_zh": "全屏遮挡停留帧数",
+          "name_en": "Full-Occlusion Hold Window",
+          "value_type": "frame_cadence",
+          "range_or_options": "2 - 7 帧（24fps）",
+          "unit": "frames",
+          "default_baseline": "4 帧（167ms）",
+          "low_end_effect": "2-3 帧：极快袖口/飞物掠镜，维持高速动作不停顿",
+          "high_end_effect": "5-7 帧：浓烟翻涌或列车掠过，足够承载大幅度时空与情绪换挡"
+        },
+        {
+          "knob_id": "audio_prelap_jcut_ms",
+          "name_zh": "下镜声桥提前渗入量（J-Cut）",
+          "name_en": "Incoming Audio Pre-Lap (J-Cut)",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "300ms - 1000ms",
+          "unit": "ms",
+          "default_baseline": "600ms",
+          "low_end_effect": "300-400ms：紧凑利落的快切声桥",
+          "high_end_effect": "700-1000ms：强烈宿命感与情绪抽离（如爆炸尚未散尽，冷雨声已提前灌耳）"
+        },
+        {
+          "knob_id": "audio_tail_lcut_ms",
+          "name_zh": "上镜尾音延后托底量（L-Cut）",
+          "name_en": "Outgoing Audio Tail Overlap (L-Cut)",
+          "value_type": "temporal_window_ms",
+          "range_or_options": "200ms - 800ms",
+          "unit": "ms",
+          "default_baseline": "450ms",
+          "low_end_effect": "200-300ms：干净克制，留给下镜对白足够清晰空间",
+          "high_end_effect": "600-800ms：让重击低频残响或远雷余波拖进静默新场景，情绪余韵拉满"
+        }
+      ],
+      "visual_or_auditory_signature": [
+        "爆炸浓烟、飘过镜头的大衣下摆或疾驰车体顺滑擦过画面，移开后空间与光色已无缝切换",
+        "画面切换前 0.5 秒就能隐约听见新场景的雨声、钟声或脚步声，旧场景余震在切镜后自然衰落而不生硬截断"
+      ],
+      "aspect_ratio_notes": {
+        "vertical_9_16": "竖屏适合用自上而下坠落的烟尘/雨幕或贴近镜头的宽大斗篷横向短距快速扫屏，遮屏时间压缩在 3-4 帧。",
+        "horizontal_16_9": "横屏可充分发挥长条形前景（驶过的地铁车厢、横向翻涌的爆炸烟云、大跨度披风挥扫）形成电影级宽银幕擦除。"
+      },
+      "when_to_use": [
+        "剧烈爆炸/打斗高潮需要丝滑切回安静雨夜、室内对话或回忆场景时",
+        "需要跨越大空间距离换场但不想用生硬黑屏淡入淡出打断沉浸感时"
+      ],
+      "when_not_to_use": [
+        "相邻两镜本来就是同景别同站位的动作延续（直接动作切或尾帧接力更直接）",
+        "刻意追求冷酷抽离的机械硬切剪辑风格时"
+      ],
+      "composable_pairs": [
+        {
+          "target_dimension_or_card": "D7-03 声画错位切（J-Cut / L-Cut）",
+          "relation": "synergy",
+          "combined_effect": "把视觉实体遮挡窗与听觉提前/延后交叉窗严格错开，实现真正的视听双轨无缝焊接。"
+        },
+        {
+          "target_dimension_or_card": "D1-10 锯齿波张力节拍防麻木曲线",
+          "relation": "synergy",
+          "combined_effect": "用爆炸浓烟全屏遮挡接冷雨声提前渗入，把高能尾声自然降落到 5 秒呼吸低谷，零突兀感。"
+        },
+        {
+          "target_dimension_or_card": "D3-11 丁达尔体积光柱与粒子景深标尺",
+          "relation": "synergy",
+          "combined_effect": "前镜浓烟散开时直接露出后镜斜射的冷蓝丁达尔雨光柱，粒子介质连续过渡极具剧场质感。"
+        }
+      ],
+      "prompt_translation_strategy": {
+        "ir_blueprint": "A 镜最后 0.6s 触发近景实体 [浓烟/暗色披风/飞门] 高速贴镜扫过占满 >=88% 画面 → B 镜前 0.6s 同方向烟雾散开或暗影移出露出新景 → 音频轨将 B 镜环境底噪提前 600ms 渗入、A 镜低频残响延后 450ms 自然淡出。",
+        "avoid_words": [
+          "完美转场",
+          "丝滑烟雾特效",
+          "电影感无痕切换"
+        ],
+        "model_adaptations": {
+          "cinematic_physics_video": "A 镜结尾明确写 'dense billowing dark smoke and glowing embers rush straight into the camera lens, completely filling the frame in the final 0.5 seconds'；B 镜开头写 'dense dark smoke sweeps swiftly away to the right, revealing...'。",
+          "audio_synthesis": "在遮挡中点前 600ms 缓慢推入新场景环境音（雨滴落水洼/风铃/远雷），并在切后 450ms 让旧场景低频爆鸣自然滚降归零，避免硬切截断。"
+        }
+      },
+      "original_examples": [
+        {
+          "title": "火海浓烟全屏擦出雪夜古寺庭院",
+          "genre": "ancient_wuxia",
+          "knob_settings": {
+            "occluder_coverage_pct": "95%",
+            "occlusion_hold_frames": "5 帧",
+            "audio_prelap_jcut_ms": "700ms",
+            "audio_tail_lcut_ms": "500ms"
+          },
+          "director_ir": "16:9 横屏实体擦屏+双轨声桥。A 镜末 0.6s 主角甩动厚重暗黑大氅自左向右贴镜横扫，暗色衣料连同火星浓烟占满 95% 画面 5 帧；切前 700ms 已能听见细密落雪与远寺木鱼声，B 镜前 0.5s 同方向暗色衣角向右移出画面，揭示静谧冷青雪夜古寺，火焰噼啪尾音在 500ms 内悄然消散。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9 横屏古风 2D 动漫，粗细变宽墨线与冷暖三阶平涂。开头 0.5 秒一片近景失焦的深黑大氅布料自画面左侧快速向右擦出镜头，背后随之豁然显露安静飘雪的冷蓝古寺石院与枯松石灯笼，雪花缓缓飘落，画面沉静克制，无文字。",
+            "prompt_en": "16:9 horizontal 2D anime shot, variable-width black ink outlines and 3-tone cel shading. During the opening 0.5 seconds, an out-of-focus dark obsidian cloak sweeps rapidly from left to right exiting the foreground lens, seamlessly uncovering a serene snow-falling temple courtyard with stone lantern and pine trees under cool slate-blue winter light, zero text."
+          },
+          "why_original": "把火海到雪院的极端冷暖跨时空切换交给贴镜大氅物理擦屏与提前 700ms 的雪夜声桥，零软件特效。"
+        },
+        {
+          "title": "隧道爆炸黑烟冲散揭示冷雨破碎车厢",
+          "genre": "urban_suspense",
+          "knob_settings": {
+            "occluder_coverage_pct": "98%",
+            "occlusion_hold_frames": "4 帧",
+            "audio_prelap_jcut_ms": "650ms",
+            "audio_tail_lcut_ms": "450ms"
+          },
+          "director_ir": "16:9 横屏烟尘擦除转场。A 镜隧道深处火球炸裂后滚滚暗灰浓烟直扑镜头填满 98% 画面；切前 650ms 提前渗入清晰冷雨拍打铁皮与滴落水洼声；4 帧全烟遮挡后切入 B 镜，浓烟被破窗灌入的冷雨气流迅速向右侧吹散，显露破碎安静的地铁车厢与背身合上怀表的白发修表师，爆炸低频闷响延后 450ms 化作远处闷雷。",
+          "compiled_prompt_sample": {
+            "target_family": "cinematic_physics_video",
+            "prompt_zh": "16:9 横屏 2D 悬疑动漫电影镜头，高闭合黑线与冷靛青三阶硬边赛璐珞。开场 0.6 秒滚滚暗灰爆炸硝烟充满前景并被破窗灌入的斜雨迅速向右吹散，逐渐显露安静破损的地铁车厢与斜射冷蓝雨光柱，人物立于光柱下从容合上冒着细烟的黄铜怀表，无文字。",
+            "prompt_en": "16:9 horizontal 2D suspense anime cinema shot, crisp closed black ink outlines and cool indigo 3-tone cel shading. In the opening 0.6 seconds, thick dark grey blast smoke fills the foreground lens and swiftly clears to the right under pouring rain from shattered windows, revealing a quiet wrecked subway carriage with diagonal cool slate-blue rainlight shafts where a figure calmly clicks a faintly smoking brass pocket watch shut, zero text."
+          },
+          "why_original": "直接示范如何将高燃爆炸的尾部黑烟转译为物理遮挡幕布，借爆炸余震化远雷无缝落回静默低谷。"
         }
       ],
       "originality_attestation": {

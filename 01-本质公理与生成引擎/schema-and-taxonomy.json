@@ -250,9 +250,10 @@
       "planned_files": [
         "01-六大剪辑切点张力呼吸与漫画式转场.md",
         "02-打击感声学另一半与漫剧全栈声音设计.md",
+        "03-AI漫剧无缝转场第一性原理与链式桥接手册.md",
         "cards.json"
       ],
-      "target_card_count": {"min": 10, "max": 14},
+      "target_card_count": {"min": 10, "max": 16},
       "sub_axes": [
         {"id": "D7.1", "slug": "six_cut_triggers_priority", "name_zh": "六大剪辑切点与优先级法则", "name_en": "Six Cut Triggers & Murch Priority Hierarchy", "scope": "动作切、情绪切、视线切、声先画后切、反转切、节拍硬切的触发条件与取舍顺序"},
         {"id": "D7.2", "slug": "tension_waveform_transitions", "name_zh": "张力呼吸曲线与漫画式转场", "name_en": "Tension Breathing Waveform & Graphic Transitions", "scope": "镜头时长疏密波形防疲劳、图形匹配、遮挡擦除、速度线与分格情绪转场"},

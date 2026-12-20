@@ -7,7 +7,7 @@ description: First-principles AI anime and manju (AI 漫剧) directing, shot-des
 
 面向 AI 漫剧（二次元、国漫、日漫、赛博、古风、悬疑、机甲与无台词微叙事）的第一性原理导演与跨模型编译技能。
 
-核心工作纪律：**拒绝死背九宫格招式表与版权工作室拐杖。先从 6 条底层公理（`AX1`–`AX6`）与 8 个正交维度（`D1`–`D8` · 38 条子轴 · 116 张原理解构卡）检索并组合旋钮，自动核验 11 条跨维耦合定律，产出纯物理动词的 7 槽位 Director IR，再按目标模型家族做无损裁剪编译。**
+核心工作纪律：**拒绝死背九宫格招式表与版权工作室拐杖。先从 6 条底层公理（`AX1`–`AX6`）与 8 个正交维度（`D1`–`D8` · 38 条子轴 · 120 张原理解构卡）检索并组合旋钮，自动核验 11 条跨维耦合定律，产出纯物理动词的 7 槽位 Director IR，再按目标模型家族做无损裁剪编译。**
 
 ---
 
@@ -40,7 +40,7 @@ description: First-principles AI anime and manju (AI 漫剧) directing, shot-des
   # 查看单张原理卡的完整旋钮、正反边界与模型适配差异
   python3 scripts/query_library.py --card D5-01
   ```
-- **翻车排障需求**（换脸、沸腾、融手、动作软绵、光污染、面瘫/尖叫、口型恐怖谷、观众 3 秒划走、越轴等）：直接运行症状分诊：
+- **翻车排障需求**（换脸、沸腾、融手、动作软绵、光污染、面瘫/尖叫、口型恐怖谷、观众 3 秒划走、转场生硬像 PPT、越轴等）：直接运行症状分诊：
   ```bash
   python3 scripts/query_library.py --symptom "换脸"
   python3 scripts/query_library.py --symptom "打戏软绵"

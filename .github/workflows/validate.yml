@@ -20,7 +20,7 @@ jobs:
       - name: Zero-dependency stdlib validation (before installing third-party packages)
         run: python3 10-无限组合引擎与速查词卡/validate_cards.py --force-stdlib
 
-      - name: Verify byte-identical offline & GitHub Pages HTML mirrors + 116 mirrored thumbnails
+      - name: Verify byte-identical offline & GitHub Pages HTML mirrors + 120 mirrored thumbnails
         run: |
           cmp -s "10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html" "docs/index.html"
           python3 -c '
@@ -31,7 +31,7 @@ jobs:
           d2 = Path("10-无限组合引擎与速查词卡/thumbs")
           f1 = sorted(p.name for p in d1.glob("*.jpg"))
           f2 = sorted(p.name for p in d2.glob("*.jpg"))
-          assert f1 == f2 and len(f1) == len(cards), f"Thumb mirror mismatch: {len(f1)} vs {len(f2)} vs {len(cards)} cards"
+          assert f1 == f2 and len(f1) == len(cards) and len(cards) == 120, f"Thumb mirror mismatch: {len(f1)} vs {len(f2)} vs {len(cards)} cards"
           for name in f1:
               assert hashlib.sha256((d1 / name).read_bytes()).digest() == hashlib.sha256((d2 / name).read_bytes()).digest(), name
           print(f"Verified {len(f1)}/{len(cards)} byte-identical mirrored thumbnails")
@@ -46,7 +46,21 @@ jobs:
           python3 skills/manju-director/scripts/query_library.py --dim D5 > /dev/null
           python3 skills/manju-director/scripts/query_library.py --sub D5.2 > /dev/null
           python3 skills/manju-director/scripts/query_library.py --card D5-01 > /dev/null
+          python3 skills/manju-director/scripts/query_library.py --card D7-13 > /dev/null
           python3 skills/manju-director/scripts/query_library.py --symptom "换脸" > /dev/null
+          python3 skills/manju-director/scripts/query_library.py --symptom "转场" --json | python3 -c "
+          import json, sys
+          d = json.load(sys.stdin)
+          matches = d.get('matched_triage_profiles') or []
+          assert matches and matches[0]['id'] == 'S11', f'Expected S11 first: {d}'
+          got_ids = [c['id'][:5] for c in matches[0].get('rescue_cards', [])]
+          assert got_ids == ['D7-13', 'D7-14', 'D7-15', 'D7-16', 'D7-05', 'D8-05'], f'Unexpected rescue cards: {got_ids}'
+          "
+          python3 skills/manju-director/scripts/query_library.py --mix D7-15,D3-03 --json | python3 -c "
+          import json, sys
+          d = json.load(sys.stdin)
+          assert any(a['severity'] == 'synergy' and 'D3-03' in a.get('detail', '') for a in d['coupling_alerts']), f'Expected D7-15 -> D3-03 synergy: {d}'
+          "
           python3 skills/manju-director/scripts/query_library.py --mix D1-01,D5-01,D7-07 --target frame_precision_video > /dev/null
           python3 skills/manju-director/scripts/query_library.py --random --genre ancient_wuxia --seed 42 > /dev/null
 

@@ -1,11 +1,11 @@
 # manju-first-principles
 
-> 别再死背 9 格提示词和版权工作室名了：用 **116 张带实图的物理与导演原理解构卡 × 11 条防翻车耦合雷达 × 7 槽位模型无关底稿**，直接捏出全网没见过的新画风与新打击感。
+> 别再死背 9 格提示词和版权工作室名了：用 **120 张带实图的物理与导演原理解构卡 × 11 条防翻车耦合雷达 × 7 槽位模型无关底稿**，直接捏出全网没见过的新画风、新打击感与电影级无缝转场。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](./LICENSE)
-[![Principle Cards](https://img.shields.io/badge/Illustrated%20Cards-116%20Cards-111827.svg)](#全库-11-模块导航)
+[![Principle Cards](https://img.shields.io/badge/Illustrated%20Cards-120%20Cards-111827.svg)](#全库-11-模块导航)
 [![Sub-axes](https://img.shields.io/badge/Taxonomy-38%20Sub--axes-2563EB.svg)](#整体架构原理与编译解耦)
-[![Workbench](https://img.shields.io/badge/Live%20Workbench-116%20Visual%20Cards-0EA5E9.svg)](https://li-evan.github.io/manju-first-principles/)
+[![Workbench](https://img.shields.io/badge/Live%20Workbench-120%20Visual%20Cards-0EA5E9.svg)](https://li-evan.github.io/manju-first-principles/)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-manju--director-7C3AED.svg)](#路径-2一行命令安装开源-agent-skill)
 [![X](https://img.shields.io/badge/X-@LiEvancool-000000.svg?logo=x)](https://x.com/LiEvancool)
 
@@ -19,7 +19,7 @@
 
 市面上九成以上的 AI 漫剧提示词库，都在让你背**死词卡**和**热门工作室名**。抄的人一多，画面全塌成撞脸塑料网红漫；模型半年换一代，整套提示词直接报废。
 
-这个仓库反过来干：**把漫剧创作拆成 116 张带实图的物理与导演原理解构卡，像调音台一样拧旋钮，直接捏出全网没见过的新画风与新打击感。**
+这个仓库反过来干：**把漫剧创作拆成 120 张带实图的物理与导演原理解构卡，像调音台一样拧旋钮，直接捏出全网没见过的新画风、打击感与无缝链式转场。**
 
 | 传统背词表玩法 | 用 `manju-first-principles` 直接怎么玩 | 一眼看实证 |
 |---|---|---|
@@ -27,11 +27,11 @@
 | 死背「爆炸 / 刀光 / 史诗打斗」，动起来像滑冰木偶 | **拆开打击感 6 枚旋钮，长出全网没见过的新招式**：顿帧、负压回吸、干笔墨断、1 帧闪断自由拼 | [看打击感 9 格实图](#1-打击感--能量物理力学d5-原创-33-词卡) |
 | 提示词越堆越糊，抽 50 次卡才发现运镜和画风打架 | **自带红灯防翻车雷达**：11 条物理耦合定律自动检核，高速甩镜撞微表情当场亮红灯拦截 | [在线试跑混配台](https://li-evan.github.io/manju-first-principles/) |
 | 模型每半年洗牌，死提示词换个引擎就失效 | **一次写清 7 槽导演底稿，一键翻译给 6 类模型**（Muse / Kling / Seedance / Vidu / Sora / Wan） | [看跨模型编译架构](#整体架构原理与编译解耦) |
-| 几万字长文档翻不到头，实战卡点还是靠猜 | **116 张全实图在线工作台 + 一行装给 AI Agent**（支持 Claude Code / Codex / Cursor） | [30 秒上手路径](#三种上手路径) |
+| 几万字长文档翻不到头，实战卡点还是靠猜 | **120 张全实图在线工作台 + 一行装给 AI Agent**（支持 Claude Code / Codex / Cursor） | [30 秒上手路径](#三种上手路径) |
 
-> **现在就能玩**：打开 [**116 张全实图在线工作台（含红灯防翻车混配器）**](https://li-evan.github.io/manju-first-principles/)，或一行装进你的 AI Agent：`npx skills add Li-Evan/manju-first-principles`
+> **现在就能玩**：打开 [**120 张全实图在线工作台（含红灯防翻车混配器）**](https://li-evan.github.io/manju-first-principles/)，或一行装进你的 AI Agent：`npx skills add Li-Evan/manju-first-principles`
 
-全库硬规格：**11 大目录 · 25 篇一线工程指南 · 116 张全实图原理解构卡（38/38 子轴 100% 覆盖、232 个原创双语场景案例） · 11 条自动检测耦合定律 · 单文件离线工作台 · 开源 Agent Skill & 零依赖 Python CLI**。
+全库硬规格：**11 大目录 · 26 篇一线工程指南 · 120 张全实图原理解构卡（38/38 子轴 100% 覆盖、240 个原创双语场景案例） · 11 条自动检测耦合定律 · 单文件离线工作台 · 开源 Agent Skill & 零依赖 Python CLI**。
 
 ---
 
@@ -58,7 +58,7 @@
 ![光影光学、镜头漫画留白与二次元表演光谱 2×3 图谱](./assets/sheet-03-light-camera-acting.png)
 
 <details>
-<summary>点击展开：查看 3 套旗舰词卡的 24 张分格高清原画（全量 116 张独立原画分布：`assets/panels/` 存放这 24 张旗舰分格原画，`assets/card_art/` 存放其余 92 张词卡原画）</summary>
+<summary>点击展开：查看 3 套旗舰词卡的 24 张分格高清原画（全量 120 张独立原画分布：`assets/panels/` 存放这 24 张旗舰分格原画，`assets/card_art/` 存放其余 96 张词卡原画）</summary>
 
 #### D5 打击感与能量物理（9 张）
 
@@ -92,9 +92,9 @@
 
 ![6 公理到 8 维度、11 条耦合定律、7 槽 Director IR 与 6 类模型家族全链路架构](./assets/architecture-pipeline.png)
 
-### 离线交互工作台（116 张全实图图鉴 · 零服务器 / 零外网 CDN）
+### 离线交互工作台（120 张全实图图鉴 · 零服务器 / 零外网 CDN）
 
-全库 **116 张原理解构卡全部配备 100% 原创实图**（结构化数据内联进 HTML，116 张缩略图存放在同级 `thumbs/` 目录），支持在线 GitHub Pages 秒开与本地 `file://` 直接双击运行（离线使用请克隆或下载完整仓库/目录以保留 HTML 与同级 `thumbs/` 目录，避免单下单个 HTML 文件导致缺少本地配图）。内置「3 秒视觉实证导览与 116 全实图图鉴」「跨维无限混配与红灯防翻车雷达」「15 套高清 3×3 词卡工作室」和「10 大高频翻车症状外科分诊」四个视图：
+全库 **120 张原理解构卡全部配备 100% 原创实图**（结构化数据内联进 HTML，120 张缩略图存放在同级 `thumbs/` 目录），支持在线 GitHub Pages 秒开与本地 `file://` 直接双击运行（离线使用请克隆或下载完整仓库/目录以保留 HTML 与同级 `thumbs/` 目录，避免单下单个 HTML 文件导致缺少本地配图）。内置「3 秒视觉实证导览与 120 全实图图鉴」「跨维无限混配与红灯防翻车雷达」「16 套高清 3×3 词卡工作室（含无缝转场专题）」和「11 大高频翻车症状外科分诊」四个视图：
 
 | 词卡检索与原理图谱 | 正交混配器与耦合体检 | 3×3 视觉词卡工作室 |
 |---|---|---|
@@ -107,7 +107,7 @@
 ### 路径 1：直接打开在线或离线交互工作台（零安装）
 
 - **在线体验（GitHub Pages）**：启用 Pages 后直接访问 `https://li-evan.github.io/manju-first-principles/`（源文件即 [`docs/index.html`](./docs/index.html)）。
-- **本地离线秒开**：克隆或下载完整仓库/目录（保留 HTML 与同级 `thumbs/` 目录，勿仅单独下载单个 HTML 文件），直接用浏览器打开 [`10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html`](./10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html) 或 [`docs/index.html`](./docs/index.html)，即可 116 图无断图离线运行，无后端、无外网 CDN、无 CORS 报错。
+- **本地离线秒开**：克隆或下载完整仓库/目录（保留 HTML 与同级 `thumbs/` 目录，勿仅单独下载单个 HTML 文件），直接用浏览器打开 [`10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html`](./10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html) 或 [`docs/index.html`](./docs/index.html)，即可 120 图无断图离线运行，无后端、无外网 CDN、无 CORS 报错。
 
 ### 路径 2：一行命令安装开源 Agent Skill
 
@@ -148,7 +148,7 @@ python3 skills/manju-director/scripts/query_library.py --search "顿帧"
 python3 skills/manju-director/scripts/query_library.py --dim D5
 python3 skills/manju-director/scripts/query_library.py --sub D5.2
 
-# 3. 翻车症状外科分诊（支持：换脸 / 沸腾 / 融手 / 打戏软绵 / 光污染 / 面瘫 / 口型 / 划走 / 麻木 / 画风）
+# 3. 翻车症状外科分诊（支持：换脸 / 沸腾 / 融手 / 打戏软绵 / 光污染 / 面瘫 / 口型 / 划走 / 麻木 / 画风 / 转场）
 python3 skills/manju-director/scripts/query_library.py --symptom "换脸"
 
 # 4. 跨维混配 + 自动检测 11 条耦合定律 + 生成 7 槽 Director IR 与指定模型编译要点
@@ -175,7 +175,7 @@ python3 skills/manju-director/scripts/query_library.py \
 | **`05-镜头调度与漫画分镜语法/`**<br>（**D4** · 16 卡） | 14–200mm 焦段心理光谱、9 类运镜速度曲线与安全带宽、9:16 竖屏叠构、180 度俯视预演与故意破轴、漫画留白转动态与 14 列工程分镜表 | [01 焦段运镜](./05-镜头调度与漫画分镜语法/01-焦段心理透视畸变与运镜轨迹力学.md) · [02 构图轴线](./05-镜头调度与漫画分镜语法/02-构图视线牵引与轴线空间连续性.md) · [03 留白分镜](./05-镜头调度与漫画分镜语法/03-漫画格间留白转译与AI漫剧分镜标准.md) · [cards.json](./05-镜头调度与漫画分镜语法/cards.json) |
 | **`06-运动作画与能量特效力学/`**<br>（**D5** · 20 卡） | 1s/2s/3s 抽帧时间学、密蓄空跨间距、蓄力-顿帧-反冲能量链、轮廓涂抹/残影/干笔弧带、四大物理媒介与 9 套跨媒介奇观、打击感六旋钮 | [01 时间学](./06-运动作画与能量特效力学/01-动作时间学与蓄力顿帧泄放能量链.md) · [02 四大媒介](./06-运动作画与能量特效力学/02-四大物理媒介特效与原创视觉奇观推导.md) · [03 打击感](./06-运动作画与能量特效力学/03-打击感六旋钮方程与极限镜头形变.md) · [cards.json](./06-运动作画与能量特效力学/cards.json) |
 | **`07-角色表演与情绪微编码/`**<br>（**D6** · 12 卡） | 五阶段情绪掩饰链、眼眉口喉肩手六部位物理编码、L0 写实到 L5 瞬态 Q 版六级夸张变速箱、衣发道具外部情绪读数与 70% 听者反打口型策略 | [01 微表情](./07-角色表演与情绪微编码/01-潜台词情绪掩饰链与六部位微表情控制.md) · [02 夸张气口](./07-角色表演与情绪微编码/02-二次元夸张光谱延迟动力学与对白气口.md) · [cards.json](./07-角色表演与情绪微编码/cards.json) |
-| **`08-剪辑节奏与声画通感设计/`**<br>（**D7** · 12 卡） | Murch 六级切点优先级、最高线速度动作切、J/L Cut、防 15 秒麻木呼吸波形、AI 废帧救场、80ms 预真空 + 20ms 瞬态 + 40Hz 低频与四层音景避让 | [01 剪辑转场](./08-剪辑节奏与声画通感设计/01-六大剪辑切点张力呼吸与漫画式转场.md) · [02 打击声学](./08-剪辑节奏与声画通感设计/02-打击感声学另一半与漫剧全栈声音设计.md) · [cards.json](./08-剪辑节奏与声画通感设计/cards.json) |
+| **`08-剪辑节奏与声画通感设计/`**<br>（**D7** · 16 卡） | Murch 六级切点优先级、最高线速度动作切、J/L Cut、防 15 秒麻木呼吸波形、AI 废帧救场、**AI 漫剧无缝链式转场四大工法（尾帧桥接/速度曲线缝合/视线锁光脉冲/实体擦屏与声桥）**、80ms 预真空 + 20ms 瞬态 + 40Hz 低频与四层音景避让 | [01 剪辑转场](./08-剪辑节奏与声画通感设计/01-六大剪辑切点张力呼吸与漫画式转场.md) · [02 打击声学](./08-剪辑节奏与声画通感设计/02-打击感声学另一半与漫剧全栈声音设计.md) · [03 无缝转场手册](./08-剪辑节奏与声画通感设计/03-AI漫剧无缝转场第一性原理与链式桥接手册.md) · [cards.json](./08-剪辑节奏与声画通感设计/cards.json) |
 | **`09-AI工业化管线与模型适配/`**<br>（**D8** · 14 卡） | 跨镜四层一致性锁定、五大工作流成本与成片率决策矩阵、7 槽 IR 到 6 类模型家族编译协议与 10+ 翻车故障树外科修复 | [01 一致性](./09-AI工业化管线与模型适配/01-全链路一致性锁定与五大工作流选型矩阵.md) · [02 编译协议](./09-AI工业化管线与模型适配/02-跨模型第一性原理编译协议.md) · [03 故障树](./09-AI工业化管线与模型适配/03-AI漫剧常见翻车故障树与外科手术式修复.md) · [cards.json](./09-AI工业化管线与模型适配/cards.json) |
 | **`10-无限组合引擎与速查词卡/`** | 四大原创衍生法、11 条跨维耦合速查、10 套端到端整镜原创配方、12 期原创 3×3 视觉词卡蓝图、全库校验构建脚本与离线工作台 | [01 混搭手册](./10-无限组合引擎与速查词卡/01-正交矩阵混搭规则与新美学生成手册.md) · [validate_cards.py](./10-无限组合引擎与速查词卡/validate_cards.py) · [all-cards.json](./10-无限组合引擎与速查词卡/all-cards.json) · [交互工作台](./10-无限组合引擎与速查词卡/漫剧创作库交互速查与混配台.html) |
 
@@ -190,6 +190,7 @@ python3 skills/manju-director/scripts/query_library.py \
 | 动作像滑冰木偶没痛感，想造全新原创特效 | `06-运动作画与能量特效力学/01`–`03` | `query_library.py --symptom "打戏软绵"` |
 | 角色面瘫或癫狂尖叫，对口型像恐怖谷 | `07-角色表演与情绪微编码/01` & `02` | `query_library.py --symptom "口型"` |
 | 画面够炸但听着发虚、连播 15 秒审美疲劳 | `08-剪辑节奏与声画通感设计/01` & `02` | `query_library.py --symptom "麻木"` |
+| 单镜好看但拼起来转场生硬像 PPT、空间瞬移 | `08-剪辑节奏与声画通感设计/03` | `query_library.py --symptom "转场"` |
 | 跨镜换脸换衣、纹理沸腾、换模型提示词失效 | `09-AI工业化管线与模型适配/01`–`03` | `query_library.py --symptom "换脸"` |
 
 ---
@@ -200,10 +201,10 @@ python3 skills/manju-director/scripts/query_library.py \
 
 | 门禁维度 | 自动化机检内容 |
 |---|---|
-| **JSON Schema 双引擎校验** | 优先使用 `jsonschema.Draft202012Validator`，无外部依赖环境下通过 `--force-stdlib` 严格区分 `bool` 与 `int/number` 递归校验全部 116 张卡 |
-| **本体完整度与跨卡引用** | 强检 8 大维度、38/38 子轴 100% 覆盖、卡片 ID 全局唯一、`knob_settings` 键名定义匹配，以及全部 300+ 条 `composable_pairs` 跨文件引用有效 |
+| **JSON Schema 双引擎校验** | 优先使用 `jsonschema.Draft202012Validator`，无外部依赖环境下通过 `--force-stdlib` 严格区分 `bool` 与 `int/number` 递归校验全部 120 张卡 |
+| **本体完整度与跨卡引用** | 强检 8 大维度、38/38 子轴 100% 覆盖、卡片 ID 全局唯一、`knob_settings` 键名定义匹配，以及全部 310+ 条 `composable_pairs` 跨文件引用有效 |
 | **反版权拐杖与语言纯净度** | 递归扫描解析后的 JSON 提示词字段，零容忍版权工作室/画师名拐杖；全库扫描禁用标点、空洞包装词及私人路径/邮箱残留 |
-| **文档、缩略图与工作台原子构建** | 校验全库 Markdown 本地链接、卡片短号与规则 ID、Mermaid 语法安全；动态校验全部 116/116 引用缩略图在两处 `thumbs/` 的集合与 SHA-256 一致；`--build` 原子生成 `all-cards.json` 并同步内联至离线 HTML 与 `docs/index.html` |
+| **文档、缩略图与工作台原子构建** | 校验全库 Markdown 本地链接、卡片短号与规则 ID、Mermaid 语法安全；动态校验全部 120/120 引用缩略图在两处 `thumbs/` 的集合与 SHA-256 一致；`--build` 原子生成 `all-cards.json` 并同步内联至离线 HTML 与 `docs/index.html` |
 
 本地修改词卡或提交 PR 前运行验证：
 
@@ -226,10 +227,10 @@ manju-first-principles/
 ├── README_EN.md                             # English Flagship README
 ├── CONTRIBUTING.md                          # 社区按 ORIG-01..06 贡献原理卡指南
 ├── .github/workflows/validate.yml           # Push & PR 自动质检与 CLI 冒烟 CI
-├── assets/                                  # 封面、架构图、3 套原创视觉词卡、工作台实拍、panels/ 与 card_art/ 全套 116 张原理卡原画
-├── docs/                                    # GitHub Pages 离线单文件交互台入口与 116 张全量缩略图
+├── assets/                                  # 封面、架构图、3 套原创视觉词卡、工作台实拍、panels/ 与 card_art/ 全套 120 张原理卡原画
+├── docs/                                    # GitHub Pages 离线单文件交互台入口与 120 张全量缩略图
 │   ├── index.html
-│   └── thumbs/                              # 116 张 640px 无 EXIF 缩略图（与 10-.../thumbs/ SHA-256 一致）
+│   └── thumbs/                              # 120 张 640px 无 EXIF 缩略图（与 10-.../thumbs/ SHA-256 一致）
 ├── skills/
 │   └── manju-director/                      # 支持 `npx skills add Li-Evan/manju-first-principles`
 │       ├── SKILL.md                         # 面向 AI Agent 的五步导演与跨模型编译指令
@@ -243,7 +244,7 @@ manju-first-principles/
 ├── 05-镜头调度与漫画分镜语法/                # D4（3 篇指南 + 16 张卡）
 ├── 06-运动作画与能量特效力学/                # D5（3 篇指南 + 20 张卡）
 ├── 07-角色表演与情绪微编码/                  # D6（2 篇指南 + 12 张卡）
-├── 08-剪辑节奏与声画通感设计/                # D7（2 篇指南 + 12 张卡）
+├── 08-剪辑节奏与声画通感设计/                # D7（3 篇指南含无缝转场手册 + 16 张卡）
 ├── 09-AI工业化管线与模型适配/                # D8（3 篇指南 + 14 张卡）
 └── 10-无限组合引擎与速查词卡/                # 混搭手册 + all-cards.json + validate_cards.py + 离线工作台
 ```

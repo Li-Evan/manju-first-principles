@@ -544,7 +544,7 @@ def build_hero_html() -> str:
       </div>
       <div class="spec-block">
         <div class="spec-line">
-          6 Axioms<span class="spec-dot">&middot;</span>8 Dimensions<span class="spec-dot">&middot;</span>38 Sub-axes<span class="spec-dot">&middot;</span>116 Principle Cards<br/>
+          6 Axioms<span class="spec-dot">&middot;</span>8 Dimensions<span class="spec-dot">&middot;</span>38 Sub-axes<span class="spec-dot">&middot;</span>120 Principle Cards<br/>
           Offline Mixer &amp; Agent Skill<span class="spec-dot">&middot;</span>100% Original<span class="spec-dot">&middot;</span>MIT
         </div>
       </div>
@@ -878,7 +878,7 @@ def build_architecture_html() -> str:
         ("D4", "镜头调度与分镜空间", "5轴 · 16卡"),
         ("D5", "运动时间与能量特效", "6轴 · 20卡"),
         ("D6", "角色表演与情绪微编码", "5轴 · 12卡"),
-        ("D7", "剪辑节奏与声画通感", "4轴 · 12卡"),
+        ("D7", "剪辑节奏与声画通感", "4轴 · 16卡"),
         ("D8", "模型控制与工业管线", "4轴 · 14卡"),
     ]
     ir_slots = [
@@ -1355,7 +1355,7 @@ def build_architecture_html() -> str:
         <div class="stage-head">
           <div class="stage-step">LAYER 02 &middot; COORDINATES</div>
           <div class="stage-title">8 维正交坐标系</div>
-          <div class="stage-metric">8 Dims &middot; 38 Sub-axes &middot; 116 Cards</div>
+          <div class="stage-metric">8 Dims &middot; 38 Sub-axes &middot; 120 Cards</div>
         </div>
         <div class="stage-body">{dim_html}</div>
         <div class="stage-foot">每张卡含数值旋钮与正反例边界</div>
@@ -1425,7 +1425,7 @@ def build_architecture_html() -> str:
         <span class="deliv-num">1</span>
         <div>
           <div class="deliv-title">结构化知识底座 &amp; 自动化校验</div>
-          <div class="deliv-sub">all-cards.json &middot; 116 Cards &middot; validate_cards.py</div>
+          <div class="deliv-sub">all-cards.json &middot; 120 Cards &middot; validate_cards.py</div>
         </div>
       </div>
       <div class="deliv-item">
@@ -1839,7 +1839,7 @@ def capture_workbench_screenshots(browser: Any) -> None:
         if layout_chk["clippedTabsCount"] > 0:
             raise RuntimeError(f"Topbar tabs clipped at {vw}px: count={layout_chk['clippedTabsCount']}")
 
-    # 1. Tab 1: Atlas (default landing view showcasing 3-second showcase banner + full 116 illustrated cards)
+    # 1. Tab 1: Atlas (default landing view showcasing 3-second showcase banner + full 120 illustrated cards)
     page.wait_for_timeout(200)
     atlas_stats = wait_images()
     if atlas_stats["broken"] > 0:
@@ -1896,8 +1896,8 @@ def capture_workbench_screenshots(browser: Any) -> None:
     page.screenshot(path=str(studio_out), full_page=True, type="png")
     print(f"[SHOT] {studio_out.relative_to(REPO_ROOT)} (visible imgs: {studio_stats['total']}, broken: 0)")
 
-    # Also smoke-check Preset #1 (9 original D2 6-knob style artworks) & Preset #2 (D1 9 cards)
-    for preset_idx, preset_name in [(1, "6-knob styles"), (2, "D1 retention hooks")]:
+    # Also smoke-check Preset #1 (9 original D2 6-knob style artworks) & Preset #2 (D7 seamless transition 9 cards)
+    for preset_idx, preset_name in [(1, "6-knob styles"), (2, "D7 seamless transitions")]:
         page.locator("#posterPresetSelect").select_option(str(preset_idx))
         page.wait_for_timeout(250)
         p_stats = wait_images()
